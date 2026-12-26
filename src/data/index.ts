@@ -1,0 +1,41 @@
+import type { Language } from '../i18n';
+import type { About } from '../types/about';
+import type { Achievement } from '../types/achievement';
+import type { DailyVerse, Unit } from '../types/lesson';
+import aboutEs from './about.json';
+import achievementsEs from './achievements.json';
+import dailyVersesEs from './dailyVerses.json';
+import aboutEn from './en/about.json';
+import achievementsEn from './en/achievements.json';
+import dailyVersesEn from './en/dailyVerses.json';
+import unitsEn from './en/units.json';
+import unitsEs from './units.json';
+
+export interface Content {
+  units: Unit[];
+  dailyVerses: DailyVerse[];
+  achievements: Achievement[];
+  about: About;
+}
+
+/**
+ * El contenido de cada idioma. Los `id` son los mismos en todos: el progreso los usa y por eso se conserva al
+ * cambiar de idioma.
+ *
+ * TypeScript lee los JSON con tipos más amplios (string en vez de 'fill_blank'), por eso la conversión.
+ * `npm run check:data`, que se ejecuta en cada build, comprueba que los datos cumplen el esquema de verdad.
+ */
+export const CONTENT: Record<Language, Content> = {
+  es: {
+    units: unitsEs as unknown as Unit[],
+    dailyVerses: dailyVersesEs as unknown as DailyVerse[],
+    achievements: achievementsEs as Achievement[],
+    about: aboutEs,
+  },
+  en: {
+    units: unitsEn as unknown as Unit[],
+    dailyVerses: dailyVersesEn as unknown as DailyVerse[],
+    achievements: achievementsEn as Achievement[],
+    about: aboutEn,
+  },
+};

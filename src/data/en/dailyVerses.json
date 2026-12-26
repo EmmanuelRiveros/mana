@@ -1,0 +1,919 @@
+[
+  {
+    "id": "dv-salmo-23-1",
+    "dateKey": "default",
+    "reference": "Psalm 23:1",
+    "text": "The LORD is my shepherd; I shall not want.",
+    "context": "The heading of this psalm attributes it to David, who looked after sheep when he was young. In those days a shepherd found water and pasture for the flock and protected it from wild animals.",
+    "exercises": [
+      {
+        "id": "dv-salmo-23-1-e1",
+        "type": "multiple_choice",
+        "prompt": "What was David doing when Samuel sent for him?",
+        "reference": "1 Samuel 16:11",
+        "options": ["Fishing", "Tending sheep", "Working as a carpenter"],
+        "correctIndex": 1,
+        "explanation": "David was Jesse’s youngest son, and he was “tending the sheep.” He knew a shepherd’s work well."
+      },
+      {
+        "id": "dv-salmo-23-1-e2",
+        "type": "fill_blank",
+        "prompt": "Complete the verse.",
+        "reference": "Psalm 23:1",
+        "sentenceParts": ["The LORD is my shepherd; I shall not ", "."],
+        "options": ["want", "wander", "wait"],
+        "correctAnswer": "want",
+        "explanation": "Here, “want” means to lack something. A good shepherd makes sure his sheep have what they need."
+      }
+    ]
+  },
+  {
+    "id": "dv-isaias-41-10",
+    "dateKey": "default",
+    "reference": "Isaiah 41:10",
+    "text": "Do not fear, for I am with you; do not be afraid, for I am your God. I will strengthen you; I will surely help you; I will uphold you with My righteous right hand.",
+    "context": "This part of Isaiah is often linked to Israel’s exile in Babylon, far from home. God comforts his people and reminds them that he has not abandoned them.",
+    "exercises": [
+      {
+        "id": "dv-isaias-41-10-e1",
+        "type": "word_order",
+        "prompt": "Complete God’s promise.",
+        "reference": "Isaiah 41:10",
+        "words": ["with", "fear,", "am"],
+        "correctOrder": ["Do", "not", "fear,", "for", "I", "am", "with", "you"],
+        "prefilledIndexes": [0, 1, 3, 4, 7],
+        "explanation": "The reason not to fear is not that everything is easy. It is that God is with them."
+      },
+      {
+        "id": "dv-isaias-41-10-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Isaiah 41:8",
+        "statement": "In this passage, God is speaking to the people of Israel.",
+        "isTrue": true,
+        "explanation": "Two verses earlier, God names the one he is speaking to: “O Israel, My servant.”"
+      }
+    ]
+  },
+  {
+    "id": "dv-filipenses-4-6",
+    "dateKey": "default",
+    "reference": "Philippians 4:6",
+    "text": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.",
+    "context": "Paul is writing to the Christians in Philippi, a city in Macedonia, in the north of present-day Greece. He tells them not to be anxious while he himself is a prisoner for sharing his message.",
+    "exercises": [
+      {
+        "id": "dv-filipenses-4-6-e1",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Philippians 1:13",
+        "statement": "Paul wrote this letter as a free man, during a quiet time in his life.",
+        "isTrue": false,
+        "explanation": "Paul was a prisoner. In the same letter he says: “I am in chains for Christ.”"
+      },
+      {
+        "id": "dv-filipenses-4-6-e2",
+        "type": "fill_blank",
+        "prompt": "What does Paul suggest instead of worrying?",
+        "reference": "Philippians 4:6",
+        "sentenceParts": [
+          "but in everything, by ",
+          " and petition, with thanksgiving, present your requests to God."
+        ],
+        "options": ["force", "prayer", "silence"],
+        "correctAnswer": "prayer",
+        "explanation": "Paul suggests three things: praying, telling God what they need and giving thanks."
+      }
+    ]
+  },
+  {
+    "id": "dv-mateo-11-28",
+    "dateKey": "default",
+    "reference": "Matthew 11:28",
+    "text": "Come to Me, all you who are weary and burdened, and I will give you rest.",
+    "context": "Right after this, Jesus speaks of his “yoke.” It was the wooden bar that joined two animals to pull a plow, and Jewish teachers used it as an image of the obligations of the law.",
+    "exercises": [
+      {
+        "id": "dv-mateo-11-28-e1",
+        "type": "multiple_choice",
+        "prompt": "How does Jesus describe his yoke?",
+        "reference": "Matthew 11:29-30",
+        "options": ["Easy", "Ancient", "Heavy"],
+        "correctIndex": 0,
+        "explanation": "“For My yoke is easy and My burden is light.” Jesus presents himself as a gentle and humble teacher."
+      },
+      {
+        "id": "dv-mateo-11-28-e2",
+        "type": "fill_blank",
+        "prompt": "Complete the promise.",
+        "reference": "Matthew 11:28",
+        "sentenceParts": ["and I will give you ", "."],
+        "options": ["advice", "work", "rest"],
+        "correctAnswer": "rest",
+        "explanation": "The invitation is for people who are tired, not for those who can handle everything."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-3-5-6",
+    "dateKey": "default",
+    "reference": "Proverbs 3:5-6",
+    "text": "Trust in the LORD with all your heart, and lean not on your own understanding; in all your ways acknowledge Him, and He will make your paths straight.",
+    "context": "Proverbs gathers advice for everyday life, much of it attributed to King Solomon. It was used to teach young people to make good decisions.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-3-5-6-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the advice.",
+        "reference": "Proverbs 3:6",
+        "sentenceParts": ["and He will make your ", " straight."],
+        "options": ["paths", "fences", "words"],
+        "correctAnswer": "paths",
+        "explanation": "In Proverbs, life is often described as a road on which you have to choose which way to go."
+      },
+      {
+        "id": "dv-proverbios-3-5-6-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Proverbs 3:1",
+        "statement": "This chapter is written as a father’s advice to his son.",
+        "isTrue": true,
+        "explanation": "It begins like this: “My son, do not forget my teaching.”"
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-27-1",
+    "dateKey": "default",
+    "reference": "Psalm 27:1",
+    "text": "The LORD is my light and my salvation— whom shall I fear? The LORD is the stronghold of my life— whom shall I dread?",
+    "context": "The heading attributes this psalm to David. It speaks of enemies and of armies surrounding him, something David knew well: he spent years on the run from King Saul.",
+    "exercises": [
+      {
+        "id": "dv-salmo-27-1-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the verse.",
+        "reference": "Psalm 27:1",
+        "sentenceParts": ["The LORD is the ", " of my life"],
+        "options": ["stronghold", "joy", "shadow"],
+        "correctAnswer": "stronghold",
+        "explanation": "A stronghold was a high, protected place where people took shelter from an attack."
+      },
+      {
+        "id": "dv-salmo-27-1-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Psalm 27:3",
+        "statement": "The psalmist says he will trust God even if an army surrounds him.",
+        "isTrue": true,
+        "explanation": "“Though an army encamps around me, my heart will not fear.” His courage does not depend on there being no danger."
+      }
+    ]
+  },
+  {
+    "id": "dv-jeremias-29-11",
+    "dateKey": "default",
+    "reference": "Jeremiah 29:11",
+    "text": "For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, to give you a future and a hope.",
+    "context": "This is part of a letter from Jeremiah to the Jews whom Nebuchadnezzar had taken to Babylon. Other prophets promised them a quick return, but Jeremiah warned them that the exile would be long.",
+    "exercises": [
+      {
+        "id": "dv-jeremias-29-11-e1",
+        "type": "multiple_choice",
+        "prompt": "What does God ask the exiles to do in the meantime?",
+        "reference": "Jeremiah 29:5",
+        "options": ["Escape by night", "Build houses and plant gardens", "Fight against the Babylonians"],
+        "correctIndex": 1,
+        "explanation": "“Build houses and settle down.” Having hope did not mean sitting and waiting, but getting on with life there too."
+      },
+      {
+        "id": "dv-jeremias-29-11-e2",
+        "type": "fill_blank",
+        "prompt": "Complete the promise.",
+        "reference": "Jeremiah 29:10-11",
+        "sentenceParts": ["to give you a future and a ", "."],
+        "options": ["hope", "crown", "kingdom"],
+        "correctAnswer": "hope",
+        "explanation": "The promise was for the whole people and for the long term: the return would come after seventy years."
+      }
+    ]
+  },
+  {
+    "id": "dv-1-corintios-13-4",
+    "dateKey": "default",
+    "reference": "1 Corinthians 13:4",
+    "text": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud.",
+    "context": "It is often read at weddings, but Paul wrote it for a community with rivalries. Corinth was a thriving trading city in what is now Greece.",
+    "exercises": [
+      {
+        "id": "dv-1-corintios-13-4-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the verse.",
+        "reference": "1 Corinthians 13:4",
+        "sentenceParts": ["Love is ", ", love is kind."],
+        "options": ["perfect", "patient", "blind"],
+        "correctAnswer": "patient",
+        "explanation": "Paul is not describing only a feeling, but a way of treating other people."
+      },
+      {
+        "id": "dv-1-corintios-13-4-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "1 Corinthians 1:11",
+        "statement": "Paul knew that the Christians in Corinth lived in perfect harmony.",
+        "isTrue": false,
+        "explanation": "He had been told the opposite: “there are quarrels among you.” That is why he writes to them about a love without envy or pride."
+      }
+    ]
+  },
+  {
+    "id": "dv-juan-8-12",
+    "dateKey": "default",
+    "reference": "John 8:12",
+    "text": "Once again, Jesus spoke to the people and said, “I am the light of the world. Whoever follows Me will never walk in the darkness, but will have the light of life.”",
+    "context": "Jesus was in Jerusalem, where the Feast of Tabernacles had just been celebrated. According to later Jewish writings, enormous lamps were lit in the temple during those days.",
+    "exercises": [
+      {
+        "id": "dv-juan-8-12-e1",
+        "type": "fill_blank",
+        "prompt": "Complete what Jesus says.",
+        "reference": "John 8:12",
+        "sentenceParts": ["I am the ", " of the world."],
+        "options": ["light", "voice", "gate"],
+        "correctAnswer": "light",
+        "explanation": "The Gospel of John often uses light and darkness to talk about living close to God or far from him."
+      },
+      {
+        "id": "dv-juan-8-12-e2",
+        "type": "multiple_choice",
+        "prompt": "Where was Jesus teaching when he said this?",
+        "reference": "John 8:20",
+        "options": ["In a boat", "In the temple courts", "At Peter’s house"],
+        "correctIndex": 1,
+        "explanation": "He was speaking “in the temple courts, near the treasury,” where the offerings were collected."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-15-1",
+    "dateKey": "default",
+    "reference": "Proverbs 15:1",
+    "text": "A gentle answer turns away wrath, but a harsh word stirs up anger.",
+    "context": "In ancient Israel, the elders settled many disputes at the city gate, in front of everyone. There, the way you answered could calm a conflict or make it worse.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-15-1-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the proverb.",
+        "reference": "Proverbs 15:1",
+        "sentenceParts": ["A ", " answer turns away wrath,"],
+        "options": ["quick", "gentle", "long"],
+        "correctAnswer": "gentle",
+        "explanation": "The proverb talks about something that is up to you: how you answer, even when the other person is already angry."
+      },
+      {
+        "id": "dv-proverbios-15-1-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Proverbs 15:4",
+        "statement": "This chapter compares soothing words to a tree of life.",
+        "isTrue": true,
+        "explanation": "“A soothing tongue is a tree of life.” A perverse one, on the other hand, “crushes the spirit.”"
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-46-1",
+    "dateKey": "default",
+    "reference": "Psalm 46:1",
+    "text": "God is our refuge and strength, an ever-present help in times of trouble.",
+    "context": "This is a song of the sons of Korah, a family of musicians at the temple in Jerusalem. It imagines the earth shaking and the sea raging, and declares that not even then would God’s help fail.",
+    "exercises": [
+      {
+        "id": "dv-salmo-46-1-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the verse.",
+        "reference": "Psalm 46:1",
+        "sentenceParts": ["God is our refuge and ", ", an ever-present help in times of trouble."],
+        "options": ["judge", "strength", "reward"],
+        "correctAnswer": "strength",
+        "explanation": "The psalm does not say that trouble will not come. It says who to count on when it does."
+      },
+      {
+        "id": "dv-salmo-46-1-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Psalm 46:2",
+        "statement": "According to this psalm, the mountains could never fall.",
+        "isTrue": false,
+        "explanation": "The psalmist imagines the worst, that “the mountains are toppled into the depths of the seas,” and still chooses not to be afraid."
+      }
+    ]
+  },
+  {
+    "id": "dv-miqueas-6-8",
+    "dateKey": "default",
+    "reference": "Micah 6:8",
+    "text": "He has shown you, O man, what is good. And what does the LORD require of you but to act justly, to love mercy, and to walk humbly with your God?",
+    "context": "Micah preached in Judah in the eighth century BC, when the powerful were getting rich at the expense of the poor. The people kept offering sacrifices but neglected justice.",
+    "exercises": [
+      {
+        "id": "dv-miqueas-6-8-e1",
+        "type": "fill_blank",
+        "prompt": "What does God ask for? Complete the sentence.",
+        "reference": "Micah 6:8",
+        "sentenceParts": ["to love mercy, and to walk ", " with your God?"],
+        "options": ["silently", "secretly", "humbly"],
+        "correctAnswer": "humbly",
+        "explanation": "What God asks for is practiced every day, with the people close to you."
+      },
+      {
+        "id": "dv-miqueas-6-8-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Micah 6:7-8",
+        "statement": "Micah teaches that what God wants most is thousands of rams.",
+        "isTrue": false,
+        "explanation": "The prophet asks whether God would be pleased with “thousands of rams,” and the answer is no: God asks people to do what is good."
+      }
+    ]
+  },
+  {
+    "id": "dv-efesios-4-32",
+    "dateKey": "default",
+    "reference": "Ephesians 4:32",
+    "text": "Be kind and tenderhearted to one another, forgiving each other just as in Christ God forgave you.",
+    "context": "The letter presents itself as written by Paul from prison. It addresses communities where Jewish and non-Jewish believers were learning to live as one family.",
+    "exercises": [
+      {
+        "id": "dv-efesios-4-32-e1",
+        "type": "word_order",
+        "prompt": "Complete the second part of the verse.",
+        "reference": "Ephesians 4:32",
+        "words": ["Christ", "forgave", "forgiving"],
+        "correctOrder": ["forgiving", "each", "other", "just", "as", "in", "Christ", "God", "forgave", "you"],
+        "prefilledIndexes": [1, 2, 3, 4, 5, 7, 9],
+        "explanation": "The model for forgiving is the forgiveness they themselves had already received."
+      },
+      {
+        "id": "dv-efesios-4-32-e2",
+        "type": "multiple_choice",
+        "prompt": "What does this letter advise about anger?",
+        "reference": "Ephesians 4:26",
+        "options": ["Keep it secret", "Return it as soon as possible", "Do not let it last past sunset"],
+        "correctIndex": 2,
+        "explanation": "“Do not let the sun set upon your anger.” It advises settling things quickly."
+      }
+    ]
+  },
+  {
+    "id": "dv-lucas-6-31",
+    "dateKey": "default",
+    "reference": "Luke 6:31",
+    "text": "Do to others as you would have them do to you.",
+    "context": "This is known as the “golden rule.” Other teachers in the ancient world taught something similar, often in the negative: do not do to others what you do not want for yourself. Jesus puts it in the positive.",
+    "exercises": [
+      {
+        "id": "dv-lucas-6-31-e1",
+        "type": "word_order",
+        "prompt": "Complete the golden rule.",
+        "reference": "Luke 6:31",
+        "words": ["them", "others", "would"],
+        "correctOrder": ["Do", "to", "others", "as", "you", "would", "have", "them", "do", "to", "you"],
+        "prefilledIndexes": [0, 1, 3, 4, 6, 8, 9, 10],
+        "explanation": "The rule asks you to take the first step, without waiting to see what others do."
+      },
+      {
+        "id": "dv-lucas-6-31-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Luke 6:27",
+        "statement": "In this passage, Jesus asks people to love only those who love them.",
+        "isTrue": false,
+        "explanation": "He goes much further: “Love your enemies, do good to those who hate you.”"
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-17-17",
+    "dateKey": "default",
+    "reference": "Proverbs 17:17",
+    "text": "A friend loves at all times, and a brother is born for adversity.",
+    "context": "In those days there was no insurance or public aid like today’s. When a harvest failed or someone fell ill, family and friends were usually the main support.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-17-17-e1",
+        "type": "multiple_choice",
+        "prompt": "According to this proverb, when does a friend love?",
+        "reference": "Proverbs 17:17",
+        "options": ["Only at parties", "When it suits them", "At all times"],
+        "correctIndex": 2,
+        "explanation": "“A friend loves at all times.” It shows most of all when problems come."
+      },
+      {
+        "id": "dv-proverbios-17-17-e2",
+        "type": "word_order",
+        "prompt": "Complete the second part of the proverb.",
+        "reference": "Proverbs 17:17",
+        "words": ["adversity", "brother", "born"],
+        "correctOrder": ["a", "brother", "is", "born", "for", "adversity"],
+        "prefilledIndexes": [0, 2, 4],
+        "explanation": "Adversity is great difficulty or suffering. That is when family support matters most."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-119-105",
+    "dateKey": "default",
+    "reference": "Psalm 119:105",
+    "text": "Your word is a lamp to my feet and a light to my path.",
+    "context": "This psalm is the longest chapter in the Bible. In Hebrew it follows the order of the alphabet, which helped people memorize it. Lamps in those days were small, made of clay and filled with oil, and lit only the next few steps.",
+    "exercises": [
+      {
+        "id": "dv-salmo-119-105-e1",
+        "type": "word_order",
+        "prompt": "Complete the verse.",
+        "reference": "Psalm 119:105",
+        "words": ["path", "word", "lamp"],
+        "correctOrder": [
+          "Your",
+          "word",
+          "is",
+          "a",
+          "lamp",
+          "to",
+          "my",
+          "feet",
+          "and",
+          "a",
+          "light",
+          "to",
+          "my",
+          "path"
+        ],
+        "prefilledIndexes": [0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12],
+        "explanation": "The lamp does not light the whole road at once, but it is enough for the next step."
+      },
+      {
+        "id": "dv-salmo-119-105-e2",
+        "type": "multiple_choice",
+        "prompt": "What food does this psalm compare God’s words to?",
+        "reference": "Psalm 119:103",
+        "options": ["Honey", "Wine", "Bread"],
+        "correctIndex": 0,
+        "explanation": "It says they are “sweeter than honey in my mouth!” For the psalmist, learning them was a pleasure and not a duty."
+      }
+    ]
+  },
+  {
+    "id": "dv-lamentaciones-3-22-23",
+    "dateKey": "default",
+    "reference": "Lamentations 3:22-23",
+    "text": "Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!",
+    "context": "Around the year 586 BC, the army of Babylon destroyed Jerusalem and burned its temple. Lamentations gathers five poems that mourn that loss, and these lines are in the middle one.",
+    "exercises": [
+      {
+        "id": "dv-lamentaciones-3-22-23-e1",
+        "type": "multiple_choice",
+        "prompt": "How often are God’s mercies new, according to these verses?",
+        "reference": "Lamentations 3:22-23",
+        "options": ["Every year", "Every seven days", "Every morning"],
+        "correctIndex": 2,
+        "explanation": "“They are new every morning.” The poet writes this in the middle of a tragedy, not in a good moment."
+      },
+      {
+        "id": "dv-lamentaciones-3-22-23-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Lamentations 1:1",
+        "statement": "The book of Lamentations begins by describing a lonely, empty city.",
+        "isTrue": true,
+        "explanation": "“How lonely lies the city, once so full of people!” That is why it is surprising to find words of hope here."
+      }
+    ]
+  },
+  {
+    "id": "dv-2-timoteo-1-7",
+    "dateKey": "default",
+    "reference": "2 Timothy 1:7",
+    "text": "For God has not given us a spirit of fear, but of power, love, and self-control.",
+    "context": "The letter presents itself as the words of Paul, a prisoner in Rome, to his young coworker Timothy. He encourages Timothy not to be ashamed of his message, even if it may bring him trouble.",
+    "exercises": [
+      {
+        "id": "dv-2-timoteo-1-7-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the verse.",
+        "reference": "2 Timothy 1:7",
+        "sentenceParts": ["For God has not given us a spirit of ", ", but of power, love, and self-control."],
+        "options": ["anger", "doubt", "fear"],
+        "correctAnswer": "fear",
+        "explanation": "Self-control means thinking and acting with good judgment. Being brave is not the same as being reckless."
+      },
+      {
+        "id": "dv-2-timoteo-1-7-e2",
+        "type": "multiple_choice",
+        "prompt": "Who already had the same faith as Timothy?",
+        "reference": "2 Timothy 1:5",
+        "options": ["His father and his uncle", "His grandmother and his mother", "His older brothers"],
+        "correctIndex": 1,
+        "explanation": "The letter names “your grandmother Lois and your mother Eunice.” That faith was already lived out in his home."
+      }
+    ]
+  },
+  {
+    "id": "dv-mateo-5-9",
+    "dateKey": "default",
+    "reference": "Matthew 5:9",
+    "text": "Blessed are the peacemakers, for they will be called sons of God.",
+    "context": "This is one of the Beatitudes, which open the Sermon on the Mount. Jesus spoke them in a land ruled by Rome, where many hoped to free themselves by force of arms.",
+    "exercises": [
+      {
+        "id": "dv-mateo-5-9-e1",
+        "type": "fill_blank",
+        "prompt": "Complete the Beatitude.",
+        "reference": "Matthew 5:9",
+        "sentenceParts": ["Blessed are the ", ", for they will be called sons of God."],
+        "options": ["powerful", "peacemakers", "wealthy"],
+        "correctAnswer": "peacemakers",
+        "explanation": "Jesus is not talking only about avoiding fights. He is talking about working to make peace."
+      },
+      {
+        "id": "dv-mateo-5-9-e2",
+        "type": "multiple_choice",
+        "prompt": "What did Jesus do before he began to teach?",
+        "reference": "Matthew 5:1",
+        "options": ["He got into a boat", "He entered the temple", "He went up on a mountain and sat down"],
+        "correctIndex": 2,
+        "explanation": "When he saw the crowds, “He went up on the mountain and sat down.” Teachers of his time usually taught sitting down."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-12-25",
+    "dateKey": "default",
+    "reference": "Proverbs 12:25",
+    "text": "Anxiety weighs down the heart of a man, but a good word cheers it up.",
+    "context": "Proverbs are short sentences that are easy to remember. This one has two contrasting halves, which is very common in Hebrew poetry: first the weight of anxiety and then the relief.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-12-25-e1",
+        "type": "word_order",
+        "prompt": "What helps someone who is anxious? Complete the proverb.",
+        "reference": "Proverbs 12:25",
+        "words": ["cheers", "heart", "word"],
+        "correctOrder": [
+          "Anxiety",
+          "weighs",
+          "down",
+          "the",
+          "heart",
+          "of",
+          "a",
+          "man,",
+          "but",
+          "a",
+          "good",
+          "word",
+          "cheers",
+          "it",
+          "up"
+        ],
+        "prefilledIndexes": [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 13, 14],
+        "explanation": "Sometimes there is no need to solve someone’s problem. Listening and encouraging already lighten the load."
+      },
+      {
+        "id": "dv-proverbios-12-25-e2",
+        "type": "multiple_choice",
+        "prompt": "What does this chapter compare careless words to?",
+        "reference": "Proverbs 12:18",
+        "options": ["A sword", "A stone", "Fire"],
+        "correctIndex": 0,
+        "explanation": "“Speaking rashly is like a piercing sword.” The words of the wise, on the other hand, bring healing."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-121-1-2",
+    "dateKey": "default",
+    "reference": "Psalm 121:1-2",
+    "text": "I lift up my eyes to the hills. From where does my help come? My help comes from the LORD, the Maker of heaven and earth.",
+    "context": "This is one of the “songs of ascents,” which are often linked to pilgrimages to Jerusalem. The city sits among hills, and the road had steep climbs and dangers.",
+    "exercises": [
+      {
+        "id": "dv-salmo-121-1-2-e1",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Psalm 121:4",
+        "statement": "According to this psalm, God sleeps at night and looks after you again in the morning.",
+        "isTrue": false,
+        "explanation": "The psalm says that God “will neither slumber nor sleep.”"
+      },
+      {
+        "id": "dv-salmo-121-1-2-e2",
+        "type": "fill_blank",
+        "prompt": "Who does help come from? Complete the sentence.",
+        "reference": "Psalm 121:2",
+        "sentenceParts": ["My help comes from the LORD, the Maker of ", " and earth."],
+        "options": ["sea", "hills", "heaven"],
+        "correctAnswer": "heaven",
+        "explanation": "The pilgrim looks at the hills, but trusts in the one who made them."
+      }
+    ]
+  },
+  {
+    "id": "dv-isaias-40-31",
+    "dateKey": "default",
+    "reference": "Isaiah 40:31",
+    "text": "But those who wait upon the LORD will renew their strength; they will mount up with wings like eagles; they will run and not grow weary, they will walk and not faint.",
+    "context": "This part of Isaiah is often linked to the Israelites exiled in Babylon, who felt forgotten by God. Going back home meant a journey of hundreds of miles.",
+    "exercises": [
+      {
+        "id": "dv-isaias-40-31-e1",
+        "type": "word_order",
+        "prompt": "Complete the promise.",
+        "reference": "Isaiah 40:29-31",
+        "words": ["strength", "wait", "renew"],
+        "correctOrder": ["those", "who", "wait", "upon", "the", "LORD", "will", "renew", "their", "strength"],
+        "prefilledIndexes": [0, 1, 3, 4, 5, 6, 8],
+        "explanation": "The promise is for people who are worn out. Just before this, the text says that God gives power to the faint."
+      },
+      {
+        "id": "dv-isaias-40-31-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Isaiah 40:30",
+        "statement": "According to this passage, young people never get tired.",
+        "isTrue": false,
+        "explanation": "“Even youths grow tired and weary.” The strength it speaks of does not depend on age."
+      }
+    ]
+  },
+  {
+    "id": "dv-romanos-8-38-39",
+    "dateKey": "default",
+    "reference": "Romans 8:38-39",
+    "text": "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
+    "context": "Paul wrote this letter to the Christians in Rome before visiting them. He had already been through prison, beatings and shipwrecks, so he knew suffering firsthand.",
+    "exercises": [
+      {
+        "id": "dv-romanos-8-38-39-e1",
+        "type": "multiple_choice",
+        "prompt": "What does Paul say nothing can separate us from?",
+        "reference": "Romans 8:38-39",
+        "options": ["Our family", "The love of God", "Our homeland"],
+        "correctIndex": 1,
+        "explanation": "He lists the greatest things he can imagine and ends with “anything else in all creation.” None of them can do it."
+      },
+      {
+        "id": "dv-romanos-8-38-39-e2",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Romans 8:35",
+        "statement": "In this chapter, Paul also mentions famine and danger.",
+        "isTrue": true,
+        "explanation": "“Shall trouble or distress or persecution or famine or nakedness or danger or sword?” His confidence does not ignore real problems."
+      }
+    ]
+  },
+  {
+    "id": "dv-juan-10-11",
+    "dateKey": "default",
+    "reference": "John 10:11",
+    "text": "I am the good shepherd. The good shepherd lays down His life for the sheep.",
+    "context": "Shepherds often spent the night outdoors to protect the flock from thieves and wild animals. The Old Testament already compares God to a shepherd who looks after his people.",
+    "exercises": [
+      {
+        "id": "dv-juan-10-11-e1",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "John 10:12",
+        "statement": "In this comparison, the man who looks after the sheep only for pay defends them from the wolf.",
+        "isTrue": false,
+        "explanation": "Quite the opposite: “he abandons the sheep and runs away.” The good shepherd stays."
+      },
+      {
+        "id": "dv-juan-10-11-e2",
+        "type": "word_order",
+        "prompt": "Complete the verse.",
+        "reference": "John 10:11",
+        "words": ["life", "sheep", "lays"],
+        "correctOrder": ["The", "good", "shepherd", "lays", "down", "His", "life", "for", "the", "sheep"],
+        "prefilledIndexes": [0, 1, 2, 4, 5, 7, 8],
+        "explanation": "With this image, Jesus announces that he would give his own life."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-27-17",
+    "dateKey": "default",
+    "reference": "Proverbs 27:17",
+    "text": "As iron sharpens iron, so one man sharpens another.",
+    "context": "Proverbs takes many images from daily work. This one comes from the workshop: iron tools lost their edge with use and had to be sharpened often.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-27-17-e1",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Proverbs 25:1",
+        "statement": "This part of the book was copied by the men of a king of Judah.",
+        "isTrue": true,
+        "explanation": "These proverbs “were copied by the men of Hezekiah king of Judah.” Hezekiah lived more than two centuries after Solomon."
+      },
+      {
+        "id": "dv-proverbios-27-17-e2",
+        "type": "fill_blank",
+        "prompt": "Complete the proverb.",
+        "reference": "Proverbs 27:17",
+        "sentenceParts": ["so one man sharpens ", "."],
+        "options": ["a king", "a sword", "another"],
+        "correctAnswer": "another",
+        "explanation": "Talking with others, even when they do not think like you, helps you think better."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-34-18",
+    "dateKey": "default",
+    "reference": "Psalm 34:18",
+    "text": "The LORD is near to the brokenhearted; He saves the contrite in spirit.",
+    "context": "The heading links this psalm to a hard moment for David: to save his life among the Philistines, he had to pretend to be insane.",
+    "exercises": [
+      {
+        "id": "dv-salmo-34-18-e1",
+        "type": "word_order",
+        "prompt": "Complete the verse.",
+        "reference": "Psalm 34:18",
+        "words": ["brokenhearted", "near", "LORD"],
+        "correctOrder": ["The", "LORD", "is", "near", "to", "the", "brokenhearted"],
+        "prefilledIndexes": [0, 2, 4, 5],
+        "explanation": "The psalm does not promise a life without pain. It promises that God is near when pain comes."
+      },
+      {
+        "id": "dv-salmo-34-18-e2",
+        "type": "multiple_choice",
+        "prompt": "What does the psalmist say God delivered him from?",
+        "reference": "Psalm 34:4",
+        "options": ["His debts", "All his fears", "An illness"],
+        "correctIndex": 1,
+        "explanation": "He tells his own experience: “I sought the LORD, and He answered me.”"
+      }
+    ]
+  },
+  {
+    "id": "dv-habacuc-3-17-18",
+    "dateKey": "default",
+    "reference": "Habakkuk 3:17-18",
+    "text": "Though the fig tree does not bud and no fruit is on the vines, though the olive crop fails and the fields produce no food, though the sheep are cut off from the fold and no cattle are in the stalls, yet I will exult in the LORD; I will rejoice in the God of my salvation!",
+    "context": "Habakkuk lived when Babylon was growing strong and threatening Judah. Figs, grapes, olives and livestock were the basis of life: losing them all meant going hungry.",
+    "exercises": [
+      {
+        "id": "dv-habacuc-3-17-18-e1",
+        "type": "word_order",
+        "prompt": "What does the prophet decide to do? Complete the sentence.",
+        "reference": "Habakkuk 3:18",
+        "words": ["God", "salvation", "exult"],
+        "correctOrder": [
+          "yet",
+          "I",
+          "will",
+          "exult",
+          "in",
+          "the",
+          "LORD;",
+          "I",
+          "will",
+          "rejoice",
+          "in",
+          "the",
+          "God",
+          "of",
+          "my",
+          "salvation"
+        ],
+        "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14],
+        "explanation": "To exult is to be full of joy. He does not say that all is well: he chooses to trust God before knowing how it will end."
+      },
+      {
+        "id": "dv-habacuc-3-17-18-e2",
+        "type": "multiple_choice",
+        "prompt": "How does the book of Habakkuk begin?",
+        "reference": "Habakkuk 1:2",
+        "options": ["With a complaint to God", "With a wedding song", "With a list of kings"],
+        "correctIndex": 0,
+        "explanation": "“How long, O LORD, must I call for help,” the prophet asks. He moves from complaint to trust."
+      }
+    ]
+  },
+  {
+    "id": "dv-santiago-1-5",
+    "dateKey": "default",
+    "reference": "James 1:5",
+    "text": "Now if any of you lacks wisdom, he should ask God, who gives generously to all without finding fault, and it will be given to him.",
+    "context": "The letter is addressed to believers scattered outside their homeland, probably of Jewish origin. It is very practical, and its advice recalls that of the book of Proverbs.",
+    "exercises": [
+      {
+        "id": "dv-santiago-1-5-e1",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "James 1:5",
+        "statement": "According to James, God gives wisdom to anyone who asks for it.",
+        "isTrue": true,
+        "explanation": "God “gives generously to all without finding fault.” You do not need to be an expert to ask for it."
+      },
+      {
+        "id": "dv-santiago-1-5-e2",
+        "type": "word_order",
+        "prompt": "Complete James’s advice.",
+        "reference": "James 1:2-5",
+        "words": ["lacks", "ask", "wisdom,"],
+        "correctOrder": ["if", "any", "of", "you", "lacks", "wisdom,", "he", "should", "ask", "God"],
+        "prefilledIndexes": [0, 1, 2, 3, 6, 7, 9],
+        "explanation": "James has just been talking about life’s trials. The wisdom he tells them to ask for helps people face them."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-90-12",
+    "dateKey": "default",
+    "reference": "Psalm 90:12",
+    "text": "So teach us to number our days, that we may present a heart of wisdom.",
+    "context": "The heading attributes it to Moses, and it is the only psalm that bears his name. It compares human life, which is short, with God, who has always existed.",
+    "exercises": [
+      {
+        "id": "dv-salmo-90-12-e1",
+        "type": "multiple_choice",
+        "prompt": "What does this psalm compare human life to?",
+        "reference": "Psalm 90:5-6",
+        "options": ["A river that never stops", "A very solid rock", "Grass that soon withers"],
+        "correctIndex": 2,
+        "explanation": "People “are like the new grass of the morning.” It springs up fresh, and by evening it has withered."
+      },
+      {
+        "id": "dv-salmo-90-12-e2",
+        "type": "word_order",
+        "prompt": "What does the psalmist ask God for? Complete the sentence.",
+        "reference": "Psalm 90:12",
+        "words": ["wisdom", "number", "heart"],
+        "correctOrder": [
+          "teach",
+          "us",
+          "to",
+          "number",
+          "our",
+          "days,",
+          "that",
+          "we",
+          "may",
+          "present",
+          "a",
+          "heart",
+          "of",
+          "wisdom"
+        ],
+        "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12],
+        "explanation": "To “number our days” is to remember that life is short. That does not lead him to give up, but to want to use each day well."
+      }
+    ]
+  },
+  {
+    "id": "dv-mateo-6-34",
+    "dateKey": "default",
+    "reference": "Matthew 6:34",
+    "text": "Therefore do not worry about tomorrow, for tomorrow will worry about itself. Today has enough trouble of its own.",
+    "context": "Many of those listening to Jesus lived from day to day. Laborers were paid at the end of the day’s work, and their next meal depended on that money.",
+    "exercises": [
+      {
+        "id": "dv-mateo-6-34-e1",
+        "type": "true_false",
+        "prompt": "Myth or fact?",
+        "reference": "Matthew 6:26",
+        "statement": "To talk about worry, Jesus used the birds as an example.",
+        "isTrue": true,
+        "explanation": "The birds “do not sow or reap or gather into barns,” and yet the heavenly Father feeds them."
+      },
+      {
+        "id": "dv-mateo-6-34-e2",
+        "type": "word_order",
+        "prompt": "Complete Jesus’ advice.",
+        "reference": "Matthew 6:34",
+        "words": ["trouble", "itself.", "enough"],
+        "correctOrder": [
+          "tomorrow",
+          "will",
+          "worry",
+          "about",
+          "itself.",
+          "Today",
+          "has",
+          "enough",
+          "trouble",
+          "of",
+          "its",
+          "own"
+        ],
+        "prefilledIndexes": [0, 1, 2, 3, 5, 6, 9, 10, 11],
+        "explanation": "Jesus admits that each day brings its problems. He invites people to live them one at a time."
+      }
+    ]
+  }
+]

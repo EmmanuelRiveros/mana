@@ -1,0 +1,215 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { HeartPulse, RotateCcw, X } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useHearts } from '../../hooks/useHearts';
+import { useMessages } from '../../hooks/useLanguage';
+import { REACTION, SLIDE } from '../../lib/motion';
+import { MAX_HEARTS } from '../../lib/progress';
+import type { SoundName } from '../../lib/sounds';
+import type { Exercise } from '../../types/lesson';
+import { Button } from '../layout/Button';
+import { HeartStat } from '../layout/HeartStat';
+import { ExerciseView } from './ExerciseView';
+import { ExitDialog } from './ExitDialog';
+import { FeedbackBanner } from './FeedbackBanner';
+import { IntroCard } from './IntroCard';
+import { ProgressBar } from './ProgressBar';
+import { ScreenTitle } from './ScreenTitle';
+import { SummaryCard } from './SummaryCard';
+
+/** Lo que se gana al terminar. El XP es 0 en un repaso. */
+export type Reward = { type: 'xp'; amount: number } | { type: 'heart' };
+
+/** Lo que se practica de una vez: una lección, el versículo del día o una práctica para recuperar una vida. */
+export interface Study {
+  title: string;
+  /** Versículo de la intro. La práctica de recuperación mezcla ejercicios y no tiene uno. */
+  passage: { reference: string; text: string; context: string } | null;
+  exercises: Exercise[];
+  reward: Reward;
+}
+
+/** Un turno de la práctica. Los ejercicios fallados vuelven una sola vez, al final. */
+interface Turn {
+  exercise: Exercise;
+  isRetry: boolean;
+}
+
+interface LessonRunnerProps {
+  study: Study;
+  streak: number;
+  onSound: (name: SoundName) => void;
+  onMistake: () => void;
+  onComplete: () => void;
+  onExit: () => void;
+}
+
+/** Motor de lección a pantalla completa: intro, ejercicios con feedback y resumen. */
+export function LessonRunner({ study, streak, onSound, onMistake, onComplete, onExit }: LessonRunnerProps) {
+  const { exercises, reward } = study;
+  const isHeartPractice = reward.type === 'heart';
+  const t = useMessages();
+  const ref = useRef<HTMLDialogElement>(null);
+  const [turns, setTurns] = useState<Turn[]>(() =>
+    exercises.map((exercise) => ({ exercise, isRetry: false })),
+  );
+  /** 0 es la intro, de 1 a N los turnos y N + 1 el resumen. */
+  const [step, setStep] = useState(0);
+  const [answer, setAnswer] = useState<boolean | null>(null);
+  const [checked, setChecked] = useState(false);
+  /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */
+  const [correctCount, setCorrectCount] = useState(0);
+  const [confirmingExit, setConfirmingExit] = useState(false);
+  const [heartGained, setHeartGained] = useState(false);
+  const { hearts } = useHearts();
+
+  const turn: Turn | undefined = turns[step - 1];
+  const finished = step > turns.length;
+  /** Un ejercicio fallado no avanza la barra hasta su repaso. */
+  const retriesDone = turns
+    .slice(0, checked ? step : Math.max(0, step - 1))
+    .filter((other) => other.isRetry).length;
+
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+
+  function check() {
+    setChecked(true);
+    onSound(answer ? 'correct' : 'wrong');
+    if (!turn || turn.isRetry) return;
+    if (answer) {
+      setCorrectCount(correctCount + 1);
+    } else {
+      setTurns([...turns, { exercise: turn.exercise, isRetry: true }]);
+      if (!isHeartPractice) onMistake();
+    }
+  }
+
+  function goToNext() {
+    if (step === turns.length) {
+      setHeartGained(isHeartPractice && hearts < MAX_HEARTS);
+      onComplete();
+      onSound('finish');
+    }
+    setStep(step + 1);
+    setAnswer(null);
+    setChecked(false);
+  }
+
+  function requestExit() {
+    if (turn) setConfirmingExit(true);
+    else onExit();
+  }
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={study.title}
+      onCancel={(event) => {
+        // Los paneles que se abren encima también emiten «cancel»: solo cuenta el de esta pantalla.
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        requestExit();
+      }}
+      // El navegador puede cerrarla sin preguntar si se pulsa Escape varias veces seguidas.
+      onClose={(event) => event.target === event.currentTarget && !event.currentTarget.open && onExit()}
+      className="mx-auto h-dvh max-h-none w-full max-w-md bg-cream text-stone-800 backdrop:bg-cream"
+    >
+      {/* `clip` y no `hidden`: así el foco en «Continuar» no desplaza la pantalla mientras sube el banner. */}
+      <div className="flex h-full flex-col overflow-clip">
+        {!finished && (
+          <header className="flex items-center gap-3 py-2 pr-5 pl-2">
+            <button
+              type="button"
+              onClick={requestExit}
+              aria-label={t.exit.open}
+              className="grid size-11 shrink-0 place-items-center text-stone-500 hover:bg-stone-100"
+            >
+              <X aria-hidden className="size-6" />
+            </button>
+            <ProgressBar done={correctCount + retriesDone} total={exercises.length} />
+            <HeartStat />
+          </header>
+        )}
+        {isHeartPractice && !finished && (
+          <p className="mx-5 flex items-center justify-center gap-1.5 rounded-full bg-rose-100 px-3 py-1 text-sm font-bold text-rose-900">
+            <HeartPulse aria-hidden className="size-4" />
+            {t.heartPractice.label}
+          </p>
+        )}
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={step}
+            layoutScroll
+            variants={SLIDE}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="flex-1 overflow-x-hidden overflow-y-auto px-5 pt-4 pb-12"
+          >
+            {step === 0 && <IntroCard study={study} />}
+            {turn && (
+              <>
+                {hearts === 0 && !isHeartPractice && (
+                  <p className="mb-4 rounded-xl bg-stone-100 p-3 text-sm">
+                    <strong>{t.lesson.practiceMode}</strong> {t.lesson.practiceModeDetail}
+                  </p>
+                )}
+                <div className="mb-6">
+                  {turn.isRetry && (
+                    <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-amber-800">
+                      <RotateCcw aria-hidden className="size-4" />
+                      {t.lesson.retry}
+                    </p>
+                  )}
+                  <ScreenTitle>{turn.exercise.prompt}</ScreenTitle>
+                </div>
+                <motion.div
+                  variants={REACTION}
+                  animate={checked ? (answer ? 'correct' : 'wrong') : undefined}
+                >
+                  <ExerciseView exercise={turn.exercise} checked={checked} onAnswer={setAnswer} />
+                </motion.div>
+              </>
+            )}
+            {finished && (
+              <SummaryCard
+                reward={reward}
+                hearts={hearts}
+                heartGained={heartGained}
+                correctCount={correctCount}
+                total={exercises.length}
+                streak={streak}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+
+        {turn && checked ? (
+          <FeedbackBanner exercise={turn.exercise} isCorrect={answer === true} onContinue={goToNext} />
+        ) : (
+          <footer className="relative px-5 pt-2 pb-6">
+            {/* Difumina el texto que sigue por debajo, para que no quede cortado contra el botón. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-linear-to-t from-cream to-transparent"
+            />
+            {step === 0 && <Button onClick={goToNext}>{t.lesson.start}</Button>}
+            {turn && (
+              <Button disabled={answer === null} onClick={check}>
+                {t.lesson.check}
+              </Button>
+            )}
+            {finished && <Button onClick={onExit}>{t.lesson.backToMap}</Button>}
+          </footer>
+        )}
+      </div>
+
+      {confirmingExit && <ExitDialog onStay={() => setConfirmingExit(false)} onExit={onExit} />}
+    </dialog>
+  );
+}

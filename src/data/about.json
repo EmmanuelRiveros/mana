@@ -1,0 +1,20 @@
+{
+  "appName": "Maná",
+  "summary": "Una app para aprender las historias de la Biblia en ratos cortos, con ejercicios sencillos.",
+  "bible": {
+    "name": "Versión Biblia Libre",
+    "abbreviation": "VBL",
+    "description": "Usamos esta versión porque está escrita en español actual y se entiende bien aunque sea la primera vez que lees la Biblia.",
+    "changesNote": "Mostramos los versículos con su texto original, sin las notas al pie. En los ejercicios usamos fragmentos, ocultamos palabras o las desordenamos para practicar. Las preguntas, los contextos y las explicaciones son nuestros y no forman parte de la VBL.",
+    "credits": [
+      "© 2022 Jonathan Gallagher",
+      "Traducción: Jonathan Gallagher y Shelly Barrios de Avila",
+      "Edición: Gustavo Sanabria y Rebeca Põldaas",
+      "Versión del texto: 1.1 beta, 4 de abril de 2022"
+    ],
+    "licenseName": "Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+    "sourceUrl": "https://ebible.org/details.php?id=spavbl",
+    "noEndorsementNote": "Los autores de la VBL no han revisado ni respaldan esta app."
+  }
+}

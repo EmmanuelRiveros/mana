@@ -1,0 +1,127 @@
+import { expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { MESSAGES, type Language } from '../src/i18n';
+import type { DailyVerse, Exercise, Unit } from '../src/types/lesson';
+
+const read = (file: string) =>
+  JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
+
+/** Lo que hace falta para jugar la app en un idioma. */
+function readEdition(language: Language, folder: string, bible: string) {
+  const units: Unit[] = read(`${folder}units.json`);
+  const dailyVerses: DailyVerse[] = read(`${folder}dailyVerses.json`);
+  return { t: MESSAGES[language], bible, units, dailyVerses, lessons: units.flatMap((unit) => unit.lessons) };
+}
+export const spanish = readEdition('es', '', 'VBL');
+export const english = readEdition('en', 'en/', 'BSB');
+export const { dailyVerses, lessons } = spanish;
+
+/** Abre la app con el reloj controlado, para probar cambios de día y recarga de vidas. */
+export async function openApp(page: Page, time = '2026-12-22T18:00:00Z') {
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(String(error)));
+  page.on('console', (message) => {
+    if (['error', 'warning'].includes(message.type())) problems.push(message.text());
+  });
+  await page.clock.install({ time: new Date(time) });
+  await page.goto('/');
+  return problems;
+}
+
+export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+export const lessonNode = (page: Page, index: number, edition = spanish) =>
+  page.getByRole('button', { name: edition.lessons[index].title });
+export const verseCard = (page: Page) => page.locator('main > button').first();
+export const stat = (page: Page, text: string | RegExp) =>
+  expect(page.locator('header').first().getByText(text)).toBeAttached();
+
+/** Contesta un ejercicio de cualquier tipo, bien o mal, sin comprobarlo todavía. */
+export async function answer(page: Page, exercise: Exercise, correct: boolean, { t } = spanish) {
+  const dialog = page.getByRole('dialog');
+  const choose = (name: string) => dialog.getByRole('button', { name, exact: true }).click();
+  switch (exercise.type) {
+    case 'multiple_choice': {
+      const { options, correctIndex } = exercise;
+      return choose(options[correct ? correctIndex : (correctIndex + 1) % options.length]);
+    }
+    case 'fill_blank': {
+      const { options, correctAnswer } = exercise;
+      return choose(correct ? correctAnswer : options.find((option) => option !== correctAnswer)!);
+    }
+    case 'true_false':
+      return choose(exercise.isTrue === correct ? t.exercise.fact : t.exercise.myth);
+    case 'word_order': {
+      const missing = exercise.correctOrder.filter((_, index) => !exercise.prefilledIndexes?.includes(index));
+      for (const word of correct ? missing : missing.reverse()) await choose(word);
+      return;
+    }
+    case 'timeline_order': {
+      const ids = correct ? exercise.correctOrderIds : [...exercise.correctOrderIds].reverse();
+      for (const id of ids) {
+        await dialog
+          .getByRole('button', { name: exercise.events.find((event) => event.id === id)!.label })
+          .click();
+      }
+    }
+  }
+}
+
+export async function expectNoOverflow(page: Page) {
+  const hasOverflow = () =>
+    page.evaluate(() =>
+      [document.documentElement, ...document.querySelectorAll('dialog, dialog div, main button')].some(
+        (element) => element.scrollWidth > element.clientWidth + 1,
+      ),
+    );
+  // Se reintenta porque, durante una animación, el contenido sí puede estar desplazado un instante.
+  await expect.poll(hasOverflow, { message: 'hay contenido que se sale por los lados' }).toBe(false);
+}
+
+/** Nada se sale por los lados y el botón principal se ve entero. */
+export async function expectGoodLayout(page: Page, mainButton: string) {
+  await expectNoOverflow(page);
+  await expect(button(page, mainButton)).toBeInViewport({ ratio: 0.99 });
+}
+
+/**
+ * Juega desde la intro hasta el resumen. `results` dice qué ejercicios se aciertan a la primera.
+ * Los fallados deben volver una sola vez al final, y `retryResult` dice si entonces se aciertan.
+ */
+export async function play(
+  page: Page,
+  exercises: Exercise[],
+  results: boolean[],
+  retryResult = true,
+  edition = spanish,
+) {
+  const { t, bible } = edition;
+  const firstTurns = exercises.map((exercise, index) => ({
+    exercise,
+    correct: results[index],
+    isRetry: false,
+  }));
+  const retries = firstTurns
+    .filter((turn) => !turn.correct)
+    .map(({ exercise }) => ({ exercise, correct: retryResult, isRetry: true }));
+  let done = 0;
+  await expectGoodLayout(page, t.lesson.start);
+  await button(page, t.lesson.start).click();
+  for (const { exercise, correct, isRetry } of [...firstTurns, ...retries]) {
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('heading', { name: exercise.prompt })).toBeVisible();
+    await expect(dialog.getByText(t.lesson.retry, { exact: true })).toHaveCount(isRetry ? 1 : 0);
+    await expect(button(page, t.lesson.check)).toBeDisabled();
+    await answer(page, exercise, correct, edition);
+    await button(page, t.lesson.check).click();
+    await expect(dialog.getByText(correct ? t.lesson.correct : t.lesson.wrong)).toBeVisible();
+    await expect(dialog.getByText(exercise.explanation)).toBeVisible();
+    await expect(dialog.getByText(`${exercise.reference} (${bible})`)).toBeVisible();
+    if (correct || isRetry) done++;
+    await expect(dialog.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(done));
+    await button(page, t.lesson.continue).scrollIntoViewIfNeeded();
+    await expectGoodLayout(page, t.lesson.continue);
+    await button(page, t.lesson.continue).click();
+  }
+  await expect(page.getByRole('heading', { name: t.summary.title })).toBeVisible();
+  await expectGoodLayout(page, t.lesson.backToMap);
+}

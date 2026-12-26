@@ -1,0 +1,931 @@
+[
+  {
+    "id": "dv-salmo-23-1",
+    "dateKey": "default",
+    "reference": "Salmo 23:1",
+    "text": "El Señor es mi pastor, y por ello tengo todo lo que necesito.",
+    "context": "El encabezado de este salmo lo atribuye a David, que de joven cuidó ovejas. En aquel tiempo el pastor buscaba agua y pasto para el rebaño y lo defendía de los animales salvajes.",
+    "exercises": [
+      {
+        "id": "dv-salmo-23-1-e1",
+        "type": "multiple_choice",
+        "prompt": "¿Qué trabajo hacía David cuando Samuel lo mandó llamar?",
+        "reference": "1 Samuel 16:11",
+        "options": ["Era pescador", "Cuidaba ovejas", "Era carpintero"],
+        "correctIndex": 1,
+        "explanation": "David era el hijo menor de Isaí y estaba “fuera cuidando las ovejas”. Conocía bien el trabajo de un pastor."
+      },
+      {
+        "id": "dv-salmo-23-1-e2",
+        "type": "fill_blank",
+        "prompt": "Completa el versículo.",
+        "reference": "Salmo 23:1",
+        "sentenceParts": ["El Señor es mi pastor, y por ello tengo todo lo que ", "."],
+        "options": ["necesito", "imagino", "merezco"],
+        "correctAnswer": "necesito",
+        "explanation": "El salmo habla de confianza. Un buen pastor se ocupa de lo que sus ovejas necesitan."
+      }
+    ]
+  },
+  {
+    "id": "dv-isaias-41-10",
+    "dateKey": "default",
+    "reference": "Isaías 41:10",
+    "text": "¡No tengan miedo, porque yo estoy con ustedes! No tengan miedo, porque yo, su Dios, los haré fuertes, y ciertamente los ayudaré. Los apoyaré con mi mano fuerte, actuando a favor de lo que es justo.",
+    "context": "Esta parte de Isaías suele relacionarse con el destierro de Israel en Babilonia, lejos de su tierra. Dios consuela a su pueblo y le recuerda que no lo ha abandonado.",
+    "exercises": [
+      {
+        "id": "dv-isaias-41-10-e1",
+        "type": "word_order",
+        "prompt": "Completa la promesa de Dios.",
+        "reference": "Isaías 41:10",
+        "words": ["estoy", "miedo,", "ustedes"],
+        "correctOrder": ["No", "tengan", "miedo,", "porque", "yo", "estoy", "con", "ustedes"],
+        "prefilledIndexes": [0, 1, 3, 4, 6],
+        "explanation": "La razón para no tener miedo no es que todo sea fácil. Es que Dios está con ellos."
+      },
+      {
+        "id": "dv-isaias-41-10-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Isaías 41:8",
+        "statement": "En este pasaje, Dios le habla al pueblo de Israel.",
+        "isTrue": true,
+        "explanation": "Dos versículos antes, Dios nombra a quién le habla: “Israel, siervo mío”."
+      }
+    ]
+  },
+  {
+    "id": "dv-filipenses-4-6",
+    "dateKey": "default",
+    "reference": "Filipenses 4:6",
+    "text": "No se preocupen por nada, sino oren a Dios por todas las cosas, y explíquenle lo que necesitan, y agradézcanle por todo lo que él hace.",
+    "context": "Pablo escribe a los cristianos de Filipos, una ciudad de Macedonia, en el norte de la actual Grecia. Les habla de no angustiarse mientras él mismo está preso por anunciar su mensaje.",
+    "exercises": [
+      {
+        "id": "dv-filipenses-4-6-e1",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Filipenses 1:13",
+        "statement": "Pablo escribió esta carta en libertad, durante una época tranquila.",
+        "isTrue": false,
+        "explanation": "Pablo estaba preso. En la misma carta cuenta: “estoy encadenado por Cristo”."
+      },
+      {
+        "id": "dv-filipenses-4-6-e2",
+        "type": "fill_blank",
+        "prompt": "¿Qué propone Pablo en lugar de preocuparse?",
+        "reference": "Filipenses 4:6",
+        "sentenceParts": ["No se preocupen por nada, sino ", " a Dios por todas las cosas,"],
+        "options": ["teman", "oren", "olviden"],
+        "correctAnswer": "oren",
+        "explanation": "Pablo propone tres cosas: orar, contarle a Dios lo que necesitan y darle las gracias."
+      }
+    ]
+  },
+  {
+    "id": "dv-mateo-11-28",
+    "dateKey": "default",
+    "reference": "Mateo 11:28",
+    "text": "Vengan a mí todos ustedes que luchan y están cargados. Yo les daré descanso.",
+    "context": "Justo después de esta frase, Jesús habla de su «yugo». Era la pieza de madera que unía a dos animales para tirar del arado, y los maestros judíos la usaban como imagen de las obligaciones de la ley.",
+    "exercises": [
+      {
+        "id": "dv-mateo-11-28-e1",
+        "type": "multiple_choice",
+        "prompt": "¿Cómo describe Jesús su yugo?",
+        "reference": "Mateo 11:29-30",
+        "options": ["Suave", "Antiguo", "Pesado"],
+        "correctIndex": 0,
+        "explanation": "“Pues mi yugo es suave, y mi carga es ligera”. Jesús se presenta como un maestro bondadoso y humilde."
+      },
+      {
+        "id": "dv-mateo-11-28-e2",
+        "type": "fill_blank",
+        "prompt": "Completa la promesa.",
+        "reference": "Mateo 11:28",
+        "sentenceParts": ["Yo les daré ", "."],
+        "options": ["consejo", "trabajo", "descanso"],
+        "correctAnswer": "descanso",
+        "explanation": "La invitación es para quienes están cansados, no para quienes pueden con todo."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-3-5-6",
+    "dateKey": "default",
+    "reference": "Proverbios 3:5-6",
+    "text": "Pon tu confianza totalmente en el Señor, y no te fíes de lo que crees saber. Recuérdalo en todo lo que hagas, y él te mostrará el camino correcto.",
+    "context": "Proverbios reúne consejos para la vida diaria, muchos de ellos atribuidos al rey Salomón. Se usaban para enseñar a los jóvenes a decidir bien.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-3-5-6-e1",
+        "type": "fill_blank",
+        "prompt": "Completa el consejo.",
+        "reference": "Proverbios 3:6",
+        "sentenceParts": ["Recuérdalo en todo lo que hagas, y él te mostrará el ", " correcto."],
+        "options": ["camino", "momento", "precio"],
+        "correctAnswer": "camino",
+        "explanation": "En Proverbios, la vida se describe a menudo como un camino en el que hay que elegir por dónde ir."
+      },
+      {
+        "id": "dv-proverbios-3-5-6-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Proverbios 3:1",
+        "statement": "Este capítulo está escrito como los consejos de un padre a su hijo.",
+        "isTrue": true,
+        "explanation": "Empieza así: “Hijo mío, no olvides mis instrucciones”."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-27-1",
+    "dateKey": "default",
+    "reference": "Salmo 27:1",
+    "text": "¡El Señor es mi luz y mi salvación! ¿Quién podrá asustarme? ¡El Señor es la fortaleza de mi vida! ¿De quién he de sentirme aterrorizado?",
+    "context": "El encabezado atribuye este salmo a David. Habla de enemigos y de ejércitos que lo rodean, algo que David conoció bien: pasó años huyendo del rey Saúl.",
+    "exercises": [
+      {
+        "id": "dv-salmo-27-1-e1",
+        "type": "fill_blank",
+        "prompt": "Completa el versículo.",
+        "reference": "Salmo 27:1",
+        "sentenceParts": ["¡El Señor es la ", " de mi vida!"],
+        "options": ["fortaleza", "alegría", "sombra"],
+        "correctAnswer": "fortaleza",
+        "explanation": "Una fortaleza era un lugar alto y protegido donde refugiarse de un ataque."
+      },
+      {
+        "id": "dv-salmo-27-1-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Salmo 27:3",
+        "statement": "El salmista dice que confiará en Dios aunque lo rodee un ejército.",
+        "isTrue": true,
+        "explanation": "“Incluso si un ejército me rodeara, no tendré miedo”. Su valor no depende de que falten los peligros."
+      }
+    ]
+  },
+  {
+    "id": "dv-jeremias-29-11",
+    "dateKey": "default",
+    "reference": "Jeremías 29:11",
+    "text": "Yo sé lo que pienso hacer por ustedes, declara el Señor. Planeo cosas buenas para ti y no malas. Voy a darte un futuro y una esperanza.",
+    "context": "Es parte de una carta de Jeremías a los judíos que Nabucodonosor había llevado a Babilonia. Otros profetas les prometían un regreso rápido, pero Jeremías les avisó de que el destierro sería largo.",
+    "exercises": [
+      {
+        "id": "dv-jeremias-29-11-e1",
+        "type": "multiple_choice",
+        "prompt": "¿Qué les pide Dios a los desterrados mientras tanto?",
+        "reference": "Jeremías 29:5",
+        "options": [
+          "Que escapen de noche",
+          "Que construyan casas y planten jardines",
+          "Que luchen contra los babilonios"
+        ],
+        "correctIndex": 1,
+        "explanation": "“Construyan allí casas para vivir”. Tener esperanza no era sentarse a esperar, sino seguir viviendo también allí."
+      },
+      {
+        "id": "dv-jeremias-29-11-e2",
+        "type": "fill_blank",
+        "prompt": "Completa la promesa.",
+        "reference": "Jeremías 29:10-11",
+        "sentenceParts": ["Voy a darte un futuro y una ", "."],
+        "options": ["esperanza", "corona", "herencia"],
+        "correctAnswer": "esperanza",
+        "explanation": "La promesa era para todo el pueblo y a largo plazo: el regreso llegaría después de setenta años."
+      }
+    ]
+  },
+  {
+    "id": "dv-1-corintios-13-4",
+    "dateKey": "default",
+    "reference": "1 Corintios 13:4",
+    "text": "El amor es paciente y amable. El amor no es celoso. El amor no es jactancioso. El amor no es orgulloso.",
+    "context": "Se lee mucho en las bodas, pero Pablo lo escribió para una comunidad con rivalidades. Corinto era una ciudad comercial muy próspera, en la actual Grecia.",
+    "exercises": [
+      {
+        "id": "dv-1-corintios-13-4-e1",
+        "type": "fill_blank",
+        "prompt": "Completa el versículo.",
+        "reference": "1 Corintios 13:4",
+        "sentenceParts": ["El amor es ", " y amable."],
+        "options": ["perfecto", "paciente", "ciego"],
+        "correctAnswer": "paciente",
+        "explanation": "Pablo no describe solo un sentimiento, sino una manera de tratar a los demás."
+      },
+      {
+        "id": "dv-1-corintios-13-4-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "1 Corintios 1:11",
+        "statement": "Pablo sabía que los cristianos de Corinto vivían en perfecta armonía.",
+        "isTrue": false,
+        "explanation": "Le habían contado lo contrario: “hay discusiones entre ustedes”. Por eso les habla de un amor sin celos ni orgullo."
+      }
+    ]
+  },
+  {
+    "id": "dv-juan-8-12",
+    "dateKey": "default",
+    "reference": "Juan 8:12",
+    "text": "Jesús habló una vez más al pueblo, diciéndoles: “Yo soy la luz del mundo. Si me siguen, no caminarán en la oscuridad, porque tendrán la luz de la vida”.",
+    "context": "Jesús estaba en Jerusalén, donde se acababa de celebrar la fiesta de los Tabernáculos. Según escritos judíos posteriores, en esos días se encendían en el templo unas lámparas enormes.",
+    "exercises": [
+      {
+        "id": "dv-juan-8-12-e1",
+        "type": "fill_blank",
+        "prompt": "Completa lo que dice Jesús.",
+        "reference": "Juan 8:12",
+        "sentenceParts": ["Yo soy la ", " del mundo."],
+        "options": ["luz", "voz", "puerta"],
+        "correctAnswer": "luz",
+        "explanation": "El Evangelio de Juan usa a menudo la luz y la oscuridad para hablar de vivir cerca o lejos de Dios."
+      },
+      {
+        "id": "dv-juan-8-12-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Dónde estaba enseñando Jesús cuando dijo esto?",
+        "reference": "Juan 8:20",
+        "options": ["En una barca", "En el templo", "En casa de Pedro"],
+        "correctIndex": 1,
+        "explanation": "Hablaba “cerca de la tesorería del Templo”, donde se recogían las ofrendas."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-15-1",
+    "dateKey": "default",
+    "reference": "Proverbios 15:1",
+    "text": "Una respuesta amable evitará la ira, pero las palabras hirientes aumentarán el enojo.",
+    "context": "En el antiguo Israel, los ancianos resolvían muchos pleitos en la puerta de la ciudad, delante de todos. Allí, la forma de responder podía calmar un conflicto o empeorarlo.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-15-1-e1",
+        "type": "fill_blank",
+        "prompt": "Completa el proverbio.",
+        "reference": "Proverbios 15:1",
+        "sentenceParts": ["Una respuesta ", " evitará la ira"],
+        "options": ["rápida", "amable", "larga"],
+        "correctAnswer": "amable",
+        "explanation": "El proverbio habla de algo que sí depende de uno: cómo responder, aunque el otro ya esté enojado."
+      },
+      {
+        "id": "dv-proverbios-15-1-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Proverbios 15:4",
+        "statement": "Este capítulo compara las palabras amables con una fuente de vida.",
+        "isTrue": true,
+        "explanation": "“Las palabras amables son Fuente de vida”. Las mentiras, en cambio, causan un gran daño."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-46-1",
+    "dateKey": "default",
+    "reference": "Salmo 46:1",
+    "text": "Dios es nuestra protección y nuestra fuerza; siempre listo para ayudar cuando vienen los problemas.",
+    "context": "Es un canto de los hijos de Coré, una familia de músicos del templo de Jerusalén. Imagina la tierra temblando y el mar agitado, y afirma que ni siquiera entonces faltaría la ayuda de Dios.",
+    "exercises": [
+      {
+        "id": "dv-salmo-46-1-e1",
+        "type": "fill_blank",
+        "prompt": "Completa el versículo.",
+        "reference": "Salmo 46:1",
+        "sentenceParts": ["siempre listo para ", " cuando vienen los problemas."],
+        "options": ["juzgar", "ayudar", "descansar"],
+        "correctAnswer": "ayudar",
+        "explanation": "El salmo no dice que los problemas no vendrán. Dice con quién contar cuando lleguen."
+      },
+      {
+        "id": "dv-salmo-46-1-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Salmo 46:2",
+        "statement": "Según este salmo, las montañas nunca podrían caer.",
+        "isTrue": false,
+        "explanation": "El salmista imagina lo peor, “aunque las montañas caigan hacia el fondo de los océanos”, y aun así decide no tener miedo."
+      }
+    ]
+  },
+  {
+    "id": "dv-miqueas-6-8",
+    "dateKey": "default",
+    "reference": "Miqueas 6:8",
+    "text": "Pueblo, el Señor te ha dicho lo que es bueno, y esto es lo que él pide de ti: hacer lo bueno, amar la bondad, y caminar en humildad con tu Dios.",
+    "context": "Miqueas predicó en Judá en el siglo VIII antes de Cristo, cuando los poderosos se enriquecían a costa de los pobres. El pueblo seguía ofreciendo sacrificios, pero descuidaba la justicia.",
+    "exercises": [
+      {
+        "id": "dv-miqueas-6-8-e1",
+        "type": "fill_blank",
+        "prompt": "¿Qué pide Dios? Completa la frase.",
+        "reference": "Miqueas 6:8",
+        "sentenceParts": ["amar la bondad, y caminar en ", " con tu Dios."],
+        "options": ["silencio", "secreto", "humildad"],
+        "correctAnswer": "humildad",
+        "explanation": "Lo que Dios pide se practica cada día, con la gente que uno tiene cerca."
+      },
+      {
+        "id": "dv-miqueas-6-8-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Miqueas 6:7-8",
+        "statement": "Miqueas enseña que lo que Dios más desea son miles de carneros.",
+        "isTrue": false,
+        "explanation": "El profeta pregunta si a Dios le agradarían “miles de carneros” y responde que no: pide hacer lo bueno."
+      }
+    ]
+  },
+  {
+    "id": "dv-efesios-4-32",
+    "dateKey": "default",
+    "reference": "Efesios 4:32",
+    "text": "Sean amables y compasivos unos con otros, perdonándose unos a otros, así como Cristo los perdonó a ustedes.",
+    "context": "La carta se presenta como escrita por Pablo desde la cárcel. Se dirige a comunidades donde creyentes judíos y no judíos aprendían a vivir como una sola familia.",
+    "exercises": [
+      {
+        "id": "dv-efesios-4-32-e1",
+        "type": "word_order",
+        "prompt": "Completa la segunda parte del versículo.",
+        "reference": "Efesios 4:32",
+        "words": ["Cristo", "perdonó", "perdonándose"],
+        "correctOrder": [
+          "perdonándose",
+          "unos",
+          "a",
+          "otros,",
+          "así",
+          "como",
+          "Cristo",
+          "los",
+          "perdonó",
+          "a",
+          "ustedes"
+        ],
+        "prefilledIndexes": [1, 2, 3, 4, 5, 7, 9, 10],
+        "explanation": "El modelo para perdonar es el perdón que ellos mismos ya habían recibido."
+      },
+      {
+        "id": "dv-efesios-4-32-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Qué aconseja esta carta sobre el enojo?",
+        "reference": "Efesios 4:26",
+        "options": ["Que se guarde en secreto", "Que se devuelva cuanto antes", "Que no dure hasta la noche"],
+        "correctIndex": 2,
+        "explanation": "“no dejen que anochezca estando aun enojados”. Aconseja arreglar las cosas pronto."
+      }
+    ]
+  },
+  {
+    "id": "dv-lucas-6-31",
+    "dateKey": "default",
+    "reference": "Lucas 6:31",
+    "text": "Hagan con otros lo que quieren que hagan con ustedes.",
+    "context": "Se la conoce como la «regla de oro». Otros maestros de la antigüedad enseñaban algo parecido, a menudo en negativo: no hagas a otros lo que no quieres para ti. Jesús la dice en positivo.",
+    "exercises": [
+      {
+        "id": "dv-lucas-6-31-e1",
+        "type": "word_order",
+        "prompt": "Completa la regla de oro.",
+        "reference": "Lucas 6:31",
+        "words": ["hagan", "otros", "quieren"],
+        "correctOrder": ["Hagan", "con", "otros", "lo", "que", "quieren", "que", "hagan", "con", "ustedes"],
+        "prefilledIndexes": [0, 1, 3, 4, 6, 8, 9],
+        "explanation": "La regla pide dar el primer paso, sin esperar a ver qué hacen los demás."
+      },
+      {
+        "id": "dv-lucas-6-31-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Lucas 6:27",
+        "statement": "En este pasaje, Jesús pide amar solo a quienes nos aman.",
+        "isTrue": false,
+        "explanation": "Va mucho más lejos: “Amen a sus enemigos. Hagan el bien a quienes los odian”."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-17-17",
+    "dateKey": "default",
+    "reference": "Proverbios 17:17",
+    "text": "Un verdadero amigo estará siempre allí para amarte, y la familia te ayudará en momentos de tribulación.",
+    "context": "En aquella época no había seguros ni ayudas públicas como las de hoy. Ante una mala cosecha o una enfermedad, la familia y los amigos solían ser el principal apoyo.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-17-17-e1",
+        "type": "multiple_choice",
+        "prompt": "Según este proverbio, ¿cuándo está presente un verdadero amigo?",
+        "reference": "Proverbios 17:17",
+        "options": ["Solo en las fiestas", "Cuando le conviene", "Siempre"],
+        "correctIndex": 2,
+        "explanation": "“Un verdadero amigo estará siempre allí para amarte”. Se nota sobre todo cuando llegan los problemas."
+      },
+      {
+        "id": "dv-proverbios-17-17-e2",
+        "type": "word_order",
+        "prompt": "Completa la segunda parte del proverbio.",
+        "reference": "Proverbios 17:17",
+        "words": ["momentos", "familia", "ayudará"],
+        "correctOrder": ["la", "familia", "te", "ayudará", "en", "momentos", "de", "tribulación"],
+        "prefilledIndexes": [0, 2, 4, 6, 7],
+        "explanation": "Una «tribulación» es un sufrimiento o una dificultad grande."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-119-105",
+    "dateKey": "default",
+    "reference": "Salmo 119:105",
+    "text": "Tu palabra es una lámpara que me muestra por dónde caminar. Y es una luz en mi camino.",
+    "context": "Este salmo es el capítulo más largo de la Biblia. En hebreo sigue el orden del alfabeto, lo que ayudaba a memorizarlo. Las lámparas de entonces eran pequeñas, de barro y aceite, y alumbraban solo los pasos siguientes.",
+    "exercises": [
+      {
+        "id": "dv-salmo-119-105-e1",
+        "type": "word_order",
+        "prompt": "Completa el versículo.",
+        "reference": "Salmo 119:105",
+        "words": ["caminar", "lámpara", "muestra"],
+        "correctOrder": [
+          "Tu",
+          "palabra",
+          "es",
+          "una",
+          "lámpara",
+          "que",
+          "me",
+          "muestra",
+          "por",
+          "dónde",
+          "caminar"
+        ],
+        "prefilledIndexes": [0, 1, 2, 3, 5, 6, 8, 9],
+        "explanation": "La lámpara no ilumina todo el camino de golpe, pero basta para dar el siguiente paso."
+      },
+      {
+        "id": "dv-salmo-119-105-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Con qué alimento compara este salmo las palabras de Dios?",
+        "reference": "Salmo 119:103",
+        "options": ["Con la miel", "Con el vino", "Con el pan"],
+        "correctIndex": 0,
+        "explanation": "Dice que son “Más dulces que la miel en mi boca”. Para el salmista, aprenderlas era un gusto y no una obligación."
+      }
+    ]
+  },
+  {
+    "id": "dv-lamentaciones-3-22-23",
+    "dateKey": "default",
+    "reference": "Lamentaciones 3:22-23",
+    "text": "Es por el amor fiel del Señor que nuestras vidas no están destruidas, pues con sus actos de misericordia nunca nos abandona. Él los renueva cada mañana. ¡Qué maravillosamente fiel eres, Señor!",
+    "context": "Hacia el año 586 antes de Cristo, el ejército de Babilonia destruyó Jerusalén y quemó su templo. Lamentaciones reúne cinco poemas que lloran esa pérdida, y estas líneas están en el del centro.",
+    "exercises": [
+      {
+        "id": "dv-lamentaciones-3-22-23-e1",
+        "type": "multiple_choice",
+        "prompt": "¿Cada cuánto renueva Dios su misericordia, según estos versículos?",
+        "reference": "Lamentaciones 3:22-23",
+        "options": ["Cada año", "Cada siete días", "Cada mañana"],
+        "correctIndex": 2,
+        "explanation": "“Él los renueva cada mañana”. El poeta lo escribe en medio de la tragedia, no en un buen momento."
+      },
+      {
+        "id": "dv-lamentaciones-3-22-23-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Lamentaciones 1:1",
+        "statement": "El libro de Lamentaciones empieza describiendo una ciudad desolada.",
+        "isTrue": true,
+        "explanation": "“¡Qué desolada está la ciudad de Jerusalén, antes llena de gente!” Por eso sorprende encontrar aquí palabras de esperanza."
+      }
+    ]
+  },
+  {
+    "id": "dv-2-timoteo-1-7",
+    "dateKey": "default",
+    "reference": "2 Timoteo 1:7",
+    "text": "Dios no nos dio un espíritu de temor, sino un espíritu de poder, de amor y de cordura.",
+    "context": "La carta se presenta como las palabras de Pablo, preso en Roma, a su joven colaborador Timoteo. Lo anima a no avergonzarse de su mensaje, aunque pueda traerle problemas.",
+    "exercises": [
+      {
+        "id": "dv-2-timoteo-1-7-e1",
+        "type": "fill_blank",
+        "prompt": "Completa el versículo.",
+        "reference": "2 Timoteo 1:7",
+        "sentenceParts": [
+          "Dios no nos dio un espíritu de ",
+          ", sino un espíritu de poder, de amor y de cordura."
+        ],
+        "options": ["enojo", "duda", "temor"],
+        "correctAnswer": "temor",
+        "explanation": "«Cordura» es pensar y actuar con buen juicio. Ser valiente no es ser imprudente."
+      },
+      {
+        "id": "dv-2-timoteo-1-7-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Quiénes tenían ya la misma fe que Timoteo?",
+        "reference": "2 Timoteo 1:5",
+        "options": ["Su padre y su tío", "Su abuela y su madre", "Sus hermanos mayores"],
+        "correctIndex": 1,
+        "explanation": "La carta nombra a “tu abuela Loida y tu madre Eunice”. En su casa ya se vivía esa fe."
+      }
+    ]
+  },
+  {
+    "id": "dv-mateo-5-9",
+    "dateKey": "default",
+    "reference": "Mateo 5:9",
+    "text": "Benditos aquellos que trabajan por traer la paz, porque ellos serán llamados hijos de Dios.",
+    "context": "Es una de las bienaventuranzas, con las que empieza el Sermón del Monte. Jesús las dijo en una tierra dominada por Roma, donde muchos esperaban liberarse por las armas.",
+    "exercises": [
+      {
+        "id": "dv-mateo-5-9-e1",
+        "type": "fill_blank",
+        "prompt": "Completa la bienaventuranza.",
+        "reference": "Mateo 5:9",
+        "sentenceParts": [
+          "Benditos aquellos que trabajan por traer la ",
+          ", porque ellos serán llamados hijos de Dios."
+        ],
+        "options": ["lluvia", "paz", "ley"],
+        "correctAnswer": "paz",
+        "explanation": "Jesús no habla solo de evitar peleas. Habla de trabajar para que haya paz."
+      },
+      {
+        "id": "dv-mateo-5-9-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Qué hizo Jesús antes de empezar a enseñar?",
+        "reference": "Mateo 5:1",
+        "options": ["Subió a una barca", "Entró en el templo", "Subió a una montaña y se sentó"],
+        "correctIndex": 2,
+        "explanation": "Al ver a la multitud, “subió a una montaña”. Los maestros de su tiempo solían enseñar sentados."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-12-25",
+    "dateKey": "default",
+    "reference": "Proverbios 12:25",
+    "text": "Si vives con ansiedad, te sentirás sobrecargado; pero una palabra de aliento te reconfortará.",
+    "context": "Los proverbios son frases cortas, fáciles de recordar. Este tiene dos mitades que se oponen, algo muy común en la poesía hebrea: primero el peso de la ansiedad y después el alivio.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-12-25-e1",
+        "type": "word_order",
+        "prompt": "¿Qué ayuda a quien vive con ansiedad? Completa la frase.",
+        "reference": "Proverbios 12:25",
+        "words": ["aliento", "reconfortará", "palabra"],
+        "correctOrder": ["una", "palabra", "de", "aliento", "te", "reconfortará"],
+        "prefilledIndexes": [0, 2, 4],
+        "explanation": "A veces no hace falta resolver el problema de alguien. Escuchar y animar ya aligera la carga."
+      },
+      {
+        "id": "dv-proverbios-12-25-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Con qué compara este capítulo las palabras dichas sin pensar?",
+        "reference": "Proverbios 12:18",
+        "options": ["Con un cuchillo", "Con una piedra", "Con el fuego"],
+        "correctIndex": 0,
+        "explanation": "“Las palabras apresuradas pueden ser tan cortantes como un cuchillo”. Las de los sabios, en cambio, traen sanidad."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-121-1-2",
+    "dateKey": "default",
+    "reference": "Salmo 121:1-2",
+    "text": "Alzo la vista hacia los montes, pero, ¿Es de allí de donde viene mi ayuda? Mi ayuda viene del Señor, quien hizo los cielos y la tierra.",
+    "context": "Es uno de los «cantos de ascenso», que suelen relacionarse con las peregrinaciones a Jerusalén. La ciudad está entre montes, y el camino tenía cuestas y peligros.",
+    "exercises": [
+      {
+        "id": "dv-salmo-121-1-2-e1",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Salmo 121:4",
+        "statement": "Según este salmo, Dios duerme de noche y vuelve a cuidarte por la mañana.",
+        "isTrue": false,
+        "explanation": "El salmo dice que Dios “no toma siestas ni se adormece nunca”."
+      },
+      {
+        "id": "dv-salmo-121-1-2-e2",
+        "type": "fill_blank",
+        "prompt": "¿De quién viene la ayuda? Completa la frase.",
+        "reference": "Salmo 121:2",
+        "sentenceParts": ["Mi ayuda viene del Señor, quien hizo los ", " y la tierra."],
+        "options": ["mares", "montes", "cielos"],
+        "correctAnswer": "cielos",
+        "explanation": "El peregrino mira los montes, pero su confianza está en quien los hizo."
+      }
+    ]
+  },
+  {
+    "id": "dv-isaias-40-31",
+    "dateKey": "default",
+    "reference": "Isaías 40:31",
+    "text": "Pero los que confían en el Señor verán renovadas sus fuerzas. Volarán alto con alas como las águilas. Correrán y no se cansarán. Caminarán y no se agotarán.",
+    "context": "Esta parte de Isaías suele relacionarse con los israelitas desterrados en Babilonia, que se sentían olvidados por Dios. Volver a su tierra significaba un viaje de cientos de kilómetros.",
+    "exercises": [
+      {
+        "id": "dv-isaias-40-31-e1",
+        "type": "word_order",
+        "prompt": "Completa la promesa.",
+        "reference": "Isaías 40:29-31",
+        "words": ["fuerzas", "confían", "renovadas"],
+        "correctOrder": [
+          "los",
+          "que",
+          "confían",
+          "en",
+          "el",
+          "Señor",
+          "verán",
+          "renovadas",
+          "sus",
+          "fuerzas"
+        ],
+        "prefilledIndexes": [0, 1, 3, 4, 5, 6, 8],
+        "explanation": "La promesa es para personas agotadas. Un poco antes, el texto dice que Dios da fuerza a los cansados."
+      },
+      {
+        "id": "dv-isaias-40-31-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Isaías 40:30",
+        "statement": "Según este pasaje, los jóvenes nunca se cansan.",
+        "isTrue": false,
+        "explanation": "“Incluso los jóvenes se debilitan y se cansan”. La fuerza de la que habla no depende de la edad."
+      }
+    ]
+  },
+  {
+    "id": "dv-romanos-8-38-39",
+    "dateKey": "default",
+    "reference": "Romanos 8:38-39",
+    "text": "Por eso estoy plenamente convencido de que ni la muerte, ni la vida, ni los ángeles, ni los demonios, ni el presente, ni el futuro, ni las potencias, ni lo alto, ni lo profundo, y, de hecho, ninguna cosa en toda la creación puede separarnos del amor de Dios en Jesucristo, nuestro Señor.",
+    "context": "Pablo escribió esta carta a los cristianos de Roma antes de visitarlos. Ya había pasado por cárceles, azotes y naufragios, así que no hablaba del sufrimiento de oídas.",
+    "exercises": [
+      {
+        "id": "dv-romanos-8-38-39-e1",
+        "type": "multiple_choice",
+        "prompt": "¿De qué dice Pablo que nada puede separarnos?",
+        "reference": "Romanos 8:38-39",
+        "options": ["De nuestra familia", "Del amor de Dios", "De nuestra tierra"],
+        "correctIndex": 1,
+        "explanation": "Enumera lo más grande que imagina y concluye que “ninguna cosa en toda la creación” puede hacerlo."
+      },
+      {
+        "id": "dv-romanos-8-38-39-e2",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Romanos 8:35",
+        "statement": "En este capítulo, Pablo también menciona el hambre y la violencia.",
+        "isTrue": true,
+        "explanation": "“¿O acaso el hambre, la pobreza, el peligro, o la violencia?” Su confianza no ignora los problemas reales."
+      }
+    ]
+  },
+  {
+    "id": "dv-juan-10-11",
+    "dateKey": "default",
+    "reference": "Juan 10:11",
+    "text": "Yo soy el buen pastor. El buen pastor entrega su vida por sus ovejas.",
+    "context": "Los pastores a menudo pasaban la noche al aire libre para proteger el rebaño de ladrones y animales salvajes. El Antiguo Testamento ya compara a Dios con un pastor que cuida de su pueblo.",
+    "exercises": [
+      {
+        "id": "dv-juan-10-11-e1",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Juan 10:12",
+        "statement": "En esta comparación, quien cuida las ovejas solo por dinero las defiende del lobo.",
+        "isTrue": false,
+        "explanation": "Al contrario: “huye apenas ve que se acerca el lobo”. El buen pastor se queda."
+      },
+      {
+        "id": "dv-juan-10-11-e2",
+        "type": "word_order",
+        "prompt": "Completa el versículo.",
+        "reference": "Juan 10:11",
+        "words": ["vida", "ovejas", "entrega"],
+        "correctOrder": ["El", "buen", "pastor", "entrega", "su", "vida", "por", "sus", "ovejas"],
+        "prefilledIndexes": [0, 1, 2, 4, 6, 7],
+        "explanation": "Con esta imagen, Jesús anuncia que daría su propia vida."
+      }
+    ]
+  },
+  {
+    "id": "dv-proverbios-27-17",
+    "dateKey": "default",
+    "reference": "Proverbios 27:17",
+    "text": "Una hoja de hierro se afila con una herramienta de hierro. De la misma manera, la mente de una persona se moldea con la mente de otra.",
+    "context": "Los proverbios toman muchas imágenes del trabajo diario. Esta viene del taller: las herramientas de hierro perdían el filo con el uso y había que afilarlas a menudo.",
+    "exercises": [
+      {
+        "id": "dv-proverbios-27-17-e1",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Proverbios 25:1",
+        "statement": "Esta parte del libro la recopilaron los escribas de un rey de Judá.",
+        "isTrue": true,
+        "explanation": "Son proverbios “recopilados por los escribas de Ezequías, rey de Judá”. Ezequías vivió más de dos siglos después de Salomón."
+      },
+      {
+        "id": "dv-proverbios-27-17-e2",
+        "type": "fill_blank",
+        "prompt": "Completa el proverbio.",
+        "reference": "Proverbios 27:17",
+        "sentenceParts": ["la mente de una persona se moldea con la mente de ", "."],
+        "options": ["un rey", "un sabio", "otra"],
+        "correctAnswer": "otra",
+        "explanation": "Conversar con otros, incluso cuando no piensan como tú, te ayuda a pensar mejor."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-34-18",
+    "dateKey": "default",
+    "reference": "Salmo 34:18",
+    "text": "El Señor está cerca de los que tienen el corazón roto. Él salva a aquellos cuyo espíritu está quebrantado.",
+    "context": "El encabezado relaciona este salmo con un momento difícil de David: para salvar la vida entre los filisteos tuvo que hacerse pasar por loco.",
+    "exercises": [
+      {
+        "id": "dv-salmo-34-18-e1",
+        "type": "word_order",
+        "prompt": "Completa el versículo.",
+        "reference": "Salmo 34:18",
+        "words": ["corazón", "cerca", "tienen"],
+        "correctOrder": [
+          "El",
+          "Señor",
+          "está",
+          "cerca",
+          "de",
+          "los",
+          "que",
+          "tienen",
+          "el",
+          "corazón",
+          "roto"
+        ],
+        "prefilledIndexes": [0, 1, 2, 4, 5, 6, 8, 10],
+        "explanation": "El salmo no promete una vida sin dolor. Promete que Dios está cerca cuando el dolor llega."
+      },
+      {
+        "id": "dv-salmo-34-18-e2",
+        "type": "multiple_choice",
+        "prompt": "¿De qué dice el salmista que Dios lo liberó?",
+        "reference": "Salmo 34:4",
+        "options": ["De sus deudas", "De todos sus miedos", "De una enfermedad"],
+        "correctIndex": 1,
+        "explanation": "Cuenta su propia experiencia: “Clamé al Señor por ayuda, y él me respondió”."
+      }
+    ]
+  },
+  {
+    "id": "dv-habacuc-3-17-18",
+    "dateKey": "default",
+    "reference": "Habacuc 3:17-18",
+    "text": "Aunque no haya flores en las higueras ni uvas en los viñedos; aunque no crezca la cosecha de olivo, ni haya animales en el corral, o ganado en los establos; aún así me alegraré en el Señor, gozoso en el Dios de mi salvación.",
+    "context": "Habacuc vivió cuando Babilonia se hacía fuerte y amenazaba a Judá. Los higos, las uvas, las aceitunas y el ganado eran la base de la vida: perderlo todo significaba pasar hambre.",
+    "exercises": [
+      {
+        "id": "dv-habacuc-3-17-18-e1",
+        "type": "word_order",
+        "prompt": "¿Qué decide hacer el profeta? Completa la frase.",
+        "reference": "Habacuc 3:18",
+        "words": ["gozoso", "salvación", "alegraré"],
+        "correctOrder": [
+          "me",
+          "alegraré",
+          "en",
+          "el",
+          "Señor,",
+          "gozoso",
+          "en",
+          "el",
+          "Dios",
+          "de",
+          "mi",
+          "salvación"
+        ],
+        "prefilledIndexes": [0, 2, 3, 4, 6, 7, 8, 9, 10],
+        "explanation": "No dice que todo vaya bien. Decide confiar en Dios antes de saber cómo terminará."
+      },
+      {
+        "id": "dv-habacuc-3-17-18-e2",
+        "type": "multiple_choice",
+        "prompt": "¿Cómo empieza el libro de Habacuc?",
+        "reference": "Habacuc 1:2",
+        "options": ["Con una queja a Dios", "Con una canción de boda", "Con una lista de reyes"],
+        "correctIndex": 0,
+        "explanation": "“Señor, ¿hasta cuándo tendré que clamar por tu ayuda sin que me escuches?” El profeta pasa de la queja a la confianza."
+      }
+    ]
+  },
+  {
+    "id": "dv-santiago-1-5",
+    "dateKey": "default",
+    "reference": "Santiago 1:5",
+    "text": "Si alguno de ustedes necesita sabiduría, pídala a Dios, que da a todos generosamente y sin retenciones.",
+    "context": "La carta se dirige a creyentes dispersos fuera de su tierra, probablemente de origen judío. Es muy práctica, y sus consejos recuerdan a los del libro de Proverbios.",
+    "exercises": [
+      {
+        "id": "dv-santiago-1-5-e1",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Santiago 1:5",
+        "statement": "Según Santiago, Dios da sabiduría a cualquiera que se la pida.",
+        "isTrue": true,
+        "explanation": "Dios “da a todos generosamente y sin retenciones”. No hace falta ser un experto para pedirla."
+      },
+      {
+        "id": "dv-santiago-1-5-e2",
+        "type": "word_order",
+        "prompt": "Completa el consejo de Santiago.",
+        "reference": "Santiago 1:2-5",
+        "words": ["necesita", "pídala", "alguno"],
+        "correctOrder": ["Si", "alguno", "de", "ustedes", "necesita", "sabiduría,", "pídala", "a", "Dios"],
+        "prefilledIndexes": [0, 2, 3, 5, 7, 8],
+        "explanation": "Santiago acaba de hablar de los problemas de la vida. La sabiduría que propone pedir sirve para afrontarlos."
+      }
+    ]
+  },
+  {
+    "id": "dv-salmo-90-12",
+    "dateKey": "default",
+    "reference": "Salmo 90:12",
+    "text": "¡Enséñanos a vivir cada uno de nuestros días para que podamos vivir de manera sabia!",
+    "context": "El encabezado lo atribuye a Moisés, y es el único salmo que lleva su nombre. Compara la vida humana, que es breve, con Dios, que existe desde siempre.",
+    "exercises": [
+      {
+        "id": "dv-salmo-90-12-e1",
+        "type": "multiple_choice",
+        "prompt": "¿Con qué compara este salmo la vida humana?",
+        "reference": "Salmo 90:5-6",
+        "options": [
+          "Con un río que no se detiene",
+          "Con una roca muy firme",
+          "Con hierba que pronto se seca"
+        ],
+        "correctIndex": 2,
+        "explanation": "“Ellos son como la grama que crece en la mañana”. Brota fresca y por la tarde ya está seca."
+      },
+      {
+        "id": "dv-salmo-90-12-e2",
+        "type": "word_order",
+        "prompt": "¿Para qué pide el salmista aprender a vivir cada día?",
+        "reference": "Salmo 90:12",
+        "words": ["sabia", "podamos", "vivir"],
+        "correctOrder": ["para", "que", "podamos", "vivir", "de", "manera", "sabia"],
+        "prefilledIndexes": [0, 1, 4, 5],
+        "explanation": "Saber que la vida es corta no lo lleva a rendirse, sino a querer usar bien cada día."
+      }
+    ]
+  },
+  {
+    "id": "dv-mateo-6-34",
+    "dateKey": "default",
+    "reference": "Mateo 6:34",
+    "text": "Así que no se preocupen por el día de mañana, porque el mañana puede preocuparse por sí mismo. Cada día trae su propio mal.",
+    "context": "Muchos de los que escuchaban a Jesús vivían al día. A los jornaleros se les pagaba al terminar la jornada, y de ese dinero dependía la comida siguiente.",
+    "exercises": [
+      {
+        "id": "dv-mateo-6-34-e1",
+        "type": "true_false",
+        "prompt": "¿Mito o realidad?",
+        "reference": "Mateo 6:26",
+        "statement": "Para hablar de las preocupaciones, Jesús puso como ejemplo a las aves.",
+        "isTrue": true,
+        "explanation": "Las aves “no siembran ni cosechan”, y aun así el Padre celestial las alimenta."
+      },
+      {
+        "id": "dv-mateo-6-34-e2",
+        "type": "word_order",
+        "prompt": "Completa el consejo de Jesús.",
+        "reference": "Mateo 6:34",
+        "words": ["preocuparse", "día", "preocupen"],
+        "correctOrder": [
+          "no",
+          "se",
+          "preocupen",
+          "por",
+          "el",
+          "día",
+          "de",
+          "mañana,",
+          "porque",
+          "el",
+          "mañana",
+          "puede",
+          "preocuparse",
+          "por",
+          "sí",
+          "mismo"
+        ],
+        "prefilledIndexes": [0, 1, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14, 15],
+        "explanation": "Jesús reconoce que cada día trae sus problemas. Invita a vivirlos de uno en uno."
+      }
+    ]
+  }
+]

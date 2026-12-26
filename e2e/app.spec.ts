@@ -1,0 +1,464 @@
+import { expect, test, type Page } from '@playwright/test';
+import { pickHeartPractice } from '../src/lib/heartPractice';
+import {
+  answer,
+  button,
+  dailyVerses,
+  english,
+  expectGoodLayout,
+  expectNoOverflow,
+  lessonNode,
+  lessons,
+  openApp,
+  play,
+  spanish,
+  stat,
+  verseCard,
+} from './helpers';
+
+const all = (value: boolean, count: number) => Array<boolean>(count).fill(value);
+
+test('la ruta completa se juega acertando todo y se guarda al recargar', async ({ page }) => {
+  const problems = await openApp(page);
+  await expectNoOverflow(page);
+  await expect(lessonNode(page, 1)).toBeDisabled();
+  for (const [index, lesson] of lessons.entries()) {
+    await lessonNode(page, index).click();
+    await play(page, lesson.exercises, all(true, lesson.exercises.length));
+    await expect(page.getByRole('dialog').getByText(`+${lesson.xpReward}`)).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('100 %')).toBeVisible();
+    await button(page, 'Volver al mapa').click();
+  }
+  await page.reload();
+  const xp = lessons.reduce((sum, lesson) => sum + lesson.xpReward, 0);
+  await stat(page, `Experiencia: ${xp} XP`);
+  await stat(page, 'Racha: 1 día');
+  await stat(page, 'Vidas: 5 de 5');
+  await expect(page.getByText('Completada', { exact: true })).toHaveCount(lessons.length);
+  expect(problems).toEqual([]);
+});
+
+test('sin vidas se termina la lección en curso, pero una nueva espera a la próxima vida', async ({
+  page,
+}) => {
+  const problems = await openApp(page);
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, all(false, 4));
+  await button(page, 'Volver al mapa').click();
+  await lessonNode(page, 1).click();
+  // Queda 1 vida: se agota en el primer ejercicio y los demás se pueden contestar igual.
+  await play(page, lessons[1].exercises, all(false, 4));
+  await expect(page.getByRole('dialog').getByText(`+${lessons[1].xpReward}`)).toBeVisible();
+  await button(page, 'Volver al mapa').click();
+  await stat(page, /^Vidas: 0 de 5/);
+
+  await lessonNode(page, 2).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Te quedaste sin vidas' })).toBeVisible();
+  await expect(dialog.getByText(/^(30:00|29:\d\d)$/)).toBeVisible();
+  await expect(button(page, 'Entendido')).toBeInViewport({ ratio: 0.99 });
+  await button(page, 'Entendido').click();
+
+  // Repasar sí se puede.
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, all(true, 4));
+  await expect(page.getByRole('dialog').getByText('+0')).toBeVisible();
+  await button(page, 'Volver al mapa').click();
+
+  // Al recuperar la vida con el aviso abierto, se empieza desde ahí.
+  await verseCard(page).click();
+  await expect(page.getByRole('heading', { name: 'Te quedaste sin vidas' })).toBeVisible();
+  await page.clock.runFor(30 * 60 * 1000);
+  await expect(page.getByRole('heading', { name: '¡Ya tienes una vida!' })).toBeVisible();
+  await button(page, 'Empezar').last().click();
+  await expect(button(page, 'Comenzar práctica')).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('lo fallado se repasa una vez, sin quitar otra vida ni cambiar la precisión', async ({ page }) => {
+  await openApp(page);
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, [true, false, true, false], false);
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('50 %')).toBeVisible();
+  await expect(dialog.getByText('2 de 4 a la primera')).toBeVisible();
+  await expect(dialog.getByText(`+${lessons[0].xpReward}`)).toBeVisible();
+  await button(page, 'Volver al mapa').click();
+  await stat(page, /^Vidas: 3 de 5/);
+});
+
+test('ordenar sucesos: al fallar se distingue la solución del error', async ({ page }) => {
+  await openApp(page);
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, all(true, 4));
+  await button(page, 'Volver al mapa').click();
+  await lessonNode(page, 1).click();
+  await button(page, 'Comenzar práctica').click();
+  for (const exercise of lessons[1].exercises) {
+    await answer(page, exercise, exercise.type !== 'timeline_order');
+    await button(page, 'Comprobar').click();
+    if (exercise.type === 'timeline_order') break;
+    await button(page, 'Continuar').click();
+  }
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Orden correcto:' })).toBeInViewport();
+  await expect(dialog.getByRole('listitem')).toHaveCount(4);
+  await expect(dialog.getByText(/^Lo pusiste en el puesto \d$/)).toHaveCount(4);
+});
+
+for (const [index, day] of ['2026-12-22', '2026-12-23', '2026-12-24'].entries()) {
+  test(`el versículo del día se juega y cambia de fecha (${index + 1} de 3)`, async ({ page }) => {
+    const problems = await openApp(page, `${day}T18:00:00Z`);
+    const text = await verseCard(page).innerText();
+    const verse = dailyVerses.find((candidate) => text.includes(candidate.text))!;
+    await verseCard(page).click();
+    await play(page, verse.exercises, [true, false]);
+    await expect(page.getByRole('dialog').getByText('+5')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('50 %')).toBeVisible();
+    await button(page, 'Volver al mapa').click();
+    await expect(verseCard(page)).toContainText('Completado');
+    await expectNoOverflow(page);
+    await page.clock.runFor(24 * 60 * 60 * 1000);
+    await expect(verseCard(page)).toContainText('Pendiente');
+    await expect(verseCard(page)).not.toContainText(verse.text);
+    expect(problems).toEqual([]);
+  });
+}
+
+test('a medianoche cambia el versículo, aunque haya una práctica abierta', async ({ page }) => {
+  // Las 23:58 en Hermosillo, la zona horaria de estas pruebas.
+  await openApp(page, '2026-12-23T06:58:00Z');
+  const text = await verseCard(page).innerText();
+  const verse = dailyVerses.find((candidate) => text.includes(candidate.text))!;
+  await verseCard(page).click();
+  await page.clock.setSystemTime('2026-12-23T07:03:00Z');
+  await play(page, verse.exercises, all(true, 2));
+  await button(page, 'Volver al mapa').click();
+  await page.clock.runFor(30_000);
+  await stat(page, 'Experiencia: 5 XP');
+  await expect(verseCard(page)).not.toContainText(verse.text);
+  await expect(verseCard(page)).toContainText('Pendiente');
+});
+
+test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenciar', async ({ page }) => {
+  await page.addInitScript(() => {
+    const counter = window as unknown as { notes: number };
+    counter.notes = 0;
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (when) {
+      counter.notes++;
+      start.call(this, when);
+    };
+  });
+  const notes = () => page.evaluate(() => (window as unknown as { notes: number }).notes);
+  // Sin el reloj simulado: al recargar, retrasaría las animaciones.
+  await page.goto('/');
+  await lessonNode(page, 0).click();
+  // 3 aciertos, 1 fallo y su repaso, a 2 notas cada uno, y 4 notas de la fanfarria.
+  await play(page, lessons[0].exercises, [true, false, true, true]);
+  expect(await notes()).toBe(14);
+  await button(page, 'Volver al mapa').click();
+
+  await button(page, 'Perfil').click();
+  await page.getByRole('switch', { name: 'Sonidos' }).click();
+  await expect(page.getByRole('switch', { name: 'Sonidos' })).not.toBeChecked();
+  await page.reload();
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, all(true, 4));
+  expect(await notes()).toBe(0);
+});
+
+test('con «reducir movimiento» la lección se juega igual', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const problems = await openApp(page);
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, [true, false, true, false]);
+  expect(problems).toEqual([]);
+});
+
+test('salir a mitad pide confirmación', async ({ page }) => {
+  await openApp(page);
+  await lessonNode(page, 0).click();
+  await button(page, 'Comenzar práctica').click();
+  await button(page, 'Salir').click();
+  await button(page, 'Seguir practicando').click();
+  await expect(button(page, 'Comprobar')).toBeVisible();
+  await button(page, 'Salir').click();
+  await button(page, 'Salir').last().click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByText('Completada', { exact: true })).toHaveCount(0);
+});
+
+test('«Acerca de» muestra los créditos y la licencia de la VBL', async ({ page }) => {
+  await openApp(page);
+  await button(page, 'Acerca de').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('© 2022 Jonathan Gallagher')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /CC BY-SA 4.0/ })).toHaveAttribute('href', /by-sa\/4\.0/);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
+/** Progreso con las dos primeras lecciones, como lo guardaba la versión anterior de la app. */
+const OLD_PROGRESS = {
+  version: 1,
+  state: {
+    xp: 25,
+    streak: 3,
+    lastStudyDate: '2026-12-21',
+    hearts: 5,
+    heartsUpdatedAt: 0,
+    completedLessonIds: lessons.slice(0, 2).map((lesson) => lesson.id),
+    lastDailyVerseDate: '2026-12-21',
+  },
+};
+
+async function openWithProgress(page: Page) {
+  await page.addInitScript((saved) => {
+    if (!localStorage.getItem('mana-progress')) localStorage.setItem('mana-progress', saved);
+  }, JSON.stringify(OLD_PROGRESS));
+  return openApp(page);
+}
+
+test('los versículos aparecen al completar lecciones y el versículo del día', async ({ page }) => {
+  const problems = await openApp(page);
+  await button(page, 'Versículos').click();
+  await expect(page.getByText('Aquí se guardarán tus versículos')).toBeVisible();
+  await button(page, 'Ir a Aprender').click();
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, all(true, 4));
+  await button(page, 'Volver al mapa').click();
+  const text = await verseCard(page).innerText();
+  const verse = dailyVerses.find((candidate) => text.includes(candidate.text))!;
+  await verseCard(page).click();
+  await play(page, verse.exercises, all(true, 2));
+  await button(page, 'Volver al mapa').click();
+  await button(page, 'Versículos').click();
+  await expect(page.getByRole('figure')).toHaveCount(2);
+  await expect(page.getByText(lessons[0].verseText)).toBeVisible();
+  await expect(page.getByText(verse.text)).toBeVisible();
+  await expectNoOverflow(page);
+  expect(problems).toEqual([]);
+});
+
+test('el progreso anterior se conserva y el perfil se edita y se guarda', async ({ page }) => {
+  const problems = await openWithProgress(page);
+  await stat(page, 'Experiencia: 25 XP');
+  await expect(lessonNode(page, 2)).toBeEnabled();
+  await button(page, 'Perfil').click();
+  await expect(page.getByText(`2 de ${lessons.length}`, { exact: true })).toBeVisible();
+  await expect(page.getByText('3 días', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Conseguido', { exact: true })).toHaveCount(2);
+
+  await button(page, 'Editar perfil').click();
+  await page.getByLabel('Nombre').fill('  Noemí de los Ángeles  ');
+  await page.locator('label', { hasText: 'Pez' }).click();
+  await button(page, 'Guardar').scrollIntoViewIfNeeded();
+  await expectGoodLayout(page, 'Guardar');
+  await button(page, 'Guardar').click();
+  await expect(page.getByText('Noemí de los Ángeles', { exact: true })).toBeVisible();
+  await expectNoOverflow(page);
+  await page.reload();
+  await button(page, 'Perfil').click();
+  await expect(page.getByText('Noemí de los Ángeles', { exact: true })).toBeVisible();
+  await button(page, 'Editar perfil').click();
+  await expect(page.getByRole('radio', { name: 'Pez' })).toBeChecked();
+  expect(problems).toEqual([]);
+});
+
+test('reiniciar pide confirmación y borra el progreso, pero no el nombre', async ({ page }) => {
+  await openWithProgress(page);
+  await button(page, 'Perfil').click();
+  await button(page, 'Editar perfil').click();
+  await page.getByLabel('Nombre').fill('Rut');
+  await page.keyboard.press('Enter');
+  await button(page, 'Reiniciar progreso').click();
+  await button(page, 'Conservar mi progreso').click();
+  await expect(page.getByText('25', { exact: true })).toBeVisible();
+  await button(page, 'Reiniciar progreso').click();
+  await button(page, 'Reiniciar').scrollIntoViewIfNeeded();
+  await expectGoodLayout(page, 'Reiniciar');
+  await button(page, 'Reiniciar').click();
+  await stat(page, 'Experiencia: 0 XP');
+  await expect(lessonNode(page, 1)).toBeDisabled();
+  await page.reload();
+  await button(page, 'Perfil').click();
+  await expect(page.getByText('Rut', { exact: true })).toBeVisible();
+  await expect(page.getByText('0 días', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Conseguido', { exact: true })).toHaveCount(0);
+});
+
+/** Cambia el idioma desde Perfil, como lo haría una persona. */
+async function chooseEnglish(page: Page) {
+  await button(page, 'Perfil').click();
+  await page.locator('label', { hasText: 'English' }).click();
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+}
+
+test('en inglés se juega la ruta completa y no queda nada en español', async ({ page }) => {
+  const { t, lessons } = english;
+  const problems = await openApp(page);
+  const expectEnglish = async () => {
+    await expectNoOverflow(page);
+    // Los únicos caracteres españoles permitidos son el nombre de la app y el del idioma.
+    const text = (await page.locator('body').innerText()).replace(/Maná|Español/g, '');
+    expect(text).not.toMatch(/[áéíóúñ¿¡«»]|VBL/i);
+  };
+  await chooseEnglish(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expectEnglish();
+  await button(page, t.nav.verses).click();
+  await expect(page.getByText(t.verses.emptyTitle)).toBeVisible();
+  await expectEnglish();
+  await button(page, t.nav.learn).click();
+  await expectEnglish();
+  for (const [index, lesson] of lessons.entries()) {
+    await lessonNode(page, index, english).click();
+    await expect(page.getByText(lesson.verseText)).toBeVisible();
+    await expectEnglish();
+    await play(page, lesson.exercises, [index % 3 !== 0, ...all(true, 3)], true, english);
+    await expectEnglish();
+    await button(page, t.lesson.backToMap).click();
+  }
+  await button(page, t.nav.verses).click();
+  await expect(page.getByRole('figure')).toHaveCount(lessons.length);
+  await expectEnglish();
+  await button(page, t.nav.profile).click();
+  await expectEnglish();
+  expect(problems).toEqual([]);
+});
+
+test('cambiar de idioma conserva el progreso y el versículo del día', async ({ page }) => {
+  await openWithProgress(page);
+  const spanishText = await verseCard(page).innerText();
+  const index = dailyVerses.findIndex((candidate) => spanishText.includes(candidate.text));
+  await chooseEnglish(page);
+  await page.reload();
+  await stat(page, 'Experience: 25 XP');
+  await expect(page.getByText('Completed', { exact: true })).toHaveCount(2);
+  await expect(verseCard(page)).toContainText(`${english.dailyVerses[index].reference} (BSB)`);
+  await verseCard(page).click();
+  await play(page, english.dailyVerses[index].exercises, all(true, 2), true, english);
+  await button(page, 'Back to the map').click();
+  await button(page, 'Profile').click();
+  await page.locator('label', { hasText: 'Español' }).click();
+  await button(page, 'Aprender').click();
+  await stat(page, 'Experiencia: 30 XP');
+  await expect(verseCard(page)).toContainText('Completado');
+  await button(page, 'Versículos').click();
+  await expect(page.getByText(dailyVerses[index].text)).toBeVisible();
+});
+
+test('en inglés, «About» muestra los créditos de la BSB', async ({ page }) => {
+  await openApp(page);
+  await chooseEnglish(page);
+  await button(page, 'About').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText(/^The Holy Bible, Berean Standard Bible, BSB/)).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /^Public domain/ })).toHaveAttribute('href', /berean\.bible/);
+  await expect(dialog).not.toContainText('VBL');
+  await expectNoOverflow(page);
+});
+
+/** Guarda un progreso y hace que la práctica al azar sea siempre la misma. Devuelve sus ejercicios. */
+async function prepareHeartPractice(
+  page: Page,
+  hearts: number,
+  completedLessonIds: string[],
+  edition = spanish,
+) {
+  const state = { ...OLD_PROGRESS.state, hearts, completedLessonIds, completedVerseIds: [], bestStreak: 3 };
+  await page.addInitScript(
+    ([progress, settings]) => {
+      Math.random = () => 0.5;
+      if (localStorage.getItem('mana-progress')) return;
+      localStorage.setItem('mana-progress', progress);
+      localStorage.setItem('mana-settings', settings);
+    },
+    [
+      JSON.stringify({
+        version: 2,
+        state: { ...state, heartsUpdatedAt: Date.parse('2026-12-22T17:50:00Z') },
+      }),
+      JSON.stringify({ version: 2, state: { language: edition === english ? 'en' : 'es', soundOn: true } }),
+    ],
+  );
+  return pickHeartPractice(edition.units, edition.dailyVerses, state, () => 0.5);
+}
+
+for (const [name, edition] of Object.entries({ español: spanish, inglés: english })) {
+  const { t, lessons } = edition;
+
+  test(`sin vidas, la práctica de recuperación deja empezar la lección (${name})`, async ({ page }) => {
+    const done = lessons.slice(0, 2).map((lesson) => lesson.id);
+    const exercises = await prepareHeartPractice(page, 0, done, edition);
+    const problems = await openApp(page);
+    const dialog = page.getByRole('dialog');
+    await lessonNode(page, 2, edition).click();
+    await expect(dialog.getByRole('heading', { name: t.noHearts.title })).toBeVisible();
+    await expectGoodLayout(page, t.noHearts.practice);
+    await button(page, t.noHearts.practice).click();
+    await expect(dialog.getByText(t.heartPractice.label, { exact: true })).toBeInViewport();
+    // Falla dos y no pasa nada: ni pierde vidas ni sale el aviso de «modo práctica».
+    await play(page, exercises, [false, true, false], false, edition);
+    await expect(dialog.getByText(t.lesson.practiceMode)).toHaveCount(0);
+    await expect(dialog.getByText(t.countOf(1, 5), { exact: true })).toBeVisible();
+    await expect(dialog.getByText(t.heartPractice.gained)).toBeVisible();
+    await expect(dialog.getByText(t.summary.xp)).toHaveCount(0);
+    await button(page, t.lesson.backToMap).click();
+    await expect(dialog.getByRole('heading', { name: t.noHearts.recoveredTitle })).toBeVisible();
+    await expectGoodLayout(page, t.noHearts.start);
+    await button(page, t.noHearts.start).last().click();
+    await expect(dialog.getByText(lessons[2].verseText)).toBeVisible();
+    await button(page, t.exit.open).click();
+    await stat(page, t.hud.xp(25));
+    await stat(page, new RegExp(`^${t.hud.hearts(1, 5)}`));
+    await stat(page, t.hud.streak(4, true));
+    expect(problems).toEqual([]);
+  });
+
+  test(`las vidas del HUD abren la práctica mientras falte alguna (${name})`, async ({ page }) => {
+    const exercises = await prepareHeartPractice(page, 4, [], edition);
+    const problems = await openApp(page);
+    const hearts = page.locator('header').getByRole('button', { name: t.hud.recoverHeart });
+    await expectNoOverflow(page);
+    await hearts.click();
+    expect(exercises.every((exercise) => lessons[0].exercises.includes(exercise))).toBe(true);
+    await play(page, exercises, all(true, 3), true, edition);
+    await button(page, t.lesson.backToMap).click();
+    await stat(page, t.hud.hearts(5, 5));
+    await expect(hearts).toHaveCount(0);
+    await stat(page, t.hud.xp(25));
+    expect(problems).toEqual([]);
+  });
+}
+
+test('sin racha saluda la paloma, y el saludo se va al practicar', async ({ page }) => {
+  await openApp(page);
+  await expect(page.getByText('¡Te damos la bienvenida!')).toBeVisible();
+  await lessonNode(page, 0).click();
+  await play(page, lessons[0].exercises, all(true, 4));
+  await button(page, 'Volver al mapa').click();
+  await expect(page.locator('main [data-mood]')).toHaveCount(0);
+  await page.clock.setSystemTime('2026-12-25T18:00:00Z');
+  await page.clock.runFor(30_000);
+  await expect(page.getByText('Tu racha está descansando')).toBeVisible();
+  await expect(page.locator('main [data-mood="resting"]')).toBeVisible();
+});
+
+test('la app sigue el idioma del dispositivo hasta que se elige otro', async ({ browser }) => {
+  const open = async (locale: string) => {
+    const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.goto('/');
+    return page;
+  };
+  await expect(button(await open('fr-FR'), 'Aprender')).toBeVisible();
+  const page = await open('en-US');
+  await button(page, 'Profile').click();
+  await expect(page.getByRole('radio', { name: 'English' })).toBeChecked();
+  await page.locator('label', { hasText: 'Español' }).click();
+  await page.reload();
+  await expect(button(page, 'Aprender')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+});

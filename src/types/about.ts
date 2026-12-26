@@ -1,0 +1,20 @@
+/** Contenido de la pantalla «Acerca de». */
+export interface About {
+  appName: string;
+  summary: string;
+  bible: {
+    name: string;
+    /** Va junto a cada referencia. Ej. "VBL". */
+    abbreviation: string;
+    /** Por qué usamos esta versión, en palabras sencillas. */
+    description: string;
+    /** Qué cambia la app respecto del texto original. La licencia de la VBL obliga a decirlo. */
+    changesNote: string;
+    /** Derechos, autores y versión del texto, uno por línea. */
+    credits: string[];
+    licenseName: string;
+    licenseUrl: string;
+    sourceUrl: string;
+    noEndorsementNote: string;
+  };
+}

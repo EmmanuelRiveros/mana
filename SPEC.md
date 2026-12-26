@@ -1,0 +1,337 @@
+# SPEC.md — App de Aprendizaje Bíblico Gamificado (MVP)
+
+## 1. Visión del Producto
+
+Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprender la Biblia en sesiones de 2 a 5 minutos. Combina dos pilares:
+
+1. **Versículo del día:** Memorización activa y contexto histórico breve.
+2. **Rutas de Historia Bíblica:** Mapa progresivo de unidades con datos históricos, cronología y comprensión del texto.
+
+**Texto bíblico base:** Versión Biblia Libre (VBL), escrita en español actual para que la entienda también quien lee la Biblia por primera vez. En inglés se usa la Berean Standard Bible (BSB). Las licencias y los créditos están en la sección 9.
+
+**Público:** Por ahora, jóvenes y adultos. Más adelante también gente mayor, con lectura en voz alta (TTS) y otras ayudas.
+
+**Idiomas:** Español e inglés. La app sigue el idioma del dispositivo hasta que se elige otro en Perfil, y cambia la interfaz, las lecciones, los versículos y los créditos. El código no mezcla lógica con textos visibles: compara siempre por `id`, posición o tipo.
+
+---
+
+## 2. Stack Tecnológico (MVP)
+
+- **Framework:** React + TypeScript + Vite
+- **Estilos:** Tailwind CSS (diseño mobile-first, contenedor centrado `max-w-md` en escritorio para simular app móvil)
+- **Estado y persistencia:** Zustand + `localStorage` (funcionamiento 100% offline-first)
+- **Iconos:** `lucide-react`
+- **Animaciones:** `framer-motion`, con transiciones nativas de Tailwind donde basten
+- **Sonidos:** Web Audio API, sin archivos de audio
+- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
+- **Alojamiento:** Vercel (`vercel.json`)
+
+---
+
+## 3. Arquitectura Dirigida por Datos (Data-Driven Design)
+
+Regla estricta: **Nunca hardcodear contenido de lecciones dentro de los componentes React.** La UI actúa únicamente como un motor que interpreta archivos JSON en `src/data/`.
+
+### Esquema de Tipos (`src/types/lesson.ts`)
+
+```ts
+export type ExerciseType =
+  | 'fill_blank' // Completar la palabra que falta en un versículo
+  | 'word_order' // Ordenar palabras para formar la frase (con parte ya colocada)
+  | 'multiple_choice' // Pregunta de historia o contexto bíblico
+  | 'true_false' // Mito o realidad bíblica
+  | 'timeline_order'; // Ordenar 3 o 4 sucesos cronológicamente
+
+export interface BaseExercise {
+  id: string;
+  type: ExerciseType;
+  prompt: string;
+  /** Pasaje que respalda la respuesta. Ej. "Éxodo 14:14" o "Éxodo 14:21-22". */
+  reference: string;
+  /** Explicación breve que aparece tras responder. Lo que va entre “ ” es cita literal de `reference`. */
+  explanation: string;
+}
+
+export interface FillBlankExercise extends BaseExercise {
+  type: 'fill_blank';
+  /** Texto antes y después del hueco. */
+  sentenceParts: [string, string];
+  options: string[];
+  correctAnswer: string;
+}
+
+export interface WordOrderExercise extends BaseExercise {
+  type: 'word_order';
+  /** Fichas desordenadas que coloca la persona. No incluye las que ya salen puestas. */
+  words: string[];
+  /** La frase completa, en orden. */
+  correctOrder: string[];
+  /** Posiciones de `correctOrder` (desde 0) que ya salen colocadas. Sin este campo, se ordena todo. */
+  prefilledIndexes?: number[];
+}
+
+export interface MultipleChoiceExercise extends BaseExercise {
+  type: 'multiple_choice';
+  options: string[];
+  /** Posición de la respuesta correcta en `options`, desde 0. */
+  correctIndex: number;
+}
+
+export interface TrueFalseExercise extends BaseExercise {
+  type: 'true_false';
+  statement: string;
+  isTrue: boolean;
+}
+
+export interface TimelineOrderExercise extends BaseExercise {
+  type: 'timeline_order';
+  /** Sucesos en el orden en que se muestran (desordenados). */
+  events: { id: string; label: string }[];
+  correctOrderIds: string[];
+}
+
+export type Exercise =
+  FillBlankExercise | WordOrderExercise | MultipleChoiceExercise | TrueFalseExercise | TimelineOrderExercise;
+
+export interface Lesson {
+  id: string;
+  unitId: string;
+  title: string;
+  subtitle: string;
+  verseRef: string;
+  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  verseText: string;
+  /** 2 o 3 líneas de contexto histórico antes de empezar. */
+  contextNote: string;
+  xpReward: number;
+  exercises: Exercise[];
+}
+
+export interface Unit {
+  id: string;
+  title: string;
+  description: string;
+  colorTheme: string; // Ej. "amber", "emerald", "indigo"
+  lessons: Lesson[];
+}
+
+export interface DailyVerse {
+  id: string;
+  /** Una fecha YYYY-MM-DD, o "default" para entrar en la rotación diaria. */
+  dateKey: string;
+  reference: string;
+  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  text: string;
+  context: string;
+  exercises: Exercise[];
+}
+```
+
+### Reglas de los datos
+
+- **`word_order` siempre deja parte de la frase colocada.** `prefilledIndexes` indica qué posiciones de `correctOrder` ya salen puestas, y `words` contiene solo las fichas que faltan. Reconstruir una frase entera resultó demasiado difícil.
+- **`reference` es obligatorio en todos los ejercicios.** Indica el pasaje que respalda la respuesta.
+- **Las citas son literales.** `verseText`, `text`, las frases de `fill_blank` y `word_order`, y todo lo que vaya entre “ ” en una `explanation` deben coincidir letra por letra con la Biblia de su idioma: VBL en español y BSB en inglés. En inglés, el punto o la coma final de nuestra frase puede ir dentro de las comillas.
+- **Los idiomas van a la par.** Cada archivo de `src/data/en/` tiene los mismos `id`, en el mismo orden, que su versión en español, y los mismos versículos, tipos de ejercicio, XP y reglas de logros. Así el progreso y el versículo del día son los mismos al cambiar de idioma. No se traduce palabra por palabra: los ejercicios se escriben a partir del texto de la BSB.
+- **Textos de la interfaz.** Están en `src/i18n/`, nunca dentro de los componentes. Si a un idioma le falta un texto, TypeScript no compila.
+- **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
+- **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
+- **`npm run check:data`** comprueba el esquema, las respuestas, las citas y que los dos idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+
+---
+
+## 4. Estructura de Carpetas Esperada
+
+El proyecto vive en su propia carpeta, `mana-app`.
+
+```text
+mana-app/
+├── SPEC.md
+├── sources/
+│   ├── vbl.json               # Texto completo de la VBL, para comprobar citas (no entra en la app)
+│   └── bsb.json               # Lo mismo con la BSB, para el inglés
+├── scripts/                   # Comprobación de datos e importación de la VBL y la BSB
+├── tests/                     # Pruebas de las reglas
+├── e2e/                       # Pruebas de principio a fin en Chrome
+└── src/
+    ├── components/
+    │   ├── Mascot.tsx         # La paloma y sus 4 estados
+    │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal
+    │   ├── map/               # DailyVerseCard, StreakGreeting, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
+    │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, NoHeartsDialog
+    │   ├── verses/            # VersesTab, VerseCard
+    │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, Avatar y sus paneles
+    │   ├── exercises/         # Un componente modular por cada ExerciseType
+    │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
+    ├── data/
+    │   ├── units.json         # Al menos 1 unidad completa (3 lecciones) de ejemplo
+    │   ├── dailyVerses.json   # 30 versículos diarios
+    │   ├── achievements.json  # Logros y la regla de cada uno
+    │   ├── about.json         # Textos de la pantalla «Acerca de»
+    │   ├── en/                # Los mismos 4 archivos en inglés
+    │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
+    ├── i18n/                  # Textos de la interfaz: es.ts, en.ts y la lista de idiomas
+    ├── hooks/
+    │   ├── useLanguage.ts     # Textos y contenido en el idioma elegido
+    │   ├── useNow.ts          # Hora actual, para cambiar de día y recuperar vidas
+    │   ├── useTabs.ts         # Pestaña abierta y altura a la que se dejó cada una
+    │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
+    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, práctica de recuperación, logros, colores, animaciones y sonidos
+    ├── store/
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma y sonidos
+    │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, nombre y avatar
+    ├── types/
+    │   ├── lesson.ts
+    │   ├── achievement.ts
+    │   ├── profile.ts
+    │   └── about.ts
+    └── App.tsx
+```
+
+---
+
+## 5. Funcionalidades del MVP
+
+### Barra de Navegación Inferior
+
+Tres pestañas: **Aprender** (HUD y mapa de ruta), **Versículos** y **Perfil**. Al volver a una pestaña se conserva la altura a la que se dejó. Las lecciones se abren a pantalla completa, por encima de la barra.
+
+### Barra Superior (HUD)
+
+Muestra la racha de días (fuego), los corazones o vidas (máx. 5) y el XP total. Las vidas se recargan con el tiempo y quedarse sin ellas nunca interrumpe la lección en curso.
+
+Reglas del progreso, en `src/lib/progress.ts`:
+
+- Cada fallo al primer intento quita una vida. Se recupera una cada 30 minutos y, mientras falte alguna, el HUD muestra la cuenta atrás de la próxima.
+- Si las vidas se acaban a mitad de una lección, sigue en modo práctica: aparece un aviso, pero se puede terminar y ganar su XP.
+- Con 0 vidas no se empieza nada nuevo: un panel muestra el tiempo que falta para la próxima, ofrece la práctica de recuperación y deja empezar en cuanto se recupera una. Lo ya completado sí se puede repasar. _(Supuesto)_
+- La racha sube una vez por día, al completar una lección o el versículo del día. Vuelve a 0 si pasa un día entero sin practicar.
+- El versículo del día depende solo de la fecha local: los `"default"` se turnan en el orden del archivo, según el número de día módulo la cantidad que haya. Cambia solo a medianoche y con 30 no se repite ninguno en 30 días. Uno con fecha exacta tiene prioridad ese día.
+- Si una práctica del versículo termina pasada la medianoche, cuenta para su día y el nuevo sigue pendiente.
+- El versículo del día da 5 XP. Repetir una lección cuenta para la racha, pero no vuelve a dar XP.
+
+### Práctica de recuperación
+
+Devuelve una vida sin esperar los 30 minutos. Se abre desde el aviso de 0 vidas y tocando las vidas del HUD cuando falta alguna.
+
+- Son 3 ejercicios al azar de las lecciones y versículos del día completados (`src/lib/heartPractice.ts`). Lo que falte para llegar a 3 sale de la primera lección.
+- Fallar no quita vidas. Como en las demás prácticas, lo fallado se repasa una vez al final.
+- Al terminar da +1 vida, sin pasar de 5, y cuenta para la racha. No da XP. La cuenta atrás de la siguiente vida no se reinicia.
+- La barra superior muestra la etiqueta «Práctica de recuperación».
+- Si se abrió desde el aviso de 0 vidas, al terminar se puede empezar la lección que esperaba.
+
+### Mascota
+
+Una paloma dibujada en SVG (`src/components/Mascot.tsx`), decorativa y sin texto propio, con 4 estados:
+
+- `neutral`: intro de la práctica, bienvenida en Aprender y pestaña Versículos vacía.
+- `celebrate`: al acertar, en «¡Completado!» y al recuperar una vida.
+- `encourage`: al fallar.
+- `resting`: aviso de 0 vidas y Aprender sin racha.
+
+Con «reducir movimiento» se queda quieta. En el teléfono en horizontal se quita del banner para dejar sitio al ejercicio.
+
+### Vista Principal (Mapa de Ruta)
+
+- Sin racha, un saludo breve con la mascota. Desaparece al practicar.
+- Tarjeta destacada arriba para el «Versículo del Día» (muestra estado pendiente o completado).
+- Camino vertical de nodos por unidad. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
+
+### Motor de Lección (`LessonRunner`)
+
+- **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL o BSB) y la nota de contexto histórico. Botón «Comenzar práctica».
+- **Ejercicios:** Barra de progreso superior. Renderizado dinámico según `exercise.type` mediante un diccionario o switch modular.
+- **Banner de Feedback:** Al comprobar la respuesta, se desliza un panel inferior verde (correcto) o rojo (incorrecto) que muestra `explanation` y el botón «Continuar».
+- **Repaso:** Los ejercicios fallados vuelven una sola vez al final, con la etiqueta «Repaso». Si se fallan otra vez, no quitan otra vida ni se repiten: se muestra la explicación y se continúa.
+- **Pantalla Final:** Resumen de XP ganado, precisión (%) y actualización de racha. La precisión cuenta solo el primer intento. Una lección se completa al terminarla, sea cual sea la precisión. _(Supuesto)_
+- El Versículo del Día usa el mismo motor.
+
+### Versículos
+
+Lista de los versículos ya desbloqueados: los de las lecciones completadas, agrupados por unidad, y los versículos del día completados. Si no hay ninguno, lo explica y lleva a Aprender.
+
+### Perfil
+
+Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
+
+- **Nombre y avatar:** el nombre es opcional y hay 6 avatares.
+- **Estadísticas:** racha actual, mejor racha, XP total y lecciones completadas.
+- **Logros:** 6 medallas definidas en `src/data/achievements.json`. No se guardan: se calculan con el progreso, así que se consiguen solas. Las de racha usan la mejor racha y no se pierden.
+- **Idioma:** español o inglés. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
+- **Ajustes:** idioma, sonidos, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma y los sonidos. _(Supuesto)_
+
+Si cambia la forma del progreso guardado, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
+
+### Pantalla «Acerca de»
+
+Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perfil. Explica con palabras sencillas qué es la app, qué versión de la Biblia usa y por qué, y muestra los créditos y la licencia de la sección 9. Sus textos salen del `about.json` de cada idioma.
+
+### Contenido Semilla (Real, no Lorem Ipsum)
+
+- Unidad 1: «El Éxodo y la Libertad» con 3 lecciones jugables, de 3 a 4 ejercicios variados cada una. Los 5 tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. _(Supuesto)_
+- Unidad 2: «El desierto y el Sinaí», con 3 lecciones: el maná, el pacto en el Sinaí y el becerro de oro.
+- Unidad 3: «Josué y la tierra prometida», con 3 lecciones: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
+- 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
+- Todo lo anterior también en inglés, con texto de la BSB.
+
+---
+
+## 6. Lineamientos de Diseño UI/UX
+
+- Estética limpia, cálida y táctil: fondo claro (`#FAF9F6` o blanco cálido), acentos en ámbar/dorado y verde esmeralda para aciertos.
+- Botones con efecto táctil 3D sutil (`border-b-4 active:border-b-2 active:translate-y-0.5`).
+- Tipografía legible (sans-serif moderna para UI y serif opcional para citas bíblicas).
+- Interacción cómoda con una sola mano en móvil.
+- El foco solo se ve al usar el teclado: `focus-visible:ring-2 focus-visible:ring-amber-500`, definido para todos los botones y enlaces en `src/index.css`.
+
+### Animaciones y sonidos
+
+Las animaciones de la interfaz duran entre 150 y 300 ms y sus valores comunes están en `src/lib/motion.ts`. Con «reducir movimiento» activado en el dispositivo se quitan los desplazamientos y quedan solo los fundidos.
+
+- **Entre ejercicios:** el actual sale hacia la izquierda y el siguiente entra por la derecha.
+- **Al comprobar:** el banner sube con un spring suave. El ejercicio da un pequeño pop si se acierta y una sacudida corta si se falla.
+- **Fichas y sucesos:** las palabras vuelan entre el banco y su hueco. Los sucesos suben al tocarlos y, al comprobar, se recolocan en el orden correcto.
+- **HUD:** la barra de progreso se llena con suavidad y los iconos saltan cuando cambia su número.
+- **Mapa y resumen:** la lección disponible late con suavidad y los datos de «¡Completado!» entran uno tras otro.
+- **Sonidos** (`src/lib/sounds.ts`): un «ding» al acertar, un tono suave al fallar y una fanfarria corta al terminar. Se silencian en Perfil y el ajuste se recuerda.
+
+---
+
+## 7. Plan de Ejecución por Fases
+
+- **Fase 1:** Inicializar proyecto Vite + React + TypeScript + Tailwind + Zustand. Crear `src/types/lesson.ts` y poblar `src/data/units.json` y `src/data/dailyVerses.json` con contenido bíblico históricamente preciso (VBL). Preparar los créditos en `src/data/about.json`.
+- **Fase 2:** Implementar `useProgressStore.ts` con persistencia en `localStorage` y construir la vista del Mapa de Ruta + tarjeta de Versículo del Día + HUD superior + acceso discreto a «Acerca de».
+- **Fase 3:** Construir los 5 componentes modulares de ejercicios en `src/components/exercises/` y el motor `LessonRunner` con flujo completo (intro, ejercicios, feedback y resumen).
+- **Fase 4:** Revisar responsividad móvil, corregir errores de TypeScript (`npm run build`), verificar que todos los tipos de ejercicios sean completables, validar el flujo end-to-end y hacer la app instalable y utilizable sin conexión (PWA). Para instalarla en un teléfono hay que alojarla en una dirección web con HTTPS.
+
+---
+
+## 8. Reglas para el Agente
+
+- Ejecutar `npm run test:e2e` después de cambiar pantallas o ejercicios.
+- Verificar que `npm run build` compile sin errores ni warnings de TypeScript al final de cada fase.
+- Detenerse al final de cada fase para que se revise.
+- Mantener los componentes pequeños y enfocados en una sola responsabilidad.
+- Si agregas un nuevo tipo de ejercicio en el futuro, solo debe requerir crear un componente en `exercises/` y registrarlo en el dispatcher del `LessonRunner` (`src/components/lesson/ExerciseView.tsx`), además de definir su tipo en `lesson.ts` y su regla en `scripts/content-rules.ts`.
+
+---
+
+## 9. Texto Bíblico, Licencia y Créditos
+
+### Español
+
+- **Versión:** Versión Biblia Libre (VBL), versión 1.1 beta, 4 de abril de 2022.
+- **Derechos:** © 2022 Jonathan Gallagher. Traducción: Jonathan Gallagher y Shelly Barrios de Avila. Edición: Gustavo Sanabria y Rebeca Põldaas.
+- **Fuente oficial:** https://ebible.org/details.php?id=spavbl
+- **Archivo usado:** https://raw.githubusercontent.com/seven1m/open-bibles/master/spa-vbl.usfx.xml
+- **Licencia:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Permite compartir y adaptar el texto, también con fines comerciales, si se cumplen estas reglas:
+  1. Dar crédito, enlazar la licencia e indicar los cambios, sin dar a entender que los autores respaldan la app. Lo cumple la pantalla «Acerca de».
+  2. Publicar con la misma licencia lo que se adapte del texto. Por eso los archivos con texto de la VBL (`units.json`, `dailyVerses.json` y `sources/vbl.json`) llevan CC BY-SA 4.0.
+- **Contradicción en la fuente:** la portada del archivo permite derivados con la licencia anterior, pero más abajo dice que «el texto no debe ser cambiado». Por prudencia, cada versículo se muestra completo y sin cambios, y los ejercicios solo ocultan o desordenan palabras para practicar. Antes de publicar la app conviene confirmarlo en info@freebibleministry.org.
+
+### Inglés
+
+- **Versión:** Berean Standard Bible (BSB).
+- **Derechos:** dominio público desde el 30 de abril de 2023. Se puede usar de cualquier forma y sin permiso. Los créditos no son obligatorios, pero sus autores los agradecen y la pantalla «Acerca de» los muestra.
+- **Fuente oficial:** https://berean.bible y sus [condiciones](https://berean.bible/terms.htm)
+- **Archivos usados:** los 66 libros en formato USFM de https://github.com/Asjas/berean-standard-bible, en una copia fija (`aabb369`). `scripts/import-bsb.ts` comprueba su huella antes de usarlos.

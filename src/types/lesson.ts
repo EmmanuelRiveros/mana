@@ -1,0 +1,90 @@
+export type ExerciseType =
+  | 'fill_blank' // Completar la palabra que falta en un versículo
+  | 'word_order' // Ordenar palabras para formar la frase (con parte ya colocada)
+  | 'multiple_choice' // Pregunta de historia o contexto bíblico
+  | 'true_false' // Mito o realidad bíblica
+  | 'timeline_order'; // Ordenar 3 o 4 sucesos cronológicamente
+
+export interface BaseExercise {
+  id: string;
+  type: ExerciseType;
+  prompt: string;
+  /** Pasaje que respalda la respuesta. Ej. "Éxodo 14:14" o "Éxodo 14:21-22". */
+  reference: string;
+  /** Explicación breve que aparece tras responder. Lo que va entre “ ” es cita literal de `reference`. */
+  explanation: string;
+}
+
+export interface FillBlankExercise extends BaseExercise {
+  type: 'fill_blank';
+  /** Texto antes y después del hueco. */
+  sentenceParts: [string, string];
+  options: string[];
+  correctAnswer: string;
+}
+
+export interface WordOrderExercise extends BaseExercise {
+  type: 'word_order';
+  /** Fichas desordenadas que coloca la persona. No incluye las que ya salen puestas. */
+  words: string[];
+  /** La frase completa, en orden. */
+  correctOrder: string[];
+  /** Posiciones de `correctOrder` (desde 0) que ya salen colocadas. Sin este campo, se ordena todo. */
+  prefilledIndexes?: number[];
+}
+
+export interface MultipleChoiceExercise extends BaseExercise {
+  type: 'multiple_choice';
+  options: string[];
+  /** Posición de la respuesta correcta en `options`, desde 0. */
+  correctIndex: number;
+}
+
+export interface TrueFalseExercise extends BaseExercise {
+  type: 'true_false';
+  statement: string;
+  isTrue: boolean;
+}
+
+export interface TimelineOrderExercise extends BaseExercise {
+  type: 'timeline_order';
+  /** Sucesos en el orden en que se muestran (desordenados). */
+  events: { id: string; label: string }[];
+  correctOrderIds: string[];
+}
+
+export type Exercise =
+  FillBlankExercise | WordOrderExercise | MultipleChoiceExercise | TrueFalseExercise | TimelineOrderExercise;
+
+export interface Lesson {
+  id: string;
+  unitId: string;
+  title: string;
+  subtitle: string;
+  verseRef: string;
+  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  verseText: string;
+  /** 2 o 3 líneas de contexto histórico antes de empezar. */
+  contextNote: string;
+  xpReward: number;
+  exercises: Exercise[];
+}
+
+export interface Unit {
+  id: string;
+  title: string;
+  description: string;
+  colorTheme: string; // Ej. "amber", "emerald", "indigo"
+  lessons: Lesson[];
+}
+
+export interface DailyVerse {
+  id: string;
+  /** Una fecha YYYY-MM-DD, o "default" para entrar en la rotación diaria. */
+  dateKey: string;
+  reference: string;
+  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  text: string;
+  context: string;
+  exercises: Exercise[];
+}

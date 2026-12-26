@@ -1,0 +1,660 @@
+[
+  {
+    "id": "u1",
+    "title": "The Exodus and Freedom",
+    "description": "Israel is living in slavery in Egypt. God calls Moses and leads his people out to freedom.",
+    "colorTheme": "amber",
+    "lessons": [
+      {
+        "id": "u1-l1",
+        "unitId": "u1",
+        "title": "The bush that did not burn up",
+        "subtitle": "God calls Moses",
+        "verseRef": "Exodus 3:12",
+        "verseText": "“I will surely be with you,” God said, “and this will be the sign to you that I have sent you: When you have brought the people out of Egypt, all of you will worship God on this mountain.”",
+        "contextNote": "Israel has been in Egypt for generations and is now forced into hard labor. Moses grew up with Pharaoh’s daughter but fled to Midian, where he looks after sheep. Mount Horeb in this story is the mountain that other passages call Sinai.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "What was Moses doing when he saw the burning bush?",
+            "reference": "Exodus 3:1",
+            "options": [
+              "Tending his father-in-law’s flock",
+              "Making bricks for Pharaoh",
+              "Leading Israel through the desert",
+              "Fishing on the banks of the Nile"
+            ],
+            "correctIndex": 0,
+            "explanation": "Moses was tending the flock of Jethro, “the priest of Midian.” He had led the sheep as far as Mount Horeb."
+          },
+          {
+            "id": "u1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "God speaks to Moses from the bush. What must Moses take off?",
+            "reference": "Exodus 3:5",
+            "sentenceParts": ["“Take off your ", ", for the place where you are standing is holy ground.”"],
+            "options": ["bandages", "sandals", "jewels"],
+            "correctAnswer": "sandals",
+            "explanation": "Going barefoot was a sign of respect. God gives him the reason: “the place where you are standing is holy ground.”"
+          },
+          {
+            "id": "u1-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 3:11",
+            "statement": "Moses accepted the mission right away, sure of himself.",
+            "isTrue": false,
+            "explanation": "Moses had serious doubts. His first answer was: “Who am I, that I should go to Pharaoh and bring the Israelites out of Egypt?”"
+          },
+          {
+            "id": "u1-l1-e4",
+            "type": "word_order",
+            "prompt": "Complete God’s answer to Moses.",
+            "reference": "Exodus 3:12",
+            "words": ["sign", "sent", "will"],
+            "correctOrder": [
+              "this",
+              "will",
+              "be",
+              "the",
+              "sign",
+              "to",
+              "you",
+              "that",
+              "I",
+              "have",
+              "sent",
+              "you"
+            ],
+            "prefilledIndexes": [0, 2, 3, 5, 6, 7, 8, 9, 11],
+            "explanation": "God does not tell Moses to be more capable. He promises to go with him: “I will surely be with you.”"
+          }
+        ]
+      },
+      {
+        "id": "u1-l2",
+        "unitId": "u1",
+        "title": "The night of the Passover",
+        "subtitle": "A meal ready for the road",
+        "verseRef": "Exodus 12:8",
+        "verseText": "They are to eat the meat that night, roasted over the fire, along with unleavened bread and bitter herbs.",
+        "contextNote": "Pharaoh refuses to let Israel go, and Egypt has already suffered nine plagues. Before the tenth, each Israelite family prepares a special meal. Jewish people still remember that night every year at the feast of Pesach, or Passover.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l2-e1",
+            "type": "fill_blank",
+            "prompt": "What was the bread at that meal like?",
+            "reference": "Exodus 12:8",
+            "sentenceParts": [
+              "They are to eat the meat that night, roasted over the fire, along with ",
+              " bread and bitter herbs."
+            ],
+            "options": ["salted", "sweet", "unleavened"],
+            "correctAnswer": "unleavened",
+            "explanation": "Leaven, such as yeast, makes dough rise, and that takes time. The bread that night was made without it."
+          },
+          {
+            "id": "u1-l2-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 12:7",
+            "statement": "The Israelites marked their doorframes with the blood of the lamb.",
+            "isTrue": true,
+            "explanation": "They put it “on the sides and tops of the doorframes of the houses.” God promised to pass over the homes that had that sign."
+          },
+          {
+            "id": "u1-l2-e3",
+            "type": "multiple_choice",
+            "prompt": "Why did they bake unleavened bread when they left Egypt?",
+            "reference": "Exodus 12:39",
+            "options": [
+              "Because leaven was forbidden in Egypt",
+              "Because they had to leave in a hurry",
+              "Because Pharaoh took away their ovens"
+            ],
+            "correctIndex": 1,
+            "explanation": "They were driven out so suddenly that “they could not delay and had not prepared any provisions for themselves.”"
+          },
+          {
+            "id": "u1-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Put the events in order, from first to last.",
+            "reference": "Exodus 12:3-37",
+            "events": [
+              {
+                "id": "llamada",
+                "label": "Pharaoh summons Moses by night and lets them go"
+              },
+              {
+                "id": "cordero",
+                "label": "Each family chooses a lamb"
+              },
+              {
+                "id": "salida",
+                "label": "Israel sets out on foot from Rameses to Succoth"
+              },
+              {
+                "id": "medianoche",
+                "label": "At midnight the firstborn of Egypt die"
+              }
+            ],
+            "correctOrderIds": ["cordero", "medianoche", "llamada", "salida"],
+            "explanation": "The lamb was chosen on the tenth day and killed on the fourteenth. The tenth plague came at midnight, and that same night Pharaoh let them go."
+          }
+        ]
+      },
+      {
+        "id": "u1-l3",
+        "unitId": "u1",
+        "title": "The path through the sea",
+        "subtitle": "Israel crosses to freedom",
+        "verseRef": "Exodus 14:13-14",
+        "verseText": "But Moses told the people, “Do not be afraid. Stand firm and you will see the LORD’s salvation, which He will accomplish for you today; for the Egyptians you see today, you will never see again. The LORD will fight for you; you need only to be still.”",
+        "contextNote": "Pharaoh regrets letting Israel go and chases them with his war chariots. The Hebrew name of the place, yam suf, is usually translated “Red Sea” or “Sea of Reeds.” Today no one knows for certain where they crossed or in what year.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u1-l3-e1",
+            "type": "fill_blank",
+            "prompt": "How did God guide Israel during the night?",
+            "reference": "Exodus 13:21",
+            "sentenceParts": ["and in a pillar of ", " to give them light by night,"],
+            "options": ["stars", "fire", "smoke"],
+            "correctAnswer": "fire",
+            "explanation": "By day a pillar of cloud guided them, and by night a pillar of fire, “so that they could travel by day or night.”"
+          },
+          {
+            "id": "u1-l3-e2",
+            "type": "word_order",
+            "prompt": "The people are afraid. Complete what Moses tells them.",
+            "reference": "Exodus 14:14",
+            "words": ["you", "fight", "LORD"],
+            "correctOrder": ["The", "LORD", "will", "fight", "for", "you"],
+            "prefilledIndexes": [0, 2, 4],
+            "explanation": "Israel was caught between the sea and the Egyptian army. Moses asks them not to be afraid, because God will fight for them."
+          },
+          {
+            "id": "u1-l3-e3",
+            "type": "multiple_choice",
+            "prompt": "According to the story, what did God use to drive back the sea?",
+            "reference": "Exodus 14:21",
+            "options": ["An earthquake", "A great drought", "A strong east wind"],
+            "correctIndex": 2,
+            "explanation": "It was not instant. The sea was driven back “all that night” by “a strong east wind.”"
+          },
+          {
+            "id": "u1-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Put the crossing of the sea in order, from first to last.",
+            "reference": "Exodus 14:5-28",
+            "events": [
+              {
+                "id": "cruce",
+                "label": "Israel walks through the sea on dry ground"
+              },
+              {
+                "id": "regreso",
+                "label": "The water flows back and covers the Egyptian chariots"
+              },
+              {
+                "id": "persecucion",
+                "label": "Pharaoh sets out after Israel"
+              },
+              {
+                "id": "mano",
+                "label": "Moses stretches out his hand and the sea divides"
+              }
+            ],
+            "correctOrderIds": ["persecucion", "mano", "cruce", "regreso"],
+            "explanation": "Moses stretched out his hand twice: once for the sea to divide and again, at daybreak, for it to return to its place."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u2",
+    "title": "The Desert and Sinai",
+    "description": "Israel is free at last, but still has to learn to trust. God gives them food, a covenant and a second chance.",
+    "colorTheme": "indigo",
+    "lessons": [
+      {
+        "id": "u2-l1",
+        "unitId": "u2",
+        "title": "Bread in the desert",
+        "subtitle": "Manna every morning",
+        "verseRef": "Exodus 16:31",
+        "verseText": "Now the house of Israel called the bread manna. It was white like coriander seed and tasted like wafers made with honey.",
+        "contextNote": "A month has passed since they left Egypt, and the people are hungry. Many miss the food they had there, even though they were slaves. The name “manna” is often linked to the Hebrew question man hu, which means “what is it?”",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Why did the people grumble against Moses and Aaron?",
+            "reference": "Exodus 16:3",
+            "options": [
+              "Because they wanted another leader",
+              "Because the road was too long",
+              "Because they were afraid of starving"
+            ],
+            "correctIndex": 2,
+            "explanation": "They were hungry and longed for Egypt: “There we sat by pots of meat and ate our fill of bread.” Fear made them forget their slavery."
+          },
+          {
+            "id": "u2-l1-e2",
+            "type": "word_order",
+            "prompt": "Complete what God promises Moses.",
+            "reference": "Exodus 16:4",
+            "words": ["heaven", "rain", "bread"],
+            "correctOrder": ["I", "will", "rain", "down", "bread", "from", "heaven", "for", "you"],
+            "prefilledIndexes": [0, 1, 3, 5, 7, 8],
+            "explanation": "God would give them enough for each day, no more and no less. That way he would see whether they trusted his instructions."
+          },
+          {
+            "id": "u2-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 16:20-24",
+            "statement": "Leftover manna stayed fresh all week.",
+            "isTrue": false,
+            "explanation": "By the next morning it was “infested with maggots and began to smell.” The exception was the sixth day, when they gathered twice as much so they could rest on the Sabbath."
+          },
+          {
+            "id": "u2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "What did manna taste like?",
+            "reference": "Exodus 16:31",
+            "sentenceParts": ["It was white like coriander seed and tasted like wafers made with ", "."],
+            "options": ["honey", "milk", "oil"],
+            "correctAnswer": "honey",
+            "explanation": "They ate manna for forty years, until they reached the border of Canaan."
+          }
+        ]
+      },
+      {
+        "id": "u2-l2",
+        "unitId": "u2",
+        "title": "The covenant at Sinai",
+        "subtitle": "The Ten Commandments",
+        "verseRef": "Exodus 19:8",
+        "verseText": "And all the people answered together, “We will do everything that the LORD has spoken.” So Moses brought their words back to the LORD.",
+        "contextNote": "Two months after leaving Egypt, Israel camps in front of Mount Sinai. There God offers them a covenant: an agreement that binds both sides. Tradition places the mountain in the south of the Sinai Peninsula, but no one knows for certain which one it was.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l2-e1",
+            "type": "timeline_order",
+            "prompt": "Put what happened at Sinai in order, from first to last.",
+            "reference": "Exodus 19:2-16",
+            "events": [
+              {
+                "id": "promesa",
+                "label": "The people promise to do what God says"
+              },
+              {
+                "id": "truenos",
+                "label": "Thunder and a thick cloud cover the mountain"
+              },
+              {
+                "id": "campamento",
+                "label": "Israel camps in front of the mountain"
+              },
+              {
+                "id": "propuesta",
+                "label": "Moses goes up and God offers a covenant"
+              }
+            ],
+            "correctOrderIds": ["campamento", "propuesta", "promesa", "truenos"],
+            "explanation": "The people promised to obey before hearing the Ten Commandments, which come in the next chapter."
+          },
+          {
+            "id": "u2-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "What does God remind them of before giving the commandments?",
+            "reference": "Exodus 20:2",
+            "options": [
+              "That he will punish them if they fail",
+              "That he brought them out of slavery",
+              "That Moses is their king"
+            ],
+            "correctIndex": 1,
+            "explanation": "Before asking for anything, God recalls what he has already done: he brought them “out of the house of slavery.” Freedom comes first, and then the law."
+          },
+          {
+            "id": "u2-l2-e3",
+            "type": "fill_blank",
+            "prompt": "Complete one of the commandments.",
+            "reference": "Exodus 20:16",
+            "sentenceParts": ["You shall not bear false ", " against your neighbor."],
+            "options": ["gifts", "fruit", "witness"],
+            "correctAnswer": "witness",
+            "explanation": "This commandment is mainly about trials, where a lie could cost someone their life."
+          },
+          {
+            "id": "u2-l2-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 20:18-19",
+            "statement": "The people came closer to the mountain to hear God better.",
+            "isTrue": false,
+            "explanation": "Faced with the thunder and the smoke, “they trembled and stood at a distance.” They asked Moses to speak to them instead of God."
+          }
+        ]
+      },
+      {
+        "id": "u2-l3",
+        "unitId": "u2",
+        "title": "The golden calf",
+        "subtitle": "A broken covenant and a second chance",
+        "verseRef": "Exodus 32:30",
+        "verseText": "The next day Moses said to the people, “You have committed a great sin. Now I will go up to the LORD; perhaps I can make atonement for your sin.”",
+        "contextNote": "Moses spends forty days on the mountain, and the people do not know what has become of him. In Egypt and Canaan, the bull was a symbol of strength and represented some of the gods. To them, a golden calf was a familiar image.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Why did the people ask Aaron to make them an idol?",
+            "reference": "Exodus 32:1",
+            "options": [
+              "Because Moses was slow to return",
+              "Because Pharaoh demanded it",
+              "Because they had gold to spare"
+            ],
+            "correctIndex": 0,
+            "explanation": "They did not know what had happened to Moses. Without him they felt lost, and they asked for “gods who will go before us.”"
+          },
+          {
+            "id": "u2-l3-e2",
+            "type": "word_order",
+            "prompt": "What did Moses do when he saw the calf? Complete the sentence.",
+            "reference": "Exodus 32:19",
+            "words": ["shattering", "mountain", "tablets"],
+            "correctOrder": [
+              "threw",
+              "the",
+              "tablets",
+              "out",
+              "of",
+              "his",
+              "hands,",
+              "shattering",
+              "them",
+              "at",
+              "the",
+              "base",
+              "of",
+              "the",
+              "mountain"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13],
+            "explanation": "It is usually understood as a gesture: the tablets stood for the covenant, and the people had just broken it."
+          },
+          {
+            "id": "u2-l3-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 32:32",
+            "statement": "Despite his anger, Moses asked God to forgive the people.",
+            "isTrue": true,
+            "explanation": "Moses took their side, even to the point of offering himself: “please blot me out of the book that You have written.”"
+          },
+          {
+            "id": "u2-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Exodus 32:3-31",
+            "events": [
+              {
+                "id": "tablas",
+                "label": "Moses breaks the stone tablets"
+              },
+              {
+                "id": "oro",
+                "label": "The people hand over their gold earrings"
+              },
+              {
+                "id": "perdon",
+                "label": "Moses goes up to ask forgiveness for the people"
+              },
+              {
+                "id": "fiesta",
+                "label": "They hold a feast in front of the calf"
+              }
+            ],
+            "correctOrderIds": ["oro", "fiesta", "tablas", "perdon"],
+            "explanation": "The story does not end there. In Exodus 34, God asks Moses for two new tablets and writes on them again."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u3",
+    "title": "Joshua and the Promised Land",
+    "description": "Forty years later, Israel finally reaches the border of Canaan. Now it is time to cross over and trust a new leader.",
+    "colorTheme": "emerald",
+    "lessons": [
+      {
+        "id": "u3-l1",
+        "unitId": "u3",
+        "title": "Rahab and the spies",
+        "subtitle": "A promise in Jericho",
+        "verseRef": "Joshua 2:11",
+        "verseText": "When we heard this, our hearts melted and everyone’s courage failed because of you, for the LORD your God is God in the heavens above and on the earth below.",
+        "contextNote": "Forty years have passed since they left Egypt. Moses has died, and Joshua, his assistant, now leads the people. On the other side of the Jordan River is Jericho, a walled city. Rahab, a prostitute, lives there in a house built into the wall.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u3-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Where did Rahab hide the two spies?",
+            "reference": "Joshua 2:6",
+            "options": ["Inside a dry well", "Among some stalks of flax", "Behind the city gate"],
+            "correctIndex": 1,
+            "explanation": "She took them up to the roof of her house. Rahab was taking a big risk, because the king of Jericho was already looking for them."
+          },
+          {
+            "id": "u3-l1-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Joshua 2:10",
+            "statement": "Rahab had never heard about what God had done for Israel.",
+            "isTrue": false,
+            "explanation": "She knew it well: “we have heard how the LORD dried up the waters of the Red Sea.” News of the Exodus had reached Jericho."
+          },
+          {
+            "id": "u3-l1-e3",
+            "type": "fill_blank",
+            "prompt": "What sign did Rahab have to put up to save her family?",
+            "reference": "Joshua 2:18",
+            "sentenceParts": ["you have tied this ", " cord in the window through which you let us down,"],
+            "options": ["white", "golden", "scarlet"],
+            "correctAnswer": "scarlet",
+            "explanation": "Scarlet is a bright red that is easy to see. Everyone inside that house would be safe."
+          },
+          {
+            "id": "u3-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Joshua 2:1-24",
+            "events": [
+              {
+                "id": "cuerda",
+                "label": "Rahab lets them down by a rope through the window"
+              },
+              {
+                "id": "josue",
+                "label": "The spies tell Joshua everything"
+              },
+              {
+                "id": "llegada",
+                "label": "Two spies stay at Rahab’s house"
+              },
+              {
+                "id": "rey",
+                "label": "The king of Jericho sends for them"
+              }
+            ],
+            "correctOrderIds": ["llegada", "rey", "cuerda", "josue"],
+            "explanation": "The spies came back full of confidence: “The LORD has surely delivered the entire land into our hands.”"
+          }
+        ]
+      },
+      {
+        "id": "u3-l2",
+        "unitId": "u3",
+        "title": "Crossing the Jordan",
+        "subtitle": "A path through the river",
+        "verseRef": "Joshua 3:5",
+        "verseText": "Then Joshua told the people, “Consecrate yourselves, for tomorrow the LORD will do wonders among you.”",
+        "contextNote": "The Jordan is the last border before Canaan, the promised land. Ahead of the people goes the Ark of the Covenant, a wooden chest covered in gold that held the tablets of the law. For Israel it was the sign that God was with them.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u3-l2-e1",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Joshua 3:15",
+            "statement": "Israel crossed the Jordan at the time of year when it had the least water.",
+            "isTrue": false,
+            "explanation": "It was just the opposite: “the Jordan overflows its banks throughout the harvest season.”"
+          },
+          {
+            "id": "u3-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "At what point did the river stop flowing?",
+            "reference": "Joshua 3:15-16",
+            "options": [
+              "When the priests stepped into the water",
+              "When Joshua raised his staff",
+              "When the people gave a great shout"
+            ],
+            "correctIndex": 0,
+            "explanation": "At the Red Sea, Moses raised his staff. Here the priests had to take the first step while the river was still in flood."
+          },
+          {
+            "id": "u3-l2-e3",
+            "type": "word_order",
+            "prompt": "Twelve men took twelve stones from the river. What for? Complete the sentence.",
+            "reference": "Joshua 4:7",
+            "words": ["Israelites", "stones", "memorial"],
+            "correctOrder": [
+              "these",
+              "stones",
+              "will",
+              "be",
+              "a",
+              "memorial",
+              "to",
+              "the",
+              "Israelites",
+              "forever"
+            ],
+            "prefilledIndexes": [0, 2, 3, 4, 6, 7, 9],
+            "explanation": "There was one stone for each tribe. When their children asked about them, the parents would tell them this story."
+          },
+          {
+            "id": "u3-l2-e4",
+            "type": "fill_blank",
+            "prompt": "When Israel ate the crops of Canaan, something came to an end. What was it?",
+            "reference": "Joshua 5:12",
+            "sentenceParts": ["There was no more ", " for the Israelites,"],
+            "options": ["water", "manna", "wheat"],
+            "correctAnswer": "manna",
+            "explanation": "Manna had fed them for forty years in the desert. Now they could live off their own land."
+          }
+        ]
+      },
+      {
+        "id": "u3-l3",
+        "unitId": "u3",
+        "title": "The walls of Jericho",
+        "subtitle": "Seven days around the city",
+        "verseRef": "Joshua 6:20",
+        "verseText": "So when the rams’ horns sounded, the people shouted. When they heard the blast of the horn, the people gave a great shout, and the wall collapsed. Then all the people charged straight into the city and captured it.",
+        "contextNote": "Jericho has shut its gates, and no one can go in or out. Rams’ horns were used to give signals and call the people together. Archaeologists have found remains of fallen walls at Jericho, but they do not agree on their date or on whether they belong to this story.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u3-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "What did the armed men have to do for the first six days?",
+            "reference": "Joshua 6:3",
+            "options": [
+              "Build ladders for the wall",
+              "Cut off the city’s water",
+              "Go around the city once a day"
+            ],
+            "correctIndex": 2,
+            "explanation": "The order was to march around it, “circling the city one time,” and to “Do this for six days.” It did not look like any plan of attack."
+          },
+          {
+            "id": "u3-l3-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Joshua 6:10",
+            "statement": "Joshua told the people to march without shouting or speaking.",
+            "isTrue": true,
+            "explanation": "“Do not give a battle cry or let your voice be heard,” he ordered. Until he gave the signal, only the horns were to sound."
+          },
+          {
+            "id": "u3-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Joshua 6:14-20",
+            "events": [
+              {
+                "id": "grito",
+                "label": "The people give a great shout"
+              },
+              {
+                "id": "siete",
+                "label": "They march around the city seven times in one day"
+              },
+              {
+                "id": "murallas",
+                "label": "The wall collapses"
+              },
+              {
+                "id": "seis",
+                "label": "They circle the city once a day and return to camp"
+              }
+            ],
+            "correctOrderIds": ["seis", "siete", "grito", "murallas"],
+            "explanation": "No one had to storm the wall. Joshua presented it as a gift: “the LORD has given you the city!”"
+          },
+          {
+            "id": "u3-l3-e4",
+            "type": "word_order",
+            "prompt": "What happened to Rahab and her family? Complete the sentence.",
+            "reference": "Joshua 6:21-25",
+            "words": ["camp", "family", "settled"],
+            "correctOrder": [
+              "They",
+              "brought",
+              "out",
+              "her",
+              "whole",
+              "family",
+              "and",
+              "settled",
+              "them",
+              "outside",
+              "the",
+              "camp",
+              "of",
+              "Israel"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 4, 6, 8, 9, 10, 12, 13],
+            "explanation": "The spies kept their promise, and Rahab went on to live among the Israelites. The story also tells its harshest part: the other people of Jericho died."
+          }
+        ]
+      }
+    ]
+  }
+]

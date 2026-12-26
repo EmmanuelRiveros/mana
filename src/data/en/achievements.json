@@ -1,0 +1,62 @@
+[
+  {
+    "id": "first-lesson",
+    "title": "First steps",
+    "description": "Complete your first lesson",
+    "icon": "footprints",
+    "rule": {
+      "type": "lessons",
+      "goal": 1
+    }
+  },
+  {
+    "id": "exodus",
+    "title": "Free at last",
+    "description": "Complete the Exodus unit",
+    "icon": "waves",
+    "rule": {
+      "type": "unit",
+      "unitId": "u1"
+    }
+  },
+  {
+    "id": "promised-land",
+    "title": "Promised land",
+    "description": "Complete the Joshua unit",
+    "icon": "flag",
+    "rule": {
+      "type": "unit",
+      "unitId": "u3"
+    }
+  },
+  {
+    "id": "streak-3",
+    "title": "Good rhythm",
+    "description": "Practice 3 days in a row",
+    "icon": "flame",
+    "rule": {
+      "type": "best_streak",
+      "goal": 3
+    }
+  },
+  {
+    "id": "streak-7",
+    "title": "Full week",
+    "description": "Practice 7 days in a row",
+    "icon": "calendar",
+    "rule": {
+      "type": "best_streak",
+      "goal": 7
+    }
+  },
+  {
+    "id": "daily-verses-3",
+    "title": "Daily bread",
+    "description": "Complete 3 different verses of the day",
+    "icon": "sun",
+    "rule": {
+      "type": "daily_verses",
+      "goal": 3
+    }
+  }
+]

@@ -1,0 +1,655 @@
+[
+  {
+    "id": "u1",
+    "title": "El Éxodo y la Libertad",
+    "description": "Israel vive esclavizado en Egipto. Dios llama a Moisés y saca a su pueblo hacia la libertad.",
+    "colorTheme": "amber",
+    "lessons": [
+      {
+        "id": "u1-l1",
+        "unitId": "u1",
+        "title": "La zarza que no se quemaba",
+        "subtitle": "Dios llama a Moisés",
+        "verseRef": "Éxodo 3:12",
+        "verseText": "“Yo estaré contigo”, respondió el Señor, “y esta será la señal de que soy yo quien te envía: cuando hayas sacado al pueblo de Egipto, adorarás a Dios en este mismo monte”.",
+        "contextNote": "Israel lleva generaciones en Egipto y ahora hace trabajos forzados. Moisés creció junto a la hija del Faraón, pero huyó a Madián y allí cuida ovejas. El monte Horeb de este relato es el que otros pasajes llaman Sinaí.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué hacía Moisés cuando vio la zarza ardiendo?",
+            "reference": "Éxodo 3:1",
+            "options": [
+              "Cuidaba el rebaño de su suegro",
+              "Construía ladrillos para el Faraón",
+              "Guiaba a Israel por el desierto",
+              "Pescaba a la orilla del Nilo"
+            ],
+            "correctIndex": 0,
+            "explanation": "Moisés cuidaba el rebaño de Jetro, “su suegro, el sacerdote de Madián”. Había llegado con las ovejas hasta el monte Horeb."
+          },
+          {
+            "id": "u1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Dios le habla a Moisés desde la zarza. ¿Qué debe quitarse?",
+            "reference": "Éxodo 3:5",
+            "sentenceParts": ["“Quítate las ", " porque estás parado en tierra sagrada”."],
+            "options": ["vendas", "sandalias", "joyas"],
+            "correctAnswer": "sandalias",
+            "explanation": "Descalzarse era una señal de respeto. Dios le explica el motivo: “estás parado en tierra sagrada”."
+          },
+          {
+            "id": "u1-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 3:11",
+            "statement": "Moisés aceptó la misión al instante, seguro de sí mismo.",
+            "isTrue": false,
+            "explanation": "Moisés dudó mucho. Su primera respuesta fue: “¿Por qué yo? ¡Yo soy un don nadie!”"
+          },
+          {
+            "id": "u1-l1-e4",
+            "type": "word_order",
+            "prompt": "Completa lo que Dios le responde a Moisés.",
+            "reference": "Éxodo 3:12",
+            "words": ["quien", "señal", "envía"],
+            "correctOrder": ["esta", "será", "la", "señal", "de", "que", "soy", "yo", "quien", "te", "envía"],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 9],
+            "explanation": "Dios no le dice a Moisés que sea más capaz. Le promete su compañía: “Yo estaré contigo”."
+          }
+        ]
+      },
+      {
+        "id": "u1-l2",
+        "unitId": "u1",
+        "title": "La noche de la Pascua",
+        "subtitle": "Una cena lista para el viaje",
+        "verseRef": "Éxodo 12:8",
+        "verseText": "Asarán la carne en el fuego y la comerán esa noche, junto con pan sin levadura y hierbas amargas.",
+        "contextNote": "El Faraón se niega a dejar salir a Israel y Egipto ya ha sufrido nueve plagas. Antes de la décima, cada familia israelita prepara una cena especial. El pueblo judío sigue recordando esa noche cada año en la fiesta de Pésaj, la Pascua judía.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l2-e1",
+            "type": "fill_blank",
+            "prompt": "¿Cómo era el pan de aquella cena?",
+            "reference": "Éxodo 12:8",
+            "sentenceParts": [
+              "Asarán la carne en el fuego y la comerán esa noche, junto con pan sin ",
+              " y hierbas amargas."
+            ],
+            "options": ["sal", "aceite", "levadura"],
+            "correctAnswer": "levadura",
+            "explanation": "La levadura hace que la masa suba, y eso lleva tiempo. El pan de esa noche se hizo sin ella."
+          },
+          {
+            "id": "u1-l2-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 12:7",
+            "statement": "Los israelitas marcaron el marco de sus puertas con la sangre del cordero.",
+            "isTrue": true,
+            "explanation": "La ponían “a los lados y en la parte superior de los marcos de las puertas”. Dios prometió pasar de largo por las casas que tuvieran esa señal."
+          },
+          {
+            "id": "u1-l2-e3",
+            "type": "multiple_choice",
+            "prompt": "¿Por qué cocinaron panes sin levadura al salir de Egipto?",
+            "reference": "Éxodo 12:39",
+            "options": [
+              "Porque la levadura estaba prohibida en Egipto",
+              "Porque tuvieron que salir de prisa",
+              "Porque el Faraón les quitó el horno"
+            ],
+            "correctIndex": 1,
+            "explanation": "Los expulsaron de repente: “tuvieron que salir de prisa y no tuvieron tiempo de prepararse la comida”."
+          },
+          {
+            "id": "u1-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que pasó, de lo primero a lo último.",
+            "reference": "Éxodo 12:3-37",
+            "events": [
+              {
+                "id": "llamada",
+                "label": "El Faraón llama a Moisés de noche y los deja ir"
+              },
+              {
+                "id": "cordero",
+                "label": "Cada familia elige un cordero"
+              },
+              {
+                "id": "salida",
+                "label": "Israel sale a pie desde Ramsés hacia Sucot"
+              },
+              {
+                "id": "medianoche",
+                "label": "A medianoche mueren los primogénitos de Egipto"
+              }
+            ],
+            "correctOrderIds": ["cordero", "medianoche", "llamada", "salida"],
+            "explanation": "El cordero se elegía el día diez y se sacrificaba el catorce. La décima plaga llegó a medianoche, y esa misma noche el Faraón los dejó ir."
+          }
+        ]
+      },
+      {
+        "id": "u1-l3",
+        "unitId": "u1",
+        "title": "El camino en medio del mar",
+        "subtitle": "Israel cruza hacia la libertad",
+        "verseRef": "Éxodo 14:13-14",
+        "verseText": "Pero Moisés le dijo al pueblo: “No tengan miedo. Quédense donde están y verán cómo el Señor nos salvará hoy. Los egipcios que ven ahora, ¡no los volverán a ver nunca más! El Señor va a luchar por ustedes, así que no necesitan hacer nada”.",
+        "contextNote": "El Faraón se arrepiente de haber dejado ir a Israel y sale a perseguirlo con sus carros de guerra. El nombre hebreo del lugar, yam suf, suele traducirse como «mar Rojo» o «mar de los Juncos». Hoy no se sabe con certeza por dónde cruzaron ni en qué año.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u1-l3-e1",
+            "type": "fill_blank",
+            "prompt": "¿Cómo guiaba Dios a Israel durante la noche?",
+            "reference": "Éxodo 13:21",
+            "sentenceParts": ["y como una columna de ", " para proporcionarles luz por la noche."],
+            "options": ["estrellas", "fuego", "humo"],
+            "correctAnswer": "fuego",
+            "explanation": "De día los guiaba una columna de nubes y de noche una de fuego. “Así podían viajar de día o de noche.”"
+          },
+          {
+            "id": "u1-l3-e2",
+            "type": "word_order",
+            "prompt": "El pueblo tiene miedo. Completa lo que Moisés les dice.",
+            "reference": "Éxodo 14:14",
+            "words": ["ustedes", "luchar", "Señor"],
+            "correctOrder": ["El", "Señor", "va", "a", "luchar", "por", "ustedes"],
+            "prefilledIndexes": [0, 2, 3, 5],
+            "explanation": "Israel estaba entre el mar y el ejército egipcio. Moisés les pide que no tengan miedo, porque Dios peleará por ellos."
+          },
+          {
+            "id": "u1-l3-e3",
+            "type": "multiple_choice",
+            "prompt": "Según el relato, ¿qué usó Dios para hacer retroceder el mar?",
+            "reference": "Éxodo 14:21",
+            "options": ["Un terremoto", "Una gran sequía", "Un fuerte viento del este"],
+            "correctIndex": 2,
+            "explanation": "No fue algo instantáneo. El mar retrocedió “durante toda la noche” por “un fuerte viento del este”."
+          },
+          {
+            "id": "u1-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena el cruce del mar, de lo primero a lo último.",
+            "reference": "Éxodo 14:5-28",
+            "events": [
+              {
+                "id": "cruce",
+                "label": "Israel camina por el mar en tierra seca"
+              },
+              {
+                "id": "regreso",
+                "label": "El agua vuelve y cubre los carros egipcios"
+              },
+              {
+                "id": "persecucion",
+                "label": "El Faraón sale a perseguir a Israel"
+              },
+              {
+                "id": "mano",
+                "label": "Moisés extiende la mano y el mar se abre"
+              }
+            ],
+            "correctOrderIds": ["persecucion", "mano", "cruce", "regreso"],
+            "explanation": "Moisés extendió la mano dos veces: una para que el mar se abriera y otra, al amanecer, para que volviera a su lugar."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u2",
+    "title": "El desierto y el Sinaí",
+    "description": "Israel ya es libre, pero todavía tiene que aprender a confiar. Dios le da alimento, un pacto y una segunda oportunidad.",
+    "colorTheme": "indigo",
+    "lessons": [
+      {
+        "id": "u2-l1",
+        "unitId": "u2",
+        "title": "Pan en el desierto",
+        "subtitle": "El maná de cada mañana",
+        "verseRef": "Éxodo 16:31",
+        "verseText": "Los israelitas llamaron a esta comida maná. Era blanca como la semilla de cilantro y sabía a obleas con miel.",
+        "contextNote": "Ha pasado un mes desde la salida de Egipto y el pueblo tiene hambre. Muchos extrañan lo que comían allí, aunque eran esclavos. El nombre «maná» suele relacionarse con la pregunta hebrea «man hu», que significa «¿qué es?».",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Por qué se quejó el pueblo contra Moisés y Aarón?",
+            "reference": "Éxodo 16:3",
+            "options": [
+              "Porque querían otro líder",
+              "Porque el camino era muy largo",
+              "Porque temían morir de hambre"
+            ],
+            "correctIndex": 2,
+            "explanation": "Tenían hambre y añoraban Egipto: “Al menos allí podíamos sentarnos junto a ollas de carne”. El miedo les hacía olvidar la esclavitud."
+          },
+          {
+            "id": "u2-l1-e2",
+            "type": "word_order",
+            "prompt": "Completa lo que Dios le promete a Moisés.",
+            "reference": "Éxodo 16:4",
+            "correctOrder": ["haré", "llover", "pan", "del", "cielo", "para", "ustedes"],
+            "prefilledIndexes": [0, 3, 5, 6],
+            "words": ["cielo", "llover", "pan"],
+            "explanation": "Dios les daría lo suficiente para cada día, ni más ni menos. Así vería si confiaban en sus instrucciones."
+          },
+          {
+            "id": "u2-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 16:20-24",
+            "statement": "El maná que sobraba se conservaba fresco toda la semana.",
+            "isTrue": false,
+            "explanation": "Al día siguiente “estaba lleno de gusanos y olía mal”. La excepción era el sexto día, cuando recogían el doble para poder descansar el sábado."
+          },
+          {
+            "id": "u2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "¿A qué sabía el maná?",
+            "reference": "Éxodo 16:31",
+            "sentenceParts": ["Era blanca como la semilla de cilantro y sabía a obleas con ", "."],
+            "options": ["miel", "leche", "aceite"],
+            "correctAnswer": "miel",
+            "explanation": "Comieron maná durante cuarenta años, hasta llegar a la frontera de Canaán."
+          }
+        ]
+      },
+      {
+        "id": "u2-l2",
+        "unitId": "u2",
+        "title": "El pacto en el Sinaí",
+        "subtitle": "Los Diez Mandamientos",
+        "verseRef": "Éxodo 19:8",
+        "verseText": "Todos respondieron: “Prometemos hacer todo lo que el Señor diga”. Entonces Moisés llevó la respuesta del pueblo al Señor.",
+        "contextNote": "Dos meses después de salir de Egipto, Israel acampa frente al monte Sinaí. Allí Dios le propone un pacto: un acuerdo que compromete a las dos partes. La tradición sitúa la montaña en el sur de la península del Sinaí, pero no se sabe con certeza cuál era.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l2-e1",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que pasó frente al Sinaí, de lo primero a lo último.",
+            "reference": "Éxodo 19:2-16",
+            "events": [
+              {
+                "id": "promesa",
+                "label": "El pueblo promete hacer lo que Dios diga"
+              },
+              {
+                "id": "truenos",
+                "label": "Truenos y una nube espesa cubren la montaña"
+              },
+              {
+                "id": "campamento",
+                "label": "Israel acampa frente a la montaña"
+              },
+              {
+                "id": "propuesta",
+                "label": "Moisés sube y Dios le propone un pacto"
+              }
+            ],
+            "correctOrderIds": ["campamento", "propuesta", "promesa", "truenos"],
+            "explanation": "El pueblo prometió obedecer antes de escuchar los Diez Mandamientos, que llegan en el capítulo siguiente."
+          },
+          {
+            "id": "u2-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "¿Qué les recuerda Dios antes de darles los mandamientos?",
+            "reference": "Éxodo 20:2",
+            "options": [
+              "Que los castigará si fallan",
+              "Que los sacó de la esclavitud",
+              "Que Moisés es su rey"
+            ],
+            "correctIndex": 1,
+            "explanation": "Antes de pedir nada, Dios recuerda lo que ya hizo por ellos: “te sacó de Egipto, de la tierra de tu esclavitud”. Primero viene la libertad y después la ley."
+          },
+          {
+            "id": "u2-l2-e3",
+            "type": "fill_blank",
+            "prompt": "Completa uno de los mandamientos.",
+            "reference": "Éxodo 20:16",
+            "sentenceParts": ["No darás falso ", " contra otros."],
+            "options": ["consejo", "saludo", "testimonio"],
+            "correctAnswer": "testimonio",
+            "explanation": "Este mandamiento piensa sobre todo en los juicios, donde una mentira podía costarle la vida a alguien."
+          },
+          {
+            "id": "u2-l2-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 20:18-19",
+            "statement": "El pueblo se acercó a la montaña para oír mejor a Dios.",
+            "isTrue": false,
+            "explanation": "Ante los truenos y el humo “temblaron de miedo y se alejaron”. Le pidieron a Moisés que hablara él con ellos, en lugar de Dios."
+          }
+        ]
+      },
+      {
+        "id": "u2-l3",
+        "unitId": "u2",
+        "title": "El becerro de oro",
+        "subtitle": "Un pacto roto y una segunda oportunidad",
+        "verseRef": "Éxodo 32:30",
+        "verseText": "Al día siguiente Moisés habló al pueblo diciendo: “Han pecado muy mal. Pero ahora subiré al Señor. Tal vez pueda conseguir que perdone su pecado”.",
+        "contextNote": "Moisés pasa cuarenta días en la montaña y el pueblo no sabe qué ha sido de él. En Egipto y en Canaán, el toro era símbolo de fuerza y representaba a algunos dioses. Un becerro de oro era para ellos una imagen conocida.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Por qué el pueblo le pidió a Aarón que hiciera un ídolo?",
+            "reference": "Éxodo 32:1",
+            "options": [
+              "Porque Moisés tardaba en volver",
+              "Porque el Faraón se lo exigió",
+              "Porque les sobraba el oro"
+            ],
+            "correctIndex": 0,
+            "explanation": "No sabían qué le había pasado a Moisés. Sin él se sintieron perdidos y pidieron “dioses que nos guíen”."
+          },
+          {
+            "id": "u2-l3-e2",
+            "type": "word_order",
+            "prompt": "¿Qué hizo Moisés al ver el becerro? Completa la frase.",
+            "reference": "Éxodo 32:19",
+            "correctOrder": [
+              "tiró",
+              "las",
+              "tablas",
+              "de",
+              "piedra",
+              "y",
+              "las",
+              "rompió",
+              "allí",
+              "al",
+              "pie",
+              "de",
+              "la",
+              "montaña"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+            "words": ["rompió", "montaña", "tablas"],
+            "explanation": "Suele entenderse como un gesto: las tablas representaban el pacto, y el pueblo acababa de romperlo."
+          },
+          {
+            "id": "u2-l3-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 32:32",
+            "statement": "A pesar de su enojo, Moisés le pidió a Dios que perdonara al pueblo.",
+            "isTrue": true,
+            "explanation": "Moisés se puso de su lado hasta el punto de ofrecerse él mismo: “perdona sus pecados. Si no, bórrame del pergamino en el que guardas tus registros”."
+          },
+          {
+            "id": "u2-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Éxodo 32:3-31",
+            "events": [
+              {
+                "id": "tablas",
+                "label": "Moisés rompe las tablas de piedra"
+              },
+              {
+                "id": "oro",
+                "label": "El pueblo entrega sus pendientes de oro"
+              },
+              {
+                "id": "perdon",
+                "label": "Moisés sube a pedir perdón por el pueblo"
+              },
+              {
+                "id": "fiesta",
+                "label": "Celebran una fiesta frente al becerro"
+              }
+            ],
+            "correctOrderIds": ["oro", "fiesta", "tablas", "perdon"],
+            "explanation": "La historia no termina ahí. En Éxodo 34, Dios le pide a Moisés dos tablas nuevas y vuelve a escribir en ellas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u3",
+    "title": "Josué y la tierra prometida",
+    "description": "Cuarenta años después, Israel llega por fin a la frontera de Canaán. Ahora toca cruzar y confiar en un nuevo líder.",
+    "colorTheme": "emerald",
+    "lessons": [
+      {
+        "id": "u3-l1",
+        "unitId": "u3",
+        "title": "Rahab y los espías",
+        "subtitle": "Una promesa en Jericó",
+        "verseRef": "Josué 2:11",
+        "verseText": "Al oír esto, nuestro ánimo decayó. A nadie le quedó ningún espíritu de lucha por causa de ustedes. Porque el Señor su Dios es Dios arriba en el cielo y abajo en la tierra.",
+        "contextNote": "Han pasado cuarenta años desde la salida de Egipto. Moisés ha muerto y ahora guía al pueblo Josué, su ayudante. Al otro lado del río Jordán está Jericó, una ciudad amurallada. Allí vive Rahab, una prostituta con una casa pegada a la muralla.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u3-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Dónde escondió Rahab a los dos espías?",
+            "reference": "Josué 2:6",
+            "options": [
+              "Dentro de un pozo seco",
+              "Debajo de unos fardos de lino",
+              "Detrás de la puerta de la ciudad"
+            ],
+            "correctIndex": 1,
+            "explanation": "Los subió al tejado de su casa. Rahab se arriesgaba mucho, porque el rey de Jericó ya los estaba buscando."
+          },
+          {
+            "id": "u3-l1-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Josué 2:10",
+            "statement": "Rahab nunca había oído hablar de lo que Dios hizo por Israel.",
+            "isTrue": false,
+            "explanation": "Lo sabía bien: “Hemos oído cómo el Señor secó las aguas del Mar Rojo”. La noticia del Éxodo había llegado hasta Jericó."
+          },
+          {
+            "id": "u3-l1-e3",
+            "type": "fill_blank",
+            "prompt": "¿Qué señal debía poner Rahab para salvar a su familia?",
+            "reference": "Josué 2:18",
+            "sentenceParts": ["cuelgues un cordón ", " en la ventana por la que nos bajaste."],
+            "options": ["blanco", "dorado", "escarlata"],
+            "correctAnswer": "escarlata",
+            "explanation": "El escarlata es un rojo intenso, fácil de ver. Todos los que estuvieran dentro de esa casa quedarían a salvo."
+          },
+          {
+            "id": "u3-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Josué 2:1-24",
+            "events": [
+              {
+                "id": "cuerda",
+                "label": "Rahab los baja con una cuerda por la ventana"
+              },
+              {
+                "id": "josue",
+                "label": "Los espías le cuentan todo a Josué"
+              },
+              {
+                "id": "llegada",
+                "label": "Dos espías se hospedan en casa de Rahab"
+              },
+              {
+                "id": "rey",
+                "label": "El rey de Jericó manda buscarlos"
+              }
+            ],
+            "correctOrderIds": ["llegada", "rey", "cuerda", "josue"],
+            "explanation": "Los espías volvieron muy animados: “El Señor ha puesto esta tierra en nuestras manos”."
+          }
+        ]
+      },
+      {
+        "id": "u3-l2",
+        "unitId": "u3",
+        "title": "El cruce del Jordán",
+        "subtitle": "Un camino en medio del río",
+        "verseRef": "Josué 3:5",
+        "verseText": "Entonces Josué le dijo al pueblo: “Asegúrense de estar puros, porque mañana el Señor hará cosas asombrosas entre ustedes”.",
+        "contextNote": "El Jordán es la última frontera antes de Canaán, la tierra prometida. Delante del pueblo irá el Arca del Pacto, un cofre de madera cubierto de oro que guardaba las tablas de la ley. Para Israel era la señal de que Dios iba con ellos.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u3-l2-e1",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Josué 3:15",
+            "statement": "Israel cruzó el Jordán en la época en que llevaba menos agua.",
+            "isTrue": false,
+            "explanation": "Era justo al revés. En la temporada de la cosecha “el Jordán estaba lleno de agua, y sus orillas se desbordaban”."
+          },
+          {
+            "id": "u3-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "¿En qué momento dejó de fluir el río?",
+            "reference": "Josué 3:15",
+            "options": [
+              "Cuando los sacerdotes entraron en el agua",
+              "Cuando Josué levantó su bastón",
+              "Cuando el pueblo dio un fuerte grito"
+            ],
+            "correctIndex": 0,
+            "explanation": "En el Mar Rojo, Moisés levantó su bastón. Aquí los sacerdotes tuvieron que dar el primer paso con el río todavía crecido."
+          },
+          {
+            "id": "u3-l2-e3",
+            "type": "word_order",
+            "prompt": "Doce hombres sacaron doce piedras del río. ¿Para qué? Completa la frase.",
+            "reference": "Josué 4:7",
+            "correctOrder": [
+              "Estas",
+              "piedras",
+              "son",
+              "un",
+              "recordatorio",
+              "eterno",
+              "para",
+              "el",
+              "pueblo",
+              "de",
+              "Israel"
+            ],
+            "prefilledIndexes": [0, 2, 3, 5, 6, 7, 9, 10],
+            "words": ["pueblo", "piedras", "recordatorio"],
+            "explanation": "Había una piedra por cada tribu. Cuando los hijos preguntaran por ellas, sus padres les contarían esta historia."
+          },
+          {
+            "id": "u3-l2-e4",
+            "type": "fill_blank",
+            "prompt": "Al comer los frutos de Canaán, algo se terminó. ¿Qué fue?",
+            "reference": "Josué 5:12",
+            "sentenceParts": [
+              "El mismo día en que comenzaron a comer el producto de la tierra no hubo más ",
+              "."
+            ],
+            "options": ["agua", "maná", "trigo"],
+            "correctAnswer": "maná",
+            "explanation": "El maná los había alimentado durante cuarenta años en el desierto. Ahora ya podían vivir de su propia tierra."
+          }
+        ]
+      },
+      {
+        "id": "u3-l3",
+        "unitId": "u3",
+        "title": "Las murallas de Jericó",
+        "subtitle": "Siete días alrededor de la ciudad",
+        "verseRef": "Josué 6:20",
+        "verseText": "Tan pronto como oyeron el sonido de las bocinas, el pueblo dio un fuerte grito, y las murallas de la ciudad se derrumbaron. Los hombres entraron de inmediato y capturaron la ciudad.",
+        "contextNote": "Jericó ha cerrado sus puertas y nadie puede entrar ni salir. Los cuernos de carnero servían para dar avisos y reunir al pueblo. Los arqueólogos han encontrado restos de murallas caídas en Jericó, pero no se ponen de acuerdo en su fecha ni en si corresponden a este relato.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u3-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué debían hacer los hombres armados durante los primeros seis días?",
+            "reference": "Josué 6:3",
+            "options": [
+              "Construir escaleras para la muralla",
+              "Cortar el agua de la ciudad",
+              "Dar una vuelta diaria a la ciudad"
+            ],
+            "correctIndex": 2,
+            "explanation": "La orden fue marchar “una vez al día durante seis días”. No se parecía a ningún plan de ataque."
+          },
+          {
+            "id": "u3-l3-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Josué 6:10",
+            "statement": "Josué le pidió al pueblo que marchara sin gritar ni hablar.",
+            "isTrue": true,
+            "explanation": "“No griten, ni hablen”, les ordenó. Hasta que él diera la señal solo debían sonar los cuernos."
+          },
+          {
+            "id": "u3-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Josué 6:14-20",
+            "events": [
+              {
+                "id": "grito",
+                "label": "El pueblo da un fuerte grito"
+              },
+              {
+                "id": "siete",
+                "label": "Dan siete vueltas a la ciudad en un día"
+              },
+              {
+                "id": "murallas",
+                "label": "Las murallas se derrumban"
+              },
+              {
+                "id": "seis",
+                "label": "Dan una vuelta cada día y vuelven al campamento"
+              }
+            ],
+            "correctOrderIds": ["seis", "siete", "grito", "murallas"],
+            "explanation": "Nadie tuvo que asaltar la muralla. Josué lo presentó como un regalo: “hoy el Señor nos ha dado la ciudad”."
+          },
+          {
+            "id": "u3-l3-e4",
+            "type": "word_order",
+            "prompt": "¿Qué pasó con Rahab y los suyos? Completa la frase.",
+            "reference": "Josué 6:21-25",
+            "correctOrder": [
+              "Sacaron",
+              "a",
+              "toda",
+              "la",
+              "familia",
+              "y",
+              "los",
+              "llevaron",
+              "a",
+              "un",
+              "lugar",
+              "cerca",
+              "del",
+              "campamento",
+              "israelita"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 14],
+            "words": ["campamento", "familia", "llevaron"],
+            "explanation": "Los espías cumplieron su promesa y Rahab se quedó a vivir con Israel. El relato también cuenta la parte más dura: los demás habitantes de Jericó murieron."
+          }
+        ]
+      }
+    ]
+  }
+]

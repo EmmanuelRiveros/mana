@@ -1,0 +1,18 @@
+{
+  "appName": "Maná",
+  "summary": "An app for learning the stories of the Bible a little at a time, with simple exercises. Its name is Spanish for “manna.”",
+  "bible": {
+    "name": "Berean Standard Bible",
+    "abbreviation": "BSB",
+    "description": "We use this version because it is written in modern English and is easy to follow even if you are reading the Bible for the first time.",
+    "changesNote": "We show the verses with their original text, without footnotes. In the exercises we use excerpts, hide words or shuffle them for practice. The questions, background notes and explanations are our own and are not part of the BSB.",
+    "credits": [
+      "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee.",
+      "This text of God’s Word has been dedicated to the public domain."
+    ],
+    "licenseName": "Public domain since April 30, 2023",
+    "licenseUrl": "https://berean.bible/licensing.htm",
+    "sourceUrl": "https://berean.bible",
+    "noEndorsementNote": "The BSB’s translators have not reviewed or endorsed this app."
+  }
+}
