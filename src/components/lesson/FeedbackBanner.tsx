@@ -3,9 +3,11 @@ import { CircleCheck, CircleX } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import { PANEL_SPRING, POP_SPRING } from '../../lib/motion';
+import { narrateExplanation } from '../../lib/narration';
 import type { Exercise } from '../../types/lesson';
 import { Button } from '../layout/Button';
 import { Citation } from '../layout/Citation';
+import { SpeakButton } from '../layout/SpeakButton';
 import { Mascot } from '../Mascot';
 
 interface FeedbackBannerProps {
@@ -38,10 +40,17 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
         <Mascot mood={isCorrect ? 'celebrate' : 'encourage'} className="-my-2 ml-auto size-14 short:hidden" />
       </p>
       <p className="mt-2 leading-snug">{exercise.explanation}</p>
-      <p className="mt-2 text-sm font-bold">
-        <Citation reference={exercise.reference} />
-      </p>
-      <Button tone={isCorrect ? 'success' : 'danger'} className="mt-4" onClick={onContinue}>
+      <div className="-mr-2 flex items-center justify-between gap-3">
+        <p className="text-sm font-bold">
+          <Citation reference={exercise.reference} />
+        </p>
+        <SpeakButton
+          narration={narrateExplanation(exercise)}
+          label={t.speech.explanation}
+          className="-my-1.5"
+        />
+      </div>
+      <Button tone={isCorrect ? 'success' : 'danger'} className="mt-2" onClick={onContinue}>
         {t.lesson.continue}
       </Button>
     </motion.div>

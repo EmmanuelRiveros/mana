@@ -1,14 +1,19 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { HeartPulse, RotateCcw, X } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useHearts } from '../../hooks/useHearts';
-import { useMessages } from '../../hooks/useLanguage';
+import { useLanguage, useMessages } from '../../hooks/useLanguage';
+import { speakAll, useStopSpeaking } from '../../hooks/useSpeech';
 import { REACTION, SLIDE } from '../../lib/motion';
+import { narrateContext, narrateExercise, narratePrompt, narrateVerse } from '../../lib/narration';
 import { MAX_HEARTS } from '../../lib/progress';
 import type { SoundName } from '../../lib/sounds';
+import { stopSpeaking } from '../../lib/speech';
+import { useSettingsStore } from '../../store/useSettingsStore';
 import type { Exercise } from '../../types/lesson';
 import { Button } from '../layout/Button';
 import { HeartStat } from '../layout/HeartStat';
+import { SpeakButton } from '../layout/SpeakButton';
 import { Confetti } from './Confetti';
 import { ExerciseView } from './ExerciseView';
 import { ExitDialog } from './ExitDialog';
@@ -25,7 +30,7 @@ export type Reward = { type: 'xp'; amount: number } | { type: 'heart' };
 export interface Study {
   title: string;
   /** Versículo de la intro. La práctica de recuperación mezcla ejercicios y no tiene uno. */
-  passage: { reference: string; text: string; context: string } | null;
+  passage: { id: string; reference: string; text: string; context: string } | null;
   exercises: Exercise[];
   reward: Reward;
 }
@@ -63,6 +68,8 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
   const [confirmingExit, setConfirmingExit] = useState(false);
   const [heartGained, setHeartGained] = useState(false);
   const { hearts } = useHearts();
+  const language = useLanguage();
+  const autoRead = useSettingsStore((settings) => settings.autoRead);
 
   const turn: Turn | undefined = turns[step - 1];
   const finished = step > turns.length;
@@ -77,7 +84,22 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
     return () => dialog?.close();
   }, []);
 
+  useStopSpeaking(step);
+  // Va después de `useStopSpeaking`: primero calla la pantalla anterior y luego empieza la nueva.
+  useEffect(() => {
+    if (!autoRead) return;
+    const { passage } = study;
+    if (turn) void speakAll(narrateExercise(turn.exercise), language);
+    else if (step === 0 && passage)
+      void speakAll(
+        [narrateVerse(passage.id, passage.text), narrateContext(passage.id, passage.context)],
+        language,
+      );
+    // Solo al entrar a cada pantalla: el resto no cambia mientras está abierta.
+  }, [step]);
+
   function check() {
+    stopSpeaking();
     setChecked(true);
     onSound(answer ? 'correct' : 'wrong');
     if (!turn || turn.isRetry) return;
@@ -167,7 +189,14 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
                       {t.lesson.retry}
                     </p>
                   )}
-                  <ScreenTitle>{turn.exercise.prompt}</ScreenTitle>
+                  <div className="flex items-start justify-between gap-1">
+                    <ScreenTitle>{turn.exercise.prompt}</ScreenTitle>
+                    <SpeakButton
+                      narration={narratePrompt(turn.exercise)}
+                      label={t.speech.prompt}
+                      className="-mt-1.5"
+                    />
+                  </div>
                 </div>
                 <motion.div
                   variants={REACTION}

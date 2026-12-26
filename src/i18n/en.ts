@@ -43,6 +43,14 @@ export const en: Messages = {
     practiceMode: 'Practice mode.',
     practiceModeDetail: 'You’re out of lives, but you can take your time and finish.',
   },
+  speech: {
+    verse: (reference) => `Listen to ${reference}`,
+    context: 'Listen to the context',
+    prompt: 'Listen to the question',
+    statement: 'Listen to the statement',
+    explanation: 'Listen to the explanation',
+    stop: 'Stop reading',
+  },
   heartPractice: {
     label: 'Heart practice',
     title: 'Get a life back',
@@ -120,6 +128,7 @@ export const en: Messages = {
     title: 'Settings',
     language: 'Language',
     sounds: 'Sounds',
+    autoRead: 'Auto-read',
     about: 'About',
     reset: 'Reset progress',
   },

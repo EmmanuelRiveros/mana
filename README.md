@@ -34,6 +34,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                         |
 | `src/lib/motion.ts`          | Duración y forma de las animaciones                                  |
 | `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                  |
+| `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo    |
 | `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                  |
 | `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                             |
 | `sources/`                   | La VBL y la BSB completas, para comprobar citas. No entran en la app |
@@ -58,6 +59,21 @@ Los íconos y la imagen para compartir salen de la paloma. Si la cambias, repít
 Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL o la BSB, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
 
 Todo lo que añadas en español hay que añadirlo también en `src/data/en/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
+
+## Generar los audios de lectura
+
+`npm run make:audio` genera en `public/audio/` solo los `.mp3` que falten. Los textos sin audio se leen con la voz del dispositivo, así que se puede hacer poco a poco:
+
+```bash
+npm run make:audio -- --dry-run                      # dice cuáles faltan
+npm run make:audio -- --lang es --units u1 --daily 3 # una unidad y los 3 primeros versículos diarios
+npm run make:audio                                   # todo lo que falte, en los dos idiomas
+```
+
+Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`), [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) compilado con sus modelos de Qwen3-TTS 1.7B Base. La voz se copia de `scripts/voice/narrador.wav`, que también es sintética.
+
+- **Si una palabra suena mal:** añade cómo se pronuncia en `scripts/pronunciation.ts`. No cambia lo que se ve en la app.
+- **Si cambias un texto o una pronunciación:** borra su `.mp3` y vuelve a generarlo. Quien ya lo haya escuchado puede seguir oyendo el anterior hasta 90 días.
 
 ## Añadir un idioma
 

@@ -47,7 +47,7 @@ export function VersesTab({ units, dailyVerses, progress, onGoToLearn }: VersesT
               {t.verses.daily}
             </h3>
             {daily.map((verse) => (
-              <VerseCard key={verse.id} text={verse.text} reference={verse.reference} />
+              <VerseCard key={verse.id} id={verse.id} text={verse.text} reference={verse.reference} />
             ))}
           </section>
         )}
@@ -57,6 +57,7 @@ export function VersesTab({ units, dailyVerses, progress, onGoToLearn }: VersesT
             {lessons.map((lesson) => (
               <VerseCard
                 key={lesson.id}
+                id={lesson.id}
                 text={lesson.verseText}
                 reference={lesson.verseRef}
                 source={lesson.title}

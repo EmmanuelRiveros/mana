@@ -41,6 +41,14 @@ export const es = {
     practiceMode: 'Modo práctica.',
     practiceModeDetail: 'Te quedaste sin vidas, pero puedes terminar con calma.',
   },
+  speech: {
+    verse: (reference: string) => `Escuchar ${reference}`,
+    context: 'Escuchar el contexto',
+    prompt: 'Escuchar el enunciado',
+    statement: 'Escuchar la afirmación',
+    explanation: 'Escuchar la explicación',
+    stop: 'Detener la lectura',
+  },
   heartPractice: {
     label: 'Práctica de recuperación',
     title: 'Recupera una vida',
@@ -111,6 +119,7 @@ export const es = {
     title: 'Ajustes',
     language: 'Idioma',
     sounds: 'Sonidos',
+    autoRead: 'Lectura automática',
     about: 'Acerca de',
     reset: 'Reiniciar progreso',
   },

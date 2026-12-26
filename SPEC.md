@@ -23,7 +23,8 @@ Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprend
 - **Iconos:** `lucide-react`
 - **Animaciones:** `framer-motion`, con transiciones nativas de Tailwind donde basten
 - **Sonidos:** Web Audio API, sin archivos de audio
-- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
+- **Lectura en voz alta:** archivos `.mp3` generados con Qwen3-TTS 1.7B Base y, donde falten, la voz del dispositivo (`speechSynthesis`)
+- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura, que se guardan uno a uno al escucharlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
 - **Alojamiento:** Vercel (`vercel.json`)
 
 ---
@@ -159,17 +160,19 @@ mana-app/
 ├── sources/
 │   ├── vbl.json               # Texto completo de la VBL, para comprobar citas (no entra en la app)
 │   └── bsb.json               # Lo mismo con la BSB, para el inglés
-├── scripts/                   # Comprobación de datos e importación de la VBL y la BSB
+├── public/audio/{idioma}/     # Audios de la lectura en voz alta
+├── scripts/                   # Comprobación de datos, importación de la VBL y la BSB, y generación de audios
+│   └── voice/                 # La voz de referencia y su texto
 ├── tests/                     # Pruebas de las reglas
 ├── e2e/                       # Pruebas de principio a fin en Chrome
 └── src/
     ├── components/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
-    │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal
+    │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch
     │   ├── map/               # DailyVerseCard, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── verses/            # VersesTab, VerseCard
-    │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, Avatar y sus paneles
+    │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
     │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
     ├── data/
@@ -184,11 +187,12 @@ mana-app/
     ├── hooks/
     │   ├── useLanguage.ts     # Textos y contenido en el idioma elegido
     │   ├── useNow.ts          # Hora actual, para cambiar de día y recuperar vidas
+    │   ├── useSpeech.ts       # Qué se está leyendo, cuándo se detiene y cómo leer varios textos seguidos
     │   ├── useTabs.ts         # Pestaña abierta y altura a la que se dejó cada una
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
-    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, práctica de recuperación, logros, colores, animaciones y sonidos
+    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
     ├── store/
-    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos y ruta elegida
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática y ruta elegida
     │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, nombre y avatar
     ├── types/
     │   ├── lesson.ts
@@ -270,7 +274,7 @@ Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
 - **Estadísticas:** racha actual, mejor racha, XP total y lecciones completadas.
 - **Logros:** 6 medallas definidas en `src/data/achievements.json`. No se guardan: se calculan con el progreso, así que se consiguen solas. Las de racha usan la mejor racha y no se pierden.
 - **Idioma:** español o inglés. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
-- **Ajustes:** idioma, sonidos, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos y la ruta elegida. _(Supuesto)_
+- **Ajustes:** idioma, sonidos, lectura automática (apagada al principio), «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática y la ruta elegida. _(Supuesto)_
 
 Si cambia la forma del progreso guardado, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
 
@@ -312,6 +316,14 @@ Los movimientos se tienen que notar: usan springs que llegan a su sitio en 300 o
 - **HUD:** la barra de progreso se llena con suavidad y los iconos saltan cuando cambia su número.
 - **Mapa y resumen:** la lección disponible late con suavidad y los datos de «¡Completado!» entran uno tras otro, con una lluvia ligera de confeti (`src/components/lesson/Confetti.tsx`) desde la paloma.
 - **Sonidos** (`src/lib/sounds.ts`): un «ding» al acertar, un tono suave al fallar y una fanfarria corta al terminar. Se silencian en Perfil y el ajuste se recuerda.
+
+### Lectura en voz alta
+
+Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de cada ejercicio, la afirmación de verdadero o falso, la explicación y cada versículo guardado. Otro toque lo detiene.
+
+- **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas.
+- **Uno a la vez:** se detiene al empezar otro, comprobar la respuesta, cambiar de ejercicio o de pestaña, cerrar la lección o dejar la app en segundo plano.
+- **Lectura automática:** si se enciende en Perfil, lee el versículo y el contexto al entrar a una intro, y el enunciado (con su afirmación) al entrar a un ejercicio.
 
 ---
 

@@ -12,6 +12,7 @@
     "test:e2e": "playwright test",
     "import:vbl": "tsx scripts/import-vbl.ts",
     "import:bsb": "tsx scripts/import-bsb.ts",
+    "make:audio": "tsx scripts/make-audio.ts",
     "make:icons": "tsx scripts/make-icons.tsx",
     "format": "prettier --write ."
   },

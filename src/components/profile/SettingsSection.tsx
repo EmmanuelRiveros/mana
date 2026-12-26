@@ -1,6 +1,7 @@
 import { ChevronRight, Info, RotateCcw, type LucideIcon } from 'lucide-react';
 import { useMessages } from '../../hooks/useLanguage';
 import { SoundSwitch } from '../about/SoundSwitch';
+import { AutoReadSwitch } from './AutoReadSwitch';
 import { LanguagePicker } from './LanguagePicker';
 
 interface SettingsSectionProps {
@@ -15,6 +16,7 @@ export function SettingsSection({ onOpenAbout, onReset }: SettingsSectionProps) 
       <h3 className="text-lg font-bold">{t.settings.title}</h3>
       <LanguagePicker />
       <SoundSwitch />
+      <AutoReadSwitch />
       <SettingsButton icon={Info} label={t.settings.about} onClick={onOpenAbout} />
       <SettingsButton icon={RotateCcw} label={t.settings.reset} tone="text-rose-800" onClick={onReset} />
     </section>

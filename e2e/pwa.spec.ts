@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname } from 'node:path';
-import { button, english, lessonNode, play, spanish } from './helpers';
+import { button, chooseRoute, english, exodusLessons, lessonNode, play, spanish } from './helpers';
 
 const DIST = new URL('../dist/', import.meta.url);
 const TYPES: Record<string, string> = {
@@ -33,6 +33,35 @@ for (const [locale, edition] of [
     });
   });
 }
+
+test('los audios no se descargan al instalar, y cada uno queda guardado al escucharlo', async ({
+  page,
+  context,
+}) => {
+  expect(await readFile(new URL('sw.js', DIST), 'utf8')).not.toMatch(/url:"audio\//);
+  const [lesson] = exodusLessons;
+  const { t, routes } = spanish;
+  const listen = button(page, t.speech.verse(lesson.verseRef));
+  const stop = button(page, t.speech.stop);
+  const saved = () =>
+    page.evaluate(async () => (await (await caches.open('mana-audio')).keys()).map(({ url }) => url));
+  await page.goto('/');
+  // También en la primera visita, en cuanto la app termina de instalarse.
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  expect(await saved()).toEqual([]);
+  await chooseRoute(page, routes[1]);
+  await lessonNode(page, lesson).click();
+  await listen.click();
+  await expect.poll(saved).toEqual([expect.stringContaining(`/audio/es/${lesson.id}-verse.mp3`)]);
+
+  await context.setOffline(true);
+  await page.reload();
+  await lessonNode(page, lesson).click();
+  const audio = page.waitForResponse(`**/audio/es/${lesson.id}-verse.mp3`);
+  await listen.click();
+  expect((await audio).ok()).toBe(true);
+  await expect(stop).toBeVisible();
+});
 
 test('el manifest y todos los íconos están disponibles sin conexión', async ({ page, context }) => {
   await page.goto('/');

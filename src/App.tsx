@@ -13,6 +13,7 @@ import { ProfileTab } from './components/profile/ProfileTab';
 import { VersesTab } from './components/verses/VersesTab';
 import { useHeld } from './hooks/useHeld';
 import { useContent, useLanguage, useMessages } from './hooks/useLanguage';
+import { useStopSpeaking } from './hooks/useSpeech';
 import { useNow } from './hooks/useNow';
 import { useTabs } from './hooks/useTabs';
 import { getDailyVerse } from './lib/dailyVerse';
@@ -57,6 +58,8 @@ export default function App() {
     document.documentElement.lang = language;
   }, [language]);
 
+  useStopSpeaking(tab);
+
   /** Sin vidas no se empieza nada nuevo, pero sí se puede repasar. */
   function open(next: Session, isReview: boolean) {
     if (!isReview && getHearts(progress, new Date()) === 0) setWaiting(next);
@@ -67,7 +70,12 @@ export default function App() {
     const isReview = progress.completedLessonIds.includes(lesson.id);
     const study: Study = {
       title: lesson.title,
-      passage: { reference: lesson.verseRef, text: lesson.verseText, context: lesson.contextNote },
+      passage: {
+        id: lesson.id,
+        reference: lesson.verseRef,
+        text: lesson.verseText,
+        context: lesson.contextNote,
+      },
       exercises: lesson.exercises,
       reward: { type: 'xp', amount: isReview ? 0 : lesson.xpReward },
     };

@@ -48,6 +48,24 @@ export default defineConfig({
       manifestFilename: 'manifest.json',
       // El resto de public/ que hace falta sin conexión. Los íconos del manifest ya se incluyen solos.
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      workbox: {
+        // Los audios pesan mucho para descargarlos al instalar: cada uno se guarda cuando se escucha.
+        globIgnores: ['**/node_modules/**/*', 'audio/**'],
+        // Sin esto, los que se escuchan en la primera visita no se guardarían.
+        clientsClaim: true,
+        runtimeCaching: [
+          {
+            urlPattern: /\/audio\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'mana-audio',
+              expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
+              // El tipo evita guardar la página principal si un servidor la envía en lugar de un audio que falta.
+              cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'audio/mpeg' } },
+            },
+          },
+        ],
+      },
       manifest: {
         name: 'Maná',
         short_name: 'Maná',
