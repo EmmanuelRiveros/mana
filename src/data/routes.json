@@ -1,0 +1,12 @@
+[
+  {
+    "id": "genesis",
+    "title": "Génesis: Los comienzos",
+    "unitIds": ["g1", "g2"]
+  },
+  {
+    "id": "exodus",
+    "title": "Éxodo y Tierra Prometida",
+    "unitIds": ["u1", "u2", "u3"]
+  }
+]

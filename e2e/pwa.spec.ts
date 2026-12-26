@@ -28,7 +28,7 @@ for (const [locale, edition] of [
       await context.setOffline(true);
       await page.reload();
       const { exercises } = edition.lessons[0];
-      await lessonNode(page, 0, edition).click();
+      await lessonNode(page, edition.lessons[0]).click();
       await play(page, exercises, Array<boolean>(exercises.length).fill(true), true, edition);
     });
   });
@@ -107,7 +107,7 @@ test('una versión nueva se instala sola, pero nunca corta una lección', async 
     // La primera visita se carga de internet; desde la segunda, la app sale de lo guardado.
     await page.reload();
     await other.goto(site.url);
-    await lessonNode(page, 0).click();
+    await lessonNode(page, spanish.lessons[0]).click();
     await button(page, spanish.t.lesson.start).click();
 
     site.publish();

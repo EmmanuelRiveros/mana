@@ -6,13 +6,17 @@ import { pickHeartPractice } from '../src/lib/heartPractice';
 
 for (const [language, { units, dailyVerses }] of Object.entries(CONTENT)) {
   const lessons = units.flatMap((unit) => unit.lessons);
+  const firstLesson = lessons[6];
   /** Los ids de todos los ejercicios que salen en 300 prácticas. */
   const pickedWith = (completedLessonIds: string[], completedVerseIds: string[]) => {
     const seen = new Set<string>();
     for (let i = 0; i < 300; i++) {
-      const ids = pickHeartPractice(units, dailyVerses, { completedLessonIds, completedVerseIds }).map(
-        (e) => e.id,
-      );
+      const ids = pickHeartPractice(
+        units,
+        dailyVerses,
+        { completedLessonIds, completedVerseIds },
+        firstLesson,
+      ).map((e) => e.id);
       assert.equal(new Set(ids).size, 3);
       ids.forEach((id) => seen.add(id));
     }
@@ -28,12 +32,12 @@ for (const [language, { units, dailyVerses }] of Object.entries(CONTENT)) {
     );
   });
 
-  test(`${language}: sin nada completado sale de la primera lección`, () => {
-    assert.deepEqual(pickedWith([], []), idsOf(lessons[0]));
+  test(`${language}: sin nada completado sale de la primera lección de la ruta`, () => {
+    assert.deepEqual(pickedWith([], []), idsOf(firstLesson));
   });
 
   test(`${language}: con un solo versículo completado, la primera lección pone lo que falta`, () => {
-    assert.deepEqual(pickedWith([], [dailyVerses[0].id]), idsOf(dailyVerses[0], lessons[0]));
+    assert.deepEqual(pickedWith([], [dailyVerses[0].id]), idsOf(dailyVerses[0], firstLesson));
   });
 }
 

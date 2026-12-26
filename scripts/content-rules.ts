@@ -1,6 +1,6 @@
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
-import type { DailyVerse, Exercise, ExerciseType, Lesson, Unit } from '../src/types/lesson';
+import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
 
 type Bible = Record<string, string>;
 
@@ -224,6 +224,18 @@ export function checkContent(units: Unit[], dailyVerses: DailyVerse[], bible: Bi
   return errors;
 }
 
+/** Revisa que las rutas repartan todas las unidades, una vez cada una y en el mismo orden que `units.json`. */
+export function checkRoutes(routes: Route[], units: Unit[]): string[] {
+  const errors = routes.filter(({ title }) => !title?.trim()).map(({ id }) => `${id}: falta el título`);
+  for (const { id, unitIds } of routes) if (unitIds.length === 0) errors.push(`${id}: no tiene unidades`);
+  if (hasDuplicates(routes.map((route) => route.id))) errors.push('routes: hay ids repetidos');
+  const inRoutes = routes.flatMap((route) => route.unitIds);
+  const all = units.map((unit) => unit.id);
+  if (!sameItems(inRoutes, all)) errors.push('routes: cada unidad debe estar en una ruta, y solo en una');
+  else if (!sameOrder(inRoutes, all)) errors.push('routes: las unidades no van en el orden de units.json');
+  return errors;
+}
+
 /** Revisa que cada logro esté completo y que se pueda conseguir con el contenido que hay. */
 export function checkAchievements(
   achievements: Achievement[],
@@ -250,16 +262,18 @@ export function checkAchievements(
 }
 
 interface Translatable {
+  routes: Route[];
   units: Unit[];
   dailyVerses: DailyVerse[];
   achievements: Achievement[];
 }
 
 /** Lo que no cambia con el idioma. El versículo se compara sin el nombre del libro. */
-function getSharedData({ units, dailyVerses, achievements }: Translatable): [string, unknown][] {
+function getSharedData({ routes, units, dailyVerses, achievements }: Translatable): [string, unknown][] {
   const numbers = (reference: string) => reference.split(' ').at(-1);
   const exercises = (list: Exercise[]) => list.map(({ id, type }) => [id, type]);
   return [
+    ...routes.map(({ id, unitIds }): [string, unknown] => [id, unitIds]),
     ...units.flatMap((unit): [string, unknown][] => [
       [unit.id, [unit.colorTheme, unit.lessons.length]],
       ...unit.lessons.map((lesson): [string, unknown] => [

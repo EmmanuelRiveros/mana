@@ -78,6 +78,14 @@ export interface Unit {
   lessons: Lesson[];
 }
 
+/** Un tramo de la historia bíblica. Su primera lección siempre está abierta, sin depender de las otras rutas. */
+export interface Route {
+  id: string;
+  title: string;
+  /** Las unidades de la ruta, en orden. Cada unidad está en una sola ruta. */
+  unitIds: string[];
+}
+
 export interface DailyVerse {
   id: string;
   /** Una fecha YYYY-MM-DD, o "default" para entrar en la rotación diaria. */

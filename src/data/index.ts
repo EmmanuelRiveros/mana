@@ -1,17 +1,20 @@
 import type { Language } from '../i18n';
 import type { About } from '../types/about';
 import type { Achievement } from '../types/achievement';
-import type { DailyVerse, Unit } from '../types/lesson';
+import type { DailyVerse, Route, Unit } from '../types/lesson';
 import aboutEs from './about.json';
 import achievementsEs from './achievements.json';
 import dailyVersesEs from './dailyVerses.json';
 import aboutEn from './en/about.json';
 import achievementsEn from './en/achievements.json';
 import dailyVersesEn from './en/dailyVerses.json';
+import routesEn from './en/routes.json';
 import unitsEn from './en/units.json';
+import routesEs from './routes.json';
 import unitsEs from './units.json';
 
 export interface Content {
+  routes: Route[];
   units: Unit[];
   dailyVerses: DailyVerse[];
   achievements: Achievement[];
@@ -27,12 +30,14 @@ export interface Content {
  */
 export const CONTENT: Record<Language, Content> = {
   es: {
+    routes: routesEs,
     units: unitsEs as unknown as Unit[],
     dailyVerses: dailyVersesEs as unknown as DailyVerse[],
     achievements: achievementsEs as Achievement[],
     about: aboutEs,
   },
   en: {
+    routes: routesEn,
     units: unitsEn as unknown as Unit[],
     dailyVerses: dailyVersesEn as unknown as DailyVerse[],
     achievements: achievementsEn as Achievement[],

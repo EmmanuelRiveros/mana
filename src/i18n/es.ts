@@ -23,6 +23,8 @@ export const es = {
   dailyVerse: { title: 'Versículo del día', done: 'Completado', pending: 'Pendiente' },
   map: {
     status: { locked: 'Bloqueada', available: 'Empezar', completed: 'Completada' },
+    routes: 'Rutas',
+    routeProgress: (count: number, total: number) => `${count} de ${total} lecciones`,
     unitProgress: (count: number, total: number) => `${count} de ${total} lecciones completadas`,
   },
   lesson: {

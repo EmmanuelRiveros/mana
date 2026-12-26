@@ -1,4 +1,4 @@
-import type { DailyVerse, Exercise, Unit } from '../types/lesson';
+import type { DailyVerse, Exercise, Lesson, Unit } from '../types/lesson';
 import type { Progress } from './progress';
 
 export const HEART_PRACTICE_SIZE = 3;
@@ -14,21 +14,23 @@ function shuffle<T>(list: T[], random: () => number): T[] {
 
 /**
  * Ejercicios al azar de lo que ya se completó, sin repetir. Si no alcanzan, porque no hay nada completado o solo un
- * versículo del día, los que faltan salen de la primera lección.
+ * versículo del día, los que faltan salen de `firstLesson`, la primera lección de la ruta abierta.
  */
 export function pickHeartPractice(
   units: Unit[],
   dailyVerses: DailyVerse[],
   progress: Pick<Progress, 'completedLessonIds' | 'completedVerseIds'>,
+  firstLesson: Lesson,
   random: () => number = Math.random,
 ): Exercise[] {
-  const lessons = units.flatMap((unit) => unit.lessons);
   const completed = [
-    ...lessons.filter((lesson) => progress.completedLessonIds.includes(lesson.id)),
+    ...units
+      .flatMap((unit) => unit.lessons)
+      .filter((lesson) => progress.completedLessonIds.includes(lesson.id)),
     ...dailyVerses.filter((verse) => progress.completedVerseIds.includes(verse.id)),
   ].flatMap((item) => item.exercises);
   const picked = shuffle(completed, random).slice(0, HEART_PRACTICE_SIZE);
   if (picked.length === HEART_PRACTICE_SIZE) return picked;
-  const firstLesson = shuffle(lessons[0].exercises, random).filter((exercise) => !picked.includes(exercise));
-  return [...picked, ...firstLesson].slice(0, HEART_PRACTICE_SIZE);
+  const others = shuffle(firstLesson.exercises, random).filter((exercise) => !picked.includes(exercise));
+  return [...picked, ...others].slice(0, HEART_PRACTICE_SIZE);
 }

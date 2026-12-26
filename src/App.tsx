@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AboutDialog } from './components/about/AboutDialog';
 import { BottomNav } from './components/layout/BottomNav';
 import { TopBar } from './components/layout/TopBar';
 import { LessonRunner, type Study } from './components/lesson/LessonRunner';
 import { NoHeartsDialog } from './components/lesson/NoHeartsDialog';
 import { DailyVerseCard } from './components/map/DailyVerseCard';
+import { RoutePicker } from './components/map/RoutePicker';
 import { StreakGreeting } from './components/map/StreakGreeting';
 import { UnitPath } from './components/map/UnitPath';
 import { ProfileTab } from './components/profile/ProfileTab';
@@ -16,7 +18,9 @@ import { useTabs } from './hooks/useTabs';
 import { getDailyVerse } from './lib/dailyVerse';
 import { toDateKey } from './lib/date';
 import { pickHeartPractice } from './lib/heartPractice';
+import { MOVE_SPRING } from './lib/motion';
 import { DAILY_VERSE_XP, getHearts, getStreak, hasStudiedToday, isDailyVerseDone } from './lib/progress';
+import { getCurrentRoute, getRouteUnits } from './lib/routes';
 import { playSound } from './lib/sounds';
 import { useProgressStore } from './store/useProgressStore';
 import { useSettingsStore } from './store/useSettingsStore';
@@ -36,15 +40,17 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   /** Práctica que espera a que se recupere una vida. */
   const [waiting, setWaiting] = useState<Session | null>(null);
-  const soundOn = useSettingsStore((settings) => settings.soundOn);
+  const { soundOn, routeId, setRoute } = useSettingsStore();
   const language = useLanguage();
-  const { about, achievements, dailyVerses, units } = useContent();
+  const { about, achievements, dailyVerses, routes, units } = useContent();
   const shownXp = useHeld(progress.xp, session !== null);
   const shownStreak = useHeld(getStreak(progress, now), session !== null);
   const today = toDateKey(now);
   const verse = getDailyVerse(dailyVerses, today);
   const verseDone = isDailyVerseDone(progress, now);
-  const lessonIds = units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id));
+  const route = getCurrentRoute(routes, units, routeId, progress.completedLessonIds);
+  const routeUnits = getRouteUnits(route, units);
+  const routeLessons = routeUnits.flatMap((unit) => unit.lessons);
 
   // Los lectores de pantalla y el navegador necesitan saber en qué idioma está la página.
   useEffect(() => {
@@ -82,7 +88,7 @@ export default function App() {
     const study: Study = {
       title: t.heartPractice.title,
       passage: null,
-      exercises: pickHeartPractice(units, dailyVerses, progress),
+      exercises: pickHeartPractice(units, dailyVerses, progress, routeLessons[0]),
       reward: { type: 'heart' },
     };
     setSession({ study, onComplete: progress.completeHeartPractice });
@@ -103,15 +109,33 @@ export default function App() {
           <main className="space-y-8 px-5 pt-5 pb-28">
             {shownStreak === 0 && <StreakGreeting isNew={progress.lastStudyDate === null} />}
             {verse && <DailyVerseCard verse={verse} done={verseDone} onOpen={() => openVerse(verse)} />}
-            {units.map((unit) => (
-              <UnitPath
-                key={unit.id}
-                unit={unit}
-                lessonIds={lessonIds}
-                completedIds={progress.completedLessonIds}
-                onOpenLesson={openLesson}
-              />
-            ))}
+            <RoutePicker
+              routes={routes}
+              units={units}
+              currentId={route.id}
+              completedIds={progress.completedLessonIds}
+              onChange={setRoute}
+            />
+            {/* Al cambiar de ruta, su mapa sube a su sitio. Al abrir la app ya está puesto. */}
+            <AnimatePresence initial={false} mode="wait">
+              <motion.div
+                key={route.id}
+                initial={{ y: 40, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ ...MOVE_SPRING, opacity: { duration: 0.2 } }}
+                className="space-y-8"
+              >
+                {routeUnits.map((unit) => (
+                  <UnitPath
+                    key={unit.id}
+                    unit={unit}
+                    lessonIds={routeLessons.map((lesson) => lesson.id)}
+                    completedIds={progress.completedLessonIds}
+                    onOpenLesson={openLesson}
+                  />
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </main>
         </>
       )}

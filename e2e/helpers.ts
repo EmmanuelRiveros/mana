@@ -1,20 +1,26 @@
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { MESSAGES, type Language } from '../src/i18n';
-import type { DailyVerse, Exercise, Unit } from '../src/types/lesson';
+import type { DailyVerse, Exercise, Lesson, Route, Unit } from '../src/types/lesson';
 
 const read = (file: string) =>
   JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
 
 /** Lo que hace falta para jugar la app en un idioma. */
 function readEdition(language: Language, folder: string, bible: string) {
+  const routes: Route[] = read(`${folder}routes.json`);
   const units: Unit[] = read(`${folder}units.json`);
   const dailyVerses: DailyVerse[] = read(`${folder}dailyVerses.json`);
-  return { t: MESSAGES[language], bible, units, dailyVerses, lessons: units.flatMap((unit) => unit.lessons) };
+  const lessonsOf = ({ unitIds }: Route) =>
+    units.filter((unit) => unitIds.includes(unit.id)).flatMap((unit) => unit.lessons);
+  const lessons = units.flatMap((unit) => unit.lessons);
+  return { t: MESSAGES[language], bible, routes, units, dailyVerses, lessons, lessonsOf };
 }
 export const spanish = readEdition('es', '', 'VBL');
 export const english = readEdition('en', 'en/', 'BSB');
 export const { dailyVerses, lessons } = spanish;
+/** Las lecciones de «Éxodo y Tierra Prometida», las únicas que había antes de las rutas. */
+export const exodusLessons = spanish.lessonsOf(spanish.routes[1]);
 
 /** Abre la app con el reloj controlado, para probar cambios de día y recarga de vidas. */
 export async function openApp(page: Page, time = '2026-12-22T18:00:00Z') {
@@ -29,8 +35,9 @@ export async function openApp(page: Page, time = '2026-12-22T18:00:00Z') {
 }
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
-export const lessonNode = (page: Page, index: number, edition = spanish) =>
-  page.getByRole('button', { name: edition.lessons[index].title });
+export const lessonNode = (page: Page, lesson: Lesson) => page.getByRole('button', { name: lesson.title });
+export const chooseRoute = (page: Page, route: Route) =>
+  page.locator('label', { hasText: route.title }).click();
 export const verseCard = (page: Page) => page.locator('main > button').first();
 export const stat = (page: Page, text: string | RegExp) =>
   expect(page.locator('header').first().getByText(text)).toBeAttached();

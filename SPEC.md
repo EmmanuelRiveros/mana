@@ -115,6 +115,14 @@ export interface Unit {
   lessons: Lesson[];
 }
 
+/** Un tramo de la historia bíblica. Su primera lección siempre está abierta, sin depender de las otras rutas. */
+export interface Route {
+  id: string;
+  title: string;
+  /** Las unidades de la ruta, en orden. Cada unidad está en una sola ruta. */
+  unitIds: string[];
+}
+
 export interface DailyVerse {
   id: string;
   /** Una fecha YYYY-MM-DD, o "default" para entrar en la rotación diaria. */
@@ -134,6 +142,7 @@ export interface DailyVerse {
 - **Las citas son literales.** `verseText`, `text`, las frases de `fill_blank` y `word_order`, y todo lo que vaya entre “ ” en una `explanation` deben coincidir letra por letra con la Biblia de su idioma: VBL en español y BSB en inglés. En inglés, el punto o la coma final de nuestra frase puede ir dentro de las comillas.
 - **Los idiomas van a la par.** Cada archivo de `src/data/en/` tiene los mismos `id`, en el mismo orden, que su versión en español, y los mismos versículos, tipos de ejercicio, XP y reglas de logros. Así el progreso y el versículo del día son los mismos al cambiar de idioma. No se traduce palabra por palabra: los ejercicios se escriben a partir del texto de la BSB.
 - **Textos de la interfaz.** Están en `src/i18n/`, nunca dentro de los componentes. Si a un idioma le falta un texto, TypeScript no compila.
+- **Rutas.** `src/data/routes.json` reparte las unidades: cada una va en una sola ruta, y el orden es el mismo que en `units.json`. Los `id` de unidades y lecciones no cambian nunca, porque el progreso guardado los usa.
 - **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
 - **`npm run check:data`** comprueba el esquema, las respuestas, las citas y que los dos idiomas vayan a la par. Se ejecuta en cada `npm run build`.
@@ -157,18 +166,19 @@ mana-app/
     ├── components/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal
-    │   ├── map/               # DailyVerseCard, StreakGreeting, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
+    │   ├── map/               # DailyVerseCard, StreakGreeting, RoutePicker, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
     │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
     ├── data/
-    │   ├── units.json         # Al menos 1 unidad completa (3 lecciones) de ejemplo
+    │   ├── routes.json        # Las rutas y qué unidades tiene cada una
+    │   ├── units.json         # 5 unidades, con 3 lecciones cada una
     │   ├── dailyVerses.json   # 30 versículos diarios
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
-    │   ├── en/                # Los mismos 4 archivos en inglés
+    │   ├── en/                # Los mismos 5 archivos en inglés
     │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
     ├── i18n/                  # Textos de la interfaz: es.ts, en.ts y la lista de idiomas
     ├── hooks/
@@ -176,9 +186,9 @@ mana-app/
     │   ├── useNow.ts          # Hora actual, para cambiar de día y recuperar vidas
     │   ├── useTabs.ts         # Pestaña abierta y altura a la que se dejó cada una
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
-    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, práctica de recuperación, logros, colores, animaciones y sonidos
+    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, práctica de recuperación, logros, colores, animaciones y sonidos
     ├── store/
-    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma y sonidos
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos y ruta elegida
     │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, nombre y avatar
     ├── types/
     │   ├── lesson.ts
@@ -214,7 +224,7 @@ Reglas del progreso, en `src/lib/progress.ts`:
 
 Devuelve una vida sin esperar los 30 minutos. Se abre desde el aviso de 0 vidas y tocando las vidas del HUD cuando falta alguna.
 
-- Son 3 ejercicios al azar de las lecciones y versículos del día completados (`src/lib/heartPractice.ts`). Lo que falte para llegar a 3 sale de la primera lección.
+- Son 3 ejercicios al azar de las lecciones y versículos del día completados (`src/lib/heartPractice.ts`). Lo que falte para llegar a 3 sale de la primera lección de la ruta abierta.
 - Fallar no quita vidas. Como en las demás prácticas, lo fallado se repasa una vez al final.
 - Al terminar da +1 vida, sin pasar de 5, y cuenta para la racha. No da XP. La cuenta atrás de la siguiente vida no se reinicia.
 - La barra superior muestra la etiqueta «Práctica de recuperación».
@@ -235,7 +245,8 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 
 - Sin racha, un saludo breve con la mascota. Desaparece al practicar.
 - Tarjeta destacada arriba para el «Versículo del Día» (muestra estado pendiente o completado).
-- Camino vertical de nodos por unidad. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
+- Selector de ruta, con las lecciones completadas de cada una. La primera lección de cada ruta está siempre abierta. La app recuerda la ruta elegida; si no se ha elegido ninguna, abre la de la última lección completada o, sin progreso, la primera.
+- Camino vertical de nodos por unidad, solo con las de la ruta elegida. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
 
 ### Motor de Lección (`LessonRunner`)
 
@@ -258,7 +269,7 @@ Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
 - **Estadísticas:** racha actual, mejor racha, XP total y lecciones completadas.
 - **Logros:** 6 medallas definidas en `src/data/achievements.json`. No se guardan: se calculan con el progreso, así que se consiguen solas. Las de racha usan la mejor racha y no se pierden.
 - **Idioma:** español o inglés. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
-- **Ajustes:** idioma, sonidos, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma y los sonidos. _(Supuesto)_
+- **Ajustes:** idioma, sonidos, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos y la ruta elegida. _(Supuesto)_
 
 Si cambia la forma del progreso guardado, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
 
@@ -268,9 +279,15 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-- Unidad 1: «El Éxodo y la Libertad» con 3 lecciones jugables, de 3 a 4 ejercicios variados cada una. Los 5 tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. _(Supuesto)_
-- Unidad 2: «El desierto y el Sinaí», con 3 lecciones: el maná, el pacto en el Sinaí y el becerro de oro.
-- Unidad 3: «Josué y la tierra prometida», con 3 lecciones: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
+Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. _(Supuesto)_
+
+- Ruta «Génesis: Los comienzos»
+  - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, y Noé y el arca.
+  - `g2`, «Abraham y las promesas»: el llamado de Abraham, la promesa de un hijo, y José vendido por sus hermanos.
+- Ruta «Éxodo y Tierra Prometida»
+  - `u1`, «El Éxodo y la Libertad»: la zarza, la Pascua y el cruce del mar.
+  - `u2`, «El desierto y el Sinaí»: el maná, el pacto en el Sinaí y el becerro de oro.
+  - `u3`, «Josué y la tierra prometida»: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
 - Todo lo anterior también en inglés, con texto de la BSB.
 

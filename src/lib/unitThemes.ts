@@ -28,6 +28,18 @@ export const UNIT_THEMES: Record<string, UnitTheme> = {
     halo: 'bg-indigo-200',
     label: 'text-indigo-800',
   },
+  sky: {
+    header: 'bg-sky-700 border-sky-900',
+    node: 'bg-sky-700 border-sky-900 text-white',
+    halo: 'bg-sky-200',
+    label: 'text-sky-800',
+  },
+  violet: {
+    header: 'bg-violet-700 border-violet-900',
+    node: 'bg-violet-700 border-violet-900 text-white',
+    halo: 'bg-violet-200',
+    label: 'text-violet-800',
+  },
 };
 
 /** `npm run check:data` avisa si un tema no existe. El respaldo evita que la app se rompa si aun así llega uno. */

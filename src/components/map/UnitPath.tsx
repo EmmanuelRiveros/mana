@@ -16,7 +16,7 @@ const positionOf = (index: number) => ZIGZAG[index % ZIGZAG.length];
 
 interface UnitPathProps {
   unit: Unit;
-  /** Todas las lecciones de la ruta, en orden, para saber cuál toca. */
+  /** Las lecciones de todas las unidades de la ruta, en orden, para saber cuál toca. */
   lessonIds: string[];
   completedIds: string[];
   onOpenLesson: (lesson: Lesson) => void;

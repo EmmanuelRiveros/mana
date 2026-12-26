@@ -123,7 +123,7 @@ export function completeDailyVerse(
   };
 }
 
-/** Una lección se abre al completar la anterior. `lessonIds` va en el orden de la ruta, con todas las unidades. */
+/** Una lección se abre al completar la anterior. `lessonIds` son las de su ruta, en orden. */
 export function getLessonStatus(lessonId: string, lessonIds: string[], completedIds: string[]): LessonStatus {
   if (completedIds.includes(lessonId)) return 'completed';
   const index = lessonIds.indexOf(lessonId);

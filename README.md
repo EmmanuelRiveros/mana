@@ -2,7 +2,7 @@
 
 App en español e inglés para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
-**Estado: MVP completo (Fase 4).** Se pueden jugar 3 unidades, con 9 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. Para empezar de cero, usa «Reiniciar progreso» en Perfil.
+**Estado: MVP completo (Fase 4).** Se pueden jugar 2 rutas, con 5 unidades y 15 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. Para empezar de cero, usa «Reiniciar progreso» en Perfil.
 
 ## Usarlo
 
@@ -21,11 +21,12 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | Archivo                      | Qué contiene                                                         |
 | ---------------------------- | -------------------------------------------------------------------- |
 | `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios             |
-| `src/data/units.json`        | 3 unidades, con 3 lecciones cada una                                 |
+| `src/data/routes.json`       | Las 2 rutas y las unidades de cada una                               |
+| `src/data/units.json`        | 5 unidades, con 3 lecciones cada una                                 |
 | `src/data/dailyVerses.json`  | 30 versículos diarios                                                |
 | `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                  |
 | `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                         |
-| `src/data/en/`               | Los mismos 4 archivos en inglés                                      |
+| `src/data/en/`               | Los mismos 5 archivos en inglés                                      |
 | `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                   |
 | `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                              |
 | `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida          |
@@ -54,14 +55,14 @@ Los íconos y la imagen para compartir salen de la paloma. Si la cambias, repít
 
 ## Añadir contenido
 
-Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL o la BSB, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
+Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL o la BSB, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
 
 Todo lo que añadas en español hay que añadirlo también en `src/data/en/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
 
 ## Añadir un idioma
 
 1. Añade su código y su nombre en `src/i18n/index.ts`, y sus textos en un archivo como `src/i18n/en.ts`.
-2. Crea su carpeta en `src/data/` con los 4 archivos y añádela en `src/data/index.ts`.
+2. Crea su carpeta en `src/data/` con los 5 archivos y añádela en `src/data/index.ts`.
 3. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y comprueba el idioma en `scripts/check-data.ts`.
 
 ## Añadir un tipo de ejercicio

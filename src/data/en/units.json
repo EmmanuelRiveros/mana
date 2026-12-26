@@ -1,5 +1,421 @@
 [
   {
+    "id": "g1",
+    "title": "Creation and the first stories",
+    "description": "A newly made world, a garden and an ark. The first stories in the Bible tell how everything began.",
+    "colorTheme": "sky",
+    "lessons": [
+      {
+        "id": "g1-l1",
+        "unitId": "g1",
+        "title": "Creation",
+        "subtitle": "It all begins with a word",
+        "verseRef": "Genesis 1:1",
+        "verseText": "In the beginning God created the heavens and the earth.",
+        "contextNote": "The Bible opens with creation in six days and a seventh day of rest. Other ancient peoples, such as the Babylonians, pictured the beginning of the world as a battle between gods. In Genesis there is only one God, who creates by speaking.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g1-l1-e1",
+            "type": "fill_blank",
+            "prompt": "God creates light on the first day. What does he separate it from?",
+            "reference": "Genesis 1:4",
+            "sentenceParts": [
+              "And God saw that the light was good, and He separated the light from the ",
+              "."
+            ],
+            "options": ["rain", "darkness", "land"],
+            "correctAnswer": "darkness",
+            "explanation": "God gives each one a name: he calls the light day and the darkness night."
+          },
+          {
+            "id": "g1-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "What did God place in the sky on the fourth day?",
+            "reference": "Genesis 1:14-19",
+            "options": ["The birds", "The clouds and the rain", "The sun, the moon and the stars"],
+            "correctIndex": 2,
+            "explanation": "The story does not use the names sun and moon. It speaks of “two great lights,” one for the day and one for the night."
+          },
+          {
+            "id": "g1-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 1:27",
+            "statement": "According to Genesis, only man was created in the image of God.",
+            "isTrue": false,
+            "explanation": "God created people in his own image: “male and female He created them.” Both share the same dignity."
+          },
+          {
+            "id": "g1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Put creation in order, from first to last.",
+            "reference": "Genesis 1:3-27",
+            "events": [
+              {
+                "id": "peces",
+                "label": "Fish and birds fill the sea and the sky"
+              },
+              {
+                "id": "luz",
+                "label": "Light appears"
+              },
+              {
+                "id": "personas",
+                "label": "God creates human beings"
+              },
+              {
+                "id": "plantas",
+                "label": "Plants grow on the dry land"
+              }
+            ],
+            "correctOrderIds": ["luz", "plantas", "peces", "personas"],
+            "explanation": "Light comes on the first day, plants on the third, fish and birds on the fifth, and human beings on the sixth. On the seventh day God rests."
+          }
+        ]
+      },
+      {
+        "id": "g1-l2",
+        "unitId": "g1",
+        "title": "The Garden of Eden",
+        "subtitle": "A choice among the trees",
+        "verseRef": "Genesis 2:15",
+        "verseText": "Then the LORD God took the man and placed him in the Garden of Eden to cultivate and keep it.",
+        "contextNote": "God plants a garden and puts the first people in charge of it. The story names four rivers, and two of them still exist: the Tigris and the Euphrates, which run through modern Iraq. No one knows for certain where the garden was.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g1-l2-e1",
+            "type": "word_order",
+            "prompt": "Complete what God tells Adam.",
+            "reference": "Genesis 2:16-17",
+            "words": ["garden", "freely", "every"],
+            "correctOrder": ["You", "may", "eat", "freely", "from", "every", "tree", "of", "the", "garden"],
+            "prefilledIndexes": [0, 1, 2, 4, 6, 7, 8],
+            "explanation": "God begins with freedom and then sets a single limit: “the tree of the knowledge of good and evil.”"
+          },
+          {
+            "id": "g1-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "What did Adam do with the animals God brought to him?",
+            "reference": "Genesis 2:19-20",
+            "options": ["He named them", "He counted them one by one", "He took them out of the garden"],
+            "correctIndex": 0,
+            "explanation": "“And whatever the man called each living creature, that was its name.” Even so, he found no one like himself among them."
+          },
+          {
+            "id": "g1-l2-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 3:2-6",
+            "statement": "The story says the forbidden fruit was an apple.",
+            "isTrue": false,
+            "explanation": "The text only speaks of “the fruit of the tree in the middle of the garden” and never says what kind it was. The apple comes from later tradition and art."
+          },
+          {
+            "id": "g1-l2-e4",
+            "type": "fill_blank",
+            "prompt": "Adam and Eve eat the fruit and hide. What does God ask?",
+            "reference": "Genesis 3:9",
+            "sentenceParts": ["But the LORD God called out to the man, “", " are you?”"],
+            "options": ["Who", "How", "Where"],
+            "correctAnswer": "Where",
+            "explanation": "Adam and Eve had hidden among the trees. God looks for them and talks with them before announcing the consequences."
+          }
+        ]
+      },
+      {
+        "id": "g1-l3",
+        "unitId": "g1",
+        "title": "Noah and the ark",
+        "subtitle": "A flood and a promise",
+        "verseRef": "Genesis 9:13",
+        "verseText": "I have set My rainbow in the clouds, and it will be a sign of the covenant between Me and the earth.",
+        "contextNote": "Genesis describes a violent world and one righteous man, Noah. The ark was to be 300 cubits long, about 450 feet: a cubit was the distance from the elbow to the fingertips. People in Mesopotamia also told stories of a great flood.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "What did God see on the earth before the flood?",
+            "reference": "Genesis 6:11-13",
+            "options": [
+              "That food was running out",
+              "That it was full of violence",
+              "That no one wanted to work"
+            ],
+            "correctIndex": 1,
+            "explanation": "The earth was “full of violence.” God decides to start again with Noah and his family."
+          },
+          {
+            "id": "g1-l3-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 7:2",
+            "statement": "Only one pair of each animal went into the ark, with no exceptions.",
+            "isTrue": false,
+            "explanation": "There were “seven pairs of every kind of clean animal” and one pair of each unclean kind. Clean animals were the ones that could be offered to God, as Noah did when he came out."
+          },
+          {
+            "id": "g1-l3-e3",
+            "type": "word_order",
+            "prompt": "Noah sends out a dove. Complete how it comes back.",
+            "reference": "Genesis 8:11",
+            "words": ["beak", "plucked", "leaf"],
+            "correctOrder": ["with", "a", "freshly", "plucked", "olive", "leaf", "in", "her", "beak"],
+            "prefilledIndexes": [0, 1, 2, 4, 6, 7],
+            "explanation": "That is how Noah knew the water had gone down. A dove with an olive branch is still a symbol of peace today."
+          },
+          {
+            "id": "g1-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Put what happened as the water went down in order, from first to last.",
+            "reference": "Genesis 8:4-20",
+            "events": [
+              {
+                "id": "paloma",
+                "label": "The dove returns with an olive leaf"
+              },
+              {
+                "id": "altar",
+                "label": "Noah leaves the ark and builds an altar"
+              },
+              {
+                "id": "ararat",
+                "label": "The ark comes to rest on Ararat"
+              },
+              {
+                "id": "cuervo",
+                "label": "Noah sends out a raven"
+              }
+            ],
+            "correctOrderIds": ["ararat", "cuervo", "paloma", "altar"],
+            "explanation": "Noah sent out the dove three times. The first time it came back because it found nowhere to land, and the third time it did not return."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g2",
+    "title": "Abraham and the promises",
+    "description": "God promises Abraham a land and a great family. Three generations later, jealousy tears that family apart.",
+    "colorTheme": "violet",
+    "lessons": [
+      {
+        "id": "g2-l1",
+        "unitId": "g2",
+        "title": "The call of Abraham",
+        "subtitle": "A journey into the unknown",
+        "verseRef": "Genesis 12:1-3",
+        "verseText": "Then the LORD said to Abram, “Leave your country, your kindred, and your father’s household, and go to the land I will show you. I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing. I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”",
+        "contextNote": "Abraham is still called Abram: God will change his name later. His family left Ur, in Mesopotamia, and settled in Haran, in what is now Turkey. Moving away from your family meant losing its protection.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "How old was Abram when he left Haran?",
+            "reference": "Genesis 12:4",
+            "options": ["30 years old", "75 years old", "120 years old"],
+            "correctIndex": 1,
+            "explanation": "“Abram was seventy-five years old when he left Haran.” He left a settled life for a land that God promised to show him."
+          },
+          {
+            "id": "g2-l1-e2",
+            "type": "word_order",
+            "prompt": "Complete how far the promise reaches.",
+            "reference": "Genesis 12:3",
+            "words": ["blessed", "families", "through"],
+            "correctOrder": [
+              "all",
+              "the",
+              "families",
+              "of",
+              "the",
+              "earth",
+              "will",
+              "be",
+              "blessed",
+              "through",
+              "you"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 6, 7, 10],
+            "explanation": "The promise begins with a single family, but it is for all peoples."
+          },
+          {
+            "id": "g2-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 12:5",
+            "statement": "Abram made the journey completely alone.",
+            "isTrue": false,
+            "explanation": "With him went “his wife Sarai, his nephew Lot” and the people who had joined them in Haran."
+          },
+          {
+            "id": "g2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "Abram arrives in Canaan. What does God promise him there?",
+            "reference": "Genesis 12:7",
+            "sentenceParts": ["“I will give this ", " to your offspring.”"],
+            "options": ["city", "crown", "land"],
+            "correctAnswer": "land",
+            "explanation": "The Canaanites already lived in that region. Abram built an altar there to remember the promise."
+          }
+        ]
+      },
+      {
+        "id": "g2-l2",
+        "unitId": "g2",
+        "title": "The promise of a son",
+        "subtitle": "Sarah laughs",
+        "verseRef": "Genesis 21:6",
+        "verseText": "Then Sarah said, “God has made me laugh, and everyone who hears of this will laugh with me.”",
+        "contextNote": "Abraham and Sarah have been waiting many years for the son God promised them. At that time, having no children meant having no heirs. The name Isaac means “he laughs” in Hebrew.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l2-e1",
+            "type": "fill_blank",
+            "prompt": "Abram still has no children. What does God ask him to try to count?",
+            "reference": "Genesis 15:5",
+            "sentenceParts": ["“Now look to the heavens and count the ", ", if you are able.”"],
+            "options": ["stars", "clouds", "birds"],
+            "correctAnswer": "stars",
+            "explanation": "God explains why: “So shall your offspring be.”"
+          },
+          {
+            "id": "g2-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Put the visit to Abraham in order, from first to last.",
+            "reference": "Genesis 18:1-12",
+            "events": [
+              {
+                "id": "promesa",
+                "label": "One of them says that Sarah will have a son"
+              },
+              {
+                "id": "risa",
+                "label": "Sarah laughs inside the tent"
+              },
+              {
+                "id": "llegada",
+                "label": "Abraham runs to meet three men"
+              },
+              {
+                "id": "comida",
+                "label": "Abraham serves them a meal"
+              }
+            ],
+            "correctOrderIds": ["llegada", "comida", "promesa", "risa"],
+            "explanation": "Abraham welcomed the three men with water, rest and food. Hospitality was very important at that time."
+          },
+          {
+            "id": "g2-l2-e3",
+            "type": "multiple_choice",
+            "prompt": "Why did Sarah laugh when she heard the news?",
+            "reference": "Genesis 18:11-12",
+            "options": [
+              "Because she already knew",
+              "Because she did not like visitors",
+              "Because she thought she was too old"
+            ],
+            "correctIndex": 2,
+            "explanation": "“After I am worn out and my master is old,” she said to herself, it seemed impossible. Abraham had also laughed when he heard the promise."
+          },
+          {
+            "id": "g2-l2-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 21:5",
+            "statement": "Abraham was 100 years old when Isaac was born.",
+            "isTrue": true,
+            "explanation": "“Abraham was a hundred years old when his son Isaac was born to him.” It had been 25 years since he left Haran."
+          }
+        ]
+      },
+      {
+        "id": "g2-l3",
+        "unitId": "g2",
+        "title": "Joseph sold by his brothers",
+        "subtitle": "Jealousy in Jacob’s family",
+        "verseRef": "Genesis 50:20",
+        "verseText": "As for you, what you intended against me for evil, God intended for good, in order to accomplish a day like this—to preserve the lives of many people.",
+        "contextNote": "Joseph is Abraham’s great-grandson and the son of Jacob, whom God also named Israel. Trading caravans crossed Canaan on their way to Egypt. The verse is what Joseph will say to his brothers many years later.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "What gift did Jacob give Joseph?",
+            "reference": "Genesis 37:3",
+            "options": ["A robe of many colors", "A gold ring", "A flock of sheep"],
+            "correctIndex": 0,
+            "explanation": "Jacob loved Joseph “more than his other sons.” The robe made that clear to everyone."
+          },
+          {
+            "id": "g2-l3-e2",
+            "type": "word_order",
+            "prompt": "Joseph describes a dream. Complete it.",
+            "reference": "Genesis 37:9",
+            "words": ["bowing", "stars", "moon"],
+            "correctOrder": [
+              "the",
+              "sun",
+              "and",
+              "moon",
+              "and",
+              "eleven",
+              "stars",
+              "were",
+              "bowing",
+              "down",
+              "to",
+              "me"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 7, 9, 10, 11],
+            "explanation": "Joseph had eleven brothers. The idea of bowing down to him made them even more jealous."
+          },
+          {
+            "id": "g2-l3-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 37:21-22",
+            "statement": "All of Joseph’s brothers agreed to kill him.",
+            "isTrue": false,
+            "explanation": "Reuben “tried to rescue Joseph from their hands.” He suggested leaving him in a pit so that he could save him later."
+          },
+          {
+            "id": "g2-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Put what happened to Joseph in order, from first to last.",
+            "reference": "Genesis 37:23-33",
+            "events": [
+              {
+                "id": "venta",
+                "label": "They sell him for twenty shekels of silver"
+              },
+              {
+                "id": "jacob",
+                "label": "Jacob receives the blood-stained robe"
+              },
+              {
+                "id": "tunica",
+                "label": "His brothers take his robe"
+              },
+              {
+                "id": "fosa",
+                "label": "They throw him into an empty pit"
+              }
+            ],
+            "correctOrderIds": ["tunica", "fosa", "venta", "jacob"],
+            "explanation": "The brothers stained the robe with goat’s blood. Jacob believed a wild animal had killed Joseph, but he was on his way to Egypt."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "u1",
     "title": "The Exodus and Freedom",
     "description": "Israel is living in slavery in Egypt. God calls Moses and leads his people out to freedom.",

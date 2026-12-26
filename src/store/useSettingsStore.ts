@@ -6,8 +6,11 @@ interface Settings {
   /** El elegido en Ajustes, o null para seguir el del dispositivo. */
   language: Language | null;
   soundOn: boolean;
+  /** La ruta elegida en Aprender, o null si aún no se ha elegido. */
+  routeId: string | null;
   setLanguage: (language: Language) => void;
   toggleSound: () => void;
+  setRoute: (routeId: string) => void;
 }
 
 /** Preferencias guardadas en el dispositivo, aparte del progreso. */
@@ -16,8 +19,10 @@ export const useSettingsStore = create<Settings>()(
     (set) => ({
       language: null,
       soundOn: true,
+      routeId: null,
       setLanguage: (language) => set({ language }),
       toggleSound: () => set((state) => ({ soundOn: !state.soundOn })),
+      setRoute: (routeId) => set({ routeId }),
     }),
     {
       name: 'mana-settings',

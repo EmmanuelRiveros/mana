@@ -14,6 +14,7 @@ function errorsAfter(change: (units: any, daily: any) => void): string {
 }
 
 const readContent = (folder: string) => ({
+  routes: read(`${folder}/routes.json`),
   units: read(`${folder}/units.json`),
   dailyVerses: read(`${folder}/dailyVerses.json`),
   achievements: read(`${folder}/achievements.json`),
@@ -42,7 +43,7 @@ test('detecta una traducción que no encaja con el español', () => {
     /no son los mismos/,
   );
   assert.match(
-    errorsWith((en) => (en.units[0].lessons[1].xpReward = 50)),
+    errorsWith((en) => (en.units[2].lessons[1].xpReward = 50)),
     /u1-l2: no coincide/,
   );
   assert.match(
@@ -55,35 +56,36 @@ test('detecta una traducción que no encaja con el español', () => {
   );
 });
 
+// u[2] es «El Éxodo y la Libertad».
 const cases: [string, Parameters<typeof errorsAfter>[0], RegExp][] = [
-  ['un versículo alterado', (u) => (u[0].lessons[0].verseText += ' x'), /no coincide con Éxodo 3:12/],
+  ['un versículo alterado', (u) => (u[2].lessons[0].verseText += ' x'), /no coincide con Éxodo 3:12/],
   ['una referencia inexistente', (_, d) => (d[0].reference = 'Salmo 23:99'), /no existe la referencia/],
   [
     'una cita inventada',
-    (u) => (u[0].lessons[0].exercises[0].explanation = 'Dijo “hola”.'),
+    (u) => (u[2].lessons[0].exercises[0].explanation = 'Dijo “hola”.'),
     /“hola” no está/,
   ],
   [
     'una respuesta fuera de las opciones',
-    (u) => (u[0].lessons[0].exercises[1].options = ['a', 'b']),
+    (u) => (u[2].lessons[0].exercises[1].options = ['a', 'b']),
     /no está en las opciones/,
   ],
-  ['un tipo desconocido', (u) => (u[0].lessons[0].exercises[0].type = 'otro'), /no existe el tipo/],
+  ['un tipo desconocido', (u) => (u[2].lessons[0].exercises[0].type = 'otro'), /no existe el tipo/],
   ['un id repetido', (_, d) => (d[1].id = d[0].id), /id está repetido/],
   ['un versículo del día repetido', (_, d) => (d[1].reference = d[0].reference), /versículo repetido/],
-  ['fichas que no encajan', (u) => u[0].lessons[0].exercises[3].words.push('de'), /fichas no son/],
+  ['fichas que no encajan', (u) => u[2].lessons[0].exercises[3].words.push('de'), /fichas no son/],
   [
     'un índice fuera de rango',
-    (u) => (u[0].lessons[0].exercises[0].correctIndex = 9),
+    (u) => (u[2].lessons[0].exercises[0].correctIndex = 9),
     /no señala ninguna opción/,
   ],
   [
     'una cronología incompleta',
-    (u) => u[0].lessons[1].exercises[3].correctOrderIds.pop(),
+    (u) => u[2].lessons[1].exercises[3].correctOrderIds.pop(),
     /los mismos sucesos/,
   ],
-  ['un campo mal escrito', (u) => (u[0].lessons[0].exercises[3].prefiled = [1]), /sobran campos: prefiled/],
-  ['un tema de color inexistente', (u) => (u[0].colorTheme = 'azul'), /no existe el tema/],
+  ['un campo mal escrito', (u) => (u[2].lessons[0].exercises[3].prefiled = [1]), /sobran campos: prefiled/],
+  ['un tema de color inexistente', (u) => (u[2].colorTheme = 'azul'), /no existe el tema/],
 ];
 for (const [name, change, expected] of cases) {
   test(`detecta ${name}`, () => assert.match(errorsAfter(change), expected));

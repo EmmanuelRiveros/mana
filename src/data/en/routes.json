@@ -1,0 +1,12 @@
+[
+  {
+    "id": "genesis",
+    "title": "Genesis: The Beginnings",
+    "unitIds": ["g1", "g2"]
+  },
+  {
+    "id": "exodus",
+    "title": "Exodus and the Promised Land",
+    "unitIds": ["u1", "u2", "u3"]
+  }
+]

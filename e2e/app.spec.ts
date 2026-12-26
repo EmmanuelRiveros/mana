@@ -3,8 +3,10 @@ import { pickHeartPractice } from '../src/lib/heartPractice';
 import {
   answer,
   button,
+  chooseRoute,
   dailyVerses,
   english,
+  exodusLessons,
   expectGoodLayout,
   expectNoOverflow,
   lessonNode,
@@ -18,26 +20,58 @@ import {
 
 const all = (value: boolean, count: number) => Array<boolean>(count).fill(value);
 
-test('la ruta completa se juega acertando todo y se guarda al recargar', async ({ page }) => {
-  // Son 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
-  test.slow();
+for (const route of spanish.routes) {
+  test(`la ruta completa se juega acertando todo y se guarda al recargar (${route.id})`, async ({ page }) => {
+    // Son hasta 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
+    test.slow();
+    const lessons = spanish.lessonsOf(route);
+    const problems = await openApp(page);
+    await chooseRoute(page, route);
+    await expectNoOverflow(page);
+    await expect(lessonNode(page, lessons[1])).toBeDisabled();
+    for (const lesson of lessons) {
+      await lessonNode(page, lesson).click();
+      await play(page, lesson.exercises, all(true, lesson.exercises.length));
+      await expect(page.getByRole('dialog').getByText(`+${lesson.xpReward}`)).toBeVisible();
+      await expect(page.getByRole('dialog').getByText('100 %')).toBeVisible();
+      await expect(page.locator('[data-confetti]')).toBeVisible();
+      await button(page, 'Volver al mapa').click();
+    }
+    await page.reload();
+    const xp = lessons.reduce((sum, lesson) => sum + lesson.xpReward, 0);
+    await stat(page, `Experiencia: ${xp} XP`);
+    await stat(page, 'Racha: 1 día');
+    await stat(page, 'Vidas: 5 de 5');
+    await expect(page.getByText('Completada', { exact: true })).toHaveCount(lessons.length);
+    expect(problems).toEqual([]);
+  });
+}
+
+test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => {
+  const [genesis, exodus] = spanish.routes;
   const problems = await openApp(page);
+  const radio = (name: string) => page.getByRole('radio', { name });
+  await expect(radio(genesis.title)).toBeChecked();
+  await expect(lessonNode(page, lessons[0])).toBeEnabled();
+  await expect(lessonNode(page, exodusLessons[0])).toHaveCount(0);
+
+  await chooseRoute(page, exodus);
+  await expect(lessonNode(page, exodusLessons[0])).toBeEnabled();
+  await expect(lessonNode(page, exodusLessons[1])).toBeDisabled();
+  await expect(lessonNode(page, lessons[0])).toHaveCount(0);
   await expectNoOverflow(page);
-  await expect(lessonNode(page, 1)).toBeDisabled();
-  for (const [index, lesson] of lessons.entries()) {
-    await lessonNode(page, index).click();
-    await play(page, lesson.exercises, all(true, lesson.exercises.length));
-    await expect(page.getByRole('dialog').getByText(`+${lesson.xpReward}`)).toBeVisible();
-    await expect(page.getByRole('dialog').getByText('100 %')).toBeVisible();
-    await expect(page.locator('[data-confetti]')).toBeVisible();
-    await button(page, 'Volver al mapa').click();
-  }
   await page.reload();
-  const xp = lessons.reduce((sum, lesson) => sum + lesson.xpReward, 0);
-  await stat(page, `Experiencia: ${xp} XP`);
-  await stat(page, 'Racha: 1 día');
-  await stat(page, 'Vidas: 5 de 5');
-  await expect(page.getByText('Completada', { exact: true })).toHaveCount(lessons.length);
+  await expect(radio(exodus.title)).toBeChecked();
+
+  // Completar una lección aquí no toca la otra ruta.
+  await lessonNode(page, exodusLessons[0]).click();
+  await play(page, exodusLessons[0].exercises, all(true, 4));
+  await button(page, 'Volver al mapa').click();
+  await expect(lessonNode(page, exodusLessons[1])).toBeEnabled();
+  await expect(radio(`${exodus.title} 1 de 9 lecciones`)).toBeChecked();
+  await radio(exodus.title).press('ArrowLeft');
+  await expect(radio(`${genesis.title} 0 de 6 lecciones`)).toBeChecked();
+  await expect(lessonNode(page, lessons[1])).toBeDisabled();
   expect(problems).toEqual([]);
 });
 
@@ -45,17 +79,17 @@ test('sin vidas se termina la lección en curso, pero una nueva espera a la pró
   page,
 }) => {
   const problems = await openApp(page);
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(false, 4));
   await button(page, 'Volver al mapa').click();
-  await lessonNode(page, 1).click();
+  await lessonNode(page, lessons[1]).click();
   // Queda 1 vida: se agota en el primer ejercicio y los demás se pueden contestar igual.
   await play(page, lessons[1].exercises, all(false, 4));
   await expect(page.getByRole('dialog').getByText(`+${lessons[1].xpReward}`)).toBeVisible();
   await button(page, 'Volver al mapa').click();
   await stat(page, /^Vidas: 0 de 5/);
 
-  await lessonNode(page, 2).click();
+  await lessonNode(page, lessons[2]).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('heading', { name: 'Te quedaste sin vidas' })).toBeVisible();
   await expect(dialog.getByText(/^(30:00|29:\d\d)$/)).toBeVisible();
@@ -63,7 +97,7 @@ test('sin vidas se termina la lección en curso, pero una nueva espera a la pró
   await button(page, 'Entendido').click();
 
   // Repasar sí se puede.
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
   await expect(page.getByRole('dialog').getByText('+0')).toBeVisible();
   await button(page, 'Volver al mapa').click();
@@ -80,7 +114,7 @@ test('sin vidas se termina la lección en curso, pero una nueva espera a la pró
 
 test('lo fallado se repasa una vez, sin quitar otra vida ni cambiar la precisión', async ({ page }) => {
   await openApp(page);
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, [true, false, true, false], false);
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText('50 %')).toBeVisible();
@@ -92,12 +126,9 @@ test('lo fallado se repasa una vez, sin quitar otra vida ni cambiar la precisió
 
 test('ordenar sucesos: al fallar se distingue la solución del error', async ({ page }) => {
   await openApp(page);
-  await lessonNode(page, 0).click();
-  await play(page, lessons[0].exercises, all(true, 4));
-  await button(page, 'Volver al mapa').click();
-  await lessonNode(page, 1).click();
+  await lessonNode(page, lessons[0]).click();
   await button(page, 'Comenzar práctica').click();
-  for (const exercise of lessons[1].exercises) {
+  for (const exercise of lessons[0].exercises) {
     await answer(page, exercise, exercise.type !== 'timeline_order');
     await button(page, 'Comprobar').click();
     if (exercise.type === 'timeline_order') break;
@@ -156,7 +187,7 @@ test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenc
   const notes = () => page.evaluate(() => (window as unknown as { notes: number }).notes);
   // Sin el reloj simulado: al recargar, retrasaría las animaciones.
   await page.goto('/');
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   // 3 aciertos, 1 fallo y su repaso, a 2 notas cada uno, y 4 notas de la fanfarria.
   await play(page, lessons[0].exercises, [true, false, true, true]);
   expect(await notes()).toBe(14);
@@ -166,7 +197,7 @@ test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenc
   await page.getByRole('switch', { name: 'Sonidos' }).click();
   await expect(page.getByRole('switch', { name: 'Sonidos' })).not.toBeChecked();
   await page.reload();
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
   expect(await notes()).toBe(0);
 });
@@ -174,7 +205,7 @@ test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenc
 test('con «reducir movimiento» la lección se juega igual', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const problems = await openApp(page);
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, [true, false, true, false]);
   await expect(page.locator('[data-confetti]')).toHaveCount(0);
   expect(problems).toEqual([]);
@@ -182,7 +213,7 @@ test('con «reducir movimiento» la lección se juega igual', async ({ page }) =
 
 test('salir a mitad pide confirmación', async ({ page }) => {
   await openApp(page);
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await button(page, 'Comenzar práctica').click();
   await button(page, 'Salir').click();
   await button(page, 'Seguir practicando').click();
@@ -203,7 +234,7 @@ test('«Acerca de» muestra los créditos y la licencia de la VBL', async ({ pag
   await expect(dialog).toHaveCount(0);
 });
 
-/** Progreso con las dos primeras lecciones, como lo guardaba la versión anterior de la app. */
+/** Progreso con las dos primeras lecciones del Éxodo, como lo guardaba la primera versión, que no tenía rutas. */
 const OLD_PROGRESS = {
   version: 1,
   state: {
@@ -212,7 +243,7 @@ const OLD_PROGRESS = {
     lastStudyDate: '2026-12-21',
     hearts: 5,
     heartsUpdatedAt: 0,
-    completedLessonIds: lessons.slice(0, 2).map((lesson) => lesson.id),
+    completedLessonIds: exodusLessons.slice(0, 2).map((lesson) => lesson.id),
     lastDailyVerseDate: '2026-12-21',
   },
 };
@@ -229,7 +260,7 @@ test('los versículos aparecen al completar lecciones y el versículo del día',
   await button(page, 'Versículos').click();
   await expect(page.getByText('Aquí se guardarán tus versículos')).toBeVisible();
   await button(page, 'Ir a Aprender').click();
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
   await button(page, 'Volver al mapa').click();
   const text = await verseCard(page).innerText();
@@ -248,7 +279,11 @@ test('los versículos aparecen al completar lecciones y el versículo del día',
 test('el progreso anterior se conserva y el perfil se edita y se guarda', async ({ page }) => {
   const problems = await openWithProgress(page);
   await stat(page, 'Experiencia: 25 XP');
-  await expect(lessonNode(page, 2)).toBeEnabled();
+  // Sin haber elegido ruta, se abre la que ya se estaba jugando.
+  await expect(page.getByRole('radio', { name: spanish.routes[1].title })).toBeChecked();
+  await expect(page.getByText('Completada', { exact: true })).toHaveCount(2);
+  await expect(lessonNode(page, exodusLessons[2])).toBeEnabled();
+  await expect(lessonNode(page, exodusLessons[3])).toBeDisabled();
   await button(page, 'Perfil').click();
   await expect(page.getByText(`2 de ${lessons.length}`, { exact: true })).toBeVisible();
   await expect(page.getByText('3 días', { exact: true })).toHaveCount(2);
@@ -284,7 +319,7 @@ test('reiniciar pide confirmación y borra el progreso, pero no el nombre', asyn
   await expectGoodLayout(page, 'Reiniciar');
   await button(page, 'Reiniciar').click();
   await stat(page, 'Experiencia: 0 XP');
-  await expect(lessonNode(page, 1)).toBeDisabled();
+  await expect(lessonNode(page, lessons[1])).toBeDisabled();
   await page.reload();
   await button(page, 'Perfil').click();
   await expect(page.getByText('Rut', { exact: true })).toBeVisible();
@@ -299,40 +334,44 @@ async function chooseEnglish(page: Page) {
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
 }
 
-test('en inglés se juega la ruta completa y no queda nada en español', async ({ page }) => {
-  // Son 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
-  test.slow();
-  const { t, lessons } = english;
-  const problems = await openApp(page);
-  const expectEnglish = async () => {
-    await expectNoOverflow(page);
-    // Los únicos caracteres españoles permitidos son el nombre de la app y el del idioma.
-    const text = (await page.locator('body').innerText()).replace(/Maná|Español/g, '');
-    expect(text).not.toMatch(/[áéíóúñ¿¡«»]|VBL/i);
-  };
-  await chooseEnglish(page);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expectEnglish();
-  await button(page, t.nav.verses).click();
-  await expect(page.getByText(t.verses.emptyTitle)).toBeVisible();
-  await expectEnglish();
-  await button(page, t.nav.learn).click();
-  await expectEnglish();
-  for (const [index, lesson] of lessons.entries()) {
-    await lessonNode(page, index, english).click();
-    await expect(page.getByText(lesson.verseText)).toBeVisible();
+for (const route of english.routes) {
+  test(`en inglés se juega la ruta completa y no queda nada en español (${route.id})`, async ({ page }) => {
+    // Son hasta 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
+    test.slow();
+    const { t } = english;
+    const lessons = english.lessonsOf(route);
+    const problems = await openApp(page);
+    const expectEnglish = async () => {
+      await expectNoOverflow(page);
+      // Los únicos caracteres españoles permitidos son el nombre de la app y el del idioma.
+      const text = (await page.locator('body').innerText()).replace(/Maná|Español/g, '');
+      expect(text).not.toMatch(/[áéíóúñ¿¡«»]|VBL/i);
+    };
+    await chooseEnglish(page);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expectEnglish();
-    await play(page, lesson.exercises, [index % 3 !== 0, ...all(true, 3)], true, english);
+    await button(page, t.nav.verses).click();
+    await expect(page.getByText(t.verses.emptyTitle)).toBeVisible();
     await expectEnglish();
-    await button(page, t.lesson.backToMap).click();
-  }
-  await button(page, t.nav.verses).click();
-  await expect(page.getByRole('figure')).toHaveCount(lessons.length);
-  await expectEnglish();
-  await button(page, t.nav.profile).click();
-  await expectEnglish();
-  expect(problems).toEqual([]);
-});
+    await button(page, t.nav.learn).click();
+    await chooseRoute(page, route);
+    await expectEnglish();
+    for (const [index, lesson] of lessons.entries()) {
+      await lessonNode(page, lessons[index]).click();
+      await expect(page.getByText(lesson.verseText)).toBeVisible();
+      await expectEnglish();
+      await play(page, lesson.exercises, [index % 3 !== 0, ...all(true, 3)], true, english);
+      await expectEnglish();
+      await button(page, t.lesson.backToMap).click();
+    }
+    await button(page, t.nav.verses).click();
+    await expect(page.getByRole('figure')).toHaveCount(lessons.length);
+    await expectEnglish();
+    await button(page, t.nav.profile).click();
+    await expectEnglish();
+    expect(problems).toEqual([]);
+  });
+}
 
 test('cambiar de idioma conserva el progreso y el versículo del día', async ({ page }) => {
   await openWithProgress(page);
@@ -389,7 +428,7 @@ async function prepareHeartPractice(
       JSON.stringify({ version: 2, state: { language: edition === english ? 'en' : 'es', soundOn: true } }),
     ],
   );
-  return pickHeartPractice(edition.units, edition.dailyVerses, state, () => 0.5);
+  return pickHeartPractice(edition.units, edition.dailyVerses, state, edition.lessons[0], () => 0.5);
 }
 
 for (const [name, edition] of Object.entries({ español: spanish, inglés: english })) {
@@ -400,7 +439,7 @@ for (const [name, edition] of Object.entries({ español: spanish, inglés: engli
     const exercises = await prepareHeartPractice(page, 0, done, edition);
     const problems = await openApp(page);
     const dialog = page.getByRole('dialog');
-    await lessonNode(page, 2, edition).click();
+    await lessonNode(page, lessons[2]).click();
     await expect(dialog.getByRole('heading', { name: t.noHearts.title })).toBeVisible();
     await expectGoodLayout(page, t.noHearts.practice);
     await button(page, t.noHearts.practice).click();
@@ -442,7 +481,7 @@ for (const [name, edition] of Object.entries({ español: spanish, inglés: engli
 test('sin racha saluda la paloma, y el saludo se va al practicar', async ({ page }) => {
   await openApp(page);
   await expect(page.getByText('¡Te damos la bienvenida!')).toBeVisible();
-  await lessonNode(page, 0).click();
+  await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
   await button(page, 'Volver al mapa').click();
   await expect(page.locator('main [data-mood]')).toHaveCount(0);

@@ -21,7 +21,7 @@ const unlockedWith = (progress: Partial<Progress>) =>
 
 test('los logros se consiguen con el progreso y ninguno sale regalado', () => {
   assert.deepEqual(unlockedWith({}), []);
-  const firstUnit = units[0].lessons.map((lesson) => lesson.id);
+  const firstUnit = units.find((unit) => unit.id === 'u1')!.lessons.map((lesson) => lesson.id);
   assert.deepEqual(unlockedWith({ completedLessonIds: firstUnit.slice(0, 2) }), ['first-lesson']);
   assert.deepEqual(unlockedWith({ completedLessonIds: firstUnit }), ['first-lesson', 'exodus']);
   assert.deepEqual(unlockedWith({ streak: 1, bestStreak: 7 }), ['streak-3', 'streak-7']);
