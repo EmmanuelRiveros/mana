@@ -1,0 +1,62 @@
+[
+  {
+    "id": "first-lesson",
+    "title": "Primeiros passos",
+    "description": "Complete sua primeira lição",
+    "icon": "footprints",
+    "rule": {
+      "type": "lessons",
+      "goal": 1
+    }
+  },
+  {
+    "id": "exodus",
+    "title": "Livres, enfim",
+    "description": "Complete a unidade do Êxodo",
+    "icon": "waves",
+    "rule": {
+      "type": "unit",
+      "unitId": "u1"
+    }
+  },
+  {
+    "id": "promised-land",
+    "title": "Terra prometida",
+    "description": "Complete a unidade de Josué",
+    "icon": "flag",
+    "rule": {
+      "type": "unit",
+      "unitId": "u3"
+    }
+  },
+  {
+    "id": "streak-3",
+    "title": "Bom ritmo",
+    "description": "Pratique 3 dias seguidos",
+    "icon": "flame",
+    "rule": {
+      "type": "best_streak",
+      "goal": 3
+    }
+  },
+  {
+    "id": "streak-7",
+    "title": "Semana completa",
+    "description": "Pratique 7 dias seguidos",
+    "icon": "calendar",
+    "rule": {
+      "type": "best_streak",
+      "goal": 7
+    }
+  },
+  {
+    "id": "daily-verses-3",
+    "title": "Pão de cada dia",
+    "description": "Complete 3 versículos do dia diferentes",
+    "icon": "sun",
+    "rule": {
+      "type": "daily_verses",
+      "goal": 3
+    }
+  }
+]

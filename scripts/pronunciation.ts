@@ -7,6 +7,7 @@ import type { Language } from '../src/i18n';
 export const PRONUNCIATION: Record<Language, Record<string, string>> = {
   es: { Horeb: 'Oreb', Rahab: 'Raáb', 'Mito o realidad': 'Mito, o realidad' },
   en: {},
+  pt: { 'Mito ou verdade': 'Mito, ou verdade' },
 };
 
 /** El texto tal como se envía a la voz: con las palabras de `PRONUNCIATION` cambiadas y sin comillas. */

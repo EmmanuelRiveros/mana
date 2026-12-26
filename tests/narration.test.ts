@@ -23,4 +23,5 @@ test('la pronunciación solo cambia palabras enteras y quita las comillas', () =
   assert.equal(toSpokenText('El monte Horeb, “Horeb”.', 'es'), 'El monte Oreb, Oreb.');
   assert.equal(toSpokenText('Horebita y Rahab', 'es'), 'Horebita y Raáb');
   assert.equal(toSpokenText('Rahab', 'en'), 'Rahab');
+  assert.equal(toSpokenText('Mito ou verdade?', 'pt'), 'Mito, ou verdade?');
 });

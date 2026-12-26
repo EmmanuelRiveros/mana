@@ -62,7 +62,7 @@ export interface Lesson {
   title: string;
   subtitle: string;
   verseRef: string;
-  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  /** Texto literal de la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. */
   verseText: string;
   /** 2 o 3 líneas de contexto histórico antes de empezar. */
   contextNote: string;
@@ -91,7 +91,7 @@ export interface DailyVerse {
   /** Una fecha YYYY-MM-DD, o "default" para entrar en la rotación diaria. */
   dateKey: string;
   reference: string;
-  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  /** Texto literal de la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. */
   text: string;
   context: string;
   exercises: Exercise[];

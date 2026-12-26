@@ -13,6 +13,7 @@ import {
   lessons,
   openApp,
   play,
+  portuguese,
   routePicker,
   spanish,
   stat,
@@ -355,47 +356,58 @@ test('reiniciar pide confirmación y borra el progreso, pero no el nombre', asyn
 });
 
 /** Cambia el idioma desde Perfil, como lo haría una persona. */
-async function chooseEnglish(page: Page) {
+async function chooseLanguage(page: Page, { name, t } = english) {
   await button(page, 'Perfil').click();
-  await page.locator('label', { hasText: 'English' }).click();
-  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await page.locator('label', { hasText: name }).click();
+  await expect(page.getByRole('heading', { name: t.settings.title })).toBeVisible();
 }
 
-for (const route of english.routes) {
-  test(`en inglés se juega la ruta completa y no queda nada en español (${route.id})`, async ({ page }) => {
+/** Lo que delata un texto sin traducir. En portugués hay tildes, así que se buscan palabras y signos que no tiene. */
+const SPANISH_TRACES = {
+  en: /[áéíóúñ¿¡«»]|VBL/i,
+  pt: /[ñ¿¡«»]|(?<![\p{L}-])(VBL|BSB|el|del|un|una|y|con|pero|vida en|lección)(?![\p{L}])/iu,
+};
+
+for (const { edition, route, traces } of [
+  ...english.routes.map((route) => ({ edition: english, route, traces: SPANISH_TRACES.en })),
+  ...portuguese.routes.map((route) => ({ edition: portuguese, route, traces: SPANISH_TRACES.pt })),
+]) {
+  test(`en «${edition.language}» se juega la ruta completa y no queda nada en español (${route.id})`, async ({
+    page,
+  }) => {
     // Son hasta 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
     test.slow();
-    const { t } = english;
-    const lessons = english.lessonsOf(route);
+    const { t } = edition;
+    const lessons = edition.lessonsOf(route);
     const problems = await openApp(page);
-    const expectEnglish = async () => {
+    const expectTranslated = async () => {
       await expectNoOverflow(page);
       // Los únicos caracteres españoles permitidos son el nombre de la app y el del idioma.
       const text = (await page.locator('body').innerText()).replace(/Maná|Español/g, '');
-      expect(text).not.toMatch(/[áéíóúñ¿¡«»]|VBL/i);
+      expect(text).not.toMatch(traces);
     };
-    await chooseEnglish(page);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expectEnglish();
+    await chooseLanguage(page, edition);
+    await expect(page.locator('html')).toHaveAttribute('lang', edition.language);
+    await expectTranslated();
     await button(page, t.nav.verses).click();
     await expect(page.getByText(t.verses.emptyTitle)).toBeVisible();
-    await expectEnglish();
+    await expectTranslated();
     await button(page, t.nav.learn).click();
-    await chooseRoute(page, route, english);
-    await expectEnglish();
+    await chooseRoute(page, route, edition);
+    await expectTranslated();
     for (const [index, lesson] of lessons.entries()) {
       await lessonNode(page, lessons[index]).click();
       await expect(page.getByText(lesson.verseText)).toBeVisible();
-      await expectEnglish();
-      await play(page, lesson.exercises, [index % 3 !== 0, ...all(true, 3)], true, english);
-      await expectEnglish();
+      await expectTranslated();
+      await play(page, lesson.exercises, [index % 3 !== 0, ...all(true, 3)], true, edition);
+      await expectTranslated();
       await button(page, t.lesson.backToMap).click();
     }
     await button(page, t.nav.verses).click();
     await expect(page.getByRole('figure')).toHaveCount(lessons.length);
-    await expectEnglish();
+    await expectTranslated();
     await button(page, t.nav.profile).click();
-    await expectEnglish();
+    await expectTranslated();
     expect(problems).toEqual([]);
   });
 }
@@ -404,7 +416,7 @@ test('cambiar de idioma conserva el progreso y el versículo del día', async ({
   await openWithProgress(page);
   const spanishText = await verseCard(page).innerText();
   const index = dailyVerses.findIndex((candidate) => spanishText.includes(candidate.text));
-  await chooseEnglish(page);
+  await chooseLanguage(page);
   await page.reload();
   await stat(page, 'Experience: 25 XP');
   await expect(page.getByText('Completed', { exact: true })).toHaveCount(2);
@@ -423,13 +435,43 @@ test('cambiar de idioma conserva el progreso y el versículo del día', async ({
 
 test('en inglés, «About» muestra los créditos de la BSB', async ({ page }) => {
   await openApp(page);
-  await chooseEnglish(page);
+  await chooseLanguage(page);
   await button(page, 'About').click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(/^The Holy Bible, Berean Standard Bible, BSB/)).toBeVisible();
   await expect(dialog.getByRole('link', { name: /^Public domain/ })).toHaveAttribute('href', /berean\.bible/);
   await expect(dialog).not.toContainText('VBL');
   await expectNoOverflow(page);
+});
+
+test('en portugués, «Sobre o app» muestra los créditos y la licencia de la BLIVRE', async ({ page }) => {
+  await openApp(page);
+  await chooseLanguage(page, portuguese);
+  await button(page, portuguese.t.settings.about).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText(/Diego Santos, Mario Sérgio e Marco Teles/)).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /CC BY 3.0 BR/ })).toHaveAttribute('href', /by\/3\.0\/br/);
+  await expect(dialog).not.toContainText('VBL');
+  await expectNoOverflow(page);
+});
+
+test.describe('con el dispositivo en portugués', () => {
+  test.use({ locale: 'pt-BR' });
+
+  test('la app empieza en portugués y conserva el progreso', async ({ page }) => {
+    await openWithProgress(page);
+    await stat(page, 'Experiência: 25 XP');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
+  });
+
+  test('se respeta el idioma ya elegido', async ({ page }) => {
+    await openApp(page);
+    await button(page, portuguese.t.nav.profile).click();
+    await page.locator('label', { hasText: spanish.name }).click();
+    await page.reload();
+    await expect(button(page, spanish.t.nav.learn)).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  });
 });
 
 /** Guarda un progreso y hace que la práctica al azar sea siempre la misma. Devuelve sus ejercicios. */
@@ -452,13 +494,13 @@ async function prepareHeartPractice(
         version: 2,
         state: { ...state, heartsUpdatedAt: Date.parse('2026-12-22T17:50:00Z') },
       }),
-      JSON.stringify({ version: 2, state: { language: edition === english ? 'en' : 'es', soundOn: true } }),
+      JSON.stringify({ version: 2, state: { language: edition.language, soundOn: true } }),
     ],
   );
   return pickHeartPractice(edition.units, edition.dailyVerses, state, edition.lessons[0], () => 0.5);
 }
 
-for (const [name, edition] of Object.entries({ español: spanish, inglés: english })) {
+for (const [name, edition] of Object.entries({ español: spanish, inglés: english, portugués: portuguese })) {
   const { t, lessons } = edition;
 
   test(`sin vidas, la práctica de recuperación deja empezar la lección (${name})`, async ({ page }) => {

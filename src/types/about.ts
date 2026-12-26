@@ -8,7 +8,7 @@ export interface About {
     abbreviation: string;
     /** Por qué usamos esta versión, en palabras sencillas. */
     description: string;
-    /** Qué cambia la app respecto del texto original. La licencia de la VBL obliga a decirlo. */
+    /** Qué cambia la app respecto del texto original. Las licencias de la VBL y la BLIVRE obligan a decirlo. */
     changesNote: string;
     /** Derechos, autores y versión del texto, uno por línea. */
     credits: string[];

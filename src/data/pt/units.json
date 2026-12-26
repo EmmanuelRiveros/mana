@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "g1",
+    "title": "A Criação e os primeiros relatos",
+    "description": "Um mundo recém-criado, um jardim e uma arca. As primeiras histórias da Bíblia contam como tudo começou.",
+    "colorTheme": "sky",
+    "lessons": [
+      {
+        "id": "g1-l1",
+        "unitId": "g1",
+        "title": "A criação",
+        "subtitle": "Tudo começa com uma palavra",
+        "verseRef": "Gênesis 1:1",
+        "verseText": "No princípio criou Deus os céus e a terra.",
+        "contextNote": "A Bíblia começa contando a criação em seis dias, com um sétimo dia de descanso. Outros povos antigos, como os babilônios, imaginavam a origem do mundo como uma luta entre deuses. Em Gênesis há um só Deus, que cria com a sua palavra.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g1-l1-e1",
+            "type": "fill_blank",
+            "prompt": "Deus cria a luz no primeiro dia. Do que ele a separa?",
+            "reference": "Gênesis 1:4",
+            "sentenceParts": ["E viu Deus que a luz era boa: e separou Deus a luz das ", "."],
+            "options": ["águas", "trevas", "nuvens"],
+            "correctAnswer": "trevas",
+            "explanation": "Deus dá nome às duas: chama a luz de dia e as trevas de noite."
+          },
+          {
+            "id": "g1-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "O que Deus colocou no céu no quarto dia?",
+            "reference": "Gênesis 1:14-19",
+            "options": ["As aves", "As nuvens e a chuva", "O sol, a lua e as estrelas"],
+            "correctIndex": 2,
+            "explanation": "O relato não usa os nomes sol e lua. Fala de “dois grandes luminares”, um para o dia e outro para a noite."
+          },
+          {
+            "id": "g1-l1-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Gênesis 1:27",
+            "statement": "Segundo Gênesis, só o homem foi criado à imagem de Deus.",
+            "isTrue": false,
+            "explanation": "Deus criou o ser humano à sua imagem: “macho e fêmea os criou”. Os dois têm a mesma dignidade."
+          },
+          {
+            "id": "g1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque a criação em ordem, do primeiro ao último.",
+            "reference": "Gênesis 1:3-27",
+            "events": [
+              {
+                "id": "peces",
+                "label": "Os peixes e as aves enchem o mar e o céu"
+              },
+              {
+                "id": "luz",
+                "label": "A luz aparece"
+              },
+              {
+                "id": "personas",
+                "label": "Deus cria os seres humanos"
+              },
+              {
+                "id": "plantas",
+                "label": "As plantas brotam na terra seca"
+              }
+            ],
+            "correctOrderIds": ["luz", "plantas", "peces", "personas"],
+            "explanation": "A luz chega no primeiro dia, as plantas no terceiro, os peixes e as aves no quinto, e os seres humanos no sexto. No sétimo dia, Deus descansa."
+          }
+        ]
+      },
+      {
+        "id": "g1-l2",
+        "unitId": "g1",
+        "title": "O jardim do Éden",
+        "subtitle": "Uma decisão entre as árvores",
+        "verseRef": "Gênesis 2:15",
+        "verseText": "Então o SENHOR Deus tomou o homem, e o pôs no jardim de Éden, para que o lavrasse e o guardasse.",
+        "contextNote": "Deus planta um jardim e confia às primeiras pessoas o cuidado dele. O relato cita quatro rios, e dois deles ainda existem: o Tigre e o Eufrates, que atravessam o atual Iraque. Ninguém sabe ao certo onde ficava o jardim.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g1-l2-e1",
+            "type": "word_order",
+            "prompt": "Complete o que Deus diz a Adão.",
+            "reference": "Gênesis 2:16-17",
+            "words": ["jardim", "comerás", "árvore"],
+            "correctOrder": ["De", "toda", "árvore", "do", "jardim", "comerás"],
+            "prefilledIndexes": [0, 1, 3],
+            "explanation": "Deus começa pela liberdade e depois põe um único limite: a “árvore do conhecimento do bem e do mal”."
+          },
+          {
+            "id": "g1-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "O que Adão fez com os animais que Deus lhe trouxe?",
+            "reference": "Gênesis 2:19-20",
+            "options": ["Deu nome a eles", "Contou um por um", "Tirou todos do jardim"],
+            "correctIndex": 0,
+            "explanation": "“E Adão deu nomes a todo animal e ave dos céus”. Mesmo assim, não encontrou entre eles ninguém que fosse como ele."
+          },
+          {
+            "id": "g1-l2-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Gênesis 3:2-6",
+            "statement": "O relato diz que o fruto proibido era uma maçã.",
+            "isTrue": false,
+            "explanation": "O texto só fala do “fruto da árvore que está no meio do jardim”, sem dizer de que tipo era. A maçã vem da tradição e da arte posteriores."
+          },
+          {
+            "id": "g1-l2-e4",
+            "type": "fill_blank",
+            "prompt": "Adão e Eva comem do fruto e se escondem. O que Deus pergunta?",
+            "reference": "Gênesis 3:9",
+            "sentenceParts": ["", " estás?"],
+            "options": ["Com quem", "Como", "Onde"],
+            "correctAnswer": "Onde",
+            "explanation": "Adão e Eva tinham se escondido entre as árvores. Deus os procura e conversa com eles antes de anunciar as consequências."
+          }
+        ]
+      },
+      {
+        "id": "g1-l3",
+        "unitId": "g1",
+        "title": "Noé e a arca",
+        "subtitle": "Um dilúvio e uma promessa",
+        "verseRef": "Gênesis 9:13",
+        "verseText": "Meu arco porei nas nuvens, o qual será por sinal de aliança entre mim e a terra.",
+        "contextNote": "Gênesis descreve um mundo violento e um homem íntegro, Noé. A arca devia medir 300 côvados de comprimento, cerca de 135 metros: um côvado era a distância do cotovelo à ponta dos dedos. Na Mesopotâmia também se contavam histórias de um grande dilúvio.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "O que Deus viu na terra antes do dilúvio?",
+            "reference": "Gênesis 6:11-13",
+            "options": [
+              "Que faltava comida",
+              "Que estava cheia de violência",
+              "Que ninguém queria trabalhar"
+            ],
+            "correctIndex": 1,
+            "explanation": "Deus diz a Noé que “a terra está cheia de violência” e decide recomeçar com ele e sua família."
+          },
+          {
+            "id": "g1-l3-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Gênesis 7:2",
+            "statement": "Na arca entrou um só casal de cada animal, sem exceção.",
+            "isTrue": false,
+            "explanation": "Dos animais limpos, Noé devia levar mais: “de sete em sete, macho e sua fêmea”. Dos que não eram limpos, só um casal. Os limpos eram os que podiam ser oferecidos a Deus, como Noé fez ao sair."
+          },
+          {
+            "id": "g1-l3-e3",
+            "type": "word_order",
+            "prompt": "Noé solta uma pomba. Complete como ela volta.",
+            "reference": "Gênesis 8:11",
+            "words": ["oliveira", "bico", "folha"],
+            "correctOrder": ["trazia", "uma", "folha", "de", "oliveira", "tomada", "em", "seu", "bico"],
+            "prefilledIndexes": [0, 1, 3, 5, 6, 7],
+            "explanation": "Foi assim que Noé soube que a água tinha baixado. A pomba com um ramo de oliveira é até hoje um símbolo de paz."
+          },
+          {
+            "id": "g1-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque em ordem o que aconteceu quando a água baixou, do primeiro ao último.",
+            "reference": "Gênesis 8:4-20",
+            "events": [
+              {
+                "id": "paloma",
+                "label": "A pomba volta com uma folha de oliveira"
+              },
+              {
+                "id": "altar",
+                "label": "Noé sai da arca e constrói um altar"
+              },
+              {
+                "id": "ararat",
+                "label": "A arca pousa em Ararate"
+              },
+              {
+                "id": "cuervo",
+                "label": "Noé solta um corvo"
+              }
+            ],
+            "correctOrderIds": ["ararat", "cuervo", "paloma", "altar"],
+            "explanation": "Noé soltou a pomba três vezes. Na primeira, ela voltou porque não achou onde pousar, e na terceira não voltou mais."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g2",
+    "title": "Abraão e as promessas",
+    "description": "Deus promete a Abraão uma terra e uma grande família. Três gerações depois, o ciúme divide essa família.",
+    "colorTheme": "violet",
+    "lessons": [
+      {
+        "id": "g2-l1",
+        "unitId": "g2",
+        "title": "O chamado de Abraão",
+        "subtitle": "Uma viagem rumo ao desconhecido",
+        "verseRef": "Gênesis 12:1-3",
+        "verseText": "O SENHOR disse a Abrão: “Sai da tua terra, e da tua parentela, e da casa de teu pai, para terra que eu te mostrarei. E farei de ti uma grande nação, e te abençoarei, e engrandecerei o teu nome, e tu serás uma bênção. E abençoarei os que te abençoarem, e amaldiçoarei os que te amaldiçoarem; e em ti todas as famílias da terra serão benditas.”",
+        "contextNote": "Abraão ainda se chama Abrão: Deus vai mudar o nome dele mais adiante. Sua família saiu de Ur, na Mesopotâmia, e ficou em Harã, na atual Turquia. Afastar-se da família significava perder a proteção dela.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Quantos anos Abrão tinha quando saiu de Harã?",
+            "reference": "Gênesis 12:4",
+            "options": ["30 anos", "75 anos", "120 anos"],
+            "correctIndex": 1,
+            "explanation": "“Abrão tinha setenta e cinco anos de idade quando saiu de Harã.” Ele deixou uma vida feita por uma terra que Deus prometeu lhe mostrar."
+          },
+          {
+            "id": "g2-l1-e2",
+            "type": "word_order",
+            "prompt": "Complete até onde chega a promessa.",
+            "reference": "Gênesis 12:3",
+            "words": ["benditas", "famílias", "terra"],
+            "correctOrder": ["em", "ti", "todas", "as", "famílias", "da", "terra", "serão", "benditas"],
+            "prefilledIndexes": [0, 1, 2, 3, 5, 7],
+            "explanation": "A promessa começa com uma única família, mas é para todos os povos."
+          },
+          {
+            "id": "g2-l1-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Gênesis 12:5",
+            "statement": "Abrão fez a viagem completamente sozinho.",
+            "isTrue": false,
+            "explanation": "Ele levou “Sarai, sua mulher, e a Ló, filho de seu irmão”, além das pessoas que estavam com eles em Harã."
+          },
+          {
+            "id": "g2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "Abrão chega a Canaã. O que Deus lhe promete ali?",
+            "reference": "Gênesis 12:7",
+            "sentenceParts": ["À tua descendência darei esta ", "."],
+            "options": ["cidade", "coroa", "terra"],
+            "correctAnswer": "terra",
+            "explanation": "Os cananeus já viviam naquela região. Abrão construiu ali um altar para lembrar a promessa."
+          }
+        ]
+      },
+      {
+        "id": "g2-l2",
+        "unitId": "g2",
+        "title": "A promessa de um filho",
+        "subtitle": "O riso de Sara",
+        "verseRef": "Gênesis 21:6",
+        "verseText": "Então disse Sara: Deus me fez rir, e qualquer um que o ouvir, se rirá comigo.",
+        "contextNote": "Abraão e Sara esperam há muitos anos o filho que Deus lhes prometeu. Naquela época, não ter filhos significava ficar sem herdeiros. O nome Isaque significa “ele ri” em hebraico.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l2-e1",
+            "type": "fill_blank",
+            "prompt": "Abrão ainda não tem filhos. O que Deus pede que ele tente contar?",
+            "reference": "Gênesis 15:5",
+            "sentenceParts": ["“Olha agora aos céus, e conta as ", ", se as podes contar.”"],
+            "options": ["estrelas", "nuvens", "aves"],
+            "correctAnswer": "estrelas",
+            "explanation": "Deus explica o motivo: “Assim será a tua descendência.”"
+          },
+          {
+            "id": "g2-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Coloque em ordem a visita a Abraão, do primeiro ao último.",
+            "reference": "Gênesis 18:1-12",
+            "events": [
+              {
+                "id": "promesa",
+                "label": "Um deles anuncia que Sara terá um filho"
+              },
+              {
+                "id": "risa",
+                "label": "Sara ri dentro da tenda"
+              },
+              {
+                "id": "llegada",
+                "label": "Abraão corre para receber três homens"
+              },
+              {
+                "id": "comida",
+                "label": "Abraão serve comida a eles"
+              }
+            ],
+            "correctOrderIds": ["llegada", "comida", "promesa", "risa"],
+            "explanation": "Abraão recebeu os três homens com água, descanso e comida. A hospitalidade era muito importante naquela época."
+          },
+          {
+            "id": "g2-l2-e3",
+            "type": "multiple_choice",
+            "prompt": "Por que Sara riu ao ouvir a notícia?",
+            "reference": "Gênesis 18:11-12",
+            "options": ["Porque já sabia", "Porque não gostava de visitas", "Porque se achava velha demais"],
+            "correctIndex": 2,
+            "explanation": "“Abraão e Sara eram idosos, avançados em dias”. Abraão também tinha rido ao ouvir a promessa."
+          },
+          {
+            "id": "g2-l2-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Gênesis 21:5",
+            "statement": "Abraão tinha 100 anos quando Isaque nasceu.",
+            "isTrue": true,
+            "explanation": "“E Abraão era de cem anos quando lhe nasceu seu filho Isaque.” Tinham se passado 25 anos desde que saiu de Harã."
+          }
+        ]
+      },
+      {
+        "id": "g2-l3",
+        "unitId": "g2",
+        "title": "José vendido pelos irmãos",
+        "subtitle": "Ciúme na família de Jacó",
+        "verseRef": "Gênesis 50:20",
+        "verseText": "Vós pensastes mal sobre mim, mas Deus o encaminhou para o bem, para fazer o que vemos hoje, para manter em vida muito povo.",
+        "contextNote": "José é bisneto de Abraão e filho de Jacó, a quem Deus também chamou de Israel. As caravanas de comerciantes cruzavam Canaã a caminho do Egito. O versículo é o que José dirá aos irmãos muitos anos depois.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Que presente Jacó deu a José?",
+            "reference": "Gênesis 37:3",
+            "options": ["Uma túnica colorida", "Um anel de ouro", "Um rebanho de ovelhas"],
+            "correctIndex": 0,
+            "explanation": "Jacó amava José “mais que a todos os seus filhos”. A túnica deixava isso claro diante de todos."
+          },
+          {
+            "id": "g2-l3-e2",
+            "type": "word_order",
+            "prompt": "José conta um sonho. Complete.",
+            "reference": "Gênesis 37:9",
+            "words": ["inclinavam", "estrelas", "lua"],
+            "correctOrder": [
+              "o",
+              "sol",
+              "e",
+              "a",
+              "lua",
+              "e",
+              "onze",
+              "estrelas",
+              "se",
+              "inclinavam",
+              "a",
+              "mim"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 5, 6, 8, 10, 11],
+            "explanation": "José tinha onze irmãos. A ideia de se inclinar diante dele aumentou o ciúme."
+          },
+          {
+            "id": "g2-l3-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Gênesis 37:21-22",
+            "statement": "Todos os irmãos de José concordavam em matá-lo.",
+            "isTrue": false,
+            "explanation": "Rúben foi contra: “Não o matemos.” Propôs deixá-lo numa cisterna para resgatá-lo mais tarde."
+          },
+          {
+            "id": "g2-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque em ordem o que aconteceu com José, do primeiro ao último.",
+            "reference": "Gênesis 37:23-33",
+            "events": [
+              {
+                "id": "venta",
+                "label": "Ele é vendido por vinte peças de prata"
+              },
+              {
+                "id": "jacob",
+                "label": "Jacó recebe a túnica manchada de sangue"
+              },
+              {
+                "id": "tunica",
+                "label": "Os irmãos tiram a túnica dele"
+              },
+              {
+                "id": "fosa",
+                "label": "Ele é jogado numa cisterna vazia"
+              }
+            ],
+            "correctOrderIds": ["tunica", "fosa", "venta", "jacob"],
+            "explanation": "Os irmãos mancharam a túnica com sangue de cabrito. Jacó acreditou que um animal selvagem tinha matado José, mas ele estava a caminho do Egito."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u1",
+    "title": "O Êxodo e a Liberdade",
+    "description": "Israel vive escravizado no Egito. Deus chama Moisés e conduz seu povo para a liberdade.",
+    "colorTheme": "amber",
+    "lessons": [
+      {
+        "id": "u1-l1",
+        "unitId": "u1",
+        "title": "A sarça que não se queimava",
+        "subtitle": "Deus chama Moisés",
+        "verseRef": "Êxodo 3:12",
+        "verseText": "E ele lhe respondeu: Vai, porque eu serei contigo; e isto te será por sinal de que eu te enviei: logo que houveres tirado este povo do Egito, servireis a Deus sobre este monte.",
+        "contextNote": "Israel está no Egito há gerações e agora faz trabalhos forçados. Moisés cresceu junto à filha do Faraó, mas fugiu para Midiã e ali cuida de ovelhas. O monte Horebe deste relato é o que outras passagens chamam de Sinai.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "O que Moisés fazia quando viu a sarça em chamas?",
+            "reference": "Êxodo 3:1",
+            "options": [
+              "Cuidava do rebanho do sogro",
+              "Fazia tijolos para o Faraó",
+              "Guiava Israel pelo deserto",
+              "Pescava à beira do Nilo"
+            ],
+            "correctIndex": 0,
+            "explanation": "Moisés cuidava das ovelhas de Jetro, “seu sogro, sacerdote de Midiã”. Tinha chegado com elas até o monte Horebe."
+          },
+          {
+            "id": "u1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Deus fala com Moisés do meio da sarça. O que ele deve tirar?",
+            "reference": "Êxodo 3:5",
+            "sentenceParts": ["tira teus ", " de teus pés, porque o lugar em que estás é terra santa."],
+            "options": ["enfeites", "calçados", "panos"],
+            "correctAnswer": "calçados",
+            "explanation": "Ficar descalço era um sinal de respeito. Deus explica o motivo: “o lugar em que estás é terra santa”."
+          },
+          {
+            "id": "u1-l1-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Êxodo 3:11",
+            "statement": "Moisés aceitou a missão na hora, seguro de si.",
+            "isTrue": false,
+            "explanation": "Moisés teve muitas dúvidas. Sua primeira resposta foi: “Quem sou eu, para que vá a Faraó, e tire do Egito aos filhos de Israel?”"
+          },
+          {
+            "id": "u1-l1-e4",
+            "type": "word_order",
+            "prompt": "Complete o que Deus responde a Moisés.",
+            "reference": "Êxodo 3:12",
+            "words": ["enviei", "será", "sinal"],
+            "correctOrder": ["isto", "te", "será", "por", "sinal", "de", "que", "eu", "te", "enviei"],
+            "prefilledIndexes": [0, 1, 3, 5, 6, 7, 8],
+            "explanation": "Deus não diz a Moisés que ele precisa ser mais capaz. Promete a sua companhia: “eu serei contigo”."
+          }
+        ]
+      },
+      {
+        "id": "u1-l2",
+        "unitId": "u1",
+        "title": "A noite da Páscoa",
+        "subtitle": "Um jantar pronto para a viagem",
+        "verseRef": "Êxodo 12:8",
+        "verseText": "E naquela noite comerão a carne assada ao fogo, e pães sem levedura; com ervas amargas o comerão.",
+        "contextNote": "O Faraó se nega a deixar Israel sair, e o Egito já sofreu nove pragas. Antes da décima, cada família israelita prepara um jantar especial. O povo judeu relembra essa noite todos os anos na festa de Pessach, a Páscoa judaica.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l2-e1",
+            "type": "fill_blank",
+            "prompt": "Como era o pão daquele jantar?",
+            "reference": "Êxodo 12:8",
+            "sentenceParts": [
+              "E naquela noite comerão a carne assada ao fogo, e pães sem ",
+              "; com ervas amargas o comerão."
+            ],
+            "options": ["sal", "azeite", "levedura"],
+            "correctAnswer": "levedura",
+            "explanation": "A levedura, ou fermento, faz a massa crescer, e isso leva tempo. O pão daquela noite foi feito sem ela."
+          },
+          {
+            "id": "u1-l2-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Êxodo 12:7",
+            "statement": "Os israelitas marcaram a entrada de suas casas com o sangue do cordeiro.",
+            "isTrue": true,
+            "explanation": "Eles o punham “nos dois postes e na verga das casas”, ou seja, nos lados e em cima da porta. Deus prometeu passar adiante das casas que tivessem esse sinal."
+          },
+          {
+            "id": "u1-l2-e3",
+            "type": "multiple_choice",
+            "prompt": "Por que assaram pães sem fermento ao sair do Egito?",
+            "reference": "Êxodo 12:39",
+            "options": [
+              "Porque o fermento era proibido no Egito",
+              "Porque tiveram que sair às pressas",
+              "Porque o Faraó tirou o forno deles"
+            ],
+            "correctIndex": 1,
+            "explanation": "Foram expulsos tão de repente que “não haviam podido deter-se, nem ainda preparar para si comida”."
+          },
+          {
+            "id": "u1-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque em ordem o que aconteceu, do primeiro ao último.",
+            "reference": "Êxodo 12:3-37",
+            "events": [
+              {
+                "id": "llamada",
+                "label": "O Faraó chama Moisés de noite e os deixa ir"
+              },
+              {
+                "id": "cordero",
+                "label": "Cada família escolhe um cordeiro"
+              },
+              {
+                "id": "salida",
+                "label": "Israel sai a pé de Ramessés para Sucote"
+              },
+              {
+                "id": "medianoche",
+                "label": "À meia-noite morrem os primogênitos do Egito"
+              }
+            ],
+            "correctOrderIds": ["cordero", "medianoche", "llamada", "salida"],
+            "explanation": "O cordeiro era escolhido no dia dez e sacrificado no dia catorze. A décima praga chegou à meia-noite, e naquela mesma noite o Faraó os deixou ir."
+          }
+        ]
+      },
+      {
+        "id": "u1-l3",
+        "unitId": "u1",
+        "title": "O caminho no meio do mar",
+        "subtitle": "Israel atravessa rumo à liberdade",
+        "verseRef": "Êxodo 14:13-14",
+        "verseText": "E Moisés disse ao povo: Não temais; ficai quietos, e vede a salvação do SENHOR, que ele fará hoje convosco; porque os egípcios que hoje vistes, nunca mais para sempre os vereis. O SENHOR lutará por vós, e vós ficai quietos.",
+        "contextNote": "O Faraó se arrepende de ter deixado Israel sair e vai atrás dele com seus carros de guerra. O nome hebraico do lugar, yam suf, costuma ser traduzido como “mar Vermelho” ou “mar de Juncos”. Hoje não se sabe ao certo por onde atravessaram nem em que ano.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u1-l3-e1",
+            "type": "fill_blank",
+            "prompt": "Como Deus guiava Israel durante a noite?",
+            "reference": "Êxodo 13:21",
+            "sentenceParts": ["e de noite em uma coluna de ", " para iluminá-los"],
+            "options": ["estrelas", "fogo", "fumaça"],
+            "correctAnswer": "fogo",
+            "explanation": "De dia, uma coluna de nuvem os guiava e, de noite, uma de fogo, “a fim de que andassem de dia e de noite”."
+          },
+          {
+            "id": "u1-l3-e2",
+            "type": "word_order",
+            "prompt": "O povo está com medo. Complete o que Moisés diz.",
+            "reference": "Êxodo 14:14",
+            "words": ["quietos", "SENHOR", "lutará"],
+            "correctOrder": ["O", "SENHOR", "lutará", "por", "vós,", "e", "vós", "ficai", "quietos"],
+            "prefilledIndexes": [0, 3, 4, 5, 6, 7],
+            "explanation": "Israel estava entre o mar e o exército egípcio. Moisés pede que não tenham medo, porque Deus lutará por eles."
+          },
+          {
+            "id": "u1-l3-e3",
+            "type": "multiple_choice",
+            "prompt": "Segundo o relato, o que Deus usou para fazer o mar recuar?",
+            "reference": "Êxodo 14:21",
+            "options": ["Um terremoto", "Uma grande seca", "Um forte vento do leste"],
+            "correctIndex": 2,
+            "explanation": "Não foi algo instantâneo. O mar recuou “por forte vento oriental toda aquela noite”. Oriental quer dizer que vinha do leste."
+          },
+          {
+            "id": "u1-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque em ordem a travessia do mar, do primeiro ao último.",
+            "reference": "Êxodo 14:5-28",
+            "events": [
+              {
+                "id": "cruce",
+                "label": "Israel caminha pelo mar em terra seca"
+              },
+              {
+                "id": "regreso",
+                "label": "A água volta e cobre os carros egípcios"
+              },
+              {
+                "id": "persecucion",
+                "label": "O Faraó sai em perseguição a Israel"
+              },
+              {
+                "id": "mano",
+                "label": "Moisés estende a mão e o mar se abre"
+              }
+            ],
+            "correctOrderIds": ["persecucion", "mano", "cruce", "regreso"],
+            "explanation": "Moisés estendeu a mão duas vezes: uma para que o mar se abrisse e outra, ao amanhecer, para que voltasse ao seu lugar."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u2",
+    "title": "O deserto e o Sinai",
+    "description": "Israel já é livre, mas ainda precisa aprender a confiar. Deus lhe dá alimento, um pacto e uma segunda chance.",
+    "colorTheme": "indigo",
+    "lessons": [
+      {
+        "id": "u2-l1",
+        "unitId": "u2",
+        "title": "Pão no deserto",
+        "subtitle": "O maná de cada manhã",
+        "verseRef": "Êxodo 16:31",
+        "verseText": "E a casa de Israel o chamou maná; e era como semente de coentro, branco, e seu sabor como de bolos com mel.",
+        "contextNote": "Já faz um mês que o povo saiu do Egito, e todos têm fome. Muitos sentem falta do que comiam lá, mesmo tendo sido escravos. O nome “maná” costuma ser relacionado à pergunta hebraica man hu, que significa “o que é isto?”.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Por que o povo reclamou de Moisés e Arão?",
+            "reference": "Êxodo 16:3",
+            "options": [
+              "Porque queria outro líder",
+              "Porque o caminho era muito longo",
+              "Porque temia morrer de fome"
+            ],
+            "correctIndex": 2,
+            "explanation": "Eles tinham fome e saudade do Egito, “quando nos sentávamos junto às panelas das carnes, quando comíamos pão em fartura”. O medo os fazia esquecer a escravidão."
+          },
+          {
+            "id": "u2-l1-e2",
+            "type": "word_order",
+            "prompt": "Complete o que Deus promete a Moisés.",
+            "reference": "Êxodo 16:4",
+            "correctOrder": ["eu", "vos", "farei", "chover", "pão", "do", "céu"],
+            "prefilledIndexes": [0, 1, 2, 5],
+            "words": ["céu", "chover", "pão"],
+            "explanation": "Deus lhes daria o suficiente para cada dia, nem mais nem menos. Assim veria se confiavam em suas instruções."
+          },
+          {
+            "id": "u2-l1-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Êxodo 16:20-24",
+            "statement": "O maná que sobrava ficava fresco a semana toda.",
+            "isTrue": false,
+            "explanation": "No dia seguinte, ele “criou bichos, e apodreceu-se”. A exceção era o sexto dia, quando recolhiam o dobro para poder descansar no sábado."
+          },
+          {
+            "id": "u2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "Que gosto tinha o maná?",
+            "reference": "Êxodo 16:31",
+            "sentenceParts": ["e era como semente de coentro, branco, e seu sabor como de bolos com ", "."],
+            "options": ["mel", "leite", "azeite"],
+            "correctAnswer": "mel",
+            "explanation": "Eles comeram maná durante quarenta anos, até chegar à fronteira de Canaã."
+          }
+        ]
+      },
+      {
+        "id": "u2-l2",
+        "unitId": "u2",
+        "title": "O pacto no Sinai",
+        "subtitle": "Os Dez Mandamentos",
+        "verseRef": "Êxodo 19:8",
+        "verseText": "E todo o povo respondeu em unidade, e disseram: Tudo o que o SENHOR disse faremos. E Moisés referiu as palavras do povo ao SENHOR.",
+        "contextNote": "Dois meses depois de sair do Egito, Israel acampa diante do monte Sinai. Ali Deus lhe propõe um pacto: um acordo que compromete os dois lados. A tradição situa o monte no sul da península do Sinai, mas não se sabe ao certo qual era.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l2-e1",
+            "type": "timeline_order",
+            "prompt": "Coloque em ordem o que aconteceu diante do Sinai, do primeiro ao último.",
+            "reference": "Êxodo 19:2-16",
+            "events": [
+              {
+                "id": "promesa",
+                "label": "O povo promete fazer o que Deus disser"
+              },
+              {
+                "id": "truenos",
+                "label": "Trovões e uma nuvem espessa cobrem o monte"
+              },
+              {
+                "id": "campamento",
+                "label": "Israel acampa diante do monte"
+              },
+              {
+                "id": "propuesta",
+                "label": "Moisés sobe e Deus lhe propõe um pacto"
+              }
+            ],
+            "correctOrderIds": ["campamento", "propuesta", "promesa", "truenos"],
+            "explanation": "O povo prometeu obedecer antes de ouvir os Dez Mandamentos, que chegam no capítulo seguinte."
+          },
+          {
+            "id": "u2-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "O que Deus lembra ao povo antes de dar os mandamentos?",
+            "reference": "Êxodo 20:2",
+            "options": [
+              "Que vai castigá-lo se falhar",
+              "Que o tirou da escravidão",
+              "Que Moisés é o seu rei"
+            ],
+            "correctIndex": 1,
+            "explanation": "Antes de pedir qualquer coisa, Deus lembra o que já fez por eles: “te tirei da terra do Egito, de casa de servos”. Primeiro vem a liberdade e depois a lei."
+          },
+          {
+            "id": "u2-l2-e3",
+            "type": "fill_blank",
+            "prompt": "Complete um dos mandamentos.",
+            "reference": "Êxodo 20:16",
+            "sentenceParts": ["Não falarás contra teu próximo falso ", "."],
+            "options": ["conselho", "elogio", "testemunho"],
+            "correctAnswer": "testemunho",
+            "explanation": "Este mandamento pensa sobretudo nos julgamentos, em que uma mentira podia custar a vida de alguém."
+          },
+          {
+            "id": "u2-l2-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Êxodo 20:18-19",
+            "statement": "O povo se aproximou do monte para ouvir Deus melhor.",
+            "isTrue": false,
+            "explanation": "Diante dos trovões e da fumaça, eles “tremeram, e puseram-se de longe”. Pediram que Moisés falasse com eles, no lugar de Deus."
+          }
+        ]
+      },
+      {
+        "id": "u2-l3",
+        "unitId": "u2",
+        "title": "O bezerro de ouro",
+        "subtitle": "Um pacto quebrado e uma segunda chance",
+        "verseRef": "Êxodo 32:30",
+        "verseText": "E aconteceu que no dia seguinte disse Moisés ao povo: Vós cometestes um grande pecado: mas eu subirei agora ao SENHOR; talvez lhe consiga apaziguar o furor acerca de vosso pecado.",
+        "contextNote": "Moisés passa quarenta dias no monte, e o povo não sabe o que foi feito dele. No Egito e em Canaã, o touro era símbolo de força e representava alguns deuses. Para eles, um bezerro de ouro era uma imagem conhecida.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Por que o povo pediu a Arão que fizesse um ídolo?",
+            "reference": "Êxodo 32:1",
+            "options": [
+              "Porque Moisés demorava a voltar",
+              "Porque o Faraó exigiu",
+              "Porque tinha ouro de sobra"
+            ],
+            "correctIndex": 0,
+            "explanation": "Eles não sabiam o que tinha acontecido com Moisés. Sem ele, sentiram-se perdidos e pediram “deuses que vão adiante de nós”."
+          },
+          {
+            "id": "u2-l3-e2",
+            "type": "word_order",
+            "prompt": "O que Moisés fez ao ver o bezerro? Complete a frase.",
+            "reference": "Êxodo 32:19",
+            "correctOrder": [
+              "lançou",
+              "as",
+              "tábuas",
+              "de",
+              "suas",
+              "mãos,",
+              "e",
+              "quebrou-as",
+              "ao",
+              "pé",
+              "do",
+              "monte"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 6, 8, 9, 10],
+            "words": ["monte", "tábuas", "quebrou-as"],
+            "explanation": "Costuma ser entendido como um gesto: as tábuas representavam o pacto, e o povo acabava de quebrá-lo."
+          },
+          {
+            "id": "u2-l3-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Êxodo 32:32",
+            "statement": "Apesar da raiva, Moisés pediu a Deus que perdoasse o povo.",
+            "isTrue": true,
+            "explanation": "Moisés ficou do lado do povo a ponto de oferecer a si mesmo: “e se não, apaga-me agora de teu livro que escreveste”."
+          },
+          {
+            "id": "u2-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque a história em ordem, do primeiro ao último.",
+            "reference": "Êxodo 32:3-31",
+            "events": [
+              {
+                "id": "tablas",
+                "label": "Moisés quebra as tábuas de pedra"
+              },
+              {
+                "id": "oro",
+                "label": "O povo entrega seus brincos de ouro"
+              },
+              {
+                "id": "perdon",
+                "label": "Moisés sobe para pedir perdão pelo povo"
+              },
+              {
+                "id": "fiesta",
+                "label": "Eles fazem uma festa diante do bezerro"
+              }
+            ],
+            "correctOrderIds": ["oro", "fiesta", "tablas", "perdon"],
+            "explanation": "A história não termina aí. Em Êxodo 34, Deus pede a Moisés duas tábuas novas e volta a escrever nelas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u3",
+    "title": "Josué e a terra prometida",
+    "description": "Quarenta anos depois, Israel chega enfim à fronteira de Canaã. Agora é hora de atravessar e confiar em um novo líder.",
+    "colorTheme": "emerald",
+    "lessons": [
+      {
+        "id": "u3-l1",
+        "unitId": "u3",
+        "title": "Raabe e os espias",
+        "subtitle": "Uma promessa em Jericó",
+        "verseRef": "Josué 2:11",
+        "verseText": "Ouvindo isto, desmaiou nosso coração; nem restou mais espírito em alguém por causa de vós: porque o SENHOR vosso Deus é Deus acima nos céus e abaixo na terra.",
+        "contextNote": "Já se passaram quarenta anos desde a saída do Egito. Moisés morreu, e agora quem guia o povo é Josué, seu ajudante. Do outro lado do rio Jordão está Jericó, uma cidade murada. Ali vive Raabe, uma prostituta que mora numa casa junto ao muro.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u3-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Onde Raabe escondeu os dois espias?",
+            "reference": "Josué 2:6",
+            "options": ["Dentro de um poço seco", "Entre talos de linho", "Atrás da porta da cidade"],
+            "correctIndex": 1,
+            "explanation": "Ela os levou para o terraço de sua casa. Raabe corria um grande risco, porque o rei de Jericó já estava à procura deles."
+          },
+          {
+            "id": "u3-l1-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Josué 2:10",
+            "statement": "Raabe nunca tinha ouvido falar do que Deus fez por Israel.",
+            "isTrue": false,
+            "explanation": "Ela sabia muito bem: “ouvimos que o SENHOR fez secar as águas do mar Vermelho”. A notícia do Êxodo tinha chegado até Jericó."
+          },
+          {
+            "id": "u3-l1-e3",
+            "type": "fill_blank",
+            "prompt": "Que sinal Raabe devia pôr para salvar sua família?",
+            "reference": "Josué 2:18",
+            "sentenceParts": ["tu atarás este cordão de ", " à janela pela qual nos fizeste descer"],
+            "options": ["linho", "ouro", "escarlate"],
+            "correctAnswer": "escarlate",
+            "explanation": "O escarlate é um vermelho intenso, fácil de ver. Todos os que estivessem dentro daquela casa ficariam a salvo."
+          },
+          {
+            "id": "u3-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Coloque a história em ordem, do primeiro ao último.",
+            "reference": "Josué 2:1-24",
+            "events": [
+              {
+                "id": "cuerda",
+                "label": "Raabe os faz descer com uma corda pela janela"
+              },
+              {
+                "id": "josue",
+                "label": "Os espias contam tudo a Josué"
+              },
+              {
+                "id": "llegada",
+                "label": "Dois espias se hospedam na casa de Raabe"
+              },
+              {
+                "id": "rey",
+                "label": "O rei de Jericó manda procurá-los"
+              }
+            ],
+            "correctOrderIds": ["llegada", "rey", "cuerda", "josue"],
+            "explanation": "Os espias voltaram muito animados: “O SENHOR entregou toda esta terra em nossas mãos”."
+          }
+        ]
+      },
+      {
+        "id": "u3-l2",
+        "unitId": "u3",
+        "title": "A travessia do Jordão",
+        "subtitle": "Um caminho no meio do rio",
+        "verseRef": "Josué 3:5",
+        "verseText": "E Josué disse ao povo: Santificai-vos, porque o SENHOR fará amanhã entre vós maravilhas.",
+        "contextNote": "O Jordão é a última fronteira antes de Canaã, a terra prometida. À frente do povo irá a Arca do Pacto, um cofre de madeira coberto de ouro que guardava as tábuas da lei. Para Israel, era o sinal de que Deus ia com eles.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u3-l2-e1",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Josué 3:15",
+            "statement": "Israel atravessou o Jordão na época em que ele tinha menos água.",
+            "isTrue": false,
+            "explanation": "Era justamente o contrário. No tempo da colheita, “o Jordão costuma transbordar sobre todas as suas margens”."
+          },
+          {
+            "id": "u3-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "Em que momento o rio parou de correr?",
+            "reference": "Josué 3:15-16",
+            "options": [
+              "Quando os sacerdotes entraram na água",
+              "Quando Josué ergueu seu cajado",
+              "Quando o povo deu um grande grito"
+            ],
+            "correctIndex": 0,
+            "explanation": "No mar Vermelho, Moisés ergueu seu cajado. Aqui os sacerdotes tiveram que dar o primeiro passo com o rio ainda cheio."
+          },
+          {
+            "id": "u3-l2-e3",
+            "type": "word_order",
+            "prompt": "Doze homens tiraram doze pedras do rio. Para quê? Complete a frase.",
+            "reference": "Josué 4:7",
+            "correctOrder": [
+              "estas",
+              "pedras",
+              "serão",
+              "por",
+              "memorial",
+              "aos",
+              "filhos",
+              "de",
+              "Israel",
+              "para",
+              "sempre"
+            ],
+            "prefilledIndexes": [0, 2, 3, 5, 7, 8, 9, 10],
+            "words": ["filhos", "pedras", "memorial"],
+            "explanation": "Havia uma pedra para cada tribo. Quando os filhos perguntassem por elas, os pais lhes contariam esta história."
+          },
+          {
+            "id": "u3-l2-e4",
+            "type": "fill_blank",
+            "prompt": "Ao comer os frutos de Canaã, algo acabou. O que foi?",
+            "reference": "Josué 5:12",
+            "sentenceParts": [
+              "os filhos de Israel nunca mais tiveram ",
+              ", mas sim que comeram dos frutos da terra de Canaã"
+            ],
+            "options": ["água", "maná", "trigo"],
+            "correctAnswer": "maná",
+            "explanation": "O maná os tinha alimentado durante quarenta anos no deserto. Agora já podiam viver da própria terra."
+          }
+        ]
+      },
+      {
+        "id": "u3-l3",
+        "unitId": "u3",
+        "title": "Os muros de Jericó",
+        "subtitle": "Sete dias ao redor da cidade",
+        "verseRef": "Josué 6:20",
+        "verseText": "Então o povo gritou, e os sacerdotes tocaram as trombetas; e aconteceu que, quando o povo ouviu o som da trombeta, o povo gritou com grande barulho, e o muro caiu ao chão. Logo obedecemos povo subiu à cidade, cada um em frente de si, e a tomaram.",
+        "contextNote": "Jericó fechou suas portas, e ninguém pode entrar nem sair. Os chifres de carneiro serviam para dar avisos e reunir o povo. Os arqueólogos encontraram restos de muros caídos em Jericó, mas não chegam a um acordo sobre a data nem sobre se correspondem a este relato.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "u3-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "O que os homens armados deviam fazer nos primeiros seis dias?",
+            "reference": "Josué 6:3",
+            "options": [
+              "Construir escadas para o muro",
+              "Cortar a água da cidade",
+              "Dar uma volta por dia na cidade"
+            ],
+            "correctIndex": 2,
+            "explanation": "A ordem foi rodear a cidade “uma vez: e isto fareis seis dias”. Não se parecia com nenhum plano de ataque."
+          },
+          {
+            "id": "u3-l3-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Josué 6:10",
+            "statement": "Josué pediu ao povo que marchasse sem gritar nem falar.",
+            "isTrue": true,
+            "explanation": "“Vós não dareis grito, nem se ouvirá vossa voz”, ordenou. Até que ele desse o sinal, só as trombetas deviam soar."
+          },
+          {
+            "id": "u3-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Coloque a história em ordem, do primeiro ao último.",
+            "reference": "Josué 6:14-20",
+            "events": [
+              {
+                "id": "grito",
+                "label": "O povo dá um grande grito"
+              },
+              {
+                "id": "siete",
+                "label": "Dão sete voltas na cidade em um só dia"
+              },
+              {
+                "id": "murallas",
+                "label": "Os muros caem"
+              },
+              {
+                "id": "seis",
+                "label": "Dão uma volta por dia e voltam ao acampamento"
+              }
+            ],
+            "correctOrderIds": ["seis", "siete", "grito", "murallas"],
+            "explanation": "Ninguém precisou tomar o muro de assalto. Josué apresentou a vitória como um presente: “o SENHOR vos entregou a cidade”."
+          },
+          {
+            "id": "u3-l3-e4",
+            "type": "word_order",
+            "prompt": "O que aconteceu com Raabe e os seus? Complete a frase.",
+            "reference": "Josué 6:21-25",
+            "correctOrder": [
+              "tiraram",
+              "a",
+              "toda",
+              "a",
+              "sua",
+              "parentela,",
+              "e",
+              "os",
+              "puseram",
+              "fora",
+              "do",
+              "acampamento",
+              "de",
+              "Israel"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 4, 6, 7, 9, 10, 12, 13],
+            "words": ["acampamento", "parentela,", "puseram"],
+            "explanation": "Os espias cumpriram a promessa, e Raabe ficou morando com Israel. O relato também conta a parte mais dura: os outros habitantes de Jericó morreram."
+          }
+        ]
+      }
+    ]
+  }
+]

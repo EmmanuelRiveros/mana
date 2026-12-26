@@ -7,11 +7,11 @@ Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprend
 1. **Versículo del día:** Memorización activa y contexto histórico breve.
 2. **Rutas de Historia Bíblica:** Mapa progresivo de unidades con datos históricos, cronología y comprensión del texto.
 
-**Texto bíblico base:** Versión Biblia Libre (VBL), escrita en español actual para que la entienda también quien lee la Biblia por primera vez. En inglés se usa la Berean Standard Bible (BSB). Las licencias y los créditos están en la sección 9.
+**Texto bíblico base:** Versión Biblia Libre (VBL), escrita en español actual para que la entienda también quien lee la Biblia por primera vez. En inglés se usa la Berean Standard Bible (BSB) y en portugués, la Bíblia Livre (BLIVRE). Las licencias y los créditos están en la sección 9.
 
 **Público:** Por ahora, jóvenes y adultos. Más adelante también gente mayor, con lectura en voz alta (TTS) y otras ayudas.
 
-**Idiomas:** Español e inglés. La app sigue el idioma del dispositivo hasta que se elige otro en Perfil, y cambia la interfaz, las lecciones, los versículos y los créditos. El código no mezcla lógica con textos visibles: compara siempre por `id`, posición o tipo.
+**Idiomas:** Español, inglés y portugués brasileño. La app sigue el idioma del dispositivo hasta que se elige otro en Perfil, y cambia la interfaz, las lecciones, los versículos y los créditos. El código no mezcla lógica con textos visibles: compara siempre por `id`, posición o tipo.
 
 ---
 
@@ -100,7 +100,7 @@ export interface Lesson {
   title: string;
   subtitle: string;
   verseRef: string;
-  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  /** Texto literal de la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. */
   verseText: string;
   /** 2 o 3 líneas de contexto histórico antes de empezar. */
   contextNote: string;
@@ -129,7 +129,7 @@ export interface DailyVerse {
   /** Una fecha YYYY-MM-DD, o "default" para entrar en la rotación diaria. */
   dateKey: string;
   reference: string;
-  /** Texto literal de la Biblia de su idioma: VBL en español y BSB en inglés. */
+  /** Texto literal de la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. */
   text: string;
   context: string;
   exercises: Exercise[];
@@ -140,13 +140,13 @@ export interface DailyVerse {
 
 - **`word_order` siempre deja parte de la frase colocada.** `prefilledIndexes` indica qué posiciones de `correctOrder` ya salen puestas, y `words` contiene solo las fichas que faltan. Reconstruir una frase entera resultó demasiado difícil.
 - **`reference` es obligatorio en todos los ejercicios.** Indica el pasaje que respalda la respuesta.
-- **Las citas son literales.** `verseText`, `text`, las frases de `fill_blank` y `word_order`, y todo lo que vaya entre “ ” en una `explanation` deben coincidir letra por letra con la Biblia de su idioma: VBL en español y BSB en inglés. En inglés, el punto o la coma final de nuestra frase puede ir dentro de las comillas.
-- **Los idiomas van a la par.** Cada archivo de `src/data/en/` tiene los mismos `id`, en el mismo orden, que su versión en español, y los mismos versículos, tipos de ejercicio, XP y reglas de logros. Así el progreso y el versículo del día son los mismos al cambiar de idioma. No se traduce palabra por palabra: los ejercicios se escriben a partir del texto de la BSB.
+- **Las citas son literales.** `verseText`, `text`, las frases de `fill_blank` y `word_order`, y todo lo que vaya entre “ ” en una `explanation` deben coincidir letra por letra con la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. En inglés, el punto o la coma final de nuestra frase puede ir dentro de las comillas.
+- **Los idiomas van a la par.** Cada archivo de `src/data/en/` y `src/data/pt/` tiene los mismos `id`, en el mismo orden, que su versión en español, y los mismos pasajes, tipos de ejercicio, posición de la respuesta correcta, XP y reglas de logros. Así el progreso y el versículo del día son los mismos al cambiar de idioma. No se traduce palabra por palabra: los ejercicios se escriben a partir del texto de la Biblia de cada idioma.
 - **Textos de la interfaz.** Están en `src/i18n/`, nunca dentro de los componentes. Si a un idioma le falta un texto, TypeScript no compila.
 - **Rutas.** `src/data/routes.json` reparte las unidades: cada una va en una sola ruta, y el orden es el mismo que en `units.json`. Los `id` de unidades y lecciones no cambian nunca, porque el progreso guardado los usa.
 - **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
-- **`npm run check:data`** comprueba el esquema, las respuestas, las citas y que los dos idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+- **`npm run check:data`** comprueba el esquema, las respuestas, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
 
@@ -159,9 +159,10 @@ mana-app/
 ├── SPEC.md
 ├── sources/
 │   ├── vbl.json               # Texto completo de la VBL, para comprobar citas (no entra en la app)
-│   └── bsb.json               # Lo mismo con la BSB, para el inglés
+│   ├── bsb.json               # Lo mismo con la BSB, para el inglés
+│   └── blivre.json            # Lo mismo con la BLIVRE, para el portugués
 ├── public/audio/{idioma}/     # Audios de la lectura en voz alta
-├── scripts/                   # Comprobación de datos, importación de la VBL y la BSB, y generación de audios
+├── scripts/                   # Comprobación de datos, importación de las Biblias, y generación de audios
 │   └── voice/                 # La voz de referencia y su texto
 ├── tests/                     # Pruebas de las reglas
 ├── e2e/                       # Pruebas de principio a fin en Chrome
@@ -182,8 +183,9 @@ mana-app/
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
     │   ├── en/                # Los mismos 5 archivos en inglés
+    │   ├── pt/                # Los mismos 5 archivos en portugués brasileño
     │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
-    ├── i18n/                  # Textos de la interfaz: es.ts, en.ts y la lista de idiomas
+    ├── i18n/                  # Textos de la interfaz: es.ts, en.ts, pt.ts y la lista de idiomas
     ├── hooks/
     │   ├── useLanguage.ts     # Textos y contenido en el idioma elegido
     │   ├── useNow.ts          # Hora actual, para cambiar de día y recuperar vidas
@@ -255,7 +257,7 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 
 ### Motor de Lección (`LessonRunner`)
 
-- **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL o BSB) y la nota de contexto histórico. Botón «Comenzar práctica».
+- **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL, BSB o BLIVRE) y la nota de contexto histórico. Botón «Comenzar práctica».
 - **Ejercicios:** Barra de progreso superior. Renderizado dinámico según `exercise.type` mediante un diccionario o switch modular.
 - **Banner de Feedback:** Al comprobar la respuesta, se desliza un panel inferior verde (correcto) o rojo (incorrecto) que muestra `explanation` y el botón «Continuar».
 - **Repaso:** Los ejercicios fallados vuelven una sola vez al final, con la etiqueta «Repaso». Si se fallan otra vez, no quitan otra vida ni se repiten: se muestra la explicación y se continúa.
@@ -273,7 +275,7 @@ Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
 - **Nombre y avatar:** el nombre es opcional y hay 6 avatares.
 - **Estadísticas:** racha actual, mejor racha, XP total y lecciones completadas.
 - **Logros:** 6 medallas definidas en `src/data/achievements.json`. No se guardan: se calculan con el progreso, así que se consiguen solas. Las de racha usan la mejor racha y no se pierden.
-- **Idioma:** español o inglés. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
+- **Idioma:** español, inglés o portugués. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
 - **Ajustes:** idioma, sonidos, lectura automática (apagada al principio), «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática y la ruta elegida. _(Supuesto)_
 
 Si cambia la forma del progreso guardado, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
@@ -294,7 +296,7 @@ Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 tipo
   - `u2`, «El desierto y el Sinaí»: el maná, el pacto en el Sinaí y el becerro de oro.
   - `u3`, «Josué y la tierra prometida»: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
-- Todo lo anterior también en inglés, con texto de la BSB.
+- Todo lo anterior también en inglés, con texto de la BSB, y en portugués, con texto de la BLIVRE.
 
 ---
 
@@ -321,7 +323,7 @@ Los movimientos se tienen que notar: usan springs que llegan a su sitio en 300 o
 
 Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de cada ejercicio, la afirmación de verdadero o falso, la explicación y cada versículo guardado. Otro toque lo detiene.
 
-- **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas.
+- **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas. En portugués aún no hay archivos grabados: lee la voz `pt-BR` del dispositivo.
 - **Uno a la vez:** se detiene al empezar otro, comprobar la respuesta, cambiar de ejercicio o de pestaña, cerrar la lección o dejar la app en segundo plano.
 - **Lectura automática:** si se enciende en Perfil, lee el versículo y el contexto al entrar a una intro, y el enunciado (con su afirmación) al entrar a un ejercicio.
 
@@ -365,3 +367,13 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 - **Derechos:** dominio público desde el 30 de abril de 2023. Se puede usar de cualquier forma y sin permiso. Los créditos no son obligatorios, pero sus autores los agradecen y la pantalla «Acerca de» los muestra.
 - **Fuente oficial:** https://berean.bible y sus [condiciones](https://berean.bible/terms.htm)
 - **Archivos usados:** los 66 libros en formato USFM de https://github.com/Asjas/berean-standard-bible, en una copia fija (`aabb369`). `scripts/import-bsb.ts` comprueba su huella antes de usarlos.
+
+### Portugués
+
+- **Versión:** Bíblia Livre (BLIVRE), febrero de 2018, en su edición con el Textus Receptus. Actualiza la traducción de João Ferreira de Almeida.
+- **Derechos:** © Diego Santos, Mario Sérgio y Marco Teles, http://sites.google.com/site/biblialivre/
+- **Fuente oficial:** https://ebible.org/details.php?id=porbr2018
+- **Archivo usado:** https://ebible.org/Scriptures/porbr2018_usfm.zip. `scripts/import-blivre.ts` comprueba su huella antes de usarlo.
+- **Licencia:** [CC BY 3.0 Brasil](https://creativecommons.org/licenses/by/3.0/br/), según eBible.org y el proyecto. Permite compartir y adaptar el texto, también con fines comerciales, si se da crédito (autores, fuente, licencia y fecha de la versión) y se indican los cambios. Lo cumple la pantalla «Acerca de».
+- **Qué se quita al importar:** notas, títulos, las letras hebreas del Salmo 119 y las marcas de las palabras añadidas por los traductores. Las palabras no cambian.
+- **Errata de la fuente:** Josué 6:20 dice «Logo obedecemos povo subiu à cidade», donde debería decir «Logo o povo subiu à cidade». Está igual en eBible.org y en el repositorio del proyecto. Se muestra tal cual, porque las citas son literales.

@@ -9,6 +9,7 @@ import {
   lessons,
   openApp,
   play,
+  portuguese,
   spanish,
 } from './helpers';
 
@@ -113,6 +114,21 @@ test('sin audio grabado lee la voz del dispositivo, y se calla al cambiar de pan
   await button(page, t.nav.verses).click();
   await expect(button(page, t.speech.verse(unrecorded.verseRef))).toBeVisible();
   expect(problems).toEqual([]);
+});
+
+test('en portugués, lo que no tiene audio lo lee una voz de Brasil', async ({ page }) => {
+  await fakeDeviceVoice(page);
+  await withoutRecordings(page);
+  await page.addInitScript(() =>
+    localStorage.setItem('mana-settings', JSON.stringify({ version: 2, state: { language: 'pt' } })),
+  );
+  await openApp(page);
+  const lesson = portuguese.lessons[0];
+  await lessonNode(page, lesson).click();
+  const audio = page.waitForRequest(`**/audio/pt/${lesson.id}-verse.mp3`);
+  await button(page, portuguese.t.speech.verse(lesson.verseRef)).click();
+  await audio;
+  await expect.poll(() => spoken(page)).toEqual([`pt-BR: ${lesson.verseText}`]);
 });
 
 test('cada ejercicio se puede escuchar: enunciado, afirmación y explicación', async ({ page }) => {

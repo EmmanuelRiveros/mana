@@ -1,3 +1,4 @@
+import type { Language } from '../src/i18n';
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
 import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
@@ -5,33 +6,37 @@ import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '..
 type Bible = Record<string, string>;
 
 /** Libros que se pueden citar, por su nombre en cada idioma. Para usar uno nuevo, añade aquí su código. */
-const BOOK_NAMES: Record<string, string[]> = {
-  GEN: ['Génesis', 'Genesis'],
-  EXO: ['Éxodo', 'Exodus'],
-  JOS: ['Josué', 'Joshua'],
-  '1SA': ['1 Samuel'],
-  PSA: ['Salmo', 'Psalm'],
-  PRO: ['Proverbios', 'Proverbs'],
-  ISA: ['Isaías', 'Isaiah'],
-  JER: ['Jeremías', 'Jeremiah'],
-  LAM: ['Lamentaciones', 'Lamentations'],
-  MIC: ['Miqueas', 'Micah'],
-  HAB: ['Habacuc', 'Habakkuk'],
-  MAT: ['Mateo', 'Matthew'],
-  MRK: ['Marcos', 'Mark'],
-  LUK: ['Lucas', 'Luke'],
-  JHN: ['Juan', 'John'],
-  ACT: ['Hechos', 'Acts'],
-  ROM: ['Romanos', 'Romans'],
-  '1CO': ['1 Corintios', '1 Corinthians'],
-  EPH: ['Efesios', 'Ephesians'],
-  PHP: ['Filipenses', 'Philippians'],
-  '2TI': ['2 Timoteo', '2 Timothy'],
-  JAS: ['Santiago', 'James'],
+const BOOK_NAMES: Record<string, Record<Language, string>> = {
+  GEN: { es: 'Génesis', en: 'Genesis', pt: 'Gênesis' },
+  EXO: { es: 'Éxodo', en: 'Exodus', pt: 'Êxodo' },
+  JOS: { es: 'Josué', en: 'Joshua', pt: 'Josué' },
+  '1SA': { es: '1 Samuel', en: '1 Samuel', pt: '1 Samuel' },
+  PSA: { es: 'Salmo', en: 'Psalm', pt: 'Salmo' },
+  PRO: { es: 'Proverbios', en: 'Proverbs', pt: 'Provérbios' },
+  ISA: { es: 'Isaías', en: 'Isaiah', pt: 'Isaías' },
+  JER: { es: 'Jeremías', en: 'Jeremiah', pt: 'Jeremias' },
+  LAM: { es: 'Lamentaciones', en: 'Lamentations', pt: 'Lamentações' },
+  MIC: { es: 'Miqueas', en: 'Micah', pt: 'Miqueias' },
+  HAB: { es: 'Habacuc', en: 'Habakkuk', pt: 'Habacuque' },
+  MAT: { es: 'Mateo', en: 'Matthew', pt: 'Mateus' },
+  MRK: { es: 'Marcos', en: 'Mark', pt: 'Marcos' },
+  LUK: { es: 'Lucas', en: 'Luke', pt: 'Lucas' },
+  JHN: { es: 'Juan', en: 'John', pt: 'João' },
+  ACT: { es: 'Hechos', en: 'Acts', pt: 'Atos' },
+  ROM: { es: 'Romanos', en: 'Romans', pt: 'Romanos' },
+  '1CO': { es: '1 Corintios', en: '1 Corinthians', pt: '1 Coríntios' },
+  EPH: { es: 'Efesios', en: 'Ephesians', pt: 'Efésios' },
+  PHP: { es: 'Filipenses', en: 'Philippians', pt: 'Filipenses' },
+  '2TI': { es: '2 Timoteo', en: '2 Timothy', pt: '2 Timóteo' },
+  JAS: { es: 'Santiago', en: 'James', pt: 'Tiago' },
 };
-const BOOK_CODES = new Map(
-  Object.entries(BOOK_NAMES).flatMap(([code, names]) => names.map((name) => [name, code] as const)),
-);
+
+/** Convierte "Éxodo 14:13-14" en su libro ("EXO") y sus números ("14:13-14"). El nombre debe ser el de ese idioma. */
+function parseReference(reference: string, language: Language) {
+  const [, name, numbers] = /^(.+) (\S+)$/.exec(reference) ?? [];
+  const code = Object.keys(BOOK_NAMES).find((key) => BOOK_NAMES[key][language] === name);
+  return code ? { code, numbers } : undefined;
+}
 
 const EXERCISE_FIELDS: Record<ExerciseType, { required: string[]; optional?: string[] }> = {
   fill_blank: { required: ['sentenceParts', 'options', 'correctAnswer'] },
@@ -48,15 +53,15 @@ const sameOrder = (a: unknown[], b: unknown[]) => JSON.stringify(a) === JSON.str
 const hasDuplicates = (list: unknown[]) => new Set(list).size !== list.length;
 
 /** Devuelve el texto de una referencia como "Éxodo 14:13-14", o undefined si no existe. */
-export function readPassage(reference: string, bible: Bible): string | undefined {
-  const match = /^(.+) (\d+):(\d+)(?:-(\d+))?$/.exec(reference);
-  const code = match && BOOK_CODES.get(match[1]);
-  if (!code) return undefined;
-  const first = Number(match[3]);
-  const last = Number(match[4] ?? first);
+function readPassage(reference: string, bible: Bible, language: Language): string | undefined {
+  const parsed = parseReference(reference, language);
+  const match = parsed && /^(\d+):(\d+)(?:-(\d+))?$/.exec(parsed.numbers);
+  if (!match) return undefined;
+  const first = Number(match[2]);
+  const last = Number(match[3] ?? first);
   const verses: string[] = [];
   for (let verse = first; verse <= last; verse++) {
-    const text = bible[`${code} ${match[2]}:${verse}`];
+    const text = bible[`${parsed.code} ${match[1]}:${verse}`];
     if (!text) return undefined;
     verses.push(text);
   }
@@ -68,7 +73,12 @@ const isQuoted = (quote: string, passage: string) =>
   passage.includes(quote) || passage.includes(quote.replace(/[.,]$/, ''));
 
 /** Revisa todo el contenido de un idioma con su Biblia y devuelve la lista de errores. Vacía significa que está bien. */
-export function checkContent(units: Unit[], dailyVerses: DailyVerse[], bible: Bible): string[] {
+export function checkContent(
+  units: Unit[],
+  dailyVerses: DailyVerse[],
+  bible: Bible,
+  language: Language,
+): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
 
@@ -89,7 +99,7 @@ export function checkContent(units: Unit[], dailyVerses: DailyVerse[], bible: Bi
   }
 
   function checkVerse(id: string, reference: string, text: string) {
-    const passage = readPassage(reference, bible);
+    const passage = readPassage(reference, bible, language);
     expect(passage !== undefined, id, `no existe la referencia «${reference}»`);
     expect(passage === undefined || passage === text, id, `el texto no coincide con ${reference}`);
   }
@@ -108,7 +118,7 @@ export function checkContent(units: Unit[], dailyVerses: DailyVerse[], bible: Bi
     expect(unknown.length === 0, id, `sobran campos: ${unknown.join(', ')}`);
     if (missing.length > 0) return;
 
-    const passage = readPassage(reference, bible);
+    const passage = readPassage(reference, bible, language);
     if (!passage) return void errors.push(`${id}: no existe la referencia «${reference}»`);
     for (const [, quote] of exercise.explanation.matchAll(/“([^”]+)”/g)) {
       expect(isQuoted(quote, passage), id, `la cita “${quote}” no está en ${reference}`);
@@ -262,28 +272,46 @@ export function checkAchievements(
 }
 
 interface Translatable {
+  language: Language;
   routes: Route[];
   units: Unit[];
   dailyVerses: DailyVerse[];
   achievements: Achievement[];
 }
 
-/** Lo que no cambia con el idioma. El versículo se compara sin el nombre del libro. */
-function getSharedData({ routes, units, dailyVerses, achievements }: Translatable): [string, unknown][] {
-  const numbers = (reference: string) => reference.split(' ').at(-1);
-  const exercises = (list: Exercise[]) => list.map(({ id, type }) => [id, type]);
+/** Lo que no cambia con el idioma. */
+function getSharedData(content: Translatable): [string, unknown][] {
+  const { language, routes, units, dailyVerses, achievements } = content;
+  const passage = (reference: string) => parseReference(reference, language) ?? reference;
+  /** La respuesta, sin sus palabras: qué opción es, si es verdad o en qué orden van los sucesos. */
+  function answer(exercise: Exercise): unknown {
+    switch (exercise.type) {
+      case 'fill_blank':
+        return [exercise.options.length, exercise.options.indexOf(exercise.correctAnswer)];
+      case 'word_order':
+        return exercise.words.length;
+      case 'multiple_choice':
+        return [exercise.options.length, exercise.correctIndex];
+      case 'true_false':
+        return exercise.isTrue;
+      case 'timeline_order':
+        return [exercise.events.map((event) => event.id), exercise.correctOrderIds];
+    }
+  }
+  const exercises = (list: Exercise[]): [string, unknown][] =>
+    list.map((exercise) => [exercise.id, [exercise.type, passage(exercise.reference), answer(exercise)]]);
   return [
     ...routes.map(({ id, unitIds }): [string, unknown] => [id, unitIds]),
     ...units.flatMap((unit): [string, unknown][] => [
       [unit.id, [unit.colorTheme, unit.lessons.length]],
-      ...unit.lessons.map((lesson): [string, unknown] => [
-        lesson.id,
-        [numbers(lesson.verseRef), lesson.xpReward, exercises(lesson.exercises)],
+      ...unit.lessons.flatMap((lesson): [string, unknown][] => [
+        [lesson.id, [lesson.unitId, passage(lesson.verseRef), lesson.xpReward]],
+        ...exercises(lesson.exercises),
       ]),
     ]),
-    ...dailyVerses.map((verse): [string, unknown] => [
-      verse.id,
-      [verse.dateKey, numbers(verse.reference), exercises(verse.exercises)],
+    ...dailyVerses.flatMap((verse): [string, unknown][] => [
+      [verse.id, [verse.dateKey, passage(verse.reference)]],
+      ...exercises(verse.exercises),
     ]),
     ...achievements.map(({ id, icon, rule }): [string, unknown] => [id, [icon, rule]]),
   ];

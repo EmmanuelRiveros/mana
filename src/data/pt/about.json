@@ -1,0 +1,19 @@
+{
+  "appName": "Maná",
+  "summary": "Um app para aprender as histórias da Bíblia aos poucos, com exercícios simples.",
+  "bible": {
+    "name": "Bíblia Livre",
+    "abbreviation": "BLIVRE",
+    "description": "Usamos esta tradução porque pode ser compartilhada livremente e segue de perto os textos originais. Ela atualiza a tradução clássica de João Ferreira de Almeida, por isso conserva um tom formal, com palavras como “vós”.",
+    "changesNote": "Mostramos os versículos com o texto original da tradução, sem as notas de rodapé, os títulos nem as marcas das palavras acrescentadas pelos tradutores. Nos exercícios usamos trechos, escondemos palavras ou as embaralhamos para praticar. As perguntas, os contextos e as explicações são nossos e não fazem parte da Bíblia Livre.",
+    "credits": [
+      "Copyright © Diego Santos, Mario Sérgio e Marco Teles",
+      "Fonte: http://sites.google.com/site/biblialivre/",
+      "Versão do texto: fevereiro de 2018, na edição publicada pelo eBible.org"
+    ],
+    "licenseName": "Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR)",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/",
+    "sourceUrl": "https://ebible.org/details.php?id=porbr2018",
+    "noEndorsementNote": "Este app não é a Bíblia Livre. Os autores da tradução não o revisaram nem o endossam."
+  }
+}

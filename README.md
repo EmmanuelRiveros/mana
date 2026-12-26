@@ -1,6 +1,6 @@
 # Maná
 
-App en español e inglés para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
+App en español, inglés y portugués brasileño para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
 **Estado: MVP completo (Fase 4).** Se pueden jugar 2 rutas, con 5 unidades y 15 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. Para empezar de cero, usa «Reiniciar progreso» en Perfil.
 
@@ -18,26 +18,27 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 
 ## Dónde está cada cosa
 
-| Archivo                      | Qué contiene                                                         |
-| ---------------------------- | -------------------------------------------------------------------- |
-| `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios             |
-| `src/data/routes.json`       | Las 2 rutas y las unidades de cada una                               |
-| `src/data/units.json`        | 5 unidades, con 3 lecciones cada una                                 |
-| `src/data/dailyVerses.json`  | 30 versículos diarios                                                |
-| `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                  |
-| `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                         |
-| `src/data/en/`               | Los mismos 5 archivos en inglés                                      |
-| `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                   |
-| `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                              |
-| `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida          |
-| `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                            |
-| `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                         |
-| `src/lib/motion.ts`          | Duración y forma de las animaciones                                  |
-| `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                  |
-| `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo    |
-| `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                  |
-| `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                             |
-| `sources/`                   | La VBL y la BSB completas, para comprobar citas. No entran en la app |
+| Archivo                      | Qué contiene                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios                        |
+| `src/data/routes.json`       | Las 2 rutas y las unidades de cada una                                          |
+| `src/data/units.json`        | 5 unidades, con 3 lecciones cada una                                            |
+| `src/data/dailyVerses.json`  | 30 versículos diarios                                                           |
+| `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                             |
+| `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                    |
+| `src/data/en/`               | Los mismos 5 archivos en inglés                                                 |
+| `src/data/pt/`               | Los mismos 5 archivos en portugués brasileño                                    |
+| `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                              |
+| `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                                         |
+| `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida                     |
+| `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                                       |
+| `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                                    |
+| `src/lib/motion.ts`          | Duración y forma de las animaciones                                             |
+| `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                             |
+| `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo               |
+| `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                             |
+| `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                                        |
+| `sources/`                   | La VBL, la BSB y la BLIVRE completas, para comprobar citas. No entran en la app |
 
 ## Ponerla en internet
 
@@ -56,9 +57,9 @@ Los íconos y la imagen para compartir salen de la paloma. Si la cambias, repít
 
 ## Añadir contenido
 
-Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL o la BSB, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
+Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL, la BSB o la BLIVRE, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
 
-Todo lo que añadas en español hay que añadirlo también en `src/data/en/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
+Todo lo que añadas en español hay que añadirlo también en `src/data/en/` y `src/data/pt/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
 
 ## Generar los audios de lectura
 
@@ -67,8 +68,10 @@ Todo lo que añadas en español hay que añadirlo también en `src/data/en/`, co
 ```bash
 npm run make:audio -- --dry-run                      # dice cuáles faltan
 npm run make:audio -- --lang es --units u1 --daily 3 # una unidad y los 3 primeros versículos diarios
-npm run make:audio                                   # todo lo que falte, en los dos idiomas
+npm run make:audio                                   # todo lo que falte, en los idiomas con voz
 ```
+
+El portugués aún no tiene audios: `make:audio` se lo salta hasta que su voz esté aprobada y se guarde en `scripts/voice/pt.wav`, con su texto en `pt.txt`.
 
 Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`), [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) compilado con sus modelos de Qwen3-TTS 1.7B Base. La voz de cada idioma se copia de `scripts/voice/{idioma}.wav`, que también es sintética, con su texto al lado.
 
@@ -80,7 +83,7 @@ Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`
 1. Añade su código y su nombre en `src/i18n/index.ts`, y sus textos en un archivo como `src/i18n/en.ts`.
 2. Crea su carpeta en `src/data/` con los 5 archivos y añádela en `src/data/index.ts`.
 3. Pon una voz de referencia y su texto en `scripts/voice/`, y su nombre en `TTS_LANGUAGES` (`scripts/make-audio.ts`).
-4. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y comprueba el idioma en `scripts/check-data.ts`.
+4. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y pon su carpeta y su Biblia en `EDITIONS` (`scripts/check-data.ts`).
 
 ## Añadir un tipo de ejercicio
 
@@ -91,4 +94,4 @@ Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`
 
 ## Texto bíblico
 
-Versión Biblia Libre (VBL) 1.1 beta, © 2022 Jonathan Gallagher, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Fuente: [eBible.org](https://ebible.org/details.php?id=spavbl). `units.json`, `dailyVerses.json` y `sources/vbl.json` contienen texto de la VBL y se comparten con esa misma licencia. En inglés, Berean Standard Bible (BSB), de [dominio público](https://berean.bible/licensing.htm). Los cambios respecto del original y los demás créditos están en la sección 9 del SPEC.
+Versión Biblia Libre (VBL) 1.1 beta, © 2022 Jonathan Gallagher, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Fuente: [eBible.org](https://ebible.org/details.php?id=spavbl). `units.json`, `dailyVerses.json` y `sources/vbl.json` contienen texto de la VBL y se comparten con esa misma licencia. En inglés, Berean Standard Bible (BSB), de [dominio público](https://berean.bible/licensing.htm). En portugués, Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio y Marco Teles, febrero de 2018, con licencia [CC BY 3.0 BR](https://creativecommons.org/licenses/by/3.0/br/). Fuente: [eBible.org](https://ebible.org/details.php?id=porbr2018). Los cambios respecto del original y los demás créditos están en la sección 9 del SPEC.

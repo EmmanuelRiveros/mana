@@ -1,7 +1,8 @@
 import { en } from './en';
 import { es, type Messages } from './es';
+import { pt } from './pt';
 
-export const LANGUAGES = ['es', 'en'] as const;
+export const LANGUAGES = ['es', 'en', 'pt'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /**
@@ -17,7 +18,7 @@ export function matchLanguage(preferred: readonly string[]): Language {
 }
 
 /** Cada idioma se muestra con su propio nombre, para encontrarlo aunque no se entienda el actual. */
-export const LANGUAGE_NAMES: Record<Language, string> = { es: 'Español', en: 'English' };
+export const LANGUAGE_NAMES: Record<Language, string> = { es: 'Español', en: 'English', pt: 'Português' };
 
-export const MESSAGES: Record<Language, Messages> = { es, en };
+export const MESSAGES: Record<Language, Messages> = { es, en, pt };
 export type { Messages };

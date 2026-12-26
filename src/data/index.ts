@@ -10,6 +10,11 @@ import achievementsEn from './en/achievements.json';
 import dailyVersesEn from './en/dailyVerses.json';
 import routesEn from './en/routes.json';
 import unitsEn from './en/units.json';
+import aboutPt from './pt/about.json';
+import achievementsPt from './pt/achievements.json';
+import dailyVersesPt from './pt/dailyVerses.json';
+import routesPt from './pt/routes.json';
+import unitsPt from './pt/units.json';
 import routesEs from './routes.json';
 import unitsEs from './units.json';
 
@@ -42,5 +47,12 @@ export const CONTENT: Record<Language, Content> = {
     dailyVerses: dailyVersesEn as unknown as DailyVerse[],
     achievements: achievementsEn as Achievement[],
     about: aboutEn,
+  },
+  pt: {
+    routes: routesPt,
+    units: unitsPt as unknown as Unit[],
+    dailyVerses: dailyVersesPt as unknown as DailyVerse[],
+    achievements: achievementsPt as Achievement[],
+    about: aboutPt,
   },
 };

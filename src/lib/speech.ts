@@ -2,7 +2,7 @@ import type { Language } from '../i18n';
 
 /** Lectura en voz alta: el audio grabado si existe y, si no, la voz del dispositivo. Solo suena uno a la vez. */
 
-const VOICE_LANGUAGES: Record<Language, string> = { es: 'es-MX', en: 'en-US' };
+const VOICE_LANGUAGES: Record<Language, string> = { es: 'es-MX', en: 'en-US', pt: 'pt-BR' };
 
 /** Un instante de silencio. */
 const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';

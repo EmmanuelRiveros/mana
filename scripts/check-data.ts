@@ -1,42 +1,48 @@
 /** Comprueba el contenido de cada idioma. Se ejecuta en cada build: npm run check:data */
 import { readFile } from 'node:fs/promises';
+import { LANGUAGE_NAMES, LANGUAGES, type Language } from '../src/i18n';
 import { checkAchievements, checkContent, checkRoutes, checkTranslation } from './content-rules';
+
+/** La carpeta de cada idioma y la Biblia de donde salen sus citas. */
+const EDITIONS: Record<Language, { folder: string; bible: string }> = {
+  es: { folder: '../src/data', bible: 'vbl' },
+  en: { folder: '../src/data/en', bible: 'bsb' },
+  pt: { folder: '../src/data/pt', bible: 'blivre' },
+};
 
 async function readJson(path: string) {
   return JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 }
 
-async function readContent(folder: string) {
+async function readContent(language: Language) {
   const [routes, units, dailyVerses, achievements] = await Promise.all(
-    ['routes', 'units', 'dailyVerses', 'achievements'].map((name) => readJson(`${folder}/${name}.json`)),
+    ['routes', 'units', 'dailyVerses', 'achievements'].map((name) =>
+      readJson(`${EDITIONS[language].folder}/${name}.json`),
+    ),
   );
-  return { routes, units, dailyVerses, achievements };
+  return { language, routes, units, dailyVerses, achievements };
 }
 
-const [es, en, vbl, bsb] = await Promise.all([
-  readContent('../src/data'),
-  readContent('../src/data/en'),
-  readJson('../sources/vbl.json'),
-  readJson('../sources/bsb.json'),
-]);
-
-const errors = [
-  ...[
-    ...checkContent(es.units, es.dailyVerses, vbl),
-    ...checkRoutes(es.routes, es.units),
-    ...checkAchievements(es.achievements, es.units, es.dailyVerses),
-  ].map((error) => `Español. ${error}`),
-  ...[
-    ...checkContent(en.units, en.dailyVerses, bsb),
-    ...checkRoutes(en.routes, en.units),
-    ...checkAchievements(en.achievements, en.units, en.dailyVerses),
-    ...checkTranslation(es, en),
-  ].map((error) => `Inglés. ${error}`),
-];
+const spanish = await readContent('es');
+const errors: string[] = [];
+for (const language of LANGUAGES) {
+  const content = await readContent(language);
+  const { routes, units, dailyVerses, achievements } = content;
+  const bible = await readJson(`../sources/${EDITIONS[language].bible}.json`);
+  errors.push(
+    ...[
+      ...checkContent(units, dailyVerses, bible, language),
+      ...checkRoutes(routes, units),
+      ...checkAchievements(achievements, units, dailyVerses),
+      ...checkTranslation(spanish, content),
+    ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
+  );
+}
 if (errors.length > 0) {
   console.error(`Hay ${errors.length} errores en los datos:\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log(
-  'Datos correctos en español e inglés: esquema, respuestas, rutas, logros y citas de la VBL y la BSB.',
+const checked = LANGUAGES.map(
+  (language) => `${LANGUAGE_NAMES[language]} (${EDITIONS[language].bible.toUpperCase()})`,
 );
+console.log(`Datos correctos: esquema, respuestas, rutas, logros, citas y paridad en ${checked.join(', ')}.`);

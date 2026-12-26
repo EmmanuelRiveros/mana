@@ -1,9 +1,11 @@
 /**
  * Genera los audios que falten en public/audio/{idioma}/, con la voz de cada idioma, que está en scripts/voice/.
  *
- *   npm run make:audio                                       todo lo que falte, en los dos idiomas
+ *   npm run make:audio                                       todo lo que falte, en los idiomas que ya tienen voz
  *   npm run make:audio -- --lang es --units u1 --daily 3     solo esas unidades y los 3 primeros versículos diarios
  *   npm run make:audio -- --dry-run                          dice qué falta, sin generar nada
+ *
+ * Un idioma sin su voz en scripts/voice/ se salta: así no se genera nada hasta haberla aprobado.
  *
  * Usa qwentts.cpp con Qwen3-TTS 1.7B Base en este equipo. Se busca en audio-test/, o en la carpeta de MANA_TTS_DIR.
  * Si cambia un texto, hay que borrar su .mp3 para que se vuelva a generar.
@@ -30,8 +32,8 @@ import { toSpokenText } from './pronunciation';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TTS_DIR = resolve(ROOT, process.env.MANA_TTS_DIR ?? 'audio-test');
-const DATA_FOLDERS: Record<Language, string> = { es: 'src/data', en: 'src/data/en' };
-const TTS_LANGUAGES: Record<Language, string> = { es: 'Spanish', en: 'English' };
+const DATA_FOLDERS: Record<Language, string> = { es: 'src/data', en: 'src/data/en', pt: 'src/data/pt' };
+const TTS_LANGUAGES: Record<Language, string> = { es: 'Spanish', en: 'English', pt: 'Portuguese' };
 const PORT = 8791;
 const SERVER = `http://127.0.0.1:${PORT}`;
 /** Si un audio sale con una duración imposible para su texto, se prueba con la siguiente. */
@@ -176,8 +178,15 @@ const secondsOf = (wav: Buffer) => (wav.length - 44) / 2 / 24_000;
 const isPlausible = (text: string, seconds: number) =>
   seconds > text.length / 25 && seconds < text.length / 7 + 2;
 
-const languages = options.lang ? LANGUAGES.filter((language) => language === options.lang) : LANGUAGES;
-if (languages.length === 0) fail(`--lang debe ser uno de estos: ${LANGUAGES.join(', ')}.`);
+const requested = options.lang ? LANGUAGES.filter((language) => language === options.lang) : LANGUAGES;
+if (requested.length === 0) fail(`--lang debe ser uno de estos: ${LANGUAGES.join(', ')}.`);
+const languages = requested.filter((language) => {
+  const hasVoice = ['wav', 'txt'].every((type) =>
+    existsSync(join(ROOT, `scripts/voice/${language}.${type}`)),
+  );
+  if (!hasVoice) console.log(`${language}: se salta, porque aún no tiene su voz en scripts/voice/.`);
+  return hasVoice;
+});
 
 const pending = languages.flatMap((language) => {
   const folder = join(ROOT, 'public/audio', language);

@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { MESSAGES, type Language } from '../src/i18n';
+import { LANGUAGE_NAMES, MESSAGES, type Language } from '../src/i18n';
 import type { DailyVerse, Exercise, Lesson, Route, Unit } from '../src/types/lesson';
 
 const read = (file: string) =>
@@ -14,10 +14,21 @@ function readEdition(language: Language, folder: string, bible: string) {
   const lessonsOf = ({ unitIds }: Route) =>
     units.filter((unit) => unitIds.includes(unit.id)).flatMap((unit) => unit.lessons);
   const lessons = units.flatMap((unit) => unit.lessons);
-  return { t: MESSAGES[language], bible, routes, units, dailyVerses, lessons, lessonsOf };
+  return {
+    language,
+    name: LANGUAGE_NAMES[language],
+    t: MESSAGES[language],
+    bible,
+    routes,
+    units,
+    dailyVerses,
+    lessons,
+    lessonsOf,
+  };
 }
 export const spanish = readEdition('es', '', 'VBL');
 export const english = readEdition('en', 'en/', 'BSB');
+export const portuguese = readEdition('pt', 'pt/', 'BLIVRE');
 export const { dailyVerses, lessons } = spanish;
 /** Las lecciones de «Éxodo y Tierra Prometida», las únicas que había antes de las rutas. */
 export const exodusLessons = spanish.lessonsOf(spanish.routes[1]);

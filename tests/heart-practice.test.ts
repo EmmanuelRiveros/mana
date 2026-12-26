@@ -45,6 +45,8 @@ test('el idioma inicial es el primero del dispositivo que tenga la app', () => {
   assert.equal(matchLanguage(['es-MX', 'en']), 'es');
   assert.equal(matchLanguage(['en-US', 'es']), 'en');
   assert.equal(matchLanguage(['fr-FR', 'EN-gb', 'es']), 'en');
+  assert.equal(matchLanguage(['pt-BR', 'en']), 'pt');
+  assert.equal(matchLanguage(['PT']), 'pt');
   assert.equal(matchLanguage(['fr-FR']), 'es');
   assert.equal(matchLanguage([]), 'es');
 });
