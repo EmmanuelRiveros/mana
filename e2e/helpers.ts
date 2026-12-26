@@ -36,8 +36,15 @@ export async function openApp(page: Page, time = '2026-12-22T18:00:00Z') {
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 export const lessonNode = (page: Page, lesson: Lesson) => page.getByRole('button', { name: lesson.title });
-export const chooseRoute = (page: Page, route: Route) =>
-  page.locator('label', { hasText: route.title }).click();
+/** El título del mapa, que dice qué ruta está abierta y deja cambiarla. */
+export const routePicker = (page: Page, { t } = spanish) =>
+  page.getByRole('button', { name: `${t.map.changeRoute}:` });
+export async function chooseRoute(page: Page, route: Route, language = spanish) {
+  await routePicker(page, language).click();
+  await page.getByRole('dialog').getByRole('button', { name: route.title }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(routePicker(page, language)).toContainText(route.title);
+}
 export const verseCard = (page: Page) => page.locator('main > button').first();
 export const stat = (page: Page, text: string | RegExp) =>
   expect(page.locator('header').first().getByText(text)).toBeAttached();

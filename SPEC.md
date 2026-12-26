@@ -166,7 +166,7 @@ mana-app/
     ├── components/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal
-    │   ├── map/               # DailyVerseCard, StreakGreeting, RoutePicker, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
+    │   ├── map/               # DailyVerseCard, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, Avatar y sus paneles
@@ -245,7 +245,8 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 
 - Sin racha, un saludo breve con la mascota. Desaparece al practicar.
 - Tarjeta destacada arriba para el «Versículo del Día» (muestra estado pendiente o completado).
-- Selector de ruta, con las lecciones completadas de cada una. La primera lección de cada ruta está siempre abierta. La app recuerda la ruta elegida; si no se ha elegido ninguna, abre la de la última lección completada o, sin progreso, la primera.
+- La ruta abierta es el título del mapa, en una sola fila con sus lecciones completadas. Al tocarla sube un panel con todas las rutas y el progreso de cada una; elegir una la abre y cierra el panel. Así la fila mide lo mismo con 2 rutas que con 20 y no compite con el versículo del día.
+- La primera lección de cada ruta está siempre abierta. La app recuerda la ruta elegida; si no se ha elegido ninguna, abre la de la última lección completada o, sin progreso, la primera.
 - Camino vertical de nodos por unidad, solo con las de la ruta elegida. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
 
 ### Motor de Lección (`LessonRunner`)

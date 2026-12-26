@@ -25,7 +25,8 @@ export const en: Messages = {
   dailyVerse: { title: 'Verse of the day', done: 'Completed', pending: 'To do' },
   map: {
     status: { locked: 'Locked', available: 'Start', completed: 'Completed' },
-    routes: 'Routes',
+    routes: 'Choose a route',
+    changeRoute: 'Change route',
     routeProgress: (count, total) => `${count} of ${total} lessons`,
     unitProgress: (count, total) => `${count} of ${total} lessons completed`,
   },

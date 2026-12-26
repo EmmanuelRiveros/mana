@@ -112,7 +112,7 @@ export default function App() {
             <RoutePicker
               routes={routes}
               units={units}
-              currentId={route.id}
+              current={route}
               completedIds={progress.completedLessonIds}
               onChange={setRoute}
             />

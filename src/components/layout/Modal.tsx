@@ -30,10 +30,11 @@ export function Modal({ title, onClose, children }: ModalProps) {
         onClose();
       }}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-cream text-stone-800 backdrop:bg-stone-900/50"
+      className="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-md scroll-pt-18 overflow-y-auto rounded-t-3xl bg-cream text-stone-800 backdrop:bg-stone-900/50"
     >
-      <div className="px-5 pt-4 pb-8">
-        <div className="-mr-2 flex items-center justify-between gap-3">
+      <div className="px-5 pb-8">
+        {/* Fija: el título y el botón de cerrar siguen a la vista en un panel largo. */}
+        <div className="sticky top-0 z-10 -mx-5 flex items-center justify-between gap-3 bg-cream pt-4 pr-3 pb-1 pl-5">
           <h2 id={titleId} className="text-xl font-bold">
             {title}
           </h2>
@@ -46,7 +47,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
             <X aria-hidden className="size-5" />
           </button>
         </div>
-        <div className="mt-2 space-y-4">{children}</div>
+        <div className="mt-1 space-y-4">{children}</div>
       </div>
     </dialog>
   );

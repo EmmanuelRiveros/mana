@@ -13,6 +13,7 @@ import {
   lessons,
   openApp,
   play,
+  routePicker,
   spanish,
   stat,
   verseCard,
@@ -47,11 +48,37 @@ for (const route of spanish.routes) {
   });
 }
 
+test('el panel de rutas marca la abierta y se cierra sin cambiarla', async ({ page }) => {
+  const [genesis, exodus] = spanish.routes;
+  const problems = await openApp(page);
+  const dialog = page.getByRole('dialog', { name: spanish.t.map.routes });
+  const option = (name: string) => dialog.getByRole('button', { name });
+
+  await routePicker(page).click();
+  await expect(dialog.getByRole('listitem')).toHaveCount(spanish.routes.length);
+  await expect(option(genesis.title)).toHaveAttribute('aria-current', 'true');
+  await expect(option(genesis.title)).toBeFocused();
+  await expect(option(exodus.title)).not.toHaveAttribute('aria-current');
+  await expectNoOverflow(page);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(routePicker(page)).toBeFocused();
+  await expect(routePicker(page)).toContainText(genesis.title);
+
+  // Con el teclado se elige igual, y el foco vuelve al título del mapa.
+  await page.keyboard.press('Enter');
+  await option(exodus.title).press('Enter');
+  await expect(dialog).toHaveCount(0);
+  await expect(routePicker(page)).toBeFocused();
+  await expect(routePicker(page)).toContainText(exodus.title);
+  expect(problems).toEqual([]);
+});
+
 test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => {
   const [genesis, exodus] = spanish.routes;
   const problems = await openApp(page);
-  const radio = (name: string) => page.getByRole('radio', { name });
-  await expect(radio(genesis.title)).toBeChecked();
+  await expect(routePicker(page)).toContainText(genesis.title);
   await expect(lessonNode(page, lessons[0])).toBeEnabled();
   await expect(lessonNode(page, exodusLessons[0])).toHaveCount(0);
 
@@ -61,16 +88,16 @@ test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => 
   await expect(lessonNode(page, lessons[0])).toHaveCount(0);
   await expectNoOverflow(page);
   await page.reload();
-  await expect(radio(exodus.title)).toBeChecked();
+  await expect(routePicker(page)).toContainText(exodus.title);
 
   // Completar una lección aquí no toca la otra ruta.
   await lessonNode(page, exodusLessons[0]).click();
   await play(page, exodusLessons[0].exercises, all(true, 4));
   await button(page, 'Volver al mapa').click();
   await expect(lessonNode(page, exodusLessons[1])).toBeEnabled();
-  await expect(radio(`${exodus.title} 1 de 9 lecciones`)).toBeChecked();
-  await radio(exodus.title).press('ArrowLeft');
-  await expect(radio(`${genesis.title} 0 de 6 lecciones`)).toBeChecked();
+  await expect(routePicker(page)).toContainText('1 de 9 lecciones');
+  await chooseRoute(page, genesis);
+  await expect(routePicker(page)).toContainText('0 de 6 lecciones');
   await expect(lessonNode(page, lessons[1])).toBeDisabled();
   expect(problems).toEqual([]);
 });
@@ -280,7 +307,7 @@ test('el progreso anterior se conserva y el perfil se edita y se guarda', async 
   const problems = await openWithProgress(page);
   await stat(page, 'Experiencia: 25 XP');
   // Sin haber elegido ruta, se abre la que ya se estaba jugando.
-  await expect(page.getByRole('radio', { name: spanish.routes[1].title })).toBeChecked();
+  await expect(routePicker(page)).toContainText(spanish.routes[1].title);
   await expect(page.getByText('Completada', { exact: true })).toHaveCount(2);
   await expect(lessonNode(page, exodusLessons[2])).toBeEnabled();
   await expect(lessonNode(page, exodusLessons[3])).toBeDisabled();
@@ -354,7 +381,7 @@ for (const route of english.routes) {
     await expect(page.getByText(t.verses.emptyTitle)).toBeVisible();
     await expectEnglish();
     await button(page, t.nav.learn).click();
-    await chooseRoute(page, route);
+    await chooseRoute(page, route, english);
     await expectEnglish();
     for (const [index, lesson] of lessons.entries()) {
       await lessonNode(page, lessons[index]).click();
