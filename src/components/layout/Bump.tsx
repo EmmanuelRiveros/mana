@@ -16,7 +16,7 @@ export function Bump({ value, children }: BumpProps) {
     if (previous.current === value) return;
     previous.current = value;
     if (!reducedMotion)
-      void animate(scope.current, { scale: [1, 1.35, 1], y: [0, -4, 0] }, { duration: 0.3 });
+      void animate(scope.current, { scale: [1, 1.5, 0.9, 1], y: [0, -6, 0, 0] }, { duration: 0.45 });
   }, [value, reducedMotion, animate, scope]);
 
   return (

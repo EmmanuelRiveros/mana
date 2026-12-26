@@ -158,7 +158,7 @@ mana-app/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal
     │   ├── map/               # DailyVerseCard, StreakGreeting, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
-    │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, NoHeartsDialog
+    │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
@@ -225,11 +225,11 @@ Devuelve una vida sin esperar los 30 minutos. Se abre desde el aviso de 0 vidas 
 Una paloma dibujada en SVG (`src/components/Mascot.tsx`), decorativa y sin texto propio, con 4 estados:
 
 - `neutral`: intro de la práctica, bienvenida en Aprender y pestaña Versículos vacía.
-- `celebrate`: al acertar, en «¡Completado!» y al recuperar una vida.
-- `encourage`: al fallar.
+- `celebrate`: al acertar, en «¡Completado!» y al recuperar una vida. Se agacha, salta y aletea.
+- `encourage`: al fallar. Se inclina, asiente y late un corazón.
 - `resting`: aviso de 0 vidas y Aprender sin racha.
 
-Con «reducir movimiento» se queda quieta. En el teléfono en horizontal se quita del banner para dejar sitio al ejercicio.
+Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movimiento» se queda quieta. En el teléfono en horizontal se quita del banner para dejar sitio al ejercicio.
 
 ### Vista Principal (Mapa de Ruta)
 
@@ -286,13 +286,13 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Animaciones y sonidos
 
-Las animaciones de la interfaz duran entre 150 y 300 ms y sus valores comunes están en `src/lib/motion.ts`. Con «reducir movimiento» activado en el dispositivo se quitan los desplazamientos y quedan solo los fundidos.
+Los movimientos se tienen que notar: usan springs que llegan a su sitio en 300 o 400 ms, se pasan un poco y vuelven. Nunca hay que esperar a que terminen para seguir. Sus valores comunes están en `src/lib/motion.ts`. Con «reducir movimiento» activado en el dispositivo se quitan los desplazamientos y quedan solo los fundidos, sin confeti.
 
 - **Entre ejercicios:** el actual sale hacia la izquierda y el siguiente entra por la derecha.
-- **Al comprobar:** el banner sube con un spring suave. El ejercicio da un pequeño pop si se acierta y una sacudida corta si se falla.
-- **Fichas y sucesos:** las palabras vuelan entre el banco y su hueco. Los sucesos suben al tocarlos y, al comprobar, se recolocan en el orden correcto.
+- **Al comprobar:** el banner sube, se pasa un poco y se asienta. El ejercicio da un pop si se acierta y una sacudida si se falla.
+- **Fichas y sucesos:** las palabras se levantan, vuelan a su hueco y rebotan al llegar. Los sucesos crecen un momento al tocarlos y suben por encima de los demás. Al comprobar, se recolocan en el orden correcto.
 - **HUD:** la barra de progreso se llena con suavidad y los iconos saltan cuando cambia su número.
-- **Mapa y resumen:** la lección disponible late con suavidad y los datos de «¡Completado!» entran uno tras otro.
+- **Mapa y resumen:** la lección disponible late con suavidad y los datos de «¡Completado!» entran uno tras otro, con una lluvia ligera de confeti (`src/components/lesson/Confetti.tsx`) desde la paloma.
 - **Sonidos** (`src/lib/sounds.ts`): un «ding» al acertar, un tono suave al fallar y una fanfarria corta al terminar. Se silencian en Perfil y el ajuste se recuerda.
 
 ---

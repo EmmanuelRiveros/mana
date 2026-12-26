@@ -9,6 +9,7 @@ import type { SoundName } from '../../lib/sounds';
 import type { Exercise } from '../../types/lesson';
 import { Button } from '../layout/Button';
 import { HeartStat } from '../layout/HeartStat';
+import { Confetti } from './Confetti';
 import { ExerciseView } from './ExerciseView';
 import { ExitDialog } from './ExitDialog';
 import { FeedbackBanner } from './FeedbackBanner';
@@ -119,7 +120,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
       className="mx-auto h-dvh max-h-none w-full max-w-md bg-cream text-stone-800 backdrop:bg-cream"
     >
       {/* `clip` y no `hidden`: así el foco en «Continuar» no desplaza la pantalla mientras sube el banner. */}
-      <div className="flex h-full flex-col overflow-clip">
+      <div className="relative flex h-full flex-col overflow-clip">
         {!finished && (
           <header className="flex items-center gap-3 py-2 pr-5 pl-2">
             <button
@@ -207,6 +208,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
             {finished && <Button onClick={onExit}>{t.lesson.backToMap}</Button>}
           </footer>
         )}
+        {finished && <Confetti />}
       </div>
 
       {confirmingExit && <ExitDialog onStay={() => setConfirmingExit(false)} onExit={onExit} />}

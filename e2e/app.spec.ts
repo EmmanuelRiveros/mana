@@ -19,6 +19,8 @@ import {
 const all = (value: boolean, count: number) => Array<boolean>(count).fill(value);
 
 test('la ruta completa se juega acertando todo y se guarda al recargar', async ({ page }) => {
+  // Son 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
+  test.slow();
   const problems = await openApp(page);
   await expectNoOverflow(page);
   await expect(lessonNode(page, 1)).toBeDisabled();
@@ -27,6 +29,7 @@ test('la ruta completa se juega acertando todo y se guarda al recargar', async (
     await play(page, lesson.exercises, all(true, lesson.exercises.length));
     await expect(page.getByRole('dialog').getByText(`+${lesson.xpReward}`)).toBeVisible();
     await expect(page.getByRole('dialog').getByText('100 %')).toBeVisible();
+    await expect(page.locator('[data-confetti]')).toBeVisible();
     await button(page, 'Volver al mapa').click();
   }
   await page.reload();
@@ -173,6 +176,7 @@ test('con «reducir movimiento» la lección se juega igual', async ({ page }) =
   const problems = await openApp(page);
   await lessonNode(page, 0).click();
   await play(page, lessons[0].exercises, [true, false, true, false]);
+  await expect(page.locator('[data-confetti]')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
 
@@ -296,6 +300,8 @@ async function chooseEnglish(page: Page) {
 }
 
 test('en inglés se juega la ruta completa y no queda nada en español', async ({ page }) => {
+  // Son 36 ejercicios, y en cada uno la prueba espera a que los botones dejen de rebotar.
+  test.slow();
   const { t, lessons } = english;
   const problems = await openApp(page);
   const expectEnglish = async () => {

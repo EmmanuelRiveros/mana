@@ -2,7 +2,7 @@ import { LayoutGroup, motion } from 'framer-motion';
 import { useId, useState } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import { useRevealWhen } from '../../hooks/useRevealWhen';
-import { SPRING } from '../../lib/motion';
+import { LANDED, LIFTED, MOVE_SPRING } from '../../lib/motion';
 import type { WordOrderExercise } from '../../types/lesson';
 import type { ExerciseProps } from './types';
 
@@ -40,7 +40,7 @@ export function WordOrder({ exercise, checked, onAnswer }: ExerciseProps<WordOrd
         {correctOrder.map((word, index) => {
           if (prefilledIndexes.includes(index)) {
             return (
-              <motion.span key={index} layout="position" transition={SPRING}>
+              <motion.span key={index} layout="position" transition={MOVE_SPRING}>
                 {word}
               </motion.span>
             );
@@ -50,7 +50,7 @@ export function WordOrder({ exercise, checked, onAnswer }: ExerciseProps<WordOrd
               <motion.span
                 key={index}
                 layout="position"
-                transition={SPRING}
+                transition={MOVE_SPRING}
                 className={`h-12 w-20 rounded-xl border-2 border-dashed ${index === nextBlank ? 'border-amber-500 bg-amber-50' : 'border-stone-300'}`}
               >
                 <span className="sr-only">{t.exercise.blank}</span>
@@ -64,18 +64,26 @@ export function WordOrder({ exercise, checked, onAnswer }: ExerciseProps<WordOrd
               ? 'border-emerald-700 bg-emerald-100'
               : 'border-rose-700 bg-rose-100 line-through';
           return (
-            <motion.button
+            // El viaje y el tamaño van en elementos distintos: en uno solo, el viaje anularía el tamaño.
+            <motion.span
               key={`chip-${placed[index]}`}
               layoutId={`chip-${placed[index]}`}
-              transition={SPRING}
-              type="button"
-              disabled={checked}
-              onClick={() => removeFrom(index)}
-              aria-label={checked ? undefined : t.exercise.remove(chip)}
-              className={`${CHIP} ${PRESSABLE} ${style}`}
+              transition={MOVE_SPRING}
+              className="relative z-10 grid"
             >
-              {chip}
-            </motion.button>
+              <motion.button
+                initial={LIFTED}
+                animate={LANDED}
+                transition={MOVE_SPRING}
+                type="button"
+                disabled={checked}
+                onClick={() => removeFrom(index)}
+                aria-label={checked ? undefined : t.exercise.remove(chip)}
+                className={`${CHIP} ${PRESSABLE} ${style}`}
+              >
+                {chip}
+              </motion.button>
+            </motion.span>
           );
         })}
       </div>
@@ -100,7 +108,7 @@ export function WordOrder({ exercise, checked, onAnswer }: ExerciseProps<WordOrd
               <motion.button
                 key={chip}
                 layoutId={`chip-${chip}`}
-                transition={SPRING}
+                transition={MOVE_SPRING}
                 type="button"
                 onClick={() => nextBlank !== undefined && update({ ...placed, [nextBlank]: chip })}
                 className={`${CHIP} ${PRESSABLE} border-stone-300 bg-white`}

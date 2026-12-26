@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import { useRevealWhen } from '../../hooks/useRevealWhen';
-import { SPRING } from '../../lib/motion';
+import { MOVE_SPRING } from '../../lib/motion';
 import type { TimelineOrderExercise } from '../../types/lesson';
 import type { ExerciseProps } from './types';
 
@@ -43,7 +43,13 @@ export function TimelineOrder({ exercise, checked, onAnswer }: ExerciseProps<Tim
           const label = events.find((event) => event.id === id)?.label ?? '';
           const given = order.indexOf(id);
           return (
-            <motion.li key={id} layout="position" transition={SPRING}>
+            <motion.li
+              key={id}
+              layout="position"
+              transition={MOVE_SPRING}
+              // La última elegida pasa por encima de las demás mientras sube a su puesto.
+              className={!checked && given === order.length - 1 ? 'relative z-10' : 'relative'}
+            >
               {checked ? (
                 <SolutionCard label={label} position={index} given={given} />
               ) : (
@@ -67,8 +73,10 @@ interface EventButtonProps {
 function EventButton({ label, position, onToggle }: EventButtonProps) {
   const chosen = position >= 0;
   return (
-    <button
+    <motion.button
       type="button"
+      animate={{ scale: chosen ? [1, 1.07, 1] : 1 }}
+      transition={{ duration: 0.4 }}
       aria-pressed={chosen}
       onClick={onToggle}
       className={`${CARD} border-b-4 active:mb-0.5 active:translate-y-0.5 active:border-b-2 ${chosen ? 'border-amber-500 bg-amber-100' : 'border-stone-300 bg-white'}`}
@@ -79,7 +87,7 @@ function EventButton({ label, position, onToggle }: EventButtonProps) {
         {chosen && position + 1}
       </span>
       {label}
-    </button>
+    </motion.button>
   );
 }
 
