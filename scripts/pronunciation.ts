@@ -1,11 +1,11 @@
 import type { Language } from '../src/i18n';
 
 /**
- * Cómo escribir algunas palabras para que la voz las pronuncie bien. Solo cambia el texto que se envía a la voz:
+ * Cómo escribir algunas palabras o frases para que la voz las pronuncie bien. Solo cambia el texto que se envía a la voz:
  * lo que se ve en la app sigue saliendo de src/data/. Distingue mayúsculas y solo cambia palabras enteras.
  */
 export const PRONUNCIATION: Record<Language, Record<string, string>> = {
-  es: { Horeb: 'Oreb', Rahab: 'Raab' },
+  es: { Horeb: 'Oreb', Rahab: 'Raáb', 'Mito o realidad': 'Mito, o realidad' },
   en: {},
 };
 

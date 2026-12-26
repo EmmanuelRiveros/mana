@@ -70,16 +70,17 @@ npm run make:audio -- --lang es --units u1 --daily 3 # una unidad y los 3 primer
 npm run make:audio                                   # todo lo que falte, en los dos idiomas
 ```
 
-Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`), [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) compilado con sus modelos de Qwen3-TTS 1.7B Base. La voz se copia de `scripts/voice/narrador.wav`, que también es sintética.
+Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`), [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) compilado con sus modelos de Qwen3-TTS 1.7B Base. La voz de cada idioma se copia de `scripts/voice/{idioma}.wav`, que también es sintética, con su texto al lado.
 
 - **Si una palabra suena mal:** añade cómo se pronuncia en `scripts/pronunciation.ts`. No cambia lo que se ve en la app.
-- **Si cambias un texto o una pronunciación:** borra su `.mp3` y vuelve a generarlo. Quien ya lo haya escuchado puede seguir oyendo el anterior hasta 90 días.
+- **Si cambias un texto o una pronunciación:** borra su `.mp3` y vuelve a generarlo. Quien ya lo haya escuchado puede seguir oyendo el anterior hasta 90 días, salvo que cambies el nombre de la caché (`cacheName`) en `vite.config.ts`.
 
 ## Añadir un idioma
 
 1. Añade su código y su nombre en `src/i18n/index.ts`, y sus textos en un archivo como `src/i18n/en.ts`.
 2. Crea su carpeta en `src/data/` con los 5 archivos y añádela en `src/data/index.ts`.
-3. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y comprueba el idioma en `scripts/check-data.ts`.
+3. Pon una voz de referencia y su texto en `scripts/voice/`, y su nombre en `TTS_LANGUAGES` (`scripts/make-audio.ts`).
+4. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y comprueba el idioma en `scripts/check-data.ts`.
 
 ## Añadir un tipo de ejercicio
 

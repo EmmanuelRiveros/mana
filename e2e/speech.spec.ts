@@ -13,7 +13,7 @@ import {
 } from './helpers';
 
 const { t, routes } = spanish;
-/** La primera lección con audios grabados. */
+/** Una lección que se escucha con sus audios grabados. */
 const recorded = exodusLessons[0];
 /** Una lección que nunca los tiene en estas pruebas. */
 const unrecorded = lessons[0];
@@ -42,11 +42,13 @@ type VoiceWindow = { voice: { spoken: string[]; finish: () => void } };
 const spoken = (page: Page) => page.evaluate(() => (window as unknown as VoiceWindow).voice.spoken);
 const finishVoice = (page: Page) => page.evaluate(() => (window as unknown as VoiceWindow).voice.finish());
 
-/** Deja sin publicar los audios, como en las unidades que aún no los tienen. */
+/** Deja sin publicar los audios, como en un texto nuevo que aún no lo tiene. En todo el contexto, para que valga también en el service worker. */
 const withoutRecordings = (page: Page) =>
-  page.route('**/audio/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/html', body: '<html>' }),
-  );
+  page
+    .context()
+    .route('**/audio/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<html>' }),
+    );
 
 async function turnOnAutoRead(page: Page) {
   await button(page, t.nav.profile).click();

@@ -44,7 +44,7 @@ test('los audios no se descargan al instalar, y cada uno queda guardado al escuc
   const listen = button(page, t.speech.verse(lesson.verseRef));
   const stop = button(page, t.speech.stop);
   const saved = () =>
-    page.evaluate(async () => (await (await caches.open('mana-audio')).keys()).map(({ url }) => url));
+    page.evaluate(async () => (await (await caches.open('mana-audio-2')).keys()).map(({ url }) => url));
   await page.goto('/');
   // También en la primera visita, en cuanto la app termina de instalarse.
   await page.waitForFunction(() => navigator.serviceWorker.controller);

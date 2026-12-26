@@ -58,7 +58,8 @@ export default defineConfig({
             urlPattern: /\/audio\/.*\.mp3$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'mana-audio',
+              // Al rehacer audios ya publicados hay que cambiar el número, o se seguirían oyendo los guardados.
+              cacheName: 'mana-audio-2',
               expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
               // El tipo evita guardar la página principal si un servidor la envía en lugar de un audio que falta.
               cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'audio/mpeg' } },

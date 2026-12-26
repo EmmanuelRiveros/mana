@@ -1,5 +1,5 @@
 /**
- * Genera los audios que falten en public/audio/{idioma}/, con la voz de scripts/voice/.
+ * Genera los audios que falten en public/audio/{idioma}/, con la voz de cada idioma, que está en scripts/voice/.
  *
  *   npm run make:audio                                       todo lo que falte, en los dos idiomas
  *   npm run make:audio -- --lang es --units u1 --daily 3     solo esas unidades y los 3 primeros versículos diarios
@@ -34,11 +34,14 @@ const DATA_FOLDERS: Record<Language, string> = { es: 'src/data', en: 'src/data/e
 const TTS_LANGUAGES: Record<Language, string> = { es: 'Spanish', en: 'English' };
 const PORT = 8791;
 const SERVER = `http://127.0.0.1:${PORT}`;
-const VOICE = 'narrador';
 /** Si un audio sale con una duración imposible para su texto, se prueba con la siguiente. */
 const SEEDS = [42, 43, 44];
 const LOUDNESS = -18;
 const MAX_PEAK = -1.5;
+/** Quita los graves que no son voz. */
+const HIGHPASS = 'highpass=f=75';
+/** Baja las respiraciones entre frases sin cortar consonantes. El umbral cuenta con que el volumen ya es `LOUDNESS`. */
+const GATE = 'agate=threshold=-37dB:ratio=2:range=-15dB:attack=5:release=100:knee=6:detection=rms';
 
 const { values: options } = parseArgs({
   options: {
@@ -75,7 +78,7 @@ function selectNarrations(language: Language): Narration[] {
   ];
 }
 
-/** Abre el servidor de voz, que carga el modelo una sola vez, y registra la voz de referencia. */
+/** Abre el servidor de voz, que carga el modelo una sola vez, y registra la voz de referencia de cada idioma. */
 async function startVoice() {
   const engine = join(TTS_DIR, 'qwentts.cpp/build/tts-server.exe');
   const model = join(TTS_DIR, 'models/qwen-talker-1.7b-base-Q8_0.gguf');
@@ -117,11 +120,13 @@ async function startVoice() {
     if (ready) break;
     await new Promise((done) => setTimeout(done, 500));
   }
-  await post('/v1/audio/voices', {
-    name: VOICE,
-    ref_text: readFileSync(join(ROOT, 'scripts/voice/narrador.txt'), 'utf8').trim(),
-    wav_b64: readFileSync(join(ROOT, 'scripts/voice/narrador.wav')).toString('base64'),
-  });
+  for (const language of languages) {
+    await post('/v1/audio/voices', {
+      name: language,
+      ref_text: readFileSync(join(ROOT, `scripts/voice/${language}.txt`), 'utf8').trim(),
+      wav_b64: readFileSync(join(ROOT, `scripts/voice/${language}.wav`)).toString('base64'),
+    });
+  }
 }
 
 async function post(path: string, body: object) {
@@ -141,9 +146,9 @@ function ffmpeg(...args: string[]) {
   return result.stderr;
 }
 
-/** Mide el volumen y guarda el .mp3 mono a 48 kbps con todos los audios igual de fuertes. */
+/** Limpia el sonido, mide el volumen y guarda el .mp3 mono a 48 kbps con todos los audios igual de fuertes. */
 function convert(wav: string, mp3: string) {
-  const report = ffmpeg('-i', wav, '-af', 'loudnorm=print_format=json', '-f', 'null', '-');
+  const report = ffmpeg('-i', wav, '-af', `${HIGHPASS},loudnorm=print_format=json`, '-f', 'null', '-');
   const { input_i, input_tp } = JSON.parse(
     report.slice(report.lastIndexOf('{'), report.lastIndexOf('}') + 1),
   );
@@ -153,7 +158,7 @@ function convert(wav: string, mp3: string) {
     '-i',
     wav,
     '-af',
-    `volume=${gain.toFixed(2)}dB`,
+    `${HIGHPASS},volume=${gain.toFixed(2)}dB,${GATE}`,
     '-ac',
     '1',
     '-c:a',
@@ -200,7 +205,7 @@ if (options['dry-run']) {
       for (const seed of SEEDS) {
         const candidate = await post('/v1/audio/speech', {
           input,
-          voice: VOICE,
+          voice: language,
           language: TTS_LANGUAGES[language],
           response_format: 'wav',
           seed,
