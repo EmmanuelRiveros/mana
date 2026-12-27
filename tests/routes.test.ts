@@ -28,7 +28,7 @@ test('una ruta nueva no toca lo ya completado y empieza con su primera lección 
   const statusesIn = (route: typeof genesis) =>
     idsOf(route).map((id, _, ids) => getLessonStatus(id, ids, done));
   assert.ok([genesis, exodus].every((route) => statusesIn(route).every((status) => status === 'completed')));
-  assert.deepEqual(statusesIn(gospels), ['available', ...Array(5).fill('locked')]);
+  assert.deepEqual(statusesIn(gospels), ['available', ...Array(8).fill('locked')]);
   assert.equal(getCurrentRoute(routes, units, null, done).id, exodus.id);
 });
 

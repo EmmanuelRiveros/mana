@@ -1447,5 +1447,211 @@
         ]
       }
     ]
+  },
+  {
+    "id": "e3",
+    "title": "A Paixão e a Ressurreição",
+    "description": "Uma ceia de despedida, uma cruz e um túmulo vazio. É o centro dos quatro Evangelhos.",
+    "colorTheme": "violet",
+    "lessons": [
+      {
+        "id": "e3-l1",
+        "unitId": "e3",
+        "title": "A Última Ceia",
+        "subtitle": "Uma noite para lembrar",
+        "verseRef": "Lucas 22:19",
+        "verseText": "E tomando o pão, e havendo dado graças, partiu-o, e deu-lhes, dizendo: “Isto é o meu corpo, que é dado por vós; fazei isto em memória de mim”.",
+        "contextNote": "Jerusalém está cheia de gente que veio celebrar a Páscoa. Nessa noite, Jesus ceia com seus doze apóstolos em uma sala no andar de cima. Naquela época, nas ceias especiais se comia reclinado, em volta de uma mesa baixa.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e3-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Jesus e seus discípulos celebravam a Páscoa. O que essa festa lembrava?",
+            "reference": "Êxodo 13:3",
+            "options": ["A saída do Egito", "A criação do mundo", "A construção do templo"],
+            "correctIndex": 0,
+            "explanation": "Moisés pediu ao povo que lembrasse sempre o dia em que “saístes do Egito”. Mais de mil anos depois, Jesus celebrou essa mesma festa."
+          },
+          {
+            "id": "e3-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Na ceia, Jesus fez algo que ninguém esperava. O que ele lavou?",
+            "reference": "João 13:5-14",
+            "sentenceParts": ["colocou água numa bacia, e começou a lavar os ", " dos discípulos"],
+            "options": ["pratos", "mantos", "pés"],
+            "correctAnswer": "pés",
+            "explanation": "Lavar os pés dos convidados era tarefa de servos. Jesus fez isso para dar o exemplo: “vós também deveis lavar os pés uns aos outros”."
+          },
+          {
+            "id": "e3-l1-e3",
+            "type": "word_order",
+            "prompt": "Complete o mandamento que Jesus deu nessa noite.",
+            "reference": "João 13:34",
+            "words": ["outros", "ameis", "uns"],
+            "correctOrder": [
+              "assim",
+              "como",
+              "eu",
+              "vos",
+              "amei,",
+              "também",
+              "vós",
+              "ameis",
+              "uns",
+              "aos",
+              "outros"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 4, 5, 6, 9],
+            "explanation": "Jesus o chamou de novo mandamento. A medida é o seu próprio exemplo: amar como ele amou."
+          },
+          {
+            "id": "e3-l1-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Marcos 14:18-19",
+            "statement": "Os discípulos souberam desde o começo quem ia trair Jesus.",
+            "isTrue": false,
+            "explanation": "Eles ficaram tristes, e um após outro perguntavam: “Acaso sou eu?”. Foi Judas Iscariotes, um dos doze."
+          }
+        ]
+      },
+      {
+        "id": "e3-l2",
+        "unitId": "e3",
+        "title": "A crucificação",
+        "subtitle": "Perdão na cruz",
+        "verseRef": "Lucas 23:34",
+        "verseText": "E Jesus dizia: “Pai, perdoa-lhes, porque não sabem o que fazem”. E, repartindo as suas roupas, lançaram sortes.",
+        "contextNote": "Depois da ceia, Jesus é preso. Pôncio Pilatos, o governador romano, diz que não encontra culpa nele, mas cede à pressão e o condena. A crucificação era um castigo romano, sobretudo para escravos e rebeldes, e era feita à vista de todos.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e3-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Quem os soldados obrigaram a levar a cruz atrás de Jesus?",
+            "reference": "Lucas 23:26",
+            "options": ["O apóstolo Pedro", "Simão de Cirene", "José de Arimateia"],
+            "correctIndex": 1,
+            "explanation": "Simão vinha do campo quando o pararam. Cirene ficava no norte da África, onde hoje é a Líbia."
+          },
+          {
+            "id": "e3-l2-e2",
+            "type": "fill_blank",
+            "prompt": "O que dizia a placa que Pilatos pôs na cruz?",
+            "reference": "João 19:19-20",
+            "sentenceParts": ["estava escrito: JESUS NAZARENO, O ", " DOS JUDEUS."],
+            "options": ["REI", "MESTRE", "PROFETA"],
+            "correctAnswer": "REI",
+            "explanation": "Estava “em hebraico, grego, e latim”, para que quase qualquer pessoa pudesse ler."
+          },
+          {
+            "id": "e3-l2-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "João 19:25-27",
+            "statement": "A mãe de Jesus estava junto à cruz.",
+            "isTrue": true,
+            "explanation": "Ela estava com outras mulheres e com um discípulo a quem Jesus amava. Jesus a confiou aos cuidados dele: “Eis aí tua mãe”."
+          },
+          {
+            "id": "e3-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Ordene o que aconteceu nesse dia, do primeiro ao último.",
+            "reference": "Lucas 23:33-53",
+            "events": [
+              {
+                "id": "muerte",
+                "label": "Jesus morre"
+              },
+              {
+                "id": "tumba",
+                "label": "José de Arimateia põe o corpo dele em um sepulcro"
+              },
+              {
+                "id": "cruz",
+                "label": "Crucificam Jesus entre dois malfeitores"
+              },
+              {
+                "id": "oscuridad",
+                "label": "A terra fica em trevas"
+              }
+            ],
+            "correctOrderIds": ["cruz", "oscuridad", "muerte", "tumba"],
+            "explanation": "José era membro do conselho, o tribunal judaico, mas “não tinha concordado com a decisão” dos outros."
+          }
+        ]
+      },
+      {
+        "id": "e3-l3",
+        "unitId": "e3",
+        "title": "A ressurreição",
+        "subtitle": "O túmulo vazio",
+        "verseRef": "Mateus 28:6",
+        "verseText": "Ele não está aqui, pois já ressuscitou, como disse. Vinde ver o lugar onde o Senhor jazia.",
+        "contextNote": "Jesus foi sepultado pouco antes do sábado, o dia de descanso. Por isso as mulheres que o seguiam esperaram até o domingo para voltar com perfumes. Muitos túmulos eram escavados na rocha e fechados com uma pedra pesada.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e3-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "O que as mulheres se perguntavam a caminho do sepulcro?",
+            "reference": "Marcos 16:3-4",
+            "options": [
+              "Onde estavam os discípulos",
+              "Se os soldados as deixariam passar",
+              "Quem moveria a pedra para elas"
+            ],
+            "correctIndex": 2,
+            "explanation": "Era uma pedra muito grande, mas ao chegar viram que “já estava revolvida”."
+          },
+          {
+            "id": "e3-l3-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Lucas 24:11-12",
+            "statement": "Os apóstolos creram nas mulheres assim que ouviram a notícia.",
+            "isTrue": false,
+            "explanation": "Para eles, aquilo parecia “um absurdo”. Pedro correu ao sepulcro para ver com os próprios olhos."
+          },
+          {
+            "id": "e3-l3-e3",
+            "type": "word_order",
+            "prompt": "Dois discípulos caminharam com Jesus até Emaús sem saber que era ele. Complete como perceberam.",
+            "reference": "Lucas 24:35",
+            "words": ["partir", "pão", "reconhecido"],
+            "correctOrder": ["Jesus", "foi", "reconhecido", "por", "eles", "no", "partir", "do", "pão"],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7],
+            "explanation": "Jesus também havia partido o pão na Última Ceia. Emaús era uma aldeia a uns 11 quilômetros de Jerusalém, e os dois voltaram logo para contar."
+          },
+          {
+            "id": "e3-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Ordene o que João conta, do primeiro ao último.",
+            "reference": "João 20:1-28",
+            "events": [
+              {
+                "id": "maria",
+                "label": "Jesus chama Maria pelo nome"
+              },
+              {
+                "id": "tomas",
+                "label": "Tomé vê Jesus e crê"
+              },
+              {
+                "id": "piedra",
+                "label": "Maria Madalena vê que tiraram a pedra"
+              },
+              {
+                "id": "carrera",
+                "label": "Pedro e outro discípulo correm ao sepulcro"
+              }
+            ],
+            "correctOrderIds": ["piedra", "carrera", "maria", "tomas"],
+            "explanation": "Tomé não estava quando Jesus visitou os outros, e duvidou. Uma semana depois o viu e lhe disse: “Senhor meu, e Deus meu!”."
+          }
+        ]
+      }
+    ]
   }
 ]
