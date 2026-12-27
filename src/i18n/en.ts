@@ -72,7 +72,7 @@ export const en: Messages = {
     myth: 'Myth',
     correctOption: 'Correct',
     wrongOption: 'Incorrect',
-    timelineHelp: 'Tap them in order. Tap again to remove one.',
+    timelineHelp: 'Drag them or tap them in order. Tap again to remove one.',
     correctOrder: 'Correct order:',
     misplaced: 'out of place',
     givenPosition: (position) => `You put it in position ${position}`,

@@ -72,7 +72,7 @@ export const pt: Messages = {
     myth: 'Mito',
     correctOption: 'Correta',
     wrongOption: 'Incorreta',
-    timelineHelp: 'Toque neles em ordem. Toque de novo para tirar um.',
+    timelineHelp: 'Arraste ou toque neles em ordem. Toque de novo para tirar um.',
     correctOrder: 'Ordem correta:',
     misplaced: 'fora do lugar',
     givenPosition: (position) => `Você colocou na posição ${position}`,

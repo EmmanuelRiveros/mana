@@ -187,6 +187,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
           <motion.div
             key={step}
             layoutScroll
+            data-scroller
             variants={SLIDE}
             initial="enter"
             animate="center"

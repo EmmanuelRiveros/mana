@@ -19,6 +19,11 @@ export const POP_SPRING: Transition = { type: 'spring', visualDuration: 0.3, bou
 export const LIFTED = { scale: 1.25, rotate: -6 };
 export const LANDED = { scale: 1, rotate: 0 };
 
+/** Lo que se arrastra va por encima de todo lo demás, con sombra. */
+export const DRAGGED = { zIndex: 20, boxShadow: '0 10px 24px rgb(0 0 0 / 0.22)' };
+/** Vuelta a su sitio de lo que se suelta: rápida y casi sin rebote. */
+export const SNAP_BACK = { bounceStiffness: 500, bounceDamping: 36 };
+
 /** Cambio de pantalla: la actual sale hacia la izquierda y la siguiente entra por la derecha. */
 export const SLIDE: Variants = {
   enter: { x: 96, opacity: 0 },

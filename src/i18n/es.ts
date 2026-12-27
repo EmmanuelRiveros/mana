@@ -70,7 +70,7 @@ export const es = {
     myth: 'Mito',
     correctOption: 'Correcta',
     wrongOption: 'Incorrecta',
-    timelineHelp: 'Tócalos en orden. Toca otra vez para quitar uno.',
+    timelineHelp: 'Arrástralos o tócalos en orden. Toca otra vez para quitar uno.',
     correctOrder: 'Orden correcto:',
     misplaced: 'fuera de lugar',
     givenPosition: (position: number) => `Lo pusiste en el puesto ${position}`,
