@@ -1486,5 +1486,226 @@
         ]
       }
     ]
+  },
+  {
+    "id": "e3",
+    "title": "The Passion and the Resurrection",
+    "description": "A farewell supper, a cross and an empty tomb. This is the heart of all four Gospels.",
+    "colorTheme": "violet",
+    "lessons": [
+      {
+        "id": "e3-l1",
+        "unitId": "e3",
+        "title": "The Last Supper",
+        "subtitle": "A night to remember",
+        "verseRef": "Luke 22:19",
+        "verseText": "And He took the bread, gave thanks and broke it, and gave it to them, saying, “This is My body, given for you; do this in remembrance of Me.”",
+        "contextNote": "Jerusalem is full of people who have come to celebrate Passover. That night, Jesus has supper with his twelve apostles in an upstairs room. At that time, people ate special meals lying on their side around a low table.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e3-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Jesus and his disciples were celebrating Passover. What did that feast commemorate?",
+            "reference": "Exodus 13:3",
+            "options": ["Leaving Egypt", "The creation of the world", "The building of the temple"],
+            "correctIndex": 0,
+            "explanation": "Moses asked the people to always remember “the day you came out of Egypt.” More than a thousand years later, Jesus celebrated that same feast."
+          },
+          {
+            "id": "e3-l1-e2",
+            "type": "fill_blank",
+            "prompt": "During the supper, Jesus did something nobody expected. What did he wash?",
+            "reference": "John 13:5-14",
+            "sentenceParts": [
+              "He poured water into a basin and began to wash the disciples’ ",
+              " and dry them with the towel"
+            ],
+            "options": ["plates", "cloaks", "feet"],
+            "correctAnswer": "feet",
+            "explanation": "Washing the guests’ feet was a servant’s job. Jesus did it to set an example: “you also should wash one another’s feet.”"
+          },
+          {
+            "id": "e3-l1-e3",
+            "type": "word_order",
+            "prompt": "Complete the commandment Jesus gave that night.",
+            "reference": "John 13:34",
+            "words": ["another", "loved", "love"],
+            "correctOrder": [
+              "As",
+              "I",
+              "have",
+              "loved",
+              "you,",
+              "so",
+              "you",
+              "also",
+              "must",
+              "love",
+              "one",
+              "another"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 8, 10],
+            "explanation": "Jesus called it a new commandment. The measure is his own example: to love as he loved."
+          },
+          {
+            "id": "e3-l1-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Mark 14:18-19",
+            "statement": "The disciples knew from the start who was going to betray Jesus.",
+            "isTrue": false,
+            "explanation": "They were saddened, and one after another they asked, “Surely not I?” It was Judas Iscariot, one of the Twelve."
+          }
+        ]
+      },
+      {
+        "id": "e3-l2",
+        "unitId": "e3",
+        "title": "The Crucifixion",
+        "subtitle": "Forgiveness from the cross",
+        "verseRef": "Luke 23:34",
+        "verseText": "Then Jesus said, “Father, forgive them, for they do not know what they are doing.” And they divided up His garments by casting lots.",
+        "contextNote": "After the supper, Jesus is arrested. Pontius Pilate, the Roman governor, says he finds no guilt in him, but he gives in to pressure and condemns him. Crucifixion was a Roman punishment, mostly for slaves and rebels, and it was carried out in public.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e3-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Whom did the soldiers force to carry the cross behind Jesus?",
+            "reference": "Luke 23:26",
+            "options": ["The apostle Peter", "Simon of Cyrene", "Joseph of Arimathea"],
+            "correctIndex": 1,
+            "explanation": "Simon was coming in from the country when they stopped him. Cyrene was in North Africa, in what is now Libya."
+          },
+          {
+            "id": "e3-l2-e2",
+            "type": "fill_blank",
+            "prompt": "What did the notice Pilate put on the cross say?",
+            "reference": "John 19:19-20",
+            "sentenceParts": ["It read: JESUS OF NAZARETH, THE ", " OF THE JEWS."],
+            "options": ["KING", "TEACHER", "PROPHET"],
+            "correctAnswer": "KING",
+            "explanation": "It was written “in Hebrew, Latin, and Greek,” so that almost anyone could read it."
+          },
+          {
+            "id": "e3-l2-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "John 19:25-27",
+            "statement": "Jesus’ mother stood near the cross.",
+            "isTrue": true,
+            "explanation": "She was there with other women and a disciple whom Jesus loved. Jesus entrusted her to his care: “Here is your mother.”"
+          },
+          {
+            "id": "e3-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Put the events of that day in order, from first to last.",
+            "reference": "Luke 23:33-53",
+            "events": [
+              {
+                "id": "muerte",
+                "label": "Jesus dies"
+              },
+              {
+                "id": "tumba",
+                "label": "Joseph of Arimathea places his body in a tomb"
+              },
+              {
+                "id": "cruz",
+                "label": "Jesus is crucified between two criminals"
+              },
+              {
+                "id": "oscuridad",
+                "label": "Darkness covers the land"
+              }
+            ],
+            "correctOrderIds": ["cruz", "oscuridad", "muerte", "tumba"],
+            "explanation": "Joseph was a member of the Council, the Jewish court, but he “had not consented to their decision.”"
+          }
+        ]
+      },
+      {
+        "id": "e3-l3",
+        "unitId": "e3",
+        "title": "The Resurrection",
+        "subtitle": "The empty tomb",
+        "verseRef": "Matthew 28:6",
+        "verseText": "He is not here; He has risen, just as He said! Come, see the place where He lay.",
+        "contextNote": "Jesus was buried shortly before the Sabbath, the day of rest. That is why the women who followed him waited until Sunday to come back with spices. Many tombs were cut into the rock and closed with a heavy stone.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e3-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "What were the women asking on their way to the tomb?",
+            "reference": "Mark 16:3-4",
+            "options": [
+              "Where the disciples were",
+              "Whether the soldiers would let them in",
+              "Who would roll away the stone"
+            ],
+            "correctIndex": 2,
+            "explanation": "It was a very large stone, but when they arrived they saw that it “had been rolled away.”"
+          },
+          {
+            "id": "e3-l3-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Luke 24:11-12",
+            "statement": "The apostles believed the women as soon as they heard the news.",
+            "isTrue": false,
+            "explanation": "To them it “seemed like nonsense.” Peter ran to the tomb to see for himself."
+          },
+          {
+            "id": "e3-l3-e3",
+            "type": "word_order",
+            "prompt": "Two disciples walked with Jesus to Emmaus without knowing it was him. Complete how they found out.",
+            "reference": "Luke 24:35",
+            "words": ["breaking", "bread", "recognized"],
+            "correctOrder": [
+              "they",
+              "had",
+              "recognized",
+              "Jesus",
+              "in",
+              "the",
+              "breaking",
+              "of",
+              "the",
+              "bread"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 8],
+            "explanation": "Jesus had also broken bread at the Last Supper. Emmaus was a village about 7 miles from Jerusalem, and the two went straight back to tell the others."
+          },
+          {
+            "id": "e3-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Put John’s account in order, from first to last.",
+            "reference": "John 20:1-28",
+            "events": [
+              {
+                "id": "maria",
+                "label": "Jesus calls Mary by name"
+              },
+              {
+                "id": "tomas",
+                "label": "Thomas sees Jesus and believes"
+              },
+              {
+                "id": "piedra",
+                "label": "Mary Magdalene sees that the stone has been moved"
+              },
+              {
+                "id": "carrera",
+                "label": "Peter and another disciple run to the tomb"
+              }
+            ],
+            "correctOrderIds": ["piedra", "carrera", "maria", "tomas"],
+            "explanation": "Thomas was not there when Jesus visited the others, and he doubted. A week later he saw him and said, “My Lord and my God!”"
+          }
+        ]
+      }
+    ]
   }
 ]

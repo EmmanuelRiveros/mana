@@ -12,6 +12,6 @@
   {
     "id": "gospels",
     "title": "Los Evangelios",
-    "unitIds": ["e1", "e2"]
+    "unitIds": ["e1", "e2", "e3"]
   }
 ]
