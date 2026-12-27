@@ -23,7 +23,7 @@ const stop = (page: Page) => button(page, t.speech.stop);
 /** Cambia la voz del dispositivo por una que apunta lo que lee y no termina hasta que se le dice. */
 async function fakeDeviceVoice(page: Page) {
   await page.addInitScript(() => {
-    const voice = { spoken: [] as string[], finish: () => {} };
+    const voice = { spoken: [] as string[], rates: [] as number[], finish: () => {} };
     let last: SpeechSynthesisUtterance | undefined;
     Object.assign(window, { voice });
     voice.finish = () => last?.onend?.(new Event('end') as SpeechSynthesisEvent);
@@ -33,6 +33,7 @@ async function fakeDeviceVoice(page: Page) {
           if (!utterance.text) return;
           last = utterance;
           voice.spoken.push(`${utterance.lang}: ${utterance.text}`);
+          voice.rates.push(utterance.rate);
         },
         cancel: () => {},
       },
@@ -186,4 +187,51 @@ test('la lectura automática empieza apagada, se recuerda y lee cada intro y cad
   read.push(`es-MX: ${unrecorded.exercises[0].prompt}`);
   await expect.poll(() => spoken(page)).toEqual(read);
   await expect(stop(page)).toBeVisible();
+});
+
+test('la velocidad se elige en Perfil, se recuerda y vale para el audio y la voz del dispositivo', async ({
+  page,
+}) => {
+  await fakeDeviceVoice(page);
+  await page.addInitScript(() => {
+    const played: [number, boolean][] = [];
+    Object.assign(window, { played });
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = async function () {
+      await play.call(this);
+      if (this.src.startsWith('blob:')) played.push([this.playbackRate, this.preservesPitch]);
+    };
+  });
+  const played = () => page.evaluate(() => (window as unknown as { played: unknown[] }).played);
+  await openApp(page);
+  await chooseRoute(page, routes[1]);
+  const listen = async () => {
+    await lessonNode(page, recorded).click();
+    await button(page, t.speech.verse(recorded.verseRef)).click();
+    await expect(stop(page)).toBeVisible();
+  };
+  await listen();
+  await expect.poll(played).toEqual([[1, true]]);
+  await button(page, t.exit.open).click();
+
+  await button(page, t.nav.profile).click();
+  await expect(page.getByRole('radio', { name: '1×', exact: true })).toBeChecked();
+  await page.locator('label', { hasText: '0.85×' }).click();
+  await page.reload();
+  await button(page, t.nav.profile).click();
+  await expect(page.getByRole('radio', { name: '0.85×' })).toBeChecked();
+  await button(page, t.nav.learn).click();
+  await listen();
+  await expect.poll(played).toEqual([[0.85, true]]);
+  await button(page, t.exit.open).click();
+
+  await button(page, t.nav.profile).click();
+  await page.locator('label', { hasText: '1.25×' }).click();
+  await button(page, t.nav.learn).click();
+  await withoutRecordings(page);
+  await lessonNode(page, recorded).click();
+  await button(page, t.speech.context).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { voice: { rates: number[] } }).voice.rates))
+    .toEqual([1.25]);
 });

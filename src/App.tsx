@@ -114,7 +114,7 @@ export default function App() {
             onOpenAbout={() => setAboutOpen(true)}
             onPracticeHearts={openHeartPractice}
           />
-          <main className="space-y-8 px-5 pt-5 pb-28">
+          <main className="space-y-8 px-5 pt-5 pb-safe-28">
             {shownStreak === 0 && <StreakGreeting isNew={progress.lastStudyDate === null} />}
             {verse && <DailyVerseCard verse={verse} done={verseDone} onOpen={() => openVerse(verse)} />}
             <RoutePicker

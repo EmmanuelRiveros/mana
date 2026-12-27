@@ -34,7 +34,7 @@ export function ProfileTab({ now, units, achievements, onOpenAbout, onReset }: P
   return (
     <>
       <PageHeader title={t.nav.profile} />
-      <main className="space-y-8 px-5 pt-5 pb-28">
+      <main className="space-y-8 px-5 pt-5 pb-safe-28">
         <section className="space-y-5">
           <div className="flex items-center gap-4">
             <Avatar id={avatarId} size="large" />

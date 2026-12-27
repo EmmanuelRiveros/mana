@@ -30,7 +30,7 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
       animate={{ y: 0 }}
       transition={PANEL_SPRING}
       // La sombra prolonga el fondo hacia abajo: tapa el hueco que deja el rebote del spring.
-      className={`max-h-[70dvh] shrink-0 overflow-y-auto shadow-[0_64px_0] px-5 pt-4 pb-6 outline-hidden ${isCorrect ? 'bg-emerald-100 text-emerald-950 shadow-emerald-100' : 'bg-rose-100 text-rose-950 shadow-rose-100'}`}
+      className={`max-h-[70dvh] shrink-0 overflow-y-auto shadow-[0_64px_0] px-5 pt-4 pb-safe-6 outline-hidden ${isCorrect ? 'bg-emerald-100 text-emerald-950 shadow-emerald-100' : 'bg-rose-100 text-rose-950 shadow-rose-100'}`}
     >
       <p className="flex items-center gap-2 text-xl font-bold">
         <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...POP_SPRING, delay: 0.2 }}>

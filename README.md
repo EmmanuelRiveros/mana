@@ -2,7 +2,7 @@
 
 App en español, inglés y portugués brasileño para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
-**Estado: MVP completo (Fase 4).** Se pueden jugar 3 rutas, con 7 unidades y 21 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. Para empezar de cero, usa «Reiniciar progreso» en Perfil.
+**Estado: MVP completo (Fase 4).** Se pueden jugar 3 rutas, con 7 unidades y 21 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
 
 ## Usarlo
 
@@ -36,6 +36,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/lib/motion.ts`          | Duración y forma de las animaciones                                             |
 | `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                             |
 | `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo               |
+| `src/lib/progressFile.ts`    | La copia del progreso: qué lleva el archivo y cómo se comprueba al importarlo   |
 | `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                             |
 | `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                                        |
 | `sources/`                   | La VBL, la BSB y la BLIVRE completas, para comprobar citas. No entran en la app |

@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
-import { AVATAR_IDS, type Profile } from '../../types/profile';
+import { AVATAR_IDS, MAX_NAME_LENGTH, type Profile } from '../../types/profile';
 import { Button } from '../layout/Button';
 import { Modal } from '../layout/Modal';
 import { Avatar } from './Avatar';
-
-const MAX_NAME_LENGTH = 24;
 
 interface EditProfileDialogProps {
   profile: Profile;

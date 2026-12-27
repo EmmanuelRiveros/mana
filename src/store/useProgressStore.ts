@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { migrateProgress, PROGRESS_VERSION } from '../lib/migrateProgress';
 import * as rules from '../lib/progress';
+import type { SavedProgress } from '../lib/progressFile';
 import { INITIAL_PROFILE, type Profile } from '../types/profile';
 
 interface ProgressActions {
@@ -10,6 +11,8 @@ interface ProgressActions {
   completeHeartPractice: () => void;
   loseHeart: () => void;
   updateProfile: (profile: Profile) => void;
+  /** Reemplaza todo el progreso. El nombre y el avatar, solo si vienen. */
+  importProgress: (saved: SavedProgress) => void;
   /** Borra todo el progreso y conserva el nombre y el avatar. */
   resetProgress: () => void;
 }
@@ -30,6 +33,7 @@ export const useProgressStore = create<rules.Progress & Profile & ProgressAction
       completeHeartPractice: () => set((state) => rules.completeHeartPractice(state, new Date())),
       loseHeart: () => set((state) => rules.loseHeart(state, new Date())),
       updateProfile: ({ name, avatarId }) => set({ name, avatarId }),
+      importProgress: (saved) => set(saved),
       resetProgress: () => set(rules.INITIAL_PROGRESS),
     }),
     {

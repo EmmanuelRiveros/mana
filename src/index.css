@@ -15,10 +15,15 @@
 /* Teléfono en horizontal: hay muy poco alto y lo decorativo se reduce o se quita. */
 @custom-variant short (@media (max-height: 28rem));
 
+/* Margen inferior más lo que ocupa la barra de gestos del teléfono. Ej. `pb-safe-6`. */
+@utility pb-safe-* {
+  padding-bottom: calc(--spacing(--value(number)) + env(safe-area-inset-bottom, 0px));
+}
+
 @layer base {
   /* Al moverse con el teclado, nada queda escondido detrás de la cabecera ni de la barra inferior. */
   html {
-    scroll-padding-block: 5rem 6rem;
+    scroll-padding-block: 5rem calc(6rem + env(safe-area-inset-bottom, 0px));
   }
 
   body {

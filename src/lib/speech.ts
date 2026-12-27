@@ -1,4 +1,5 @@
 import type { Language } from '../i18n';
+import { useSettingsStore } from '../store/useSettingsStore';
 
 /** Lectura en voz alta: el audio grabado si existe y, si no, la voz del dispositivo. Solo suena uno a la vez. */
 
@@ -21,6 +22,9 @@ let player: HTMLAudioElement | undefined;
 /** Audios que no están publicados, para no volver a pedirlos. */
 const missing = new Set<string>();
 const listeners = new Set<() => void>();
+
+/** La velocidad elegida en Ajustes, igual para el audio grabado y la voz del dispositivo. */
+const getRate = () => useSettingsStore.getState().speechRate;
 
 function setCurrent(next: Reading | null) {
   current = next;
@@ -69,6 +73,10 @@ async function playBlob(blob: Blob, reading: Reading): Promise<boolean> {
     reading.finish(true);
   };
   audio.src = url;
+  // Después de `src`: al cargar otro audio, el navegador vuelve a la velocidad normal.
+  audio.playbackRate = getRate();
+  // Más lenta o más rápida, pero con el mismo tono de voz.
+  audio.preservesPitch = true;
   try {
     await audio.play();
     return true;
@@ -89,6 +97,7 @@ function speakWithDevice(text: string, lang: Language, reading: Reading) {
   if (!('speechSynthesis' in window)) return reading.finish(false);
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = VOICE_LANGUAGES[lang];
+  utterance.rate = getRate();
   utterance.onend = () => reading.finish(true);
   utterance.onerror = () => reading.finish(false);
   reading.utterance = utterance;

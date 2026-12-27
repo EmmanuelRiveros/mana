@@ -32,7 +32,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
       onClick={(event) => event.target === event.currentTarget && onClose()}
       className="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-md scroll-pt-18 overflow-y-auto rounded-t-3xl bg-cream text-stone-800 backdrop:bg-stone-900/50"
     >
-      <div className="px-5 pb-8">
+      <div className="px-5 pb-safe-8">
         {/* Fija: el título y el botón de cerrar siguen a la vista en un panel largo. */}
         <div className="sticky top-0 z-10 -mx-5 flex items-center justify-between gap-3 bg-cream pt-4 pr-3 pb-1 pl-5">
           <h2 id={titleId} className="text-xl font-bold">

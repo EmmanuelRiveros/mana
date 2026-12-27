@@ -222,7 +222,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
         {turn && checked ? (
           <FeedbackBanner exercise={turn.exercise} isCorrect={answer === true} onContinue={goToNext} />
         ) : (
-          <footer className="relative px-5 pt-2 pb-6">
+          <footer className="relative px-5 pt-2 pb-safe-6">
             {/* Difumina el texto que sigue por debajo, para que no quede cortado contra el botón. */}
             <div
               aria-hidden

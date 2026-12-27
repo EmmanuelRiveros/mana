@@ -194,7 +194,7 @@ mana-app/
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
     ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
     ├── store/
-    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática y ruta elegida
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura y ruta elegida
     │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, nombre y avatar
     ├── types/
     │   ├── lesson.ts
@@ -276,7 +276,8 @@ Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
 - **Estadísticas:** racha actual, mejor racha, XP total y lecciones completadas.
 - **Logros:** 6 medallas definidas en `src/data/achievements.json`. No se guardan: se calculan con el progreso, así que se consiguen solas. Las de racha usan la mejor racha y no se pierden.
 - **Idioma:** español, inglés o portugués. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
-- **Ajustes:** idioma, sonidos, lectura automática (apagada al principio), «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática y la ruta elegida. _(Supuesto)_
+- **Ajustes:** idioma, sonidos, lectura automática (apagada al principio), velocidad de lectura, exportar e importar el progreso, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática, su velocidad y la ruta elegida. _(Supuesto)_
+- **Copia del progreso** (`src/lib/progressFile.ts`): exportar descarga `mana-progreso-AAAA-MM-DD.json` con `{ app, version, exportedAt, progress }`, que incluye el nombre y el avatar. Importar comprueba el archivo dato por dato, pone al día las versiones anteriores y pide confirmación antes de reemplazar el progreso. Si el archivo no sirve, explica por qué y no cambia nada. Los ajustes del dispositivo no entran en la copia.
 
 Si cambia la forma del progreso guardado, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
 
@@ -309,6 +310,7 @@ Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 tipo
 - Botones con efecto táctil 3D sutil (`border-b-4 active:border-b-2 active:translate-y-0.5`).
 - Tipografía legible (sans-serif moderna para UI y serif opcional para citas bíblicas).
 - Interacción cómoda con una sola mano en móvil.
+- La página llega hasta el borde inferior del teléfono (`viewport-fit=cover`). Lo que queda pegado abajo usa `pb-safe-*`, de `src/index.css`, para no quedar bajo la barra de gestos.
 - El foco solo se ve al usar el teclado: `focus-visible:ring-2 focus-visible:ring-amber-500`, definido para todos los botones y enlaces en `src/index.css`.
 
 ### Animaciones y sonidos
@@ -329,6 +331,7 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 - **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas.
 - **Uno a la vez:** se detiene al empezar otro, comprobar la respuesta, cambiar de ejercicio o de pestaña, cerrar la lección o dejar la app en segundo plano.
 - **Lectura automática:** si se enciende en Perfil, lee el versículo y el contexto al entrar a una intro, y el enunciado (con su afirmación) al entrar a un ejercicio.
+- **Velocidad:** 0.85×, 1× (al principio) o 1.25×, a elegir en Perfil. Vale para los audios, que conservan el tono, y para la voz del dispositivo.
 
 ---
 
