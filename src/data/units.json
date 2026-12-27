@@ -1715,5 +1715,491 @@
         ]
       }
     ]
+  },
+  {
+    "id": "h1",
+    "title": "El inicio de la iglesia",
+    "description": "Un viento, una puerta y una oración. En Jerusalén, los primeros creyentes empiezan a contar lo que vieron.",
+    "colorTheme": "rose",
+    "lessons": [
+      {
+        "id": "h1-l1",
+        "unitId": "h1",
+        "title": "Pentecostés",
+        "subtitle": "Un mensaje para todos los idiomas",
+        "verseRef": "Hechos 2:4",
+        "verseText": "Todos fueron llenos del Espíritu Santo y comenzaron a hablar en diferentes lenguas a medida que el Espíritu se los permitía.",
+        "contextNote": "Pentecostés era la fiesta judía de la cosecha, cincuenta días después de la Pascua. Jerusalén se llenaba de visitantes de muchos países. Jesús ya había subido al cielo, y sus discípulos esperaban juntos la ayuda que les prometió.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué sorprendió a la gente que se reunió?",
+            "reference": "Hechos 2:5-6",
+            "options": [
+              "Que la casa se quedó a oscuras",
+              "Que los discípulos no podían hablar",
+              "Que los oían hablar en su propio idioma"
+            ],
+            "correctIndex": 2,
+            "explanation": "Había visitantes “de todas las naciones de la tierra”, y cada uno entendía el mensaje sin necesidad de traductor."
+          },
+          {
+            "id": "h1-l1-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 2:12-15",
+            "statement": "Todos entendieron enseguida lo que estaba pasando.",
+            "isTrue": false,
+            "explanation": "Algunos se burlaron y dijeron que habían bebido. Pedro les respondió: “¡Noten que apenas son las nueve de la mañana!”."
+          },
+          {
+            "id": "h1-l1-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que pasó ese día, de lo primero a lo último.",
+            "reference": "Hechos 2:2-41",
+            "events": [
+              {
+                "id": "pedro",
+                "label": "Pedro se pone en pie y habla de Jesús"
+              },
+              {
+                "id": "viento",
+                "label": "Un ruido como de viento llena la casa"
+              },
+              {
+                "id": "bautismo",
+                "label": "Muchos creen y se bautizan"
+              },
+              {
+                "id": "multitud",
+                "label": "Se reúne una multitud, sorprendida"
+              }
+            ],
+            "correctOrderIds": ["viento", "multitud", "pedro", "bautismo"],
+            "explanation": "Ese día se sumaron “cerca de tres mil personas”. Por eso muchos ven en Pentecostés el inicio de la iglesia."
+          },
+          {
+            "id": "h1-l1-e4",
+            "type": "word_order",
+            "prompt": "¿Cómo vivían los primeros creyentes? Completa la frase.",
+            "reference": "Hechos 2:44-46",
+            "words": ["compartían", "creyentes", "juntos"],
+            "correctOrder": [
+              "Y",
+              "todos",
+              "los",
+              "creyentes",
+              "estaban",
+              "juntos",
+              "y",
+              "compartían",
+              "todo",
+              "lo",
+              "que",
+              "tenían"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 6, 8, 9, 10, 11],
+            "explanation": "También comían juntos en sus casas, y ayudaban a quien lo necesitaba."
+          }
+        ]
+      },
+      {
+        "id": "h1-l2",
+        "unitId": "h1",
+        "title": "Pedro y Juan en el templo",
+        "subtitle": "Algo mejor que una moneda",
+        "verseRef": "Hechos 3:6",
+        "verseText": "“No tengo plata ni oro”, le dijo Pedro, “pero te daré lo que tengo: En el nombre de Jesucristo de Nazaret, ¡camina!”",
+        "contextNote": "Los primeros creyentes seguían yendo al templo de Jerusalén a la hora de la oración. Junto a una de sus puertas pedía limosna un hombre que nunca había podido caminar. En aquel tiempo, quien no podía trabajar dependía de la ayuda de los demás.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h1-l2-e1",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 3:3-6",
+            "statement": "El hombre les pidió a Pedro y a Juan que lo sanaran.",
+            "isTrue": false,
+            "explanation": "Solo “les pidió dinero”. Recibió algo que no esperaba."
+          },
+          {
+            "id": "h1-l2-e2",
+            "type": "fill_blank",
+            "prompt": "¿Cómo entró el hombre al templo?",
+            "reference": "Hechos 3:8-10",
+            "sentenceParts": ["Luego entró con ellos al Templo, caminando y ", ", y alabando a Dios."],
+            "options": ["llorando", "saltando", "temblando"],
+            "correctAnswer": "saltando",
+            "explanation": "La gente lo reconoció: era el mismo hombre que pedía limosna junto a la puerta llamada “La Hermosa”."
+          },
+          {
+            "id": "h1-l2-e3",
+            "type": "timeline_order",
+            "prompt": "Los líderes del templo se molestan. Ordena lo que pasó, de lo primero a lo último.",
+            "reference": "Hechos 4:3-21",
+            "events": [
+              {
+                "id": "prohibicion",
+                "label": "Les prohíben enseñar sobre Jesús"
+              },
+              {
+                "id": "arresto",
+                "label": "Arrestan a Pedro y a Juan"
+              },
+              {
+                "id": "libres",
+                "label": "Los dejan ir"
+              },
+              {
+                "id": "pregunta",
+                "label": "Les preguntan con qué poder lo hicieron"
+              }
+            ],
+            "correctOrderIds": ["arresto", "pregunta", "prohibicion", "libres"],
+            "explanation": "A los líderes les sorprendió su valor, porque eran “hombres sin instrucción”: pescadores, no maestros de la ley."
+          },
+          {
+            "id": "h1-l2-e4",
+            "type": "word_order",
+            "prompt": "Les ordenan callar. Completa lo que responden Pedro y Juan.",
+            "reference": "Hechos 4:18-20",
+            "words": ["visto", "dejar", "hablar"],
+            "correctOrder": [
+              "¡No",
+              "podemos",
+              "dejar",
+              "de",
+              "hablar",
+              "sobre",
+              "lo",
+              "que",
+              "hemos",
+              "visto",
+              "y",
+              "oído!"
+            ],
+            "prefilledIndexes": [0, 1, 3, 5, 6, 7, 8, 10, 11],
+            "explanation": "Habían vivido con Jesús y lo habían visto resucitado. No repetían algo que les contaron: eran testigos."
+          }
+        ]
+      },
+      {
+        "id": "h1-l3",
+        "unitId": "h1",
+        "title": "Esteban, el primer testigo",
+        "subtitle": "Paz en el momento más difícil",
+        "verseRef": "Hechos 7:55",
+        "verseText": "Pero Esteban, lleno del Espíritu Santo, elevó su mirada al cielo y vio la gloria de Dios, y a Jesús a la diestra de Dios.",
+        "contextNote": "La iglesia de Jerusalén crecía y hacía falta más gente para ayudar. Esteban servía a los demás y hablaba de Jesús con sabiduría. Es el primero que dio la vida por su fe: por eso se le llama mártir, que en griego significa testigo.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Para qué eligieron a Esteban y a otros seis hombres?",
+            "reference": "Hechos 6:1-5",
+            "options": [
+              "Para atender el reparto de comida",
+              "Para vigilar las puertas del templo",
+              "Para llevar cartas a otras ciudades"
+            ],
+            "correctIndex": 0,
+            "explanation": "Algunas viudas no recibían su parte. Entre los elegidos estaba Esteban, “un hombre lleno de fe en Dios y del Espíritu Santo”."
+          },
+          {
+            "id": "h1-l3-e2",
+            "type": "fill_blank",
+            "prompt": "Acusan a Esteban ante el concilio, el tribunal judío. ¿Cómo ven su rostro?",
+            "reference": "Hechos 6:13-15",
+            "sentenceParts": ["su rostro brillaba como el rostro de ", "."],
+            "options": ["un rey", "un niño", "un ángel"],
+            "correctAnswer": "un ángel",
+            "explanation": "Lo acusaban con testigos falsos. Él respondió con calma, recordando la historia de su pueblo desde Abraham."
+          },
+          {
+            "id": "h1-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena los últimos momentos de Esteban, de lo primero a lo último.",
+            "reference": "Hechos 7:2-60",
+            "events": [
+              {
+                "id": "cielo",
+                "label": "Ve el cielo abierto"
+              },
+              {
+                "id": "oracion",
+                "label": "Ora de rodillas y muere"
+              },
+              {
+                "id": "discurso",
+                "label": "Habla ante el concilio"
+              },
+              {
+                "id": "ciudad",
+                "label": "Lo llevan fuera de la ciudad"
+              }
+            ],
+            "correctOrderIds": ["discurso", "cielo", "ciudad", "oracion"],
+            "explanation": "Allí estaba también “un joven llamado Saulo”, que aprobaba lo que hacían. Su historia continúa en la próxima unidad."
+          },
+          {
+            "id": "h1-l3-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 7:59-60",
+            "statement": "Antes de morir, Esteban pidió perdón para quienes le hacían daño.",
+            "isTrue": true,
+            "explanation": "Oró así: “¡Señor, por favor no les tengas en cuenta este pecado!”. Jesús también había orado por quienes lo crucificaron."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h2",
+    "title": "El evangelio llega a todas partes",
+    "description": "Un perseguidor cambia de rumbo, un soldado romano abre su casa y una cárcel se llena de cantos.",
+    "colorTheme": "teal",
+    "lessons": [
+      {
+        "id": "h2-l1",
+        "unitId": "h2",
+        "title": "La conversión de Saulo",
+        "subtitle": "Una luz en el camino",
+        "verseRef": "Hechos 9:15",
+        "verseText": "Pero el Señor le dijo: “Ve, porque él es la persona a la cual he escogido para llevar mi nombre a los extranjeros y reyes, así como a Israel.",
+        "contextNote": "Saulo conocía muy bien la ley judía y creía que los seguidores de Jesús eran un peligro. Viajó a Damasco, en la actual Siria, para llevarlos presos a Jerusalén. Más adelante lo conocerás por su otro nombre: Pablo.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l1-e1",
+            "type": "fill_blank",
+            "prompt": "Saulo está por llegar a Damasco. ¿Qué lo rodea de repente?",
+            "reference": "Hechos 9:3-5",
+            "sentenceParts": ["de repente fue rodeado por una ", " brillante que descendía del cielo."],
+            "options": ["nube", "luz", "estrella"],
+            "correctAnswer": "luz",
+            "explanation": "Saulo cayó al suelo y oyó una voz: “Saulo, Saulo, ¿por qué me persigues?”. Era Jesús."
+          },
+          {
+            "id": "h2-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "Dios envía a Ananías a ver a Saulo. ¿Por qué duda Ananías?",
+            "reference": "Hechos 9:13-17",
+            "options": [
+              "No sabe en qué casa está",
+              "El viaje es demasiado largo",
+              "Sabe el daño que Saulo ha hecho"
+            ],
+            "correctIndex": 2,
+            "explanation": "Aun así, Ananías fue. Y al hombre que había ido a arrestarlos lo llamó “Hermano Saulo”."
+          },
+          {
+            "id": "h2-l1-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia de Saulo, de lo primero a lo último.",
+            "reference": "Hechos 9:4-20",
+            "events": [
+              {
+                "id": "vista",
+                "label": "Recobra la vista y se bautiza"
+              },
+              {
+                "id": "voz",
+                "label": "Oye una voz en el camino"
+              },
+              {
+                "id": "predica",
+                "label": "Habla de Jesús en las sinagogas"
+              },
+              {
+                "id": "damasco",
+                "label": "Lo llevan de la mano a Damasco"
+              }
+            ],
+            "correctOrderIds": ["voz", "damasco", "vista", "predica"],
+            "explanation": "Pasó tres días sin ver, hasta que “de sus ojos cayeron como escamas”."
+          },
+          {
+            "id": "h2-l1-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 9:26-27",
+            "statement": "Cuando Saulo volvió a Jerusalén, los discípulos confiaron en él de inmediato.",
+            "isTrue": false,
+            "explanation": "Al principio “todos le tenían miedo”. Bernabé lo acompañó y contó a los apóstoles cómo había cambiado."
+          }
+        ]
+      },
+      {
+        "id": "h2-l2",
+        "unitId": "h2",
+        "title": "Pedro y Cornelio",
+        "subtitle": "Una puerta abierta para todos",
+        "verseRef": "Hechos 10:34-35",
+        "verseText": "Entonces Pedro respondió: “Estoy plenamente convencido de que Dios no tiene favoritos. En toda nación, Dios recibe a aquellos que lo respetan y hacen lo recto.",
+        "contextNote": "Cornelio era centurión, un oficial romano al mando de unos cien soldados. Vivía en Cesarea, un puerto del Mediterráneo. Creía en Dios, pero no era judío, y en aquel tiempo muchos judíos no entraban en casa de extranjeros.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Pedro ora en la azotea. ¿Qué ve bajar del cielo?",
+            "reference": "Hechos 10:11-15",
+            "options": [
+              "Una escalera con ángeles",
+              "Una sábana grande con animales",
+              "Una canasta llena de pan"
+            ],
+            "correctIndex": 1,
+            "explanation": "Había animales que la ley judía no permitía comer. Una voz le dijo: “¡No llames impuro lo que Dios ha limpiado!”."
+          },
+          {
+            "id": "h2-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Hechos 10:3-44",
+            "events": [
+              {
+                "id": "casa",
+                "label": "Pedro llega a la casa de Cornelio"
+              },
+              {
+                "id": "angel",
+                "label": "Un ángel le habla a Cornelio"
+              },
+              {
+                "id": "espiritu",
+                "label": "El Espíritu Santo viene sobre todos"
+              },
+              {
+                "id": "vision",
+                "label": "Pedro tiene una visión"
+              }
+            ],
+            "correctOrderIds": ["angel", "vision", "casa", "espiritu"],
+            "explanation": "Cornelio no esperó solo: había reunido a “sus parientes y amigos cercanos” para escuchar a Pedro."
+          },
+          {
+            "id": "h2-l2-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 10:25-26",
+            "statement": "Pedro dejó que Cornelio lo adorara.",
+            "isTrue": false,
+            "explanation": "Pedro le pidió que se levantara: “¡Yo soy solo un hombre!”."
+          },
+          {
+            "id": "h2-l2-e4",
+            "type": "word_order",
+            "prompt": "Completa lo que Pedro dice en casa de Cornelio.",
+            "reference": "Hechos 10:28",
+            "words": ["llamar", "ninguno", "mostrado"],
+            "correctOrder": [
+              "Dios",
+              "me",
+              "ha",
+              "mostrado",
+              "que",
+              "no",
+              "me",
+              "corresponde",
+              "a",
+              "mí",
+              "llamar",
+              "impuro",
+              "o",
+              "inmundo",
+              "a",
+              "ninguno"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14],
+            "explanation": "Pedro entendió que su visión no hablaba solo de comida, sino de personas."
+          }
+        ]
+      },
+      {
+        "id": "h2-l3",
+        "unitId": "h2",
+        "title": "Pablo y Silas en Filipos",
+        "subtitle": "Cantos a medianoche",
+        "verseRef": "Hechos 16:25",
+        "verseText": "Cerca de la media noche Pablo y Silas estaban orando y cantando alabanzas a Dios, y los demás prisioneros los escuchaban.",
+        "contextNote": "Saulo, a quien ahora llaman Pablo, viaja con Silas para hablar de Jesús. Filipos era una colonia romana, en el norte de la actual Grecia. Allí ayudan a una joven esclava, y sus amos, que ganaban dinero con ella, los acusan ante las autoridades.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Lidia escuchó a Pablo junto al río. ¿A qué se dedicaba?",
+            "reference": "Hechos 16:14-15",
+            "options": ["Vendía telas de púrpura", "Cuidaba ovejas", "Hacía vasijas de barro"],
+            "correctIndex": 0,
+            "explanation": "La púrpura era un tinte muy caro. Lidia se bautizó con los de su casa e invitó al grupo: “vengan y quédense en mi casa”."
+          },
+          {
+            "id": "h2-l3-e2",
+            "type": "timeline_order",
+            "prompt": "Ordena esa noche en la cárcel, de lo primero a lo último.",
+            "reference": "Hechos 16:25-33",
+            "events": [
+              {
+                "id": "aviso",
+                "label": "Pablo avisa que nadie ha escapado"
+              },
+              {
+                "id": "cantos",
+                "label": "Pablo y Silas oran y cantan"
+              },
+              {
+                "id": "heridas",
+                "label": "El carcelero les lava las heridas"
+              },
+              {
+                "id": "terremoto",
+                "label": "Un terremoto abre las puertas"
+              }
+            ],
+            "correctOrderIds": ["cantos", "terremoto", "aviso", "heridas"],
+            "explanation": "El carcelero creyó que lo había perdido todo. Pablo lo tranquilizó: “todavía estamos aquí”."
+          },
+          {
+            "id": "h2-l3-e3",
+            "type": "word_order",
+            "prompt": "El carcelero pregunta qué debe hacer para ser salvo. Completa la respuesta.",
+            "reference": "Hechos 16:30-33",
+            "words": ["casa", "Señor", "serás"],
+            "correctOrder": [
+              "Cree",
+              "en",
+              "el",
+              "Señor",
+              "Jesús",
+              "y",
+              "serás",
+              "salvo,",
+              "tú",
+              "y",
+              "toda",
+              "tu",
+              "casa"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 7, 8, 9, 10, 11],
+            "explanation": "Esa misma noche, el carcelero y su familia escucharon el mensaje y se bautizaron."
+          },
+          {
+            "id": "h2-l3-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 16:37-39",
+            "statement": "Pablo y Silas eran ciudadanos romanos.",
+            "isTrue": true,
+            "explanation": "Era ilegal golpear a un ciudadano romano sin juicio. Por eso los magistrados “fueron a disculparse con ellos”."
+          }
+        ]
+      }
+    ]
   }
 ]

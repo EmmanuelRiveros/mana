@@ -13,5 +13,10 @@
     "id": "gospels",
     "title": "The Gospels",
     "unitIds": ["e1", "e2", "e3"]
+  },
+  {
+    "id": "acts",
+    "title": "Acts of the Apostles",
+    "unitIds": ["h1", "h2"]
   }
 ]

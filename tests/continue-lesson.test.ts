@@ -12,7 +12,7 @@ import {
 import { getRouteUnits } from '../src/lib/routes';
 
 const { routes, units } = CONTENT.es;
-const [genesis, exodus, gospels] = routes;
+const [genesis, exodus, gospels, acts] = routes;
 const idsOf = (route: typeof genesis) =>
   getRouteUnits(route, units).flatMap((unit) => unit.lessons.map((lesson) => lesson.id));
 const allIds = routes.flatMap(idsOf);
@@ -33,7 +33,7 @@ const fromStart = (route: typeof genesis, lessonId: string) => ({ routeId: route
 
 test('una persona nueva o que ya completó todo no ve «Continuar»', () => {
   assert.equal(target([]), null);
-  assert.equal(target(allIds, { lastRouteId: gospels.id, lastLessonId: 'e3-l3' }), null);
+  assert.equal(target(allIds, { lastRouteId: acts.id, lastLessonId: 'h2-l3' }), null);
 });
 
 test('una lección a medias sigue donde se quedó, aunque la última abierta sea de otra ruta', () => {

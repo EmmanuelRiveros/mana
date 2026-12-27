@@ -1653,5 +1653,481 @@
         ]
       }
     ]
+  },
+  {
+    "id": "h1",
+    "title": "O início da igreja",
+    "description": "Um vento, uma porta e uma oração. Em Jerusalém, os primeiros cristãos começam a contar o que viram.",
+    "colorTheme": "rose",
+    "lessons": [
+      {
+        "id": "h1-l1",
+        "unitId": "h1",
+        "title": "Pentecostes",
+        "subtitle": "Uma mensagem para todas as línguas",
+        "verseRef": "Atos 2:4",
+        "verseText": "E todos eles foram cheios do Espírito Santo, e começaram a falar em outras línguas, conforme o Espírito lhes concedia que se exprimissem.",
+        "contextNote": "Pentecostes era a festa judaica da colheita, cinquenta dias depois da Páscoa. Jerusalém se enchia de visitantes de muitos países. Jesus já havia subido ao céu, e seus discípulos esperavam juntos a ajuda que ele prometeu.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "O que surpreendeu as pessoas que se reuniram?",
+            "reference": "Atos 2:5-6",
+            "options": [
+              "A casa ficou às escuras",
+              "Os discípulos não conseguiam falar",
+              "Ouviam os discípulos falar em sua própria língua"
+            ],
+            "correctIndex": 2,
+            "explanation": "Havia pessoas “de todas as nações debaixo do céu”, e cada uma entendia a mensagem sem precisar de tradutor."
+          },
+          {
+            "id": "h1-l1-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 2:12-15",
+            "statement": "Todos entenderam logo o que estava acontecendo.",
+            "isTrue": false,
+            "explanation": "Alguns zombaram e disseram que eles tinham bebido. Pedro respondeu que era ainda “a terceira hora do dia”, por volta das nove da manhã."
+          },
+          {
+            "id": "h1-l1-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene o que aconteceu nesse dia, do primeiro ao último.",
+            "reference": "Atos 2:2-41",
+            "events": [
+              {
+                "id": "pedro",
+                "label": "Pedro se levanta e fala de Jesus"
+              },
+              {
+                "id": "viento",
+                "label": "Um som como de vento enche a casa"
+              },
+              {
+                "id": "bautismo",
+                "label": "Muitos creem e são batizados"
+              },
+              {
+                "id": "multitud",
+                "label": "Uma multidão se reúne, admirada"
+              }
+            ],
+            "correctOrderIds": ["viento", "multitud", "pedro", "bautismo"],
+            "explanation": "Naquele dia se juntaram a eles “quase três mil pessoas”. Por isso muitos veem em Pentecostes o início da igreja."
+          },
+          {
+            "id": "h1-l1-e4",
+            "type": "word_order",
+            "prompt": "Como viviam os primeiros cristãos? Complete a frase.",
+            "reference": "Atos 2:44-46",
+            "words": ["comum", "criam", "tinham"],
+            "correctOrder": [
+              "E",
+              "todos",
+              "os",
+              "que",
+              "criam",
+              "estavam",
+              "juntos,",
+              "e",
+              "tinham",
+              "tudo",
+              "em",
+              "comum"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 5, 6, 7, 9, 10],
+            "explanation": "Também comiam juntos em suas casas e ajudavam quem precisava."
+          }
+        ]
+      },
+      {
+        "id": "h1-l2",
+        "unitId": "h1",
+        "title": "Pedro e João no templo",
+        "subtitle": "Algo melhor que uma moeda",
+        "verseRef": "Atos 3:6",
+        "verseText": "Mas Pedro disse: “Prata e ouro não tenho; mas o que eu tenho, isso eu te dou: em nome de Jesus Cristo, o nazareno, levanta-te, e anda!”",
+        "contextNote": "Os primeiros cristãos continuavam indo ao templo de Jerusalém na hora da oração. Junto a uma das portas pedia esmola um homem que nunca tinha conseguido andar. Naquele tempo, quem não podia trabalhar dependia da ajuda dos outros.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h1-l2-e1",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 3:3-6",
+            "statement": "O homem pediu a Pedro e a João que o curassem.",
+            "isTrue": false,
+            "explanation": "Ele só “pediu que lhe dessem uma esmola”. Recebeu algo que não esperava."
+          },
+          {
+            "id": "h1-l2-e2",
+            "type": "fill_blank",
+            "prompt": "Como o homem entrou no templo?",
+            "reference": "Atos 3:8-10",
+            "sentenceParts": ["e entrou com eles no Templo, andando, ", ", e louvando a Deus."],
+            "options": ["chorando", "saltando", "tremendo"],
+            "correctAnswer": "saltando",
+            "explanation": "O povo o reconheceu: era o mesmo homem que pedia esmola junto à porta chamada “Formosa”."
+          },
+          {
+            "id": "h1-l2-e3",
+            "type": "timeline_order",
+            "prompt": "Os líderes do templo se incomodam. Ordene o que aconteceu, do primeiro ao último.",
+            "reference": "Atos 4:3-21",
+            "events": [
+              {
+                "id": "prohibicion",
+                "label": "Proíbem que ensinem sobre Jesus"
+              },
+              {
+                "id": "arresto",
+                "label": "Prendem Pedro e João"
+              },
+              {
+                "id": "libres",
+                "label": "Deixam os dois ir embora"
+              },
+              {
+                "id": "pregunta",
+                "label": "Perguntam com que poder fizeram aquilo"
+              }
+            ],
+            "correctOrderIds": ["arresto", "pregunta", "prohibicion", "libres"],
+            "explanation": "Os líderes se admiraram da coragem deles, porque eram “homens sem instrução”: pescadores, não mestres da lei."
+          },
+          {
+            "id": "h1-l2-e4",
+            "type": "word_order",
+            "prompt": "Mandam que se calem. Complete o que Pedro e João respondem.",
+            "reference": "Atos 4:18-20",
+            "words": ["visto", "deixar", "falar"],
+            "correctOrder": [
+              "não",
+              "podemos",
+              "deixar",
+              "de",
+              "falar",
+              "daquilo",
+              "que",
+              "temos",
+              "visto",
+              "e",
+              "ouvido"
+            ],
+            "prefilledIndexes": [0, 1, 3, 5, 6, 7, 9, 10],
+            "explanation": "Eles tinham vivido com Jesus e o tinham visto ressuscitado. Não repetiam algo que ouviram contar: eram testemunhas."
+          }
+        ]
+      },
+      {
+        "id": "h1-l3",
+        "unitId": "h1",
+        "title": "Estêvão, a primeira testemunha",
+        "subtitle": "Paz no momento mais difícil",
+        "verseRef": "Atos 7:55",
+        "verseText": "Mas Estêvão, estando cheio do Espírito Santo, e fixando os olhos no céu, viu a glória de Deus, e Jesus, que estava à direita de Deus.",
+        "contextNote": "A igreja de Jerusalém crescia, e era preciso mais gente para ajudar. Estêvão servia aos outros e falava de Jesus com sabedoria. Ele foi o primeiro a dar a vida por sua fé: por isso é chamado de mártir, que em grego significa testemunha.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Para que escolheram Estêvão e outros seis homens?",
+            "reference": "Atos 6:1-5",
+            "options": [
+              "Para cuidar da distribuição de alimentos",
+              "Para vigiar as portas do templo",
+              "Para levar cartas a outras cidades"
+            ],
+            "correctIndex": 0,
+            "explanation": "Algumas viúvas estavam sendo esquecidas. Entre os escolhidos estava Estêvão, “homem cheio de fé e do Espírito Santo”."
+          },
+          {
+            "id": "h1-l3-e2",
+            "type": "fill_blank",
+            "prompt": "Acusam Estêvão diante do conselho, o tribunal judaico. Como veem o rosto dele?",
+            "reference": "Atos 6:13-15",
+            "sentenceParts": ["viram o seu rosto como o rosto de ", "."],
+            "options": ["um rei", "um menino", "um anjo"],
+            "correctAnswer": "um anjo",
+            "explanation": "Ele era acusado por testemunhas falsas. Respondeu com calma, lembrando a história do seu povo desde Abraão."
+          },
+          {
+            "id": "h1-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene os últimos momentos de Estêvão, do primeiro ao último.",
+            "reference": "Atos 7:2-60",
+            "events": [
+              {
+                "id": "cielo",
+                "label": "Vê os céus abertos"
+              },
+              {
+                "id": "oracion",
+                "label": "Ora de joelhos e morre"
+              },
+              {
+                "id": "discurso",
+                "label": "Fala diante do conselho"
+              },
+              {
+                "id": "ciudad",
+                "label": "É levado para fora da cidade"
+              }
+            ],
+            "correctOrderIds": ["discurso", "cielo", "ciudad", "oracion"],
+            "explanation": "Ali estava também “um jovem chamado Saulo”, que aprovava o que faziam. A história dele continua na próxima unidade."
+          },
+          {
+            "id": "h1-l3-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 7:59-60",
+            "statement": "Antes de morrer, Estêvão pediu perdão para os que lhe faziam mal.",
+            "isTrue": true,
+            "explanation": "Ele orou: “Senhor, não os culpes por este pecado”. Jesus também havia orado pelos que o crucificaram."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h2",
+    "title": "O evangelho chega a toda parte",
+    "description": "Um perseguidor muda de rumo, um soldado romano abre sua casa e uma prisão se enche de cantos.",
+    "colorTheme": "teal",
+    "lessons": [
+      {
+        "id": "h2-l1",
+        "unitId": "h2",
+        "title": "A conversão de Saulo",
+        "subtitle": "Uma luz no caminho",
+        "verseRef": "Atos 9:15",
+        "verseText": "Mas o Senhor lhe disse: “Vai, porque este é para mim um instrumento escolhido para levar meu nome diante dos gentios, dos reis, e dos filhos de Israel;",
+        "contextNote": "Saulo conhecia muito bem a lei judaica e achava que os seguidores de Jesus eram um perigo. Viajou a Damasco, na atual Síria, para levá-los presos a Jerusalém. Mais adiante você vai conhecê-lo por seu outro nome: Paulo.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l1-e1",
+            "type": "fill_blank",
+            "prompt": "Saulo está quase chegando a Damasco. O que brilha de repente ao redor dele?",
+            "reference": "Atos 9:3-5",
+            "sentenceParts": ["subitamente uma ", " do céu brilhou ao redor dele."],
+            "options": ["nuvem", "luz", "estrela"],
+            "correctAnswer": "luz",
+            "explanation": "Saulo caiu em terra e ouviu uma voz: “Saulo, Saulo, por que me persegues?”. Era Jesus."
+          },
+          {
+            "id": "h2-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "Deus envia Ananias para ver Saulo. Por que Ananias hesita?",
+            "reference": "Atos 9:13-17",
+            "options": [
+              "Não sabe em que casa ele está",
+              "A viagem é longa demais",
+              "Sabe o mal que Saulo tem feito"
+            ],
+            "correctIndex": 2,
+            "explanation": "Mesmo assim, Ananias foi. E chamou de “Irmão Saulo” o homem que tinha vindo prendê-los."
+          },
+          {
+            "id": "h2-l1-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene a história de Saulo, do primeiro ao último.",
+            "reference": "Atos 9:4-20",
+            "events": [
+              {
+                "id": "vista",
+                "label": "Volta a ver e é batizado"
+              },
+              {
+                "id": "voz",
+                "label": "Ouve uma voz no caminho"
+              },
+              {
+                "id": "predica",
+                "label": "Fala de Jesus nas sinagogas"
+              },
+              {
+                "id": "damasco",
+                "label": "É levado pela mão a Damasco"
+              }
+            ],
+            "correctOrderIds": ["voz", "damasco", "vista", "predica"],
+            "explanation": "Ficou três dias sem ver, até que “lhe caíram como que escamas dos olhos”."
+          },
+          {
+            "id": "h2-l1-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 9:26-27",
+            "statement": "Quando Saulo voltou a Jerusalém, os discípulos confiaram nele de imediato.",
+            "isTrue": false,
+            "explanation": "No começo “todos tinham medo dele”. Barnabé o acompanhou e contou aos apóstolos como ele havia mudado."
+          }
+        ]
+      },
+      {
+        "id": "h2-l2",
+        "unitId": "h2",
+        "title": "Pedro e Cornélio",
+        "subtitle": "Uma porta aberta para todos",
+        "verseRef": "Atos 10:34-35",
+        "verseText": "E Pedro, abrindo a boca, disse: “Reconheço em verdade que Deus não faz acepção de pessoas. Em vez disso, em toda nação, aquele que o teme, e que pratica a justiça, esse lhe é agradável.",
+        "contextNote": "Cornélio era centurião, um oficial romano que comandava cerca de cem soldados. Vivia em Cesareia, um porto do Mediterrâneo. Cria em Deus, mas não era judeu, e naquele tempo muitos judeus não entravam na casa de estrangeiros.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Pedro ora no terraço. O que ele vê descer do céu?",
+            "reference": "Atos 10:11-15",
+            "options": ["Uma escada com anjos", "Um grande lençol com animais", "Um cesto cheio de pão"],
+            "correctIndex": 1,
+            "explanation": "Havia animais que a lei judaica não permitia comer. Uma voz lhe disse: “Não consideres tu como ordinário o que Deus purificou”."
+          },
+          {
+            "id": "h2-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Ordene a história, do primeiro ao último.",
+            "reference": "Atos 10:3-44",
+            "events": [
+              {
+                "id": "casa",
+                "label": "Pedro chega à casa de Cornélio"
+              },
+              {
+                "id": "angel",
+                "label": "Um anjo fala com Cornélio"
+              },
+              {
+                "id": "espiritu",
+                "label": "O Espírito Santo vem sobre todos"
+              },
+              {
+                "id": "vision",
+                "label": "Pedro tem uma visão"
+              }
+            ],
+            "correctOrderIds": ["angel", "vision", "casa", "espiritu"],
+            "explanation": "Cornélio não esperou sozinho: tinha chamado “seus parentes e amigos mais íntimos” para ouvir Pedro."
+          },
+          {
+            "id": "h2-l2-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 10:25-26",
+            "statement": "Pedro deixou que Cornélio o adorasse.",
+            "isTrue": false,
+            "explanation": "Pedro pediu que ele se levantasse: “eu mesmo também sou um homem”."
+          },
+          {
+            "id": "h2-l2-e4",
+            "type": "word_order",
+            "prompt": "Complete o que Pedro diz na casa de Cornélio.",
+            "reference": "Atos 10:28",
+            "words": ["ninguém", "chame", "mostrou"],
+            "correctOrder": [
+              "Deus",
+              "me",
+              "mostrou",
+              "que",
+              "a",
+              "ninguém",
+              "chame",
+              "de",
+              "ordinário",
+              "ou",
+              "impuro"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 7, 8, 9, 10],
+            "explanation": "Pedro entendeu que sua visão não falava só de comida, mas de pessoas."
+          }
+        ]
+      },
+      {
+        "id": "h2-l3",
+        "unitId": "h2",
+        "title": "Paulo e Silas em Filipos",
+        "subtitle": "Cantos à meia-noite",
+        "verseRef": "Atos 16:25",
+        "verseText": "E perto da meia-noite, Paulo e Silas estavam orando, e cantando hinos a Deus; e os outros presos os escutavam.",
+        "contextNote": "Saulo, agora chamado Paulo, viaja com Silas para falar de Jesus. Filipos era uma colônia romana, no norte da atual Grécia. Ali eles ajudam uma jovem escrava, e seus senhores, que ganhavam dinheiro com ela, os acusam diante das autoridades.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Lídia ouviu Paulo em Filipos. Qual era o trabalho dela?",
+            "reference": "Atos 16:14-15",
+            "options": ["Vendia púrpura", "Cuidava de ovelhas", "Fazia vasos de barro"],
+            "correctIndex": 0,
+            "explanation": "A púrpura era um corante muito caro. Lídia foi batizada com os de sua casa e convidou o grupo: “entrai em minha casa e ficai ali”."
+          },
+          {
+            "id": "h2-l3-e2",
+            "type": "timeline_order",
+            "prompt": "Ordene essa noite na prisão, do primeiro ao último.",
+            "reference": "Atos 16:25-33",
+            "events": [
+              {
+                "id": "aviso",
+                "label": "Paulo avisa que ninguém fugiu"
+              },
+              {
+                "id": "cantos",
+                "label": "Paulo e Silas oram e cantam"
+              },
+              {
+                "id": "heridas",
+                "label": "O carcereiro lava as feridas deles"
+              },
+              {
+                "id": "terremoto",
+                "label": "Um terremoto abre as portas"
+              }
+            ],
+            "correctOrderIds": ["cantos", "terremoto", "aviso", "heridas"],
+            "explanation": "O carcereiro pensou que tudo estava perdido. Paulo o acalmou: “todos nós estamos aqui”."
+          },
+          {
+            "id": "h2-l3-e3",
+            "type": "word_order",
+            "prompt": "O carcereiro pergunta o que deve fazer para ser salvo. Complete a resposta.",
+            "reference": "Atos 16:30-33",
+            "words": ["casa", "Senhor", "serás"],
+            "correctOrder": [
+              "Crê",
+              "no",
+              "Senhor",
+              "Jesus",
+              "Cristo,",
+              "e",
+              "serás",
+              "salvo,",
+              "tu",
+              "e",
+              "a",
+              "tua",
+              "casa"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 8, 9, 10, 11],
+            "explanation": "Nessa mesma noite, o carcereiro e os de sua casa ouviram a mensagem e foram batizados."
+          },
+          {
+            "id": "h2-l3-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 16:37-39",
+            "statement": "Paulo e Silas eram cidadãos romanos.",
+            "isTrue": true,
+            "explanation": "Era ilegal açoitar um cidadão romano sem julgamento. Por isso os magistrados “temeram ao ouvirem que eram romanos”."
+          }
+        ]
+      }
+    ]
   }
 ]

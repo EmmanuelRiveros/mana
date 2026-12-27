@@ -34,6 +34,18 @@ export const UNIT_THEMES: Record<string, UnitTheme> = {
     halo: 'bg-sky-200',
     label: 'text-sky-800',
   },
+  rose: {
+    header: 'bg-rose-700 border-rose-900',
+    node: 'bg-rose-700 border-rose-900 text-white',
+    halo: 'bg-rose-200',
+    label: 'text-rose-800',
+  },
+  teal: {
+    header: 'bg-teal-700 border-teal-900',
+    node: 'bg-teal-700 border-teal-900 text-white',
+    halo: 'bg-teal-200',
+    label: 'text-teal-800',
+  },
   violet: {
     header: 'bg-violet-700 border-violet-900',
     node: 'bg-violet-700 border-violet-900 text-white',

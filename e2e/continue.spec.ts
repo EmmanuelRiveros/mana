@@ -177,7 +177,7 @@ test('con todo completado no hay «Continuar», ni siquiera al dejar un repaso',
   await openWith(page, { completedLessonIds: idsOf(lessons) });
   await expect(routePicker(page)).toBeVisible();
   await expect(continueCard(page)).toHaveCount(0);
-  const last = spanish.lessonsOf(spanish.routes[2])[0];
+  const last = spanish.lessonsOf(spanish.routes.at(-1)!)[0];
   await lessonNode(page, last).click();
   await button(page, t.lesson.start).click();
   await button(page, t.exit.open).click();

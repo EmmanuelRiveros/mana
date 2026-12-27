@@ -6,7 +6,7 @@ import { getLessonStatus } from '../src/lib/progress';
 import { getCurrentRoute, getRouteUnits } from '../src/lib/routes';
 
 const { routes, units } = CONTENT.es;
-const [genesis, exodus, gospels] = routes;
+const [genesis, exodus, gospels, acts] = routes;
 const idsOf = (route: typeof genesis) =>
   getRouteUnits(route, units).flatMap((unit) => unit.lessons.map((lesson) => lesson.id));
 
@@ -24,12 +24,13 @@ test('la primera lección de cada ruta está abierta sin completar nada', () => 
 });
 
 test('una ruta nueva no toca lo ya completado y empieza con su primera lección abierta', () => {
-  const done = [...idsOf(genesis), ...idsOf(exodus)];
+  const older = [genesis, exodus, gospels];
+  const done = older.flatMap(idsOf);
   const statusesIn = (route: typeof genesis) =>
     idsOf(route).map((id, _, ids) => getLessonStatus(id, ids, done));
-  assert.ok([genesis, exodus].every((route) => statusesIn(route).every((status) => status === 'completed')));
-  assert.deepEqual(statusesIn(gospels), ['available', ...Array(8).fill('locked')]);
-  assert.equal(getCurrentRoute(routes, units, null, done).id, exodus.id);
+  assert.ok(older.every((route) => statusesIn(route).every((status) => status === 'completed')));
+  assert.deepEqual(statusesIn(acts), ['available', ...Array(5).fill('locked')]);
+  assert.equal(getCurrentRoute(routes, units, null, done).id, gospels.id);
 });
 
 test('sin elegir ruta se abre la de la última lección completada', () => {

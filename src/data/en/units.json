@@ -1707,5 +1707,486 @@
         ]
       }
     ]
+  },
+  {
+    "id": "h1",
+    "title": "The Beginning of the Church",
+    "description": "A wind, a gate and a prayer. In Jerusalem, the first believers begin to tell what they have seen.",
+    "colorTheme": "rose",
+    "lessons": [
+      {
+        "id": "h1-l1",
+        "unitId": "h1",
+        "title": "Pentecost",
+        "subtitle": "A message for every language",
+        "verseRef": "Acts 2:4",
+        "verseText": "And they were all filled with the Holy Spirit and began to speak in other tongues as the Spirit enabled them.",
+        "contextNote": "Pentecost was the Jewish harvest festival, fifty days after Passover. Jerusalem filled with visitors from many countries. Jesus had already gone up to heaven, and his disciples were waiting together for the help he had promised.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "What surprised the crowd that gathered?",
+            "reference": "Acts 2:5-6",
+            "options": [
+              "The house went dark",
+              "The disciples could not speak",
+              "They heard them speaking their own language"
+            ],
+            "correctIndex": 2,
+            "explanation": "There were visitors “from every nation under heaven,” and each one understood the message without a translator."
+          },
+          {
+            "id": "h1-l1-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 2:12-15",
+            "statement": "Everyone understood right away what was happening.",
+            "isTrue": false,
+            "explanation": "Some made fun of them and said they had been drinking. Peter answered: “It is only the third hour of the day!” That was about nine in the morning."
+          },
+          {
+            "id": "h1-l1-e3",
+            "type": "timeline_order",
+            "prompt": "Put the events of that day in order, from first to last.",
+            "reference": "Acts 2:2-41",
+            "events": [
+              {
+                "id": "pedro",
+                "label": "Peter stands up and speaks about Jesus"
+              },
+              {
+                "id": "viento",
+                "label": "A sound like a rushing wind fills the house"
+              },
+              {
+                "id": "bautismo",
+                "label": "Many believe and are baptized"
+              },
+              {
+                "id": "multitud",
+                "label": "A crowd gathers in amazement"
+              }
+            ],
+            "correctOrderIds": ["viento", "multitud", "pedro", "bautismo"],
+            "explanation": "That day “about three thousand were added to the believers.” This is why many see Pentecost as the beginning of the church."
+          },
+          {
+            "id": "h1-l1-e4",
+            "type": "word_order",
+            "prompt": "How did the first believers live? Complete the sentence.",
+            "reference": "Acts 2:44-46",
+            "words": ["everything", "believers", "together"],
+            "correctOrder": [
+              "All",
+              "the",
+              "believers",
+              "were",
+              "together",
+              "and",
+              "had",
+              "everything",
+              "in",
+              "common"
+            ],
+            "prefilledIndexes": [0, 1, 3, 5, 6, 8, 9],
+            "explanation": "They also shared meals in their homes, and helped anyone in need."
+          }
+        ]
+      },
+      {
+        "id": "h1-l2",
+        "unitId": "h1",
+        "title": "Peter and John at the Temple",
+        "subtitle": "Something better than a coin",
+        "verseRef": "Acts 3:6",
+        "verseText": "But Peter said, “Silver or gold I do not have, but what I have I give you: In the name of Jesus Christ of Nazareth, get up and walk!”",
+        "contextNote": "The first believers still went to the temple in Jerusalem at the hour of prayer. By one of its gates, a man who had never been able to walk was begging. In those days, people who could not work depended on the help of others.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h1-l2-e1",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 3:3-6",
+            "statement": "The man asked Peter and John to heal him.",
+            "isTrue": false,
+            "explanation": "He only “asked them for money.” He received something he did not expect."
+          },
+          {
+            "id": "h1-l2-e2",
+            "type": "fill_blank",
+            "prompt": "How did the man enter the temple courts?",
+            "reference": "Acts 3:8-10",
+            "sentenceParts": [
+              "Then he went with them into the temple courts, walking and ",
+              " and praising God."
+            ],
+            "options": ["weeping", "leaping", "trembling"],
+            "correctAnswer": "leaping",
+            "explanation": "People recognized him: he was the same man who used to beg at the gate called “Beautiful.”"
+          },
+          {
+            "id": "h1-l2-e3",
+            "type": "timeline_order",
+            "prompt": "The temple leaders are upset. Put the events in order, from first to last.",
+            "reference": "Acts 4:3-21",
+            "events": [
+              {
+                "id": "prohibicion",
+                "label": "They are told not to teach about Jesus"
+              },
+              {
+                "id": "arresto",
+                "label": "Peter and John are arrested"
+              },
+              {
+                "id": "libres",
+                "label": "They are let go"
+              },
+              {
+                "id": "pregunta",
+                "label": "They are asked by what power they did it"
+              }
+            ],
+            "correctOrderIds": ["arresto", "pregunta", "prohibicion", "libres"],
+            "explanation": "The leaders were surprised by their boldness, because they were “unschooled, ordinary men”: fishermen, not teachers of the law."
+          },
+          {
+            "id": "h1-l2-e4",
+            "type": "word_order",
+            "prompt": "They are ordered to be silent. Complete Peter and John’s answer.",
+            "reference": "Acts 4:18-20",
+            "words": ["seen", "stop", "speaking"],
+            "correctOrder": [
+              "we",
+              "cannot",
+              "stop",
+              "speaking",
+              "about",
+              "what",
+              "we",
+              "have",
+              "seen",
+              "and",
+              "heard"
+            ],
+            "prefilledIndexes": [0, 1, 4, 5, 6, 7, 9, 10],
+            "explanation": "They had lived with Jesus and had seen him risen. They were not repeating a story they had been told: they were witnesses."
+          }
+        ]
+      },
+      {
+        "id": "h1-l3",
+        "unitId": "h1",
+        "title": "Stephen, the First Witness",
+        "subtitle": "Peace in the hardest moment",
+        "verseRef": "Acts 7:55",
+        "verseText": "But Stephen, full of the Holy Spirit, looked intently into heaven and saw the glory of God and Jesus standing at the right hand of God.",
+        "contextNote": "The church in Jerusalem was growing, and more helpers were needed. Stephen served others and spoke about Jesus with wisdom. He was the first to give his life for his faith. That is why he is called a martyr, from the Greek word for witness.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Why were Stephen and six other men chosen?",
+            "reference": "Acts 6:1-5",
+            "options": [
+              "To look after the sharing of food",
+              "To guard the temple gates",
+              "To carry letters to other cities"
+            ],
+            "correctIndex": 0,
+            "explanation": "Some widows were not getting their share. Among those chosen was Stephen, “a man full of faith and of the Holy Spirit.”"
+          },
+          {
+            "id": "h1-l3-e2",
+            "type": "fill_blank",
+            "prompt": "Stephen is accused before the Sanhedrin, the Jewish court. What does his face look like?",
+            "reference": "Acts 6:13-15",
+            "sentenceParts": ["they saw that his face was like the face of ", "."],
+            "options": ["a king", "a child", "an angel"],
+            "correctAnswer": "an angel",
+            "explanation": "False witnesses were accusing him. He answered calmly, retelling the story of his people from Abraham on."
+          },
+          {
+            "id": "h1-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Put Stephen’s last moments in order, from first to last.",
+            "reference": "Acts 7:2-60",
+            "events": [
+              {
+                "id": "cielo",
+                "label": "He sees heaven open"
+              },
+              {
+                "id": "oracion",
+                "label": "He kneels, prays and dies"
+              },
+              {
+                "id": "discurso",
+                "label": "He speaks before the Sanhedrin"
+              },
+              {
+                "id": "ciudad",
+                "label": "He is taken out of the city"
+              }
+            ],
+            "correctOrderIds": ["discurso", "cielo", "ciudad", "oracion"],
+            "explanation": "Also there was “a young man named Saul,” who approved of what they did. His story continues in the next unit."
+          },
+          {
+            "id": "h1-l3-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 7:59-60",
+            "statement": "Before he died, Stephen asked for forgiveness for those who were hurting him.",
+            "isTrue": true,
+            "explanation": "He prayed: “Lord, do not hold this sin against them.” Jesus had also prayed for those who crucified him."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h2",
+    "title": "The Gospel Reaches Everywhere",
+    "description": "A persecutor changes direction, a Roman soldier opens his home and a prison fills with song.",
+    "colorTheme": "teal",
+    "lessons": [
+      {
+        "id": "h2-l1",
+        "unitId": "h2",
+        "title": "The Conversion of Saul",
+        "subtitle": "A light on the road",
+        "verseRef": "Acts 9:15",
+        "verseText": "“Go!” said the Lord. “This man is My chosen instrument to carry My name before the Gentiles and their kings, and before the people of Israel.",
+        "contextNote": "Saul knew the Jewish law very well and believed that the followers of Jesus were a danger. He traveled to Damascus, in what is now Syria, to take them as prisoners to Jerusalem. Later you will know him by his other name: Paul.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l1-e1",
+            "type": "fill_blank",
+            "prompt": "Saul is about to reach Damascus. What suddenly flashes around him?",
+            "reference": "Acts 9:3-5",
+            "sentenceParts": ["suddenly a ", " from heaven flashed around him."],
+            "options": ["cloud", "light", "star"],
+            "correctAnswer": "light",
+            "explanation": "Saul fell to the ground and heard a voice: “Saul, Saul, why do you persecute Me?” It was Jesus."
+          },
+          {
+            "id": "h2-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "God sends Ananias to see Saul. Why does Ananias hesitate?",
+            "reference": "Acts 9:13-17",
+            "options": [
+              "He does not know which house he is in",
+              "The journey is too long",
+              "He knows the harm Saul has done"
+            ],
+            "correctIndex": 2,
+            "explanation": "Ananias went anyway. And he called the man who had come to arrest them “Brother Saul.”"
+          },
+          {
+            "id": "h2-l1-e3",
+            "type": "timeline_order",
+            "prompt": "Put Saul’s story in order, from first to last.",
+            "reference": "Acts 9:4-20",
+            "events": [
+              {
+                "id": "vista",
+                "label": "He regains his sight and is baptized"
+              },
+              {
+                "id": "voz",
+                "label": "He hears a voice on the road"
+              },
+              {
+                "id": "predica",
+                "label": "He speaks about Jesus in the synagogues"
+              },
+              {
+                "id": "damasco",
+                "label": "He is led by the hand into Damascus"
+              }
+            ],
+            "correctOrderIds": ["voz", "damasco", "vista", "predica"],
+            "explanation": "He spent three days without sight, until “something like scales fell from Saul’s eyes.”"
+          },
+          {
+            "id": "h2-l1-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 9:26-27",
+            "statement": "When Saul returned to Jerusalem, the disciples trusted him right away.",
+            "isTrue": false,
+            "explanation": "At first “they were all afraid of him.” Barnabas stood by him and told the apostles how he had changed."
+          }
+        ]
+      },
+      {
+        "id": "h2-l2",
+        "unitId": "h2",
+        "title": "Peter and Cornelius",
+        "subtitle": "A door open to everyone",
+        "verseRef": "Acts 10:34-35",
+        "verseText": "Then Peter began to speak: “I now truly understand that God does not show favoritism, but welcomes those from every nation who fear Him and do what is right.",
+        "contextNote": "Cornelius was a centurion, a Roman officer in charge of about a hundred soldiers. He lived in Caesarea, a port on the Mediterranean. He believed in God but was not Jewish, and in those days many Jews would not enter a foreigner’s home.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Peter is praying on the roof. What does he see coming down from heaven?",
+            "reference": "Acts 10:11-15",
+            "options": ["A ladder with angels", "A large sheet with animals", "A basket full of bread"],
+            "correctIndex": 1,
+            "explanation": "There were animals that the Jewish law did not allow people to eat. A voice told him: “Do not call anything impure that God has made clean.”"
+          },
+          {
+            "id": "h2-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Acts 10:3-44",
+            "events": [
+              {
+                "id": "casa",
+                "label": "Peter arrives at Cornelius’ house"
+              },
+              {
+                "id": "angel",
+                "label": "An angel speaks to Cornelius"
+              },
+              {
+                "id": "espiritu",
+                "label": "The Holy Spirit comes upon everyone"
+              },
+              {
+                "id": "vision",
+                "label": "Peter has a vision"
+              }
+            ],
+            "correctOrderIds": ["angel", "vision", "casa", "espiritu"],
+            "explanation": "Cornelius did not wait alone: he had called together “his relatives and close friends” to listen to Peter."
+          },
+          {
+            "id": "h2-l2-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 10:25-26",
+            "statement": "Peter let Cornelius worship him.",
+            "isTrue": false,
+            "explanation": "Peter told him to stand up: “I am only a man myself.”"
+          },
+          {
+            "id": "h2-l2-e4",
+            "type": "word_order",
+            "prompt": "Complete what Peter says in Cornelius’ house.",
+            "reference": "Acts 10:28",
+            "words": ["call", "man", "shown"],
+            "correctOrder": [
+              "God",
+              "has",
+              "shown",
+              "me",
+              "that",
+              "I",
+              "should",
+              "not",
+              "call",
+              "any",
+              "man",
+              "impure",
+              "or",
+              "unclean"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 6, 7, 9, 11, 12, 13],
+            "explanation": "Peter understood that his vision was not only about food, but about people."
+          }
+        ]
+      },
+      {
+        "id": "h2-l3",
+        "unitId": "h2",
+        "title": "Paul and Silas in Philippi",
+        "subtitle": "Songs at midnight",
+        "verseRef": "Acts 16:25",
+        "verseText": "About midnight Paul and Silas were praying and singing hymns to God, and the other prisoners were listening to them.",
+        "contextNote": "Saul, now called Paul, travels with Silas to tell people about Jesus. Philippi was a Roman colony in the north of what is now Greece. There they help a young slave girl, and her masters, who made money from her, accuse them before the authorities.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Lydia listened to Paul by the river. What was her work?",
+            "reference": "Acts 16:14-15",
+            "options": ["She sold purple cloth", "She kept sheep", "She made clay pots"],
+            "correctIndex": 0,
+            "explanation": "Purple was a very expensive dye. Lydia was baptized with her household and invited the group: “come and stay at my house.”"
+          },
+          {
+            "id": "h2-l3-e2",
+            "type": "timeline_order",
+            "prompt": "Put that night in prison in order, from first to last.",
+            "reference": "Acts 16:25-33",
+            "events": [
+              {
+                "id": "aviso",
+                "label": "Paul calls out that no one has escaped"
+              },
+              {
+                "id": "cantos",
+                "label": "Paul and Silas pray and sing"
+              },
+              {
+                "id": "heridas",
+                "label": "The jailer washes their wounds"
+              },
+              {
+                "id": "terremoto",
+                "label": "An earthquake opens the doors"
+              }
+            ],
+            "correctOrderIds": ["cantos", "terremoto", "aviso", "heridas"],
+            "explanation": "The jailer thought all was lost. Paul reassured him: “We are all here!”"
+          },
+          {
+            "id": "h2-l3-e3",
+            "type": "word_order",
+            "prompt": "The jailer asks what he must do to be saved. Complete the answer.",
+            "reference": "Acts 16:30-33",
+            "words": ["household", "Lord", "will"],
+            "correctOrder": [
+              "Believe",
+              "in",
+              "the",
+              "Lord",
+              "Jesus",
+              "and",
+              "you",
+              "will",
+              "be",
+              "saved,",
+              "you",
+              "and",
+              "your",
+              "household"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12],
+            "explanation": "That same night, the jailer and his household heard the message and were baptized."
+          },
+          {
+            "id": "h2-l3-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 16:37-39",
+            "statement": "Paul and Silas were Roman citizens.",
+            "isTrue": true,
+            "explanation": "It was illegal to beat a Roman citizen without a trial. That is why the magistrates “were alarmed” and came in person to lead them out."
+          }
+        ]
+      }
+    ]
   }
 ]
