@@ -78,6 +78,7 @@ export default function App() {
     const isReview = progress.completedLessonIds.includes(lesson.id);
     const study: Study = {
       title: lesson.title,
+      source: { routeId, lessonId: lesson.id },
       passage: {
         id: lesson.id,
         reference: lesson.verseRef,
@@ -110,6 +111,7 @@ export default function App() {
   function openVerse(dailyVerse: DailyVerse) {
     const study: Study = {
       title: t.dailyVerse.title,
+      source: { verseId: dailyVerse.id },
       passage: dailyVerse,
       exercises: dailyVerse.exercises,
       reward: { type: 'xp', amount: verseDone ? 0 : DAILY_VERSE_XP },

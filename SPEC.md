@@ -175,6 +175,7 @@ mana-app/
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
+    │   ├── report/            # ReportDialog (enviar una sugerencia o avisar de un error)
     │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
     ├── data/
     │   ├── routes.json        # Las rutas y qué unidades tiene cada una
@@ -317,6 +318,15 @@ Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 tipo
   - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, y Pablo y Silas en Filipos.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
 - Todo lo anterior también en inglés, con texto de la BSB, y en portugués, con texto de la BLIVRE.
+
+### Sugerencias y errores
+
+Un panel (`src/components/report/ReportDialog.tsx`) prepara un mensaje para avisar de un error o mandar una idea. No hay servidor: la app no envía ni guarda nada, y abrirlo no toca el progreso.
+
+- **Dónde se abre:** en Perfil, con «Enviar sugerencia o reportar un error», y en la barra superior de cada práctica, con una bandera discreta.
+- **Mensaje** (`src/lib/report.ts`): el tipo de aviso, un comentario opcional y los datos técnicos, que se ven antes de copiar y se pueden quitar: idioma, si está instalada, tamaño aproximado de pantalla, y fecha y hora. Desde una práctica lleva además los `id` de la ruta y la lección (o del versículo del día) y el ejercicio. Nunca lleva el nombre ni el progreso.
+- **«Copiar mensaje»** está siempre. Si el navegador no deja copiar, el texto queda a la vista para copiarlo a mano.
+- **«Abrir formulario»** y **«Enviar por correo»** solo se ven si al compilar existen `VITE_FEEDBACK_URL` y `VITE_FEEDBACK_EMAIL` (`.env.example`). Un valor mal escrito vale como si no estuviera.
 
 ---
 

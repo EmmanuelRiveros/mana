@@ -41,7 +41,8 @@
   /* Sin el recuadro negro del navegador: el anillo solo aparece al moverse con el teclado. */
   button,
   a,
-  input {
+  input,
+  textarea {
     @apply rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500;
   }
 }

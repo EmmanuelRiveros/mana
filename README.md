@@ -39,6 +39,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo               |
 | `src/lib/progressFile.ts`    | La copia del progreso: qué lleva el archivo y cómo se comprueba al importarlo   |
 | `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                             |
+| `src/lib/report.ts`          | El mensaje de «Enviar sugerencia o reportar un error»                           |
 | `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                                        |
 | `sources/`                   | La VBL, la BSB y la BLIVRE completas, para comprobar citas. No entran en la app |
 
@@ -56,6 +57,15 @@ Para usar otro alojamiento, `npm run build` deja la app en `dist/` y se sube tal
 Al publicar una versión nueva, cada teléfono la descarga al abrir la app o volver a ella. Se instala sola, y si hay una lección abierta espera a que termine.
 
 Los íconos y la imagen para compartir salen de la paloma. Si la cambias, repítelos con `npm run make:icons`.
+
+## Recibir sugerencias y errores
+
+En Perfil y dentro de cada práctica se puede preparar un aviso y copiarlo para mandarlo por cualquier chat. Funciona sin configurar nada. Si además quieres un botón que abra un formulario o el correo, define una de estas variables, o las dos, en Vercel (Settings → Environment Variables) y vuelve a publicar:
+
+- `VITE_FEEDBACK_URL`: la dirección de un formulario, por ejemplo de Google Forms o Tally.
+- `VITE_FEEDBACK_EMAIL`: el correo que recibe los avisos.
+
+Para probarlas en tu equipo, copia `.env.example` como `.env.local`. Quien use la app puede ver ese correo, así que mejor que no sea el personal.
 
 ## Añadir contenido
 

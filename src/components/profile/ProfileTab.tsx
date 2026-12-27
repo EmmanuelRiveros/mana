@@ -7,6 +7,7 @@ import { useProgressStore } from '../../store/useProgressStore';
 import type { Achievement } from '../../types/achievement';
 import type { Unit } from '../../types/lesson';
 import { PageHeader } from '../layout/PageHeader';
+import { ReportDialog } from '../report/ReportDialog';
 import { AchievementMedal } from './AchievementMedal';
 import { Avatar } from './Avatar';
 import { EditProfileDialog } from './EditProfileDialog';
@@ -26,7 +27,7 @@ interface ProfileTabProps {
 export function ProfileTab({ now, units, achievements, onOpenAbout, onReset }: ProfileTabProps) {
   const t = useMessages();
   const progress = useProgressStore();
-  const [openDialog, setOpenDialog] = useState<'edit' | 'reset' | null>(null);
+  const [openDialog, setOpenDialog] = useState<'edit' | 'report' | 'reset' | null>(null);
   const { name, avatarId } = progress;
   const medals = getAchievements(achievements, progress, units);
   const closeDialog = () => setOpenDialog(null);
@@ -74,7 +75,11 @@ export function ProfileTab({ now, units, achievements, onOpenAbout, onReset }: P
           </ul>
         </section>
 
-        <SettingsSection onOpenAbout={onOpenAbout} onReset={() => setOpenDialog('reset')} />
+        <SettingsSection
+          onReport={() => setOpenDialog('report')}
+          onOpenAbout={onOpenAbout}
+          onReset={() => setOpenDialog('reset')}
+        />
       </main>
 
       {openDialog === 'edit' && (
@@ -87,6 +92,7 @@ export function ProfileTab({ now, units, achievements, onOpenAbout, onReset }: P
           onClose={closeDialog}
         />
       )}
+      {openDialog === 'report' && <ReportDialog onClose={closeDialog} />}
       {openDialog === 'reset' && (
         <ResetDialog
           onReset={() => {

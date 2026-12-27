@@ -23,6 +23,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
     port: PORT,
+    // Vacías: las pruebas no dependen de lo que haya en un `.env.local`.
+    env: { VITE_FEEDBACK_URL: '', VITE_FEEDBACK_EMAIL: '' },
     reuseExistingServer: false,
   },
 });

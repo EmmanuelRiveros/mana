@@ -13,6 +13,8 @@ export function Modal({ title, onClose, children }: ModalProps) {
   const t = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  /** Dónde empezó el toque. Seleccionar texto y soltar fuera del panel no debe cerrarlo. */
+  const pressed = useRef<EventTarget>(null);
 
   // useLayoutEffect y no useEffect: hay que cerrarlo antes de que salga de la página para que el foco vuelva a su sitio.
   useLayoutEffect(() => {
@@ -29,7 +31,13 @@ export function Modal({ title, onClose, children }: ModalProps) {
         event.preventDefault();
         onClose();
       }}
-      onClick={(event) => event.target === event.currentTarget && onClose()}
+      onPointerDown={(event) => {
+        pressed.current = event.target;
+      }}
+      onClick={(event) => {
+        const { target, currentTarget } = event;
+        if (target === currentTarget && pressed.current === currentTarget) onClose();
+      }}
       className="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-md scroll-pt-18 overflow-y-auto rounded-t-3xl bg-cream text-stone-800 backdrop:bg-stone-900/50"
     >
       <div className="px-5 pb-safe-8">

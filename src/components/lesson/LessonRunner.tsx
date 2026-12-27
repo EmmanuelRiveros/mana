@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { HeartPulse, RotateCcw, X } from 'lucide-react';
+import { Flag, HeartPulse, RotateCcw, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useHearts } from '../../hooks/useHearts';
 import { useLanguage, useMessages } from '../../hooks/useLanguage';
@@ -9,6 +9,7 @@ import { REACTION, SLIDE } from '../../lib/motion';
 import { narrateContext, narrateExercise, narratePrompt, narrateVerse } from '../../lib/narration';
 import { MAX_HEARTS } from '../../lib/progress';
 import { isSameTry, judge, type NearMiss } from '../../lib/nearMiss';
+import type { StudySource } from '../../lib/report';
 import type { SoundName } from '../../lib/sounds';
 import { stopSpeaking } from '../../lib/speech';
 import { useSettingsStore } from '../../store/useSettingsStore';
@@ -16,6 +17,7 @@ import type { Exercise } from '../../types/lesson';
 import { Button } from '../layout/Button';
 import { HeartStat } from '../layout/HeartStat';
 import { SpeakButton } from '../layout/SpeakButton';
+import { ReportDialog } from '../report/ReportDialog';
 import { Confetti } from './Confetti';
 import { ExerciseView } from './ExerciseView';
 import { ExitDialog } from './ExitDialog';
@@ -31,6 +33,8 @@ export type Reward = { type: 'xp'; amount: number } | { type: 'heart' };
 /** Lo que se practica de una vez: una lección, el versículo del día o una práctica para recuperar una vida. */
 export interface Study {
   title: string;
+  /** Para decir dónde está un error al avisar de él. */
+  source?: StudySource;
   /** Versículo de la intro. La práctica de recuperación mezcla ejercicios y no tiene uno. */
   passage: { id: string; reference: string; text: string; context: string } | null;
   exercises: Exercise[];
@@ -96,6 +100,7 @@ export function LessonRunner({
     startAt ? Math.min(startAt.exerciseIndex, exercises.length) - startAt.failedIndexes.length : 0,
   );
   const [confirmingExit, setConfirmingExit] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [heartGained, setHeartGained] = useState(false);
   const { hearts } = useHearts();
   const language = useLanguage();
@@ -204,7 +209,7 @@ export function LessonRunner({
       {/* `clip` y no `hidden`: así el foco en «Continuar» no desplaza la pantalla mientras sube el banner. */}
       <div className="relative flex h-full flex-col overflow-clip">
         {!finished && (
-          <header className="flex items-center gap-3 py-2 pr-5 pl-2">
+          <header className="flex items-center gap-3 px-2 py-2">
             <button
               type="button"
               onClick={requestExit}
@@ -215,6 +220,15 @@ export function LessonRunner({
             </button>
             <ProgressBar done={correctCount + retriesDone} total={exercises.length} />
             <HeartStat />
+            <button
+              type="button"
+              onClick={() => setReporting(true)}
+              aria-label={t.report.openInLesson}
+              title={t.report.openInLesson}
+              className="-ml-2 grid size-11 shrink-0 place-items-center text-stone-500 hover:bg-stone-100"
+            >
+              <Flag aria-hidden className="size-4.5" />
+            </button>
           </header>
         )}
         {isHeartPractice && !finished && (
@@ -318,6 +332,19 @@ export function LessonRunner({
         {finished && <Confetti />}
       </div>
 
+      {reporting && (
+        <ReportDialog
+          place={{
+            source: study.source,
+            exercise: turn && {
+              id: turn.exercise.id,
+              index: exercises.indexOf(turn.exercise),
+              total: exercises.length,
+            },
+          }}
+          onClose={() => setReporting(false)}
+        />
+      )}
       {confirmingExit && (
         <ExitDialog
           isSaved={onAdvance !== undefined}
