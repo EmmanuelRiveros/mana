@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { formatCountdown, toDateKey } from '../src/lib/date';
+import { migrateProgress } from '../src/lib/migrateProgress';
 import {
   completeDailyVerse,
   completeHeartPractice,
@@ -13,6 +14,7 @@ import {
   INITIAL_PROGRESS,
   isDailyVerseDone,
   loseHeart,
+  MAX_HEARTS,
   type Progress,
 } from '../src/lib/progress';
 
@@ -68,20 +70,33 @@ test('un versículo terminado pasada la medianoche cuenta para su día, no para 
   assert.equal(completeVerse(done, 'v2', at(2)).xp, 10);
 });
 
-test('las vidas bajan hasta 0 y se recuperan de una en una hasta 5', () => {
+test('las vidas bajan hasta 0 y se recuperan de una en una hasta 10', () => {
   let progress = INITIAL_PROGRESS;
-  for (let i = 0; i < 7; i++) progress = loseHeart(progress, at(1));
+  for (let i = 0; i < 12; i++) progress = loseHeart(progress, at(1));
   assert.equal(getHearts(progress, at(1)), 0);
   assert.equal(getHearts(progress, minutesLater(at(1), 29)), 0);
   assert.equal(getHearts(progress, new Date(at(1).getTime() + HEART_RECHARGE_MS)), 1);
-  assert.equal(getHearts(progress, at(3)), 5);
+  assert.equal(getHearts(progress, at(3)), 10);
+});
+
+test('al pasar de un máximo de 5 vidas a 10, a cada quien le faltan las mismas que antes', () => {
+  const justNow = at(1).getTime();
+  const migrate = (hearts: number) =>
+    migrateProgress({ ...INITIAL_PROGRESS, hearts, heartsUpdatedAt: justNow }, 2);
+  assert.deepEqual(
+    [5, 3, 0].map((hearts) => getHearts(migrate(hearts), at(1))),
+    [10, 8, 5],
+  );
+  // La espera que estaba en marcha sigue igual, y lo guardado ya con 10 no se toca.
+  assert.equal(getNextHeartMs(migrate(3), minutesLater(at(1), 10)), 20 * 60_000);
+  assert.equal(migrateProgress({ ...INITIAL_PROGRESS, hearts: 3 }, 3).hearts, 3);
 });
 
 test('perder una vida no reinicia la espera de la siguiente', () => {
   const first = loseHeart(INITIAL_PROGRESS, at(1));
   const second = loseHeart(first, minutesLater(at(1), 20));
-  assert.equal(getHearts(second, minutesLater(at(1), 20)), 3);
-  assert.equal(getHearts(second, minutesLater(at(1), 30)), 4);
+  assert.equal(getHearts(second, minutesLater(at(1), 20)), 8);
+  assert.equal(getHearts(second, minutesLater(at(1), 30)), 9);
 });
 
 test('cada lección se abre al completar la anterior', () => {
@@ -103,7 +118,7 @@ test('la cuenta atrás de la próxima vida coincide con la recarga', () => {
 
 test('la práctica de recuperación da una vida, cuenta para la racha y no da XP', () => {
   let progress = INITIAL_PROGRESS;
-  for (let i = 0; i < 5; i++) progress = loseHeart(progress, at(1));
+  for (let i = 0; i < MAX_HEARTS; i++) progress = loseHeart(progress, at(1));
   const practiced = completeHeartPractice(progress, minutesLater(at(1), 20));
   assert.equal(getHearts(practiced, minutesLater(at(1), 20)), 1);
   assert.equal(practiced.xp, 0);
@@ -112,12 +127,12 @@ test('la práctica de recuperación da una vida, cuenta para la racha y no da XP
   assert.equal(getHearts(practiced, minutesLater(at(1), 30)), 2);
 });
 
-test('la práctica de recuperación no pasa de 5 vidas', () => {
+test('la práctica de recuperación no pasa de 10 vidas', () => {
   const almostFull = loseHeart(INITIAL_PROGRESS, at(1));
   const full = completeHeartPractice(almostFull, at(1));
-  assert.equal(getHearts(full, at(1)), 5);
-  // Se recuperó sola durante la práctica: sigue habiendo 5 y la próxima recarga empieza de cero al perder otra.
+  assert.equal(getHearts(full, at(1)), 10);
+  // Se recuperó sola durante la práctica: sigue habiendo 10 y la próxima recarga empieza de cero al perder otra.
   const alreadyFull = completeHeartPractice(almostFull, at(2));
-  assert.equal(getHearts(alreadyFull, at(2)), 5);
+  assert.equal(getHearts(alreadyFull, at(2)), 10);
   assert.equal(getNextHeartMs(loseHeart(alreadyFull, at(3)), at(3)), HEART_RECHARGE_MS);
 });

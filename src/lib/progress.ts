@@ -1,6 +1,6 @@
 import { toDateKey, toDayNumber } from './date';
 
-export const MAX_HEARTS = 5;
+export const MAX_HEARTS = 10;
 /** Tiempo que tarda en recuperarse cada vida. */
 export const HEART_RECHARGE_MS = 30 * 60 * 1000;
 export const DAILY_VERSE_XP = 5;

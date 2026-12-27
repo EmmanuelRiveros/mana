@@ -211,10 +211,15 @@ export const pt: Messages = {
     untouched: 'Seu progresso continua como antes.',
     dismiss: 'Entendi',
   },
+  artwork: {
+    enlarge: 'Ampliar quadro:',
+    licenses: { public_domain: 'domínio público', cc0: 'CC0 (domínio público)' },
+  },
   about: {
     title: (appName) => `Sobre o ${appName}`,
     bible: 'A Bíblia que usamos',
     credits: 'Créditos',
+    artworks: 'Os quadros',
     license: 'Licença:',
     readBible: (abbreviation) => `Ler a ${abbreviation} completa`,
   },

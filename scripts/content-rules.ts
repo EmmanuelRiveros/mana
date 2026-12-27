@@ -1,6 +1,7 @@
 import type { Language } from '../src/i18n';
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
+import type { ArtworkLicense, ArtworkRecord, ArtworkText } from '../src/types/artwork';
 import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
 
 type Bible = Record<string, string>;
@@ -46,6 +47,8 @@ const EXERCISE_FIELDS: Record<ExerciseType, { required: string[]; optional?: str
   timeline_order: { required: ['events', 'correctOrderIds'] },
 };
 const BASE_FIELDS = ['id', 'type', 'prompt', 'reference', 'explanation'];
+/** Los del cuadro, que son opcionales. Los revisa `checkArtworks`. */
+const ARTWORK_FIELDS = ['artworkId', 'artworkPlacement'];
 
 const sameItems = (a: unknown[], b: unknown[]) =>
   JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
@@ -112,7 +115,7 @@ export function checkContent(
     checkTexts(id, exercise, BASE_FIELDS);
 
     const missing = spec.required.filter((field) => !(field in exercise));
-    const allowed = [...BASE_FIELDS, ...spec.required, ...(spec.optional ?? [])];
+    const allowed = [...BASE_FIELDS, ...ARTWORK_FIELDS, ...spec.required, ...(spec.optional ?? [])];
     const unknown = Object.keys(exercise).filter((field) => !allowed.includes(field));
     expect(missing.length === 0, id, `faltan campos: ${missing.join(', ')}`);
     expect(unknown.length === 0, id, `sobran campos: ${unknown.join(', ')}`);
@@ -271,17 +274,84 @@ export function checkAchievements(
   return errors;
 }
 
+const ARTWORK_LICENSES: Record<ArtworkLicense, true> = { public_domain: true, cc0: true };
+
+/**
+ * Revisa los cuadros en un idioma: que su ficha y sus textos estén completos, que la imagen exista y que las lecciones
+ * los usen bien. `files` son los nombres de los archivos de `public/art/`.
+ */
+export function checkArtworks(
+  artworks: ArtworkRecord[],
+  texts: ArtworkText[],
+  units: Unit[],
+  dailyVerses: DailyVerse[],
+  files: string[],
+): string[] {
+  const errors: string[] = [];
+  const expect = (condition: boolean, id: string, message: string) => {
+    if (!condition) errors.push(`${id}: ${message}`);
+  };
+  const isText = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+  const isSize = (value: number) => Number.isInteger(value) && value > 0;
+
+  const ids = artworks.map(({ id }) => id);
+  expect(!hasDuplicates(ids), 'artworks', 'hay ids repetidos');
+  for (const artwork of artworks) {
+    const { id, src, width, height, sourceUrl, license } = artwork;
+    for (const field of ['artist', 'year', 'sourceName', 'matchNote'] as const) {
+      expect(isText(artwork[field]), id, `falta el texto de «${field}»`);
+    }
+    expect(src === `/art/${id}.webp`, id, `src debe ser «/art/${id}.webp»`);
+    expect(files.includes(`${id}.webp`), id, `no existe public/art/${id}.webp`);
+    expect(isSize(width) && isSize(height), id, 'width y height deben ser enteros positivos');
+    expect(/^https:\/\/\S+$/.test(sourceUrl), id, 'sourceUrl debe ser una dirección https');
+    expect(Object.hasOwn(ARTWORK_LICENSES, license), id, `no se admite la licencia «${license}»`);
+  }
+  for (const file of files) {
+    expect(ids.includes(file.replace(/\.webp$/, '')), `public/art/${file}`, 'no está en artworks.json');
+  }
+
+  expect(
+    sameOrder(
+      ids,
+      texts.map(({ id }) => id),
+    ),
+    'artworkTexts',
+    'los ids no son los de artworks.json, o no van en el mismo orden',
+  );
+  for (const { id, title, alt, note } of texts) {
+    expect(isText(title), id, 'falta el texto de «title»');
+    expect(isText(alt), id, 'falta el texto de «alt»');
+    expect(note === undefined || isText(note), id, 'la nota está vacía');
+  }
+
+  function checkUse(item: Lesson | Exercise, placement: string) {
+    const { id, artworkId, artworkPlacement } = item;
+    if (artworkId === undefined && artworkPlacement === undefined) return;
+    expect(artworkId !== undefined && ids.includes(artworkId), id, `no existe el cuadro «${artworkId}»`);
+    expect(artworkPlacement === placement, id, `artworkPlacement debe ser «${placement}»`);
+  }
+  const lessons = units.flatMap((unit) => unit.lessons);
+  for (const lesson of lessons) checkUse(lesson, 'intro');
+  for (const { exercises } of [...lessons, ...dailyVerses]) {
+    for (const exercise of exercises) checkUse(exercise, 'after_answer');
+  }
+  return errors;
+}
+
 interface Translatable {
   language: Language;
   routes: Route[];
   units: Unit[];
   dailyVerses: DailyVerse[];
   achievements: Achievement[];
+  artworkTexts: ArtworkText[];
 }
 
 /** Lo que no cambia con el idioma. */
 function getSharedData(content: Translatable): [string, unknown][] {
-  const { language, routes, units, dailyVerses, achievements } = content;
+  const { language, routes, units, dailyVerses, achievements, artworkTexts } = content;
+  const artwork = ({ artworkId, artworkPlacement }: Lesson | Exercise) => [artworkId, artworkPlacement];
   const passage = (reference: string) => parseReference(reference, language) ?? reference;
   /** La respuesta, sin sus palabras: qué opción es, si es verdad o en qué orden van los sucesos. */
   function answer(exercise: Exercise): unknown {
@@ -299,13 +369,16 @@ function getSharedData(content: Translatable): [string, unknown][] {
     }
   }
   const exercises = (list: Exercise[]): [string, unknown][] =>
-    list.map((exercise) => [exercise.id, [exercise.type, passage(exercise.reference), answer(exercise)]]);
+    list.map((exercise) => [
+      exercise.id,
+      [exercise.type, passage(exercise.reference), answer(exercise), artwork(exercise)],
+    ]);
   return [
     ...routes.map(({ id, unitIds }): [string, unknown] => [id, unitIds]),
     ...units.flatMap((unit): [string, unknown][] => [
       [unit.id, [unit.colorTheme, unit.lessons.length]],
       ...unit.lessons.flatMap((lesson): [string, unknown][] => [
-        [lesson.id, [lesson.unitId, passage(lesson.verseRef), lesson.xpReward]],
+        [lesson.id, [lesson.unitId, passage(lesson.verseRef), lesson.xpReward, artwork(lesson)]],
         ...exercises(lesson.exercises),
       ]),
     ]),
@@ -314,6 +387,7 @@ function getSharedData(content: Translatable): [string, unknown][] {
       ...exercises(verse.exercises),
     ]),
     ...achievements.map(({ id, icon, rule }): [string, unknown] => [id, [icon, rule]]),
+    ...artworkTexts.map(({ id, note }): [string, unknown] => [id, note !== undefined]),
   ];
 }
 

@@ -81,6 +81,8 @@ test('una copia de la versión 1 se pone al día sin perder nada', () => {
   assert.deepEqual(progress, {
     ...STATE_V1,
     ...INITIAL_LAST_LESSON,
+    // Le faltaban 3 de 5 vidas y le siguen faltando 3, ahora de 10.
+    hearts: 7,
     bestStreak: 3,
     completedVerseIds: progress.completedVerseIds,
   });
@@ -112,7 +114,7 @@ test('cualquier dato que falte o tenga otro tipo invalida la copia', () => {
     streak: [-1, '3'],
     bestStreak: [null, '5'],
     lastStudyDate: ['ayer', '2026-02-31', '2026-13-01', 20261227],
-    hearts: [6, -1, '2'],
+    hearts: [11, -1, '2'],
     heartsUpdatedAt: [-1, 'hoy', null],
     completedLessonIds: ['g1-l1', [1], [''], null, {}],
     lastDailyVerseDate: ['2026-1-1', 5],

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { checkContent, checkTranslation } from '../scripts/content-rules';
+import { checkArtworks, checkContent, checkTranslation } from '../scripts/content-rules';
 import type { Language } from '../src/i18n';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -20,6 +20,7 @@ const readContent = (language: Language, folder: string) => ({
   units: read(`${folder}/units.json`),
   dailyVerses: read(`${folder}/dailyVerses.json`),
   achievements: read(`${folder}/achievements.json`),
+  artworkTexts: read(`${folder}/artworkTexts.json`),
 });
 const spanish = readContent('es', '../src/data');
 
@@ -34,6 +35,48 @@ test('el contenido actual no tiene errores en ningún idioma', () => {
     assert.deepEqual(checkContent(content.units, content.dailyVerses, itsBible, language), []);
     assert.deepEqual(checkTranslation(spanish, content), []);
   }
+});
+
+const artFiles = readdirSync(new URL('../public/art', import.meta.url));
+
+test('los cuadros están completos en los 3 idiomas', () => {
+  const artworks = read('../src/data/artworks.json');
+  for (const [language, folder] of [
+    ['es', '../src/data'],
+    ['en', '../src/data/en'],
+    ['pt', '../src/data/pt'],
+  ] as const) {
+    const { artworkTexts, units, dailyVerses } = readContent(language, folder);
+    assert.deepEqual(checkArtworks(artworks, artworkTexts, units, dailyVerses, artFiles), []);
+  }
+});
+
+test('detecta un cuadro que falta, sin textos, sin licencia o mal colocado', () => {
+  const errorsWith = (change: (data: any) => void) => {
+    const { artworkTexts: texts, units, dailyVerses: daily } = readContent('es', '../src/data');
+    const data = { artworks: read('../src/data/artworks.json'), texts, units, daily, files: [...artFiles] };
+    change(data);
+    return checkArtworks(data.artworks, data.texts, data.units, data.daily, data.files).join('\n');
+  };
+  // units[0].lessons[2].exercises[2] es g1-l3-e3, con «paloma»; units[3].lessons[0] es u2-l1, con «mana».
+  const cases: [(data: any) => void, RegExp][] = [
+    [(d) => (d.units[0].lessons[2].exercises[2].artworkId = 'otro'), /g1-l3-e3: no existe el cuadro «otro»/],
+    [(d) => delete d.units[0].lessons[2].exercises[2].artworkId, /g1-l3-e3: no existe el cuadro/],
+    [(d) => (d.units[0].lessons[2].exercises[2].artworkPlacement = 'intro'), /debe ser «after_answer»/],
+    [(d) => delete d.units[3].lessons[0].artworkPlacement, /u2-l1: artworkPlacement debe ser «intro»/],
+    [(d) => (d.daily[0].exercises[0].artworkId = 'otro'), /no existe el cuadro «otro»/],
+    [(d) => d.files.splice(d.files.indexOf('paloma.webp'), 1), /paloma: no existe public\/art\/paloma.webp/],
+    [(d) => d.files.push('suelta.webp'), /suelta.webp: no está en artworks.json/],
+    [(d) => (d.artworks[0].src = '/art/otra.webp'), /paloma: src debe ser/],
+    [(d) => (d.artworks[0].license = 'cc-by-nc'), /paloma: no se admite la licencia/],
+    [(d) => (d.artworks[0].sourceUrl = ''), /paloma: sourceUrl/],
+    [(d) => (d.artworks[0].artist = ' '), /paloma: falta el texto de «artist»/],
+    [(d) => (d.artworks[0].width = 0), /paloma: width y height/],
+    [(d) => d.artworks.push(d.artworks[0]), /artworks: hay ids repetidos/],
+    [(d) => delete d.texts[0].alt, /paloma: falta el texto de «alt»/],
+    [(d) => d.texts.pop(), /artworkTexts: los ids no son/],
+  ];
+  for (const [change, expected] of cases) assert.match(errorsWith(change), expected);
 });
 
 test('detecta una traducción que no encaja con el español', () => {
@@ -69,6 +112,18 @@ test('detecta una traducción que no encaja con el español', () => {
   assert.match(
     errorsWith((en) => (en.units[2].lessons[0].exercises[0].reference = 'Exodus 3:2')),
     /u1-l1-e1: no coincide/,
+  );
+  assert.match(
+    errorsWith((en) => delete en.units[0].lessons[2].exercises[2].artworkId),
+    /g1-l3-e3: no coincide/,
+  );
+  assert.match(
+    errorsWith((en) => (en.units[3].lessons[0].artworkId = 'paloma')),
+    /u2-l1: no coincide/,
+  );
+  assert.match(
+    errorsWith((en) => delete en.artworkTexts[0].note),
+    /paloma: no coincide/,
   );
   assert.match(
     errorsWith((en) => (en.achievements[0].rule.goal = 2)),

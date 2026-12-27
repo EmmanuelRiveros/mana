@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname } from 'node:path';
+import { INITIAL_PROGRESS } from '../src/lib/progress';
 import { button, chooseRoute, english, exodusLessons, lessonNode, play, spanish } from './helpers';
 
 const DIST = new URL('../dist/', import.meta.url);
@@ -13,6 +14,7 @@ const TYPES: Record<string, string> = {
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
 };
 
 for (const [locale, edition] of [
@@ -61,6 +63,40 @@ test('los audios no se descargan al instalar, y cada uno queda guardado al escuc
   await listen.click();
   expect((await audio).ok()).toBe(true);
   await expect(stop).toBeVisible();
+});
+
+test('los cuadros no se descargan al instalar, y cada uno queda guardado al verlo', async ({
+  page,
+  context,
+}) => {
+  expect(await readFile(new URL('sw.js', DIST), 'utf8')).not.toMatch(/url:"art\//);
+  const lesson = exodusLessons.find(({ artworkPlacement }) => artworkPlacement === 'intro')!;
+  const saved = () =>
+    page.evaluate(async () => (await (await caches.open('mana-art-1')).keys()).map(({ url }) => url));
+  await page.addInitScript(
+    (saved) => localStorage.setItem('mana-progress', saved),
+    JSON.stringify({
+      version: 3,
+      state: { ...INITIAL_PROGRESS, completedLessonIds: exodusLessons.map(({ id }) => id) },
+    }),
+  );
+  const openLesson = async () => {
+    await chooseRoute(page, spanish.routes[1]);
+    await lessonNode(page, lesson).click();
+  };
+  const painting = page.locator(`[data-artwork="${lesson.artworkId}"] img`);
+  const isLoaded = () =>
+    painting.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0);
+  await page.goto('/');
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  expect(await saved()).toEqual([]);
+  await openLesson();
+  await expect.poll(saved).toEqual([expect.stringContaining(`/art/${lesson.artworkId}.webp`)]);
+
+  await context.setOffline(true);
+  await page.reload();
+  await openLesson();
+  await expect.poll(isLoaded).toBe(true);
 });
 
 test('el manifest y todos los íconos están disponibles sin conexión', async ({ page, context }) => {

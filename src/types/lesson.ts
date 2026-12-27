@@ -13,6 +13,10 @@ export interface BaseExercise {
   reference: string;
   /** Explicación breve que aparece tras responder. Lo que va entre “ ” es cita literal de `reference`. */
   explanation: string;
+  /** Cuadro de `src/data/artworks.json` que ilustra la escena. Va siempre con `artworkPlacement`. */
+  artworkId?: string;
+  /** El cuadro sale solo después de responder, para no dar pistas. */
+  artworkPlacement?: 'after_answer';
 }
 
 export interface FillBlankExercise extends BaseExercise {
@@ -67,6 +71,10 @@ export interface Lesson {
   /** 2 o 3 líneas de contexto histórico antes de empezar. */
   contextNote: string;
   xpReward: number;
+  /** Cuadro de `src/data/artworks.json` que ilustra la escena. Va siempre con `artworkPlacement`. */
+  artworkId?: string;
+  /** El cuadro sale en la intro, bajo el versículo. */
+  artworkPlacement?: 'intro';
   exercises: Exercise[];
 }
 

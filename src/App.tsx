@@ -49,7 +49,7 @@ export default function App() {
   const [waiting, setWaiting] = useState<Session | null>(null);
   const { soundOn, routeId, setRoute } = useSettingsStore();
   const language = useLanguage();
-  const { about, achievements, dailyVerses, routes, units } = useContent();
+  const { about, achievements, artworks, dailyVerses, routes, units } = useContent();
   const shownXp = useHeld(progress.xp, session !== null);
   const shownStreak = useHeld(getStreak(progress, now), session !== null);
   const today = toDateKey(now);
@@ -85,6 +85,7 @@ export default function App() {
         text: lesson.verseText,
         context: lesson.contextNote,
       },
+      artworkId: lesson.artworkPlacement === 'intro' ? lesson.artworkId : undefined,
       exercises: lesson.exercises,
       reward: { type: 'xp', amount: isReview ? 0 : lesson.xpReward },
     };
@@ -204,7 +205,7 @@ export default function App() {
       )}
       <BottomNav current={tab} onChange={openTab} />
 
-      {aboutOpen && <AboutDialog about={about} onClose={() => setAboutOpen(false)} />}
+      {aboutOpen && <AboutDialog about={about} artworks={artworks} onClose={() => setAboutOpen(false)} />}
       {/* Tras una práctica de recuperación se vuelve aquí, ya con una vida para empezar lo que esperaba. */}
       {waiting && !session && (
         <NoHeartsDialog

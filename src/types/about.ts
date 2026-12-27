@@ -17,4 +17,6 @@ export interface About {
     sourceUrl: string;
     noEndorsementNote: string;
   };
+  /** Presenta la lista de cuadros, que sale de `artworks.json`. */
+  artworksNote: string;
 }
