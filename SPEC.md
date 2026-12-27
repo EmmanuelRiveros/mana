@@ -178,7 +178,7 @@ mana-app/
     │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
     ├── data/
     │   ├── routes.json        # Las rutas y qué unidades tiene cada una
-    │   ├── units.json         # 5 unidades, con 3 lecciones cada una
+    │   ├── units.json         # 7 unidades, con 3 lecciones cada una
     │   ├── dailyVerses.json   # 30 versículos diarios
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
@@ -295,6 +295,9 @@ Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 tipo
   - `u1`, «El Éxodo y la Libertad»: la zarza, la Pascua y el cruce del mar.
   - `u2`, «El desierto y el Sinaí»: el maná, el pacto en el Sinaí y el becerro de oro.
   - `u3`, «Josué y la tierra prometida»: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
+- Ruta «Los Evangelios»
+  - `e1`, «Vida y enseñanzas de Jesús»: el nacimiento en Belén, el bautismo y el Sermón del Monte.
+  - `e2`, «Parábolas y milagros»: el sembrador, el buen samaritano y la multiplicación de los panes.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
 - Todo lo anterior también en inglés, con texto de la BSB, y en portugués, con texto de la BLIVRE.
 

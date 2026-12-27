@@ -1072,5 +1072,419 @@
         ]
       }
     ]
+  },
+  {
+    "id": "e1",
+    "title": "The Life and Teachings of Jesus",
+    "description": "A child is born in Bethlehem, grows up and begins to teach in Galilee. The Gospels tell who he is and what he teaches.",
+    "colorTheme": "amber",
+    "lessons": [
+      {
+        "id": "e1-l1",
+        "unitId": "e1",
+        "title": "The Birth in Bethlehem",
+        "subtitle": "Good news in the night",
+        "verseRef": "Luke 2:10-12",
+        "verseText": "But the angel said to them, “Do not be afraid! For behold, I bring you good news of great joy that will be for all the people: Today in the city of David a Savior has been born to you. He is Christ the Lord! And this will be a sign to you: You will find a baby wrapped in swaddling cloths and lying in a manger.”",
+        "contextNote": "Rome rules the land of Israel, and Herod is king under its authority. Bethlehem is a small town about 5 miles from Jerusalem, and King David was born there. The name Jesus comes from Hebrew and means “the Lord saves.”",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Why did Joseph and Mary travel to Bethlehem?",
+            "reference": "Luke 2:1-5",
+            "options": ["To visit relatives", "To be registered in a census", "To celebrate Passover"],
+            "correctIndex": 1,
+            "explanation": "Emperor Augustus ordered the census. Joseph went to Bethlehem because he was “from the house and line of David,” who was born there."
+          },
+          {
+            "id": "e1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Where did Mary lay the child?",
+            "reference": "Luke 2:7",
+            "sentenceParts": [
+              "She wrapped Him in swaddling cloths and laid Him in a ",
+              ", because there was no room for them in the inn."
+            ],
+            "options": ["manger", "palace", "boat"],
+            "correctAnswer": "manger",
+            "explanation": "A manger is a feeding trough for animals. Luke doesn’t mention an ox or a donkey: they come from tradition."
+          },
+          {
+            "id": "e1-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 2:1-11",
+            "statement": "The Bible says there were three wise men from the east.",
+            "isTrue": false,
+            "explanation": "Matthew speaks of “Magi from the east” without saying how many. The idea of three comes from the gifts: gold, frankincense and myrrh."
+          },
+          {
+            "id": "e1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Put the shepherds’ night in order, from first to last.",
+            "reference": "Luke 2:8-20",
+            "events": [
+              {
+                "id": "noticia",
+                "label": "They tell everyone what they heard about the child"
+              },
+              {
+                "id": "angel",
+                "label": "An angel appears to the shepherds"
+              },
+              {
+                "id": "regreso",
+                "label": "The shepherds go back praising God"
+              },
+              {
+                "id": "visita",
+                "label": "They find Mary, Joseph and the child"
+              }
+            ],
+            "correctOrderIds": ["angel", "visita", "noticia", "regreso"],
+            "explanation": "The first to hear the news were shepherds working at night. Meanwhile, “Mary treasured up all these things.”"
+          }
+        ]
+      },
+      {
+        "id": "e1-l2",
+        "unitId": "e1",
+        "title": "The Baptism of Jesus",
+        "subtitle": "A voice from heaven",
+        "verseRef": "Mark 1:11",
+        "verseText": "And a voice came from heaven: “You are My beloved Son; in You I am well pleased.”",
+        "contextNote": "John the Baptist preaches in the wilderness of Judea and calls people to change their lives. To baptize means to dip in water: it was a sign of that change. All four Gospels speak of John before telling what Jesus did in public.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e1-l2-e1",
+            "type": "fill_blank",
+            "prompt": "In which river was Jesus baptized?",
+            "reference": "Mark 1:9",
+            "sentenceParts": ["was baptized by John in the ", "."],
+            "options": ["Nile", "Euphrates", "Jordan"],
+            "correctAnswer": "Jordan",
+            "explanation": "It is the same river Israel crossed with Joshua to enter Canaan, centuries earlier."
+          },
+          {
+            "id": "e1-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "How did John react when Jesus came to be baptized?",
+            "reference": "Matthew 3:13-15",
+            "options": [
+              "He tried to talk him out of it",
+              "He baptized him without a word",
+              "He asked him for a sign"
+            ],
+            "correctIndex": 0,
+            "explanation": "John told him, “I need to be baptized by You.” Jesus insisted, and John agreed."
+          },
+          {
+            "id": "e1-l2-e3",
+            "type": "word_order",
+            "prompt": "Complete what Jesus saw as he came out of the water.",
+            "reference": "Matthew 3:16",
+            "words": ["descending", "dove", "Spirit"],
+            "correctOrder": ["He", "saw", "the", "Spirit", "of", "God", "descending", "like", "a", "dove"],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 7, 8],
+            "explanation": "All four Gospels compare the Spirit to a dove. That is why the dove is one of the best-known Christian symbols."
+          },
+          {
+            "id": "e1-l2-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Luke 3:21-23",
+            "statement": "Jesus was a child when John baptized him.",
+            "isTrue": false,
+            "explanation": "Luke says he was “about thirty years old” when he began his public work, which comes after the baptism."
+          }
+        ]
+      },
+      {
+        "id": "e1-l3",
+        "unitId": "e1",
+        "title": "The Sermon on the Mount",
+        "subtitle": "A different way to live",
+        "verseRef": "Matthew 5:14",
+        "verseText": "You are the light of the world. A city on a hill cannot be hidden.",
+        "contextNote": "Jesus travels around Galilee, and people from many places follow him. Matthew gathers a long teaching on how to live in three chapters, 5 to 7. The Lord’s Prayer is there too, and so are the Beatitudes, which begin with the word “blessed.”",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Where did Jesus sit down to teach?",
+            "reference": "Matthew 5:1",
+            "options": ["In a boat", "In the temple", "On a mountain"],
+            "correctIndex": 2,
+            "explanation": "“He went up on the mountain and sat down.” At that time, teachers usually taught sitting down. No one knows for certain which mountain it was."
+          },
+          {
+            "id": "e1-l3-e2",
+            "type": "word_order",
+            "prompt": "Complete one of the Beatitudes.",
+            "reference": "Matthew 5:9",
+            "words": ["God", "called", "sons"],
+            "correctOrder": [
+              "Blessed",
+              "are",
+              "the",
+              "peacemakers,",
+              "for",
+              "they",
+              "will",
+              "be",
+              "called",
+              "sons",
+              "of",
+              "God"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 4, 5, 6, 7, 10],
+            "explanation": "Jesus is not speaking only of those who avoid conflict, but of those who work to make peace."
+          },
+          {
+            "id": "e1-l3-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 5:43-44",
+            "statement": "Jesus taught people to love only their friends.",
+            "isTrue": false,
+            "explanation": "He went further: “love your enemies.” He also asked people to pray for those who persecute them."
+          },
+          {
+            "id": "e1-l3-e4",
+            "type": "fill_blank",
+            "prompt": "Jesus compares those who act on his words to a builder. Where did he build his house?",
+            "reference": "Matthew 7:24",
+            "sentenceParts": ["is like a wise man who built his house on the ", "."],
+            "options": ["sand", "rock", "grass"],
+            "correctAnswer": "rock",
+            "explanation": "The sermon ends with this comparison. The other house, built on sand, falls when the storm comes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "e2",
+    "title": "Parables and Miracles",
+    "description": "Jesus teaches with stories about seeds and roads. He also shares bread with a crowd.",
+    "colorTheme": "sky",
+    "lessons": [
+      {
+        "id": "e2-l1",
+        "unitId": "e2",
+        "title": "The Sower",
+        "subtitle": "One seed and four soils",
+        "verseRef": "Matthew 13:8",
+        "verseText": "Still other seed fell on good soil and produced a crop—a hundredfold, sixtyfold, or thirtyfold.",
+        "contextNote": "A parable is a short story, taken from daily life, that invites people to think. Many of those who listened to Jesus knew farm work well. Seed was sown by hand then, scattered over the ground.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "The crowd was so large that Jesus found another place to teach. Where?",
+            "reference": "Matthew 13:1-2",
+            "options": ["A boat", "The top of a mountain", "The temple gate"],
+            "correctIndex": 0,
+            "explanation": "“Such large crowds gathered around Him that He got into a boat.” The people listened to him from the shore."
+          },
+          {
+            "id": "e2-l1-e2",
+            "type": "timeline_order",
+            "prompt": "Put where the seeds fall in the order Jesus tells it, from first to last.",
+            "reference": "Matthew 13:3-8",
+            "events": [
+              {
+                "id": "espinos",
+                "label": "Among thorns, which choke them"
+              },
+              {
+                "id": "buena_tierra",
+                "label": "On good soil, and they bear fruit"
+              },
+              {
+                "id": "camino",
+                "label": "On the path, and birds eat them"
+              },
+              {
+                "id": "rocas",
+                "label": "On rocky ground, and the sun withers them"
+              }
+            ],
+            "correctOrderIds": ["camino", "rocas", "espinos", "buena_tierra"],
+            "explanation": "The seed is the same in all four cases. What changes is the soil where it falls."
+          },
+          {
+            "id": "e2-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 13:22",
+            "statement": "In the parable, the thorns stand for worries and wealth.",
+            "isTrue": true,
+            "explanation": "Jesus explains it himself: “the worries of this life and the deceitfulness of wealth” choke the word."
+          },
+          {
+            "id": "e2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "What do people who are like good soil do with the word?",
+            "reference": "Matthew 13:23",
+            "sentenceParts": ["is the one who hears the word and ", " it."],
+            "options": ["forgets", "understands", "hides"],
+            "correctAnswer": "understands",
+            "explanation": "They don’t all yield the same amount: some a hundred, some sixty and some thirty times what was sown. All of them bear fruit."
+          }
+        ]
+      },
+      {
+        "id": "e2-l2",
+        "unitId": "e2",
+        "title": "The Good Samaritan",
+        "subtitle": "Who is my neighbor?",
+        "verseRef": "Luke 10:27",
+        "verseText": "He answered, “‘Love the Lord your God with all your heart and with all your soul and with all your strength and with all your mind’ and ‘Love your neighbor as yourself.’”",
+        "contextNote": "An expert in the law of Moses talks with Jesus about the most important commandments, and Jesus tells him a story. It takes place on the road from Jerusalem to Jericho: about 17 miles downhill through the desert, known for being dangerous.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e2-l2-e1",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "John 4:9",
+            "statement": "In Jesus’ time, Jews and Samaritans got along well.",
+            "isTrue": false,
+            "explanation": "John says so when he tells of another meeting: “Jews do not associate with Samaritans.” That is why it is surprising who helps in this parable."
+          },
+          {
+            "id": "e2-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "What question does Jesus answer with this story?",
+            "reference": "Luke 10:25-30",
+            "options": ["Which is the road to Jericho?", "Who is my neighbor?", "How much does an inn cost?"],
+            "correctIndex": 1,
+            "explanation": "The expert in the law asked it. Instead of giving him a definition, Jesus told him a story."
+          },
+          {
+            "id": "e2-l2-e3",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Luke 10:30-35",
+            "events": [
+              {
+                "id": "cuidado",
+                "label": "A Samaritan treats the man’s wounds"
+              },
+              {
+                "id": "posada",
+                "label": "The Samaritan pays the innkeeper"
+              },
+              {
+                "id": "asalto",
+                "label": "Robbers attack a man"
+              },
+              {
+                "id": "sacerdote",
+                "label": "A priest sees him and passes by"
+              }
+            ],
+            "correctOrderIds": ["asalto", "sacerdote", "cuidado", "posada"],
+            "explanation": "A Levite, who helped in the temple, passed by too. The one who stopped was the one nobody expected."
+          },
+          {
+            "id": "e2-l2-e4",
+            "type": "word_order",
+            "prompt": "Complete what the Samaritan did after bandaging the wounds.",
+            "reference": "Luke 10:34",
+            "words": ["inn", "put", "own"],
+            "correctOrder": [
+              "Then",
+              "he",
+              "put",
+              "him",
+              "on",
+              "his",
+              "own",
+              "animal,",
+              "brought",
+              "him",
+              "to",
+              "an",
+              "inn"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 8, 9, 10, 11],
+            "explanation": "He had already treated the wounds with oil and wine, common remedies at that time."
+          }
+        ]
+      },
+      {
+        "id": "e2-l3",
+        "unitId": "e2",
+        "title": "The Feeding of the Five Thousand",
+        "subtitle": "A little bread for a big crowd",
+        "verseRef": "Matthew 14:20",
+        "verseText": "They all ate and were satisfied, and the disciples picked up twelve basketfuls of broken pieces that were left over.",
+        "contextNote": "Jesus has gone to a quiet place by the Sea of Galilee, but the people follow him on foot. It is getting late, and there is nowhere to buy food. Apart from the resurrection, it is the only miracle told in all four Gospels.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "What did the disciples suggest when it got late?",
+            "reference": "Mark 6:35-37",
+            "options": ["Going out to fish", "Sending the people to buy food", "Asking King Herod for food"],
+            "correctIndex": 1,
+            "explanation": "Jesus answered, “You give them something to eat.” They worked out that it would cost two hundred denarii, many months’ wages."
+          },
+          {
+            "id": "e2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "Who had the five loaves and the two fish?",
+            "reference": "John 6:9",
+            "sentenceParts": ["Here is a ", " with five barley loaves and two small fish."],
+            "options": ["shepherd", "soldier", "boy"],
+            "correctAnswer": "boy",
+            "explanation": "Andrew, one of the disciples, says this. Barley bread was the cheapest kind, the bread of ordinary people."
+          },
+          {
+            "id": "e2-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Put the events in order, from first to last.",
+            "reference": "Matthew 14:19-20",
+            "events": [
+              {
+                "id": "reparto",
+                "label": "The disciples hand out the bread"
+              },
+              {
+                "id": "sobras",
+                "label": "They pick up twelve baskets of leftovers"
+              },
+              {
+                "id": "hierba",
+                "label": "The people sit down on the grass"
+              },
+              {
+                "id": "bendicion",
+                "label": "Jesus blesses the food and breaks the loaves"
+              }
+            ],
+            "correctOrderIds": ["hierba", "bendicion", "reparto", "sobras"],
+            "explanation": "They started with five loaves and two fish. In the end, more was left over than they had at the start."
+          },
+          {
+            "id": "e2-l3-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 14:21",
+            "statement": "Five thousand people ate in all, counting women and children.",
+            "isTrue": false,
+            "explanation": "Matthew counts about five thousand men, “besides women and children.” In all, there were more."
+          }
+        ]
+      }
+    ]
   }
 ]

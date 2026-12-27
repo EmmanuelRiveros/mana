@@ -2,7 +2,7 @@
 
 App en español, inglés y portugués brasileño para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
-**Estado: MVP completo (Fase 4).** Se pueden jugar 2 rutas, con 5 unidades y 15 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. Para empezar de cero, usa «Reiniciar progreso» en Perfil.
+**Estado: MVP completo (Fase 4).** Se pueden jugar 3 rutas, con 7 unidades y 21 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. Para empezar de cero, usa «Reiniciar progreso» en Perfil.
 
 ## Usarlo
 
@@ -21,8 +21,8 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | Archivo                      | Qué contiene                                                                    |
 | ---------------------------- | ------------------------------------------------------------------------------- |
 | `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios                        |
-| `src/data/routes.json`       | Las 2 rutas y las unidades de cada una                                          |
-| `src/data/units.json`        | 5 unidades, con 3 lecciones cada una                                            |
+| `src/data/routes.json`       | Las 3 rutas y las unidades de cada una                                          |
+| `src/data/units.json`        | 7 unidades, con 3 lecciones cada una                                            |
 | `src/data/dailyVerses.json`  | 30 versículos diarios                                                           |
 | `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                             |
 | `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                    |

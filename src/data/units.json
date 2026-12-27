@@ -1061,5 +1061,446 @@
         ]
       }
     ]
+  },
+  {
+    "id": "e1",
+    "title": "Vida y enseñanzas de Jesús",
+    "description": "Un niño nace en Belén, crece y empieza a enseñar en Galilea. Los Evangelios cuentan quién es y qué enseña.",
+    "colorTheme": "amber",
+    "lessons": [
+      {
+        "id": "e1-l1",
+        "unitId": "e1",
+        "title": "El nacimiento en Belén",
+        "subtitle": "Una buena noticia de noche",
+        "verseRef": "Lucas 2:10-12",
+        "verseText": "“¡No tengan miedo!” – les dijo el ángel. “Estoy aquí para darles la buena noticia que traerá felicidad a todos. El Salvador ha nacido hoy, aquí en la ciudad de David. Él es el Mesías, el Señor. Lo reconocerán por esta señal: encontrarán al niño envuelto en tiras de tela y acostado en un pesebre”.",
+        "contextNote": "Roma gobierna la tierra de Israel, y Herodes es rey bajo su autoridad. Belén es un pueblo pequeño, a unos 8 kilómetros de Jerusalén, y allí había nacido el rey David. El nombre Jesús viene del hebreo y significa «el Señor salva».",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Por qué viajaron José y María a Belén?",
+            "reference": "Lucas 2:1-5",
+            "options": [
+              "Para visitar a unos familiares",
+              "Para registrarse en un censo",
+              "Para celebrar la Pascua"
+            ],
+            "correctIndex": 1,
+            "explanation": "El emperador Augusto ordenó el censo. José fue a Belén porque era “descendiente del Rey David”, que nació allí."
+          },
+          {
+            "id": "e1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "¿Dónde acostó María al niño?",
+            "reference": "Lucas 2:7",
+            "sentenceParts": [
+              "Lo envolvió en tiras de tela y lo puso en un ",
+              " porque la posada no tenía más habitaciones disponibles."
+            ],
+            "options": ["pesebre", "palacio", "barco"],
+            "correctAnswer": "pesebre",
+            "explanation": "Un pesebre es el cajón donde comen los animales. Lucas no menciona una mula ni un buey: vienen de la tradición."
+          },
+          {
+            "id": "e1-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 2:1-11",
+            "statement": "La Biblia dice que los sabios de oriente eran tres.",
+            "isTrue": false,
+            "explanation": "Mateo habla de “unos hombres sabios”, sin decir cuántos. La idea de que eran tres viene de los regalos: oro, incienso y mirra."
+          },
+          {
+            "id": "e1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena la noche de los pastores, de lo primero a lo último.",
+            "reference": "Lucas 2:8-20",
+            "events": [
+              {
+                "id": "noticia",
+                "label": "Cuentan a todos lo que oyeron sobre el niño"
+              },
+              {
+                "id": "angel",
+                "label": "Un ángel se aparece a los pastores"
+              },
+              {
+                "id": "regreso",
+                "label": "Los pastores regresan alabando a Dios"
+              },
+              {
+                "id": "visita",
+                "label": "Encuentran a María, a José y al niño"
+              }
+            ],
+            "correctOrderIds": ["angel", "visita", "noticia", "regreso"],
+            "explanation": "Los primeros en recibir la noticia fueron unos pastores que trabajaban de noche. Mientras tanto, “María guardaba en su corazón todas las cosas que habían sucedido”."
+          }
+        ]
+      },
+      {
+        "id": "e1-l2",
+        "unitId": "e1",
+        "title": "El bautismo de Jesús",
+        "subtitle": "Una voz desde el cielo",
+        "verseRef": "Marcos 1:11",
+        "verseText": "Entonces una voz del cielo dijo: “Tú eres mi hijo, al que amo. Estoy muy agradado de ti”.",
+        "contextNote": "Juan el Bautista predica en el desierto de Judea y pide a la gente que cambie de vida. Bautizar significa sumergir en agua: era una señal de ese cambio. Los cuatro Evangelios hablan de Juan antes de contar lo que Jesús hizo en público.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e1-l2-e1",
+            "type": "fill_blank",
+            "prompt": "¿En qué río fue bautizado Jesús?",
+            "reference": "Marcos 1:9",
+            "sentenceParts": ["fue bautizado por Juan en el río ", "."],
+            "options": ["Nilo", "Éufrates", "Jordán"],
+            "correctAnswer": "Jordán",
+            "explanation": "Es el mismo río que Israel cruzó con Josué para entrar en Canaán, siglos antes."
+          },
+          {
+            "id": "e1-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "¿Cómo reaccionó Juan cuando Jesús le pidió el bautismo?",
+            "reference": "Mateo 3:13-15",
+            "options": [
+              "Trató de hacerlo cambiar de opinión",
+              "Lo bautizó sin decir nada",
+              "Le pidió una señal"
+            ],
+            "correctIndex": 0,
+            "explanation": "Juan le dijo: “Yo soy quien necesito ser bautizado por ti”. Jesús insistió, y Juan aceptó."
+          },
+          {
+            "id": "e1-l2-e3",
+            "type": "word_order",
+            "prompt": "Completa lo que vio Jesús al salir del agua.",
+            "reference": "Mateo 3:16",
+            "words": ["paloma", "descendía", "Espíritu"],
+            "correctOrder": [
+              "él",
+              "vio",
+              "al",
+              "Espíritu",
+              "de",
+              "Dios",
+              "como",
+              "una",
+              "paloma",
+              "que",
+              "descendía"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 9],
+            "explanation": "Los cuatro Evangelios comparan al Espíritu con una paloma. Por eso la paloma es uno de los símbolos cristianos más conocidos."
+          },
+          {
+            "id": "e1-l2-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Lucas 3:21-23",
+            "statement": "Jesús era un niño cuando Juan lo bautizó.",
+            "isTrue": false,
+            "explanation": "Lucas dice que “Jesús tenía aproximadamente treinta años” cuando empezó su labor pública, que sitúa después del bautismo."
+          }
+        ]
+      },
+      {
+        "id": "e1-l3",
+        "unitId": "e1",
+        "title": "El Sermón del Monte",
+        "subtitle": "Una forma distinta de vivir",
+        "verseRef": "Mateo 5:14",
+        "verseText": "Ustedes son la luz del mundo. Una ciudad que está construida sobre lo alto de una montaña no puede ocultarse.",
+        "contextNote": "Jesús recorre Galilea, y lo sigue gente de muchos lugares. Mateo reúne en tres capítulos, del 5 al 7, una larga enseñanza sobre cómo vivir. Allí están también el Padre Nuestro y las Bienaventuranzas, que empiezan con la palabra «benditos».",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e1-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Dónde se sentó Jesús a enseñar?",
+            "reference": "Mateo 5:1",
+            "options": ["En una barca", "En el templo", "En una montaña"],
+            "correctIndex": 2,
+            "explanation": "“Allí se sentó junto con sus discípulos”. En aquella época, los maestros solían enseñar sentados. No se sabe con certeza qué montaña era."
+          },
+          {
+            "id": "e1-l3-e2",
+            "type": "word_order",
+            "prompt": "Completa una de las Bienaventuranzas.",
+            "reference": "Mateo 5:9",
+            "words": ["Dios", "llamados", "hijos"],
+            "correctOrder": [
+              "Benditos",
+              "aquellos",
+              "que",
+              "trabajan",
+              "por",
+              "traer",
+              "la",
+              "paz,",
+              "porque",
+              "ellos",
+              "serán",
+              "llamados",
+              "hijos",
+              "de",
+              "Dios"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13],
+            "explanation": "Jesús no habla solo de quien evita los conflictos, sino de quien trabaja para que haya paz."
+          },
+          {
+            "id": "e1-l3-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 5:43-44",
+            "statement": "Jesús enseñó a amar solo a los amigos.",
+            "isTrue": false,
+            "explanation": "Fue más lejos: “amen a sus enemigos”. También pidió orar por quienes nos persiguen."
+          },
+          {
+            "id": "e1-l3-e4",
+            "type": "fill_blank",
+            "prompt": "Jesús compara a quien pone en práctica sus palabras con un constructor. ¿Dónde hizo su casa?",
+            "reference": "Mateo 7:24",
+            "sentenceParts": ["es como el hombre sabio que construyó su casa sobre la ", " sólida."],
+            "options": ["arena", "roca", "madera"],
+            "correctAnswer": "roca",
+            "explanation": "Con esta comparación termina el sermón. La otra casa, construida sobre arena, se derrumba cuando llega la tormenta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "e2",
+    "title": "Parábolas y milagros",
+    "description": "Jesús enseña con historias de semillas y caminos. También comparte pan con una multitud.",
+    "colorTheme": "sky",
+    "lessons": [
+      {
+        "id": "e2-l1",
+        "unitId": "e2",
+        "title": "El sembrador",
+        "subtitle": "Una semilla y cuatro suelos",
+        "verseRef": "Mateo 13:8",
+        "verseText": "No obstante, otras semillas cayeron en buen suelo. Esas semillas produjeron una cosecha—algunas cien, otras sesenta, y otras treinta veces lo que se había plantado.",
+        "contextNote": "Una parábola es una historia corta, tomada de la vida diaria, que invita a pensar. Muchos de los que escuchaban a Jesús conocían el trabajo del campo. Entonces se sembraba a mano, lanzando las semillas sobre la tierra.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Había tanta gente que Jesús buscó otro lugar para enseñar. ¿Cuál?",
+            "reference": "Mateo 13:1-2",
+            "options": ["Una barca", "La cima de una montaña", "La puerta del templo"],
+            "correctIndex": 0,
+            "explanation": "Se reunieron “tantas personas, que tuvo que subirse a una barca”. La gente lo escuchaba de pie en la playa."
+          },
+          {
+            "id": "e2-l1-e2",
+            "type": "timeline_order",
+            "prompt": "Ordena dónde caen las semillas, de lo primero a lo último que cuenta Jesús.",
+            "reference": "Mateo 13:3-8",
+            "events": [
+              {
+                "id": "espinos",
+                "label": "Entre espinos, que las ahogan"
+              },
+              {
+                "id": "buena_tierra",
+                "label": "En buena tierra, y dan fruto"
+              },
+              {
+                "id": "camino",
+                "label": "En el camino, y se las comen las aves"
+              },
+              {
+                "id": "rocas",
+                "label": "Entre rocas, y el sol las seca"
+              }
+            ],
+            "correctOrderIds": ["camino", "rocas", "espinos", "buena_tierra"],
+            "explanation": "La semilla es la misma en los cuatro casos. Lo que cambia es el suelo donde cae."
+          },
+          {
+            "id": "e2-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 13:22",
+            "statement": "En la parábola, los espinos representan las preocupaciones y el dinero.",
+            "isTrue": true,
+            "explanation": "Jesús mismo lo explica: “las preocupaciones de la vida y la tentación por el dinero” ahogan el mensaje."
+          },
+          {
+            "id": "e2-l1-e4",
+            "type": "fill_blank",
+            "prompt": "¿Qué hacen con el mensaje las personas que son como la buena tierra?",
+            "reference": "Mateo 13:23",
+            "sentenceParts": ["son las personas que escuchan el mensaje, lo ", ", y producen buena cosecha"],
+            "options": ["olvidan", "entienden", "esconden"],
+            "correctAnswer": "entienden",
+            "explanation": "No todas dan la misma cantidad: unas cien, otras sesenta y otras treinta veces lo sembrado. En todas hay fruto."
+          }
+        ]
+      },
+      {
+        "id": "e2-l2",
+        "unitId": "e2",
+        "title": "El buen samaritano",
+        "subtitle": "¿Quién es mi prójimo?",
+        "verseRef": "Lucas 10:27",
+        "verseText": "“Amarás al Señor tu Dios con todo tu corazón, y con todo tu espíritu, y con todas tus fuerzas, y con toda tu mente; y amarás a tu prójimo como a ti mismo”, respondió el hombre.",
+        "contextNote": "Un experto en la ley de Moisés habla con Jesús sobre los mandamientos más importantes, y Jesús le cuenta una historia. Ocurre en el camino de Jerusalén a Jericó: unos 27 kilómetros de bajada por el desierto, con fama de peligroso.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e2-l2-e1",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Juan 4:9",
+            "statement": "En tiempos de Jesús, judíos y samaritanos se llevaban bien.",
+            "isTrue": false,
+            "explanation": "Juan lo dice al contar otro encuentro: “los judíos no se asocian con los samaritanos”. Por eso sorprende quién ayuda en esta parábola."
+          },
+          {
+            "id": "e2-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "¿Qué pregunta responde Jesús con esta historia?",
+            "reference": "Lucas 10:25-30",
+            "options": [
+              "¿Cuál es el camino a Jericó?",
+              "¿Quién es mi prójimo?",
+              "¿Cuánto cuesta una posada?"
+            ],
+            "correctIndex": 1,
+            "explanation": "La hizo el experto en la ley. En vez de darle una definición, Jesús le contó una historia."
+          },
+          {
+            "id": "e2-l2-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Lucas 10:30-35",
+            "events": [
+              {
+                "id": "cuidado",
+                "label": "Un samaritano cura las heridas del hombre"
+              },
+              {
+                "id": "posada",
+                "label": "El samaritano paga la posada"
+              },
+              {
+                "id": "asalto",
+                "label": "Unos ladrones atacan a un hombre"
+              },
+              {
+                "id": "sacerdote",
+                "label": "Un sacerdote lo ve y sigue de largo"
+              }
+            ],
+            "correctOrderIds": ["asalto", "sacerdote", "cuidado", "posada"],
+            "explanation": "También pasó de largo un levita, que ayudaba en el templo. Quien se detuvo fue el que nadie esperaba."
+          },
+          {
+            "id": "e2-l2-e4",
+            "type": "word_order",
+            "prompt": "Completa lo que hizo el samaritano después de vendar las heridas.",
+            "reference": "Lucas 10:34",
+            "words": ["posada", "hombre", "asno"],
+            "correctOrder": [
+              "Entonces",
+              "puso",
+              "al",
+              "hombre",
+              "sobre",
+              "su",
+              "asno",
+              "y",
+              "lo",
+              "llevó",
+              "a",
+              "una",
+              "posada"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 7, 8, 9, 10, 11],
+            "explanation": "Antes le había curado las heridas con aceite y vino, remedios comunes en aquella época."
+          }
+        ]
+      },
+      {
+        "id": "e2-l3",
+        "unitId": "e2",
+        "title": "La multiplicación de los panes",
+        "subtitle": "Poco pan para mucha gente",
+        "verseRef": "Mateo 14:20",
+        "verseText": "Todos comieron hasta que quedaron saciados. Entonces los discípulos recogieron las sobras y llenaron doce canastas.",
+        "contextNote": "Jesús se ha ido a un lugar apartado junto al lago de Galilea, pero la gente lo sigue a pie. Se hace tarde y allí no hay dónde comprar comida. Aparte de la resurrección, es el único milagro que cuentan los cuatro Evangelios.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué propusieron los discípulos cuando se hizo tarde?",
+            "reference": "Marcos 6:35-37",
+            "options": [
+              "Salir a pescar",
+              "Que la gente fuera a comprar comida",
+              "Pedir comida al rey Herodes"
+            ],
+            "correctIndex": 1,
+            "explanation": "Jesús les respondió: “Denles ustedes de comer”. Ellos calcularon que haría falta el salario de muchos meses."
+          },
+          {
+            "id": "e2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "¿Quién tenía los cinco panes y los dos peces?",
+            "reference": "Juan 6:9",
+            "sentenceParts": ["Hay un ", " aquí que tiene cinco panes de cebada y un par de peces"],
+            "options": ["pastor", "soldado", "niño"],
+            "correctAnswer": "niño",
+            "explanation": "Lo dice Andrés, uno de los discípulos. El pan de cebada era el más barato, el de la gente sencilla."
+          },
+          {
+            "id": "e2-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que pasó, de lo primero a lo último.",
+            "reference": "Mateo 14:19-20",
+            "events": [
+              {
+                "id": "reparto",
+                "label": "Los discípulos reparten el pan"
+              },
+              {
+                "id": "sobras",
+                "label": "Recogen doce canastas de sobras"
+              },
+              {
+                "id": "hierba",
+                "label": "La gente se sienta en la hierba"
+              },
+              {
+                "id": "bendicion",
+                "label": "Jesús bendice la comida y parte los panes"
+              }
+            ],
+            "correctOrderIds": ["hierba", "bendicion", "reparto", "sobras"],
+            "explanation": "Empezaron con cinco panes y dos peces. Al final sobró más de lo que había al principio."
+          },
+          {
+            "id": "e2-l3-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 14:21",
+            "statement": "En total comieron cinco mil personas, contando a las mujeres y los niños.",
+            "isTrue": false,
+            "explanation": "Mateo cuenta unos cinco mil hombres, “sin contar las mujeres y los niños”. En total eran más."
+          }
+        ]
+      }
+    ]
   }
 ]

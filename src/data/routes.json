@@ -8,5 +8,10 @@
     "id": "exodus",
     "title": "Éxodo y Tierra Prometida",
     "unitIds": ["u1", "u2", "u3"]
+  },
+  {
+    "id": "gospels",
+    "title": "Los Evangelios",
+    "unitIds": ["e1", "e2"]
   }
 ]
