@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CONTENT } from '../src/data';
-import { findNearMiss, isSameTry, judge, type NearMiss } from '../src/lib/nearMiss';
+import { findNearMiss, isSameTry, judge, longestIncreasing, type NearMiss } from '../src/lib/nearMiss';
 
 /** Comprueba un orden como lo hace la lección. */
 const check = (order: string[], correct: string[], warned?: NearMiss) => {
@@ -29,7 +29,7 @@ for (const { correct, swapped, otherSwap, correctCount } of [
   test(`${total} sucesos: un solo intercambio avisa y dice cuántos están bien`, () => {
     const { nearMiss, verdict } = check(swapped, correct);
     assert.equal(verdict, 'almost');
-    assert.deepEqual(nearMiss, { order: swapped, correctCount, total });
+    assert.deepEqual(nearMiss, { kind: 'swap', order: swapped, correctCount, total });
   });
 
   test(`${total} sucesos: tras el aviso, corregir es un acierto`, () => {
@@ -50,16 +50,58 @@ for (const { correct, swapped, otherSwap, correctCount } of [
     assert.equal(isSameTry(findNearMiss(correct, correct), warned), false);
     assert.equal(isSameTry(findNearMiss(swapped, correct), undefined), false);
   });
-
-  test(`${total} sucesos: con 3 o más puestos mal no hay aviso`, () => {
-    const verdicts = permutations(correct).map((order) => check(order, correct).verdict);
-    const count = (verdict: string) => verdicts.filter((other) => other === verdict).length;
-    assert.equal(count('correct'), 1);
-    // Tantos avisos como pares se pueden formar.
-    assert.equal(count('almost'), (total * (total - 1)) / 2);
-    assert.equal(check([...correct.slice(1), correct[0]], correct).verdict, 'wrong');
-  });
 }
+
+const FOUR = ['a', 'b', 'c', 'd'];
+/** Los órdenes de `correct` que reciben cada tipo de aviso, o ninguno. */
+const kinds = (correct: string[]) => {
+  const all = permutations(correct).map((order) => findNearMiss(order, correct)?.kind);
+  const count = (kind?: string) => all.filter((other) => other === kind).length;
+  return { swap: count('swap'), moveOne: count('move_one'), none: count() };
+};
+
+test('la subsecuencia creciente más larga', () => {
+  assert.equal(longestIncreasing([]), 0);
+  assert.equal(longestIncreasing([0, 1, 2, 3]), 4);
+  assert.equal(longestIncreasing([3, 0, 1, 2]), 3);
+  assert.equal(longestIncreasing([1, 0, 3, 2]), 2);
+  assert.equal(longestIncreasing([3, 2, 1, 0]), 1);
+  assert.equal(longestIncreasing([1, 1]), 1);
+});
+
+test('4 sucesos: una sola tarjeta recorrida avisa aunque haya 3 o 4 puestos mal', () => {
+  for (const [order, correctCount] of [
+    [['d', 'a', 'b', 'c'], 0],
+    [['b', 'c', 'd', 'a'], 0],
+    [['c', 'a', 'b', 'd'], 1],
+    [['a', 'c', 'd', 'b'], 1],
+  ] as const) {
+    const { nearMiss, verdict } = check([...order], FOUR);
+    assert.equal(verdict, 'almost');
+    assert.deepEqual(nearMiss, { kind: 'move_one', order, correctCount, total: 4 });
+    assert.equal(isSameTry(nearMiss, nearMiss), true);
+    assert.equal(check(FOUR, FOUR, nearMiss).verdict, 'correct');
+    assert.equal(check(['b', 'a', 'c', 'd'], FOUR, nearMiss).verdict, 'wrong');
+  }
+});
+
+test('dos vecinos cambiados cumplen las dos reglas, y gana el intercambio', () => {
+  assert.equal(findNearMiss(['a', 'c', 'b', 'd'], FOUR)?.kind, 'swap');
+});
+
+test('con más de un error no hay aviso', () => {
+  for (const order of [
+    ['d', 'c', 'b', 'a'],
+    ['b', 'a', 'd', 'c'],
+    ['c', 'd', 'a', 'b'],
+  ]) {
+    assert.equal(check(order, FOUR).verdict, 'wrong');
+  }
+  // De los 24 órdenes de 4: el correcto y 11 con más errores no avisan.
+  assert.deepEqual(kinds(FOUR), { swap: 6, moveOne: 6, none: 12 });
+  // Con 3, los dos que tienen los 3 puestos mal son un fallo.
+  assert.deepEqual(kinds(['a', 'b', 'c']), { swap: 3, moveOne: 0, none: 3 });
+});
 
 test('un orden incompleto no es un casi', () => {
   assert.equal(findNearMiss(['b', 'a'], ['a', 'b', 'c', 'd']), undefined);

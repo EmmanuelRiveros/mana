@@ -104,12 +104,15 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
   );
 }
 
-/** Aviso de que falta intercambiar dos sucesos. No dice cuáles ni muestra la explicación. */
+/** Aviso de que solo queda un error al ordenar. No dice qué sucesos son ni muestra la explicación. */
 export function NearMissBanner({ nearMiss, onFix }: { nearMiss: NearMiss; onFix: () => void }) {
   const t = useMessages();
+  const { kind, correctCount, total } = nearMiss;
   return (
     <Banner verdict="almost" action={t.lesson.fix} onAction={onFix}>
-      <p className="mt-2 mb-4 leading-snug">{t.lesson.almostDetail(nearMiss.correctCount, nearMiss.total)}</p>
+      <p className="mt-2 mb-4 leading-snug">
+        {kind === 'swap' ? t.lesson.almostSwap(correctCount, total) : t.lesson.almostMoveOne}
+      </p>
     </Banner>
   );
 }

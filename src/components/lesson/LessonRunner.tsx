@@ -64,7 +64,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
-  /** Presente cuando a la respuesta actual solo le falta intercambiar dos sucesos. */
+  /** Presente cuando a la respuesta actual solo le queda un error al ordenar. */
   const [nearMiss, setNearMiss] = useState<NearMiss>();
   /** La respuesta que recibió el aviso «¡Casi lo tienes!» en este turno. Solo hay un aviso por turno. */
   const [warned, setWarned] = useState<NearMiss>();

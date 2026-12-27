@@ -175,8 +175,8 @@ for (const edition of [spanish, english, portuguese]) {
   const exercise = lesson.exercises.find((candidate) => candidate.type === 'timeline_order')!;
   const [first, second, third, fourth] = exercise.correctOrderIds;
 
-  /** Acierta todo hasta el ejercicio de ordenar, que es el último, y lo comprueba con dos sucesos cambiados. */
-  async function checkSwapped(page: Page) {
+  /** Acierta todo hasta el ejercicio de ordenar, que es el último, y lo comprueba en el orden de `ids`. */
+  async function checkOrder(page: Page, ids: string[]) {
     await page.addInitScript(
       (saved) => localStorage.setItem('mana-settings', saved),
       JSON.stringify({ version: 2, state: { language: edition.language, soundOn: true } }),
@@ -189,10 +189,11 @@ for (const edition of [spanish, english, portuguese]) {
       await button(page, t.lesson.check).click();
       await button(page, t.lesson.continue).click();
     }
-    await tapEvents(page, exercise, [first, second, fourth, third]);
+    await tapEvents(page, exercise, ids);
     await button(page, t.lesson.check).click();
     return problems;
   }
+  const checkSwapped = (page: Page) => checkOrder(page, [first, second, fourth, third]);
 
   const banner = (page: Page) => page.locator('[data-verdict="almost"]');
   const hearts = (page: Page, count: number) =>
@@ -204,7 +205,7 @@ for (const edition of [spanish, english, portuguese]) {
     const problems = await checkSwapped(page);
     const dialog = page.getByRole('dialog');
     await expect(banner(page)).toContainText(t.lesson.almost);
-    await expect(banner(page)).toContainText(t.lesson.almostDetail(2, 4));
+    await expect(banner(page)).toContainText(t.lesson.almostSwap(2, 4));
     await expect(banner(page)).toBeFocused();
     await expect(banner(page).locator('[data-mood="encourage"]')).toBeAttached();
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
@@ -231,6 +232,28 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(dialog.getByText(t.summary.percent(100))).toBeVisible();
     await button(page, t.lesson.backToMap).click();
     await stat(page, t.hud.hearts(5, 5));
+    expect(problems).toEqual([]);
+  });
+
+  test(`casi: una tarjeta que desplazó a las demás también avisa (${edition.name})`, async ({ page }) => {
+    const problems = await checkOrder(page, [fourth, first, second, third]);
+    const dialog = page.getByRole('dialog');
+    await expect(banner(page)).toContainText(t.lesson.almost);
+    await expect(banner(page)).toContainText(t.lesson.almostMoveOne);
+    await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
+    await hearts(page, 5);
+    await expectGoodLayout(page, t.lesson.fix);
+    await button(page, t.lesson.fix).click();
+    await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
+    await expect(button(page, t.lesson.check)).toBeDisabled();
+
+    // Basta con quitarla y volver a ponerla al final.
+    await tapEvents(page, exercise, [fourth, fourth]);
+    await button(page, t.lesson.check).click();
+    await expect(dialog.getByText(t.lesson.correct)).toBeVisible();
+    await hearts(page, 5);
+    await button(page, t.lesson.continue).click();
+    await expect(dialog.getByText(t.summary.percent(100))).toBeVisible();
     expect(problems).toEqual([]);
   });
 

@@ -39,8 +39,9 @@ export const pt: Messages = {
     backToMap: 'Voltar ao mapa',
     correct: 'Correto!',
     almost: 'Quase lá!',
-    almostDetail: (correctCount, total) =>
+    almostSwap: (correctCount, total) =>
       `${correctCount} de ${total} ${correctCount === 1 ? 'está' : 'estão'} no lugar certo; só falta trocar dois.`,
+    almostMoveOne: 'A ordem está muito boa, mas há um único cartão fora do lugar.',
     fix: 'Corrigir',
     wrong: 'Desta vez não',
     retry: 'Revisão',
