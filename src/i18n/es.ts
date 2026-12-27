@@ -40,7 +40,6 @@ export const es = {
     almostSwap: (correctCount: number, total: number) =>
       `${correctCount} de ${total} ${correctCount === 1 ? 'está' : 'están'} en su lugar; solo te falta intercambiar dos.`,
     almostMoveOne: 'El orden va muy bien, pero hay una sola tarjeta fuera de lugar.',
-    fix: 'Corregir',
     wrong: 'Esta vez no',
     retry: 'Repaso',
     practiceMode: 'Modo práctica.',

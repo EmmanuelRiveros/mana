@@ -53,6 +53,16 @@ for (const { correct, swapped, otherSwap, correctCount } of [
 }
 
 const FOUR = ['a', 'b', 'c', 'd'];
+
+test('tras el aviso, de los 24 órdenes solo se bloquea el avisado, también al volver a él', () => {
+  for (const order of permutations(FOUR)) {
+    const warned = findNearMiss(order, FOUR);
+    if (!warned) continue;
+    const blocked = permutations(FOUR).filter((other) => isSameTry(findNearMiss(other, FOUR), warned));
+    assert.deepEqual(blocked, [order]);
+  }
+});
+
 /** Los órdenes de `correct` que reciben cada tipo de aviso, o ninguno. */
 const kinds = (correct: string[]) => {
   const all = permutations(correct).map((order) => findNearMiss(order, correct)?.kind);

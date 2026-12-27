@@ -42,7 +42,6 @@ export const en: Messages = {
     almostSwap: (correctCount, total) =>
       `${correctCount} of ${total} ${correctCount === 1 ? 'is' : 'are'} in the right place. You just need to swap two.`,
     almostMoveOne: 'Your order looks great, but just one card is out of place.',
-    fix: 'Fix it',
     wrong: 'Not this time',
     retry: 'Review',
     practiceMode: 'Practice mode.',

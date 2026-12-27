@@ -196,6 +196,20 @@ for (const edition of [spanish, english, portuguese]) {
   const checkSwapped = (page: Page) => checkOrder(page, [first, second, fourth, third]);
 
   const banner = (page: Page) => page.locator('[data-verdict="almost"]');
+  const flagged = (page: Page) => page.locator('[data-flagged]');
+  /** Con el aviso abierto y sin desplazar nada a mano, la última tarjeta se ve entera y nada la cubre. */
+  async function expectLastCardReachable(page: Page) {
+    const last = page.getByRole('dialog').getByRole('listitem').last().getByRole('button');
+    await expect(last).toBeInViewport({ ratio: 0.99 });
+    const isUncovered = () =>
+      last.evaluate((card) => {
+        const { left, right, top, bottom } = card.getBoundingClientRect();
+        return [top + 4, bottom - 4].every((y) =>
+          card.contains(document.elementFromPoint((left + right) / 2, y)),
+        );
+      });
+    await expect.poll(isUncovered, { message: 'el aviso tapa la última tarjeta' }).toBe(true);
+  }
   const hearts = (page: Page, count: number) =>
     expect(page.getByRole('dialog').getByText(t.hud.hearts(count, 5))).toBeAttached();
 
@@ -206,23 +220,35 @@ for (const edition of [spanish, english, portuguese]) {
     const dialog = page.getByRole('dialog');
     await expect(banner(page)).toContainText(t.lesson.almost);
     await expect(banner(page)).toContainText(t.lesson.almostSwap(2, 4));
-    await expect(banner(page)).toBeFocused();
+    await expect(page.locator('[aria-live="polite"]').filter({ has: banner(page) })).toBeAttached();
+    await expect(banner(page).getByRole('button')).toHaveCount(0);
+    expect(await banner(page).evaluate((element) => element.contains(document.activeElement))).toBe(false);
     await expect(banner(page).locator('[data-mood="encourage"]')).toBeAttached();
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
     await expect(dialog.getByText(t.exercise.correctOrder)).toHaveCount(0);
     await hearts(page, 5);
-    await expectGoodLayout(page, t.lesson.fix);
+    await expectGoodLayout(page, t.lesson.check);
+    await expectLastCardReachable(page);
 
     // Se conserva el orden, y no se puede comprobar otra vez sin cambiarlo.
-    await button(page, t.lesson.fix).click();
+    await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
+    await expect(flagged(page)).toHaveCount(4);
+    await expect(button(page, t.lesson.check)).toBeDisabled();
+    await button(page, t.lesson.check).click({ force: true });
+    await expect(banner(page)).toBeVisible();
+    await hearts(page, 5);
+
+    // Basta con tocar una tarjeta: el aviso y el resaltado se van. Volver al mismo orden sigue bloqueado.
+    await tapEvents(page, exercise, [third]);
     await expect(banner(page)).toHaveCount(0);
-    await expect(dialog.getByRole('listitem').first().getByRole('button')).toBeFocused();
+    await expect(flagged(page)).toHaveCount(0);
+    await tapEvents(page, exercise, [third]);
     await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
     await expect(button(page, t.lesson.check)).toBeDisabled();
-    await tapEvents(page, exercise, [third, third]);
-    await expect(button(page, t.lesson.check)).toBeDisabled();
+    await expect(banner(page)).toHaveCount(0);
 
     await tapEvents(page, exercise, [fourth, fourth]);
+    await expect(button(page, t.lesson.check)).toBeEnabled();
     await button(page, t.lesson.check).click();
     await expect(dialog.getByText(t.lesson.correct)).toBeVisible();
     await expect(dialog.getByText(exercise.explanation)).toBeVisible();
@@ -242,8 +268,8 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(banner(page)).toContainText(t.lesson.almostMoveOne);
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
     await hearts(page, 5);
-    await expectGoodLayout(page, t.lesson.fix);
-    await button(page, t.lesson.fix).click();
+    await expectGoodLayout(page, t.lesson.check);
+    await expectLastCardReachable(page);
     await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
     await expect(button(page, t.lesson.check)).toBeDisabled();
 
@@ -262,7 +288,6 @@ for (const edition of [spanish, english, portuguese]) {
   }) => {
     const problems = await checkSwapped(page);
     const dialog = page.getByRole('dialog');
-    await button(page, t.lesson.fix).click();
     // Otro par cambiado: ya no hay segundo aviso.
     await tapEvents(page, exercise, [first, second, third, fourth, second, first, third, fourth]);
     await button(page, t.lesson.check).click();
@@ -276,7 +301,6 @@ for (const edition of [spanish, english, portuguese]) {
     await tapEvents(page, exercise, [second, first, third, fourth]);
     await button(page, t.lesson.check).click();
     await expect(banner(page)).toBeVisible();
-    await button(page, t.lesson.fix).click();
     await tapEvents(page, exercise, [third, third]);
     await button(page, t.lesson.check).click();
     await expect(dialog.getByText(t.lesson.wrong)).toBeVisible();
@@ -289,6 +313,25 @@ for (const edition of [spanish, english, portuguese]) {
   });
 
   if (edition !== spanish) continue;
+  test('casi: tras el aviso se sigue con el teclado, sin pasar por ningún botón', async ({ page }) => {
+    await checkSwapped(page);
+    await expect(banner(page)).toBeVisible();
+    // El foco sigue en «Comprobar», y volver a pulsarlo no hace nada.
+    await expect(button(page, t.lesson.check)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(banner(page)).toBeVisible();
+    await hearts(page, 5);
+    // El orden es 1, 2, 4, 3: el foco vuelve atrás hasta la penúltima tarjeta, y al quitarla y ponerla queda bien.
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.getByRole('dialog').getByRole('listitem').nth(2).getByRole('button')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(banner(page)).toHaveCount(0);
+    await page.keyboard.press('Enter');
+    await button(page, t.lesson.check).click();
+    await expect(page.getByRole('dialog').getByText(t.lesson.correct)).toBeVisible();
+  });
+
   test('casi: con «reducir movimiento» el aviso no se desliza', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     // Guarda todos los desplazamientos del aviso desde que aparece.
@@ -301,7 +344,10 @@ for (const edition of [spanish, english, portuguese]) {
       new MutationObserver(look).observe(document, { subtree: true, childList: true, attributes: true });
     });
     await checkSwapped(page);
-    await expectGoodLayout(page, t.lesson.fix);
+    await expectGoodLayout(page, t.lesson.check);
+    // El resaltado queda fijo, sin parpadear.
+    await expect(flagged(page)).toHaveCount(4);
+    await expect(flagged(page).first()).toHaveCSS('animation-name', 'none');
     const moves = await page.evaluate(() => (window as unknown as { moves: string[] }).moves);
     expect(moves.length).toBeGreaterThan(0);
     expect([...new Set(moves)]).toEqual(['none']);

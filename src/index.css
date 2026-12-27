@@ -3,11 +3,19 @@
 @theme {
   --color-cream: #faf9f6;
   --animate-halo: halo 1.8s ease-in-out infinite;
+  --animate-flag: flag 0.8s ease-in-out 3;
 
   @keyframes halo {
     50% {
       transform: scale(1.1);
       opacity: 0.6;
+    }
+  }
+
+  /* Tres parpadeos del borde; después queda fijo. */
+  @keyframes flag {
+    50% {
+      box-shadow: 0 0 0 0 transparent;
     }
   }
 }

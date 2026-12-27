@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { CircleCheck, CircleX, Lightbulb, type LucideIcon } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import { PANEL_SPRING, POP_SPRING } from '../../lib/motion';
 import { narrateExplanation } from '../../lib/narration';
@@ -21,7 +21,6 @@ const STYLES = {
   almost: {
     Icon: Lightbulb,
     panel: 'bg-amber-100 text-amber-950 shadow-amber-100',
-    tone: 'warning',
     mood: 'encourage',
   },
   wrong: {
@@ -34,30 +33,27 @@ const STYLES = {
 
 interface BannerProps {
   verdict: Verdict;
-  action: string;
-  onAction: () => void;
+  className: string;
+  ref?: Ref<HTMLDivElement>;
   children: ReactNode;
 }
 
 /** Panel que sube desde abajo al comprobar. Su color, su icono y la paloma dependen del resultado. */
-function Banner({ verdict, action, onAction, children }: BannerProps) {
+function Banner({ verdict, className, ref, children }: BannerProps) {
   const t = useMessages();
-  const ref = useRef<HTMLDivElement>(null);
-  const { Icon, panel, tone, mood } = STYLES[verdict];
+  const { Icon, panel, mood } = STYLES[verdict];
   /** Con «reducir movimiento» el panel aparece ya en su sitio. */
   const still = useReducedMotion();
-  // El botón «Comprobar» desaparece: el foco pasa al panel, que se lee entero y deja su botón a un paso.
-  useEffect(() => ref.current?.focus(), []);
   return (
     <motion.div
       ref={ref}
-      tabIndex={-1}
+      tabIndex={ref ? -1 : undefined}
       data-verdict={verdict}
       initial={still ? false : { y: '100%' }}
       animate={{ y: 0 }}
       transition={PANEL_SPRING}
       // La sombra prolonga el fondo hacia abajo: tapa el hueco que deja el rebote del spring.
-      className={`max-h-[70dvh] shrink-0 overflow-y-auto shadow-[0_64px_0] px-5 pt-4 pb-safe-6 outline-hidden ${panel}`}
+      className={`shadow-[0_64px_0] px-5 outline-hidden ${panel} ${className}`}
     >
       <p className="flex items-center gap-2 text-xl font-bold">
         <motion.span
@@ -71,9 +67,6 @@ function Banner({ verdict, action, onAction, children }: BannerProps) {
         <Mascot mood={mood} className="-my-2 ml-auto size-14 short:hidden" />
       </p>
       {children}
-      <Button tone={tone} className="mt-2" onClick={onAction}>
-        {action}
-      </Button>
     </motion.div>
   );
 }
@@ -87,8 +80,12 @@ interface FeedbackBannerProps {
 /** Resultado final de un ejercicio, con su explicación. */
 export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBannerProps) {
   const t = useMessages();
+  const ref = useRef<HTMLDivElement>(null);
+  const verdict = isCorrect ? 'correct' : 'wrong';
+  // El botón «Comprobar» desaparece: el foco pasa al panel, que se lee entero y deja su botón a un paso.
+  useEffect(() => ref.current?.focus(), []);
   return (
-    <Banner verdict={isCorrect ? 'correct' : 'wrong'} action={t.lesson.continue} onAction={onContinue}>
+    <Banner ref={ref} verdict={verdict} className="max-h-[70dvh] shrink-0 overflow-y-auto pt-4 pb-safe-6">
       <p className="mt-2 leading-snug">{exercise.explanation}</p>
       <div className="-mr-2 flex items-center justify-between gap-3">
         <p className="text-sm font-bold">
@@ -100,17 +97,23 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
           className="-my-1.5"
         />
       </div>
+      <Button tone={STYLES[verdict].tone} className="mt-2" onClick={onContinue}>
+        {t.lesson.continue}
+      </Button>
     </Banner>
   );
 }
 
-/** Aviso de que solo queda un error al ordenar. No dice qué sucesos son ni muestra la explicación. */
-export function NearMissBanner({ nearMiss, onFix }: { nearMiss: NearMiss; onFix: () => void }) {
+/**
+ * Aviso de que solo queda un error al ordenar. No dice qué sucesos son ni muestra la explicación. No toma el foco ni
+ * tiene botón: se cierra al mover una tarjeta.
+ */
+export function NearMissBanner({ nearMiss }: { nearMiss: NearMiss }) {
   const t = useMessages();
   const { kind, correctCount, total } = nearMiss;
   return (
-    <Banner verdict="almost" action={t.lesson.fix} onAction={onFix}>
-      <p className="mt-2 mb-4 leading-snug">
+    <Banner verdict="almost" className="pt-3 pb-1">
+      <p className="mt-1 leading-snug">
         {kind === 'swap' ? t.lesson.almostSwap(correctCount, total) : t.lesson.almostMoveOne}
       </p>
     </Banner>

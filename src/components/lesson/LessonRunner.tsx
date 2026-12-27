@@ -68,8 +68,11 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
   const [nearMiss, setNearMiss] = useState<NearMiss>();
   /** La respuesta que recibió el aviso «¡Casi lo tienes!» en este turno. Solo hay un aviso por turno. */
   const [warned, setWarned] = useState<NearMiss>();
+  /** El aviso se ve hasta que cambia el orden. */
   const [warningOpen, setWarningOpen] = useState(false);
-  const exerciseRef = useRef<HTMLDivElement>(null);
+  const flaggedIds = warned && warningOpen ? warned.order : [];
+  /** El orden sigue siendo el avisado: comprobarlo otra vez solo quitaría una vida. */
+  const blocked = isSameTry(nearMiss, warned);
   /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */
   const [correctCount, setCorrectCount] = useState(0);
   const [confirmingExit, setConfirmingExit] = useState(false);
@@ -105,12 +108,8 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
     // Solo al entrar a cada pantalla: el resto no cambia mientras está abierta.
   }, [step]);
 
-  // «Corregir» desaparece al pulsarlo: el foco vuelve al ejercicio, para seguir desde ahí con el teclado.
-  useEffect(() => {
-    if (warned && !warningOpen) exerciseRef.current?.querySelector('button')?.focus();
-  }, [warned, warningOpen]);
-
   function check() {
+    if (blocked) return;
     stopSpeaking();
     const verdict = judge(answer === true, nearMiss, warned);
     onSound(verdict);
@@ -219,18 +218,17 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
                   </div>
                 </div>
                 <motion.div
-                  ref={exerciseRef}
-                  // Con el aviso abierto no se edita: primero hay que pulsar «Corregir».
-                  inert={warningOpen}
                   variants={REACTION}
                   animate={checked ? (answer ? 'correct' : 'wrong') : undefined}
                 >
                   <ExerciseView
                     exercise={turn.exercise}
                     checked={checked}
+                    flaggedIds={flaggedIds}
                     onAnswer={(isCorrect, nearMiss) => {
                       setAnswer(isCorrect);
                       setNearMiss(nearMiss);
+                      setWarningOpen(false);
                     }}
                   />
                 </motion.div>
@@ -251,22 +249,28 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
 
         {turn && checked ? (
           <FeedbackBanner exercise={turn.exercise} isCorrect={answer === true} onContinue={goToNext} />
-        ) : warned && warningOpen ? (
-          <NearMissBanner nearMiss={warned} onFix={() => setWarningOpen(false)} />
         ) : (
-          <footer className="relative px-5 pt-2 pb-safe-6">
+          <footer className="relative shrink-0">
             {/* Difumina el texto que sigue por debajo, para que no quede cortado contra el botón. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-linear-to-t from-cream to-transparent"
-            />
-            {step === 0 && <Button onClick={goToNext}>{t.lesson.start}</Button>}
-            {turn && (
-              <Button disabled={answer === null || isSameTry(nearMiss, warned)} onClick={check}>
-                {t.lesson.check}
-              </Button>
+            {!warningOpen && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-linear-to-t from-cream to-transparent"
+              />
             )}
-            {finished && <Button onClick={onExit}>{t.lesson.backToMap}</Button>}
+            {/* Siempre está presente: los lectores de pantalla solo anuncian lo que entra en una región que ya existía. */}
+            <div aria-live="polite">{warned && warningOpen && <NearMissBanner nearMiss={warned} />}</div>
+            {/* Va por encima del aviso, que sube desde detrás. El botón no cambia de sitio. */}
+            <div className={`relative z-10 px-5 pt-2 pb-safe-6 ${warningOpen ? 'bg-amber-100' : ''}`}>
+              {step === 0 && <Button onClick={goToNext}>{t.lesson.start}</Button>}
+              {turn && (
+                // `aria-disabled` y no `disabled`: así el aviso no le quita el foco a quien usa el teclado.
+                <Button disabled={answer === null} aria-disabled={blocked || undefined} onClick={check}>
+                  {t.lesson.check}
+                </Button>
+              )}
+              {finished && <Button onClick={onExit}>{t.lesson.backToMap}</Button>}
+            </div>
           </footer>
         )}
         {finished && <Confetti />}
