@@ -10,6 +10,8 @@ export type NearMissKind = 'swap' | 'move_one';
 export interface NearMiss {
   kind: NearMissKind;
   order: string[];
+  /** Los sucesos que hay que mover, de arriba abajo: los dos intercambiados, o el único fuera de lugar. */
+  flaggedIds: string[];
   correctCount: number;
   total: number;
 }
@@ -30,15 +32,28 @@ export function longestIncreasing(positions: number[]): number {
   return Math.max(0, ...lengths);
 }
 
+const isIncreasing = (positions: number[]) =>
+  positions.every((position, index) => index === 0 || positions[index - 1] < position);
+
 /** Espera los mismos ids en los dos órdenes. Sin errores, incompleto o con más de uno, no devuelve nada. */
 export function findNearMiss(order: string[], correctOrderIds: string[]): NearMiss | undefined {
   const total = correctOrderIds.length;
   if (order.length !== total) return undefined;
   const positions = order.map((id) => correctOrderIds.indexOf(id));
-  const wrongCount = positions.filter((position, index) => position !== index).length;
-  const found = (kind: NearMissKind): NearMiss => ({ kind, order, correctCount: total - wrongCount, total });
-  if (wrongCount === 2) return found('swap');
-  if (total >= MIN_EVENTS_TO_MOVE_ONE && longestIncreasing(positions) === total - 1) return found('move_one');
+  const wrongIds = order.filter((id, index) => id !== correctOrderIds[index]);
+  const found = (kind: NearMissKind, flaggedIds: string[]): NearMiss => ({
+    kind,
+    order,
+    flaggedIds,
+    correctCount: total - wrongIds.length,
+    total,
+  });
+  if (wrongIds.length === 2) return found('swap', wrongIds);
+  if (total >= MIN_EVENTS_TO_MOVE_ONE && longestIncreasing(positions) === total - 1) {
+    // Los que solo están desplazados no se señalan. Es uno solo: si valieran dos, serían vecinos y ganaría `swap`.
+    const moved = order.filter((_, index) => isIncreasing(positions.filter((_, other) => other !== index)));
+    return found('move_one', moved);
+  }
   return undefined;
 }
 

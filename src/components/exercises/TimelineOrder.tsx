@@ -25,6 +25,8 @@ export function TimelineOrder({
   const headingRef = useRevealWhen<HTMLHeadingElement>(hasMistakes);
   /** El aviso reduce el alto de la lista: se desplaza lo justo para que la última tarjeta siga a la vista. */
   const listRef = useRevealWhen<HTMLOListElement>(flaggedIds.length > 0, 'end');
+  /** Va después: si no caben todas, lo primero es ver la tarjeta resaltada. */
+  const flaggedRef = useRevealWhen<HTMLLIElement>(flaggedIds.length > 0);
 
   /** Los elegidos suben en su orden. Al comprobar, todos se recolocan en el orden correcto. */
   const pendingIds = events.map((event) => event.id).filter((id) => !order.includes(id));
@@ -52,24 +54,26 @@ export function TimelineOrder({
           const label = events.find((event) => event.id === id)?.label ?? '';
           const given = order.indexOf(id);
           return (
-            <motion.li
-              key={id}
-              layout="position"
-              transition={MOVE_SPRING}
-              // La última elegida pasa por encima de las demás mientras sube a su puesto.
-              className={!checked && given === order.length - 1 ? 'relative z-10' : 'relative'}
-            >
-              {checked ? (
-                <SolutionCard label={label} position={index} given={given} />
-              ) : (
-                <EventButton
-                  label={label}
-                  position={given}
-                  flagged={flaggedIds.includes(id)}
-                  onToggle={() => toggle(id)}
-                />
-              )}
-            </motion.li>
+            // Se anima lo de dentro: el `li` ya está en su sitio final, y así se puede desplazar la pantalla hasta él.
+            <li key={id} ref={id === flaggedIds[0] ? flaggedRef : undefined} className="scroll-my-4">
+              <motion.div
+                layout="position"
+                transition={MOVE_SPRING}
+                // La última elegida pasa por encima de las demás mientras sube a su puesto.
+                className={!checked && given === order.length - 1 ? 'relative z-10' : 'relative'}
+              >
+                {checked ? (
+                  <SolutionCard label={label} position={index} given={given} />
+                ) : (
+                  <EventButton
+                    label={label}
+                    position={given}
+                    flagged={flaggedIds.includes(id)}
+                    onToggle={() => toggle(id)}
+                  />
+                )}
+              </motion.div>
+            </li>
           );
         })}
       </ol>
@@ -87,6 +91,7 @@ interface EventButtonProps {
 
 function EventButton({ label, position, flagged, onToggle }: EventButtonProps) {
   const chosen = position >= 0;
+  const t = useMessages();
   return (
     <motion.button
       type="button"
@@ -95,14 +100,17 @@ function EventButton({ label, position, flagged, onToggle }: EventButtonProps) {
       aria-pressed={chosen}
       data-flagged={flagged || undefined}
       onClick={onToggle}
-      className={`${CARD} border-b-4 active:mb-0.5 active:translate-y-0.5 active:border-b-2 ${chosen ? 'border-amber-500 bg-amber-100' : 'border-stone-300 bg-white'} ${flagged ? 'ring-4 ring-amber-300 motion-safe:animate-flag' : ''}`}
+      className={`${CARD} border-b-4 active:mb-0.5 active:translate-y-0.5 active:border-b-2 ${chosen ? 'border-amber-500 bg-amber-100' : 'border-stone-300 bg-white'} ${flagged ? 'ring-4 ring-amber-600 motion-safe:animate-flag' : ''}`}
     >
       <span
         className={`${NUMBER} border-2 ${chosen ? 'border-amber-700 bg-amber-700 text-white' : 'border-dashed border-stone-300'}`}
       >
         {chosen && position + 1}
       </span>
-      {label}
+      <span>
+        {label}
+        {flagged && <span className="sr-only"> ({t.exercise.misplaced})</span>}
+      </span>
     </motion.button>
   );
 }

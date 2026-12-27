@@ -15,11 +15,18 @@ const permutations = (ids: string[]): string[][] =>
     ? [ids]
     : ids.flatMap((id) => permutations(ids.filter((other) => other !== id)).map((rest) => [id, ...rest]));
 
-for (const { correct, swapped, otherSwap, correctCount } of [
-  { correct: ['a', 'b', 'c'], swapped: ['b', 'a', 'c'], otherSwap: ['a', 'c', 'b'], correctCount: 1 },
+for (const { correct, swapped, flaggedIds, otherSwap, correctCount } of [
+  {
+    correct: ['a', 'b', 'c'],
+    swapped: ['b', 'a', 'c'],
+    flaggedIds: ['b', 'a'],
+    otherSwap: ['a', 'c', 'b'],
+    correctCount: 1,
+  },
   {
     correct: ['a', 'b', 'c', 'd'],
     swapped: ['a', 'd', 'c', 'b'],
+    flaggedIds: ['d', 'b'],
     otherSwap: ['b', 'a', 'c', 'd'],
     correctCount: 2,
   },
@@ -29,7 +36,7 @@ for (const { correct, swapped, otherSwap, correctCount } of [
   test(`${total} sucesos: un solo intercambio avisa y dice cuántos están bien`, () => {
     const { nearMiss, verdict } = check(swapped, correct);
     assert.equal(verdict, 'almost');
-    assert.deepEqual(nearMiss, { kind: 'swap', order: swapped, correctCount, total });
+    assert.deepEqual(nearMiss, { kind: 'swap', order: swapped, flaggedIds, correctCount, total });
   });
 
   test(`${total} sucesos: tras el aviso, corregir es un acierto`, () => {
@@ -80,18 +87,30 @@ test('la subsecuencia creciente más larga', () => {
 });
 
 test('4 sucesos: una sola tarjeta recorrida avisa aunque haya 3 o 4 puestos mal', () => {
-  for (const [order, correctCount] of [
-    [['d', 'a', 'b', 'c'], 0],
-    [['b', 'c', 'd', 'a'], 0],
-    [['c', 'a', 'b', 'd'], 1],
-    [['a', 'c', 'd', 'b'], 1],
+  for (const [order, flagged, correctCount] of [
+    [['d', 'a', 'b', 'c'], 'd', 0],
+    [['b', 'c', 'd', 'a'], 'a', 0],
+    [['c', 'a', 'b', 'd'], 'c', 1],
+    [['a', 'c', 'd', 'b'], 'b', 1],
   ] as const) {
     const { nearMiss, verdict } = check([...order], FOUR);
     assert.equal(verdict, 'almost');
-    assert.deepEqual(nearMiss, { kind: 'move_one', order, correctCount, total: 4 });
+    assert.deepEqual(nearMiss, { kind: 'move_one', order, flaggedIds: [flagged], correctCount, total: 4 });
     assert.equal(isSameTry(nearMiss, nearMiss), true);
     assert.equal(check(FOUR, FOUR, nearMiss).verdict, 'correct');
     assert.equal(check(['b', 'a', 'c', 'd'], FOUR, nearMiss).verdict, 'wrong');
+  }
+});
+
+test('se señalan justo los sucesos que hay que mover: dos en un intercambio y uno si solo está fuera de lugar', () => {
+  for (const order of permutations(FOUR)) {
+    const nearMiss = findNearMiss(order, FOUR);
+    if (!nearMiss) continue;
+    const { kind, flaggedIds } = nearMiss;
+    assert.equal(flaggedIds.length, kind === 'swap' ? 2 : 1, order.join());
+    // Los demás ya están en orden entre sí.
+    const rest = order.filter((id) => !flaggedIds.includes(id));
+    assert.deepEqual(rest, [...rest].sort(), order.join());
   }
 });
 

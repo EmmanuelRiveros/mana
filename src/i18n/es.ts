@@ -72,6 +72,7 @@ export const es = {
     wrongOption: 'Incorrecta',
     timelineHelp: 'Tócalos en orden. Toca otra vez para quitar uno.',
     correctOrder: 'Orden correcto:',
+    misplaced: 'fuera de lugar',
     givenPosition: (position: number) => `Lo pusiste en el puesto ${position}`,
   },
   summary: {

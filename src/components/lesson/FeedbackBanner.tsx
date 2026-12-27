@@ -105,8 +105,8 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
 }
 
 /**
- * Aviso de que solo queda un error al ordenar. No dice qué sucesos son ni muestra la explicación. No toma el foco ni
- * tiene botón: se cierra al mover una tarjeta.
+ * Aviso de que solo queda un error al ordenar. No muestra el orden correcto ni la explicación. No toma el foco
+ * ni tiene botón: se cierra al mover una tarjeta.
  */
 export function NearMissBanner({ nearMiss }: { nearMiss: NearMiss }) {
   const t = useMessages();

@@ -70,7 +70,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
   const [warned, setWarned] = useState<NearMiss>();
   /** El aviso se ve hasta que cambia el orden. */
   const [warningOpen, setWarningOpen] = useState(false);
-  const flaggedIds = warned && warningOpen ? warned.order : [];
+  const flaggedIds = warned && warningOpen ? warned.flaggedIds : [];
   /** El orden sigue siendo el avisado: comprobarlo otra vez solo quitaría una vida. */
   const blocked = isSameTry(nearMiss, warned);
   /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */

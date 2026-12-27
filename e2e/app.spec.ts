@@ -197,9 +197,19 @@ for (const edition of [spanish, english, portuguese]) {
 
   const banner = (page: Page) => page.locator('[data-verdict="almost"]');
   const flagged = (page: Page) => page.locator('[data-flagged]');
-  /** Con el aviso abierto y sin desplazar nada a mano, la última tarjeta se ve entera y nada la cubre. */
+  const labelOf = (id: string) => exercise.events.find((event) => event.id === id)!.label;
+  /** Solo están resaltadas las tarjetas de `ids`, y la primera se ve sin desplazar nada a mano. */
+  async function expectFlagged(page: Page, ids: string[]) {
+    await expect(flagged(page)).toHaveText(
+      ids.map((id) => new RegExp(`${labelOf(id)} \\(${t.exercise.misplaced}\\)$`)),
+    );
+    await expect(flagged(page).first()).toBeInViewport({ ratio: 0.99 });
+  }
+  /** Con el aviso abierto, la última tarjeta se puede ver entera y nada la cubre. */
   async function expectLastCardReachable(page: Page) {
-    const last = page.getByRole('dialog').getByRole('listitem').last().getByRole('button');
+    const item = page.getByRole('dialog').getByRole('listitem').last();
+    const last = item.getByRole('button');
+    await item.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport({ ratio: 0.99 });
     const isUncovered = () =>
       last.evaluate((card) => {
@@ -228,11 +238,11 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(dialog.getByText(t.exercise.correctOrder)).toHaveCount(0);
     await hearts(page, 5);
     await expectGoodLayout(page, t.lesson.check);
+    await expectFlagged(page, [fourth, third]);
     await expectLastCardReachable(page);
 
     // Se conserva el orden, y no se puede comprobar otra vez sin cambiarlo.
     await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
-    await expect(flagged(page)).toHaveCount(4);
     await expect(button(page, t.lesson.check)).toBeDisabled();
     await button(page, t.lesson.check).click({ force: true });
     await expect(banner(page)).toBeVisible();
@@ -269,6 +279,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
     await hearts(page, 5);
     await expectGoodLayout(page, t.lesson.check);
+    await expectFlagged(page, [fourth]);
     await expectLastCardReachable(page);
     await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
     await expect(button(page, t.lesson.check)).toBeDisabled();
@@ -346,7 +357,7 @@ for (const edition of [spanish, english, portuguese]) {
     await checkSwapped(page);
     await expectGoodLayout(page, t.lesson.check);
     // El resaltado queda fijo, sin parpadear.
-    await expect(flagged(page)).toHaveCount(4);
+    await expect(flagged(page)).toHaveCount(2);
     await expect(flagged(page).first()).toHaveCSS('animation-name', 'none');
     const moves = await page.evaluate(() => (window as unknown as { moves: string[] }).moves);
     expect(moves.length).toBeGreaterThan(0);
