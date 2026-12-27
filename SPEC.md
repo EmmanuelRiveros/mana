@@ -323,7 +323,7 @@ Los movimientos se tienen que notar: usan springs que llegan a su sitio en 300 o
 
 Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de cada ejercicio, la afirmación de verdadero o falso, la explicación y cada versículo guardado. Otro toque lo detiene.
 
-- **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas. En portugués aún no hay archivos grabados: lee la voz `pt-BR` del dispositivo.
+- **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas.
 - **Uno a la vez:** se detiene al empezar otro, comprobar la respuesta, cambiar de ejercicio o de pestaña, cerrar la lección o dejar la app en segundo plano.
 - **Lectura automática:** si se enciende en Perfil, lee el versículo y el contexto al entrar a una intro, y el enunciado (con su afirmación) al entrar a un ejercicio.
 
@@ -375,5 +375,5 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 - **Fuente oficial:** https://ebible.org/details.php?id=porbr2018
 - **Archivo usado:** https://ebible.org/Scriptures/porbr2018_usfm.zip. `scripts/import-blivre.ts` comprueba su huella antes de usarlo.
 - **Licencia:** [CC BY 3.0 Brasil](https://creativecommons.org/licenses/by/3.0/br/), según eBible.org y el proyecto. Permite compartir y adaptar el texto, también con fines comerciales, si se da crédito (autores, fuente, licencia y fecha de la versión) y se indican los cambios. Lo cumple la pantalla «Acerca de».
-- **Qué se quita al importar:** notas, títulos, las letras hebreas del Salmo 119 y las marcas de las palabras añadidas por los traductores. Las palabras no cambian.
-- **Errata de la fuente:** Josué 6:20 dice «Logo obedecemos povo subiu à cidade», donde debería decir «Logo o povo subiu à cidade». Está igual en eBible.org y en el repositorio del proyecto. Se muestra tal cual, porque las citas son literales.
+- **Qué se quita al importar:** notas, títulos, las letras hebreas del Salmo 119 y las marcas de las palabras añadidas por los traductores. Las palabras no cambian, salvo en la errata siguiente.
+- **Errata corregida:** Josué 6:20 dice en la fuente «Logo obedecemos povo subiu à cidade» y la app muestra «Logo o povo subiu à cidade». Es el único cambio de palabras. Lo aplica `CORRECTIONS` en `scripts/import-blivre.ts`, así que se mantiene al volver a importar, y la pantalla «Acerca de» lo indica. Si la fuente cambia ese versículo, la importación se detiene y avisa.

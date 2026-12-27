@@ -450,6 +450,7 @@ test('en portugués, «Sobre o app» muestra los créditos y la licencia de la B
   await button(page, portuguese.t.settings.about).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(/Diego Santos, Mario Sérgio e Marco Teles/)).toBeVisible();
+  await expect(dialog.getByText(/Josué 6:20.*“Logo o povo subiu”/)).toBeVisible();
   await expect(dialog.getByRole('link', { name: /CC BY 3.0 BR/ })).toHaveAttribute('href', /by\/3\.0\/br/);
   await expect(dialog).not.toContainText('VBL');
   await expectNoOverflow(page);

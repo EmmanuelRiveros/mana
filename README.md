@@ -71,7 +71,7 @@ npm run make:audio -- --lang es --units u1 --daily 3 # una unidad y los 3 primer
 npm run make:audio                                   # todo lo que falte, en los idiomas con voz
 ```
 
-El portugués aún no tiene audios: `make:audio` se lo salta hasta que su voz esté aprobada y se guarde en `scripts/voice/pt.wav`, con su texto en `pt.txt`.
+Un idioma nuevo no tiene audios al principio: `make:audio` se lo salta hasta que su voz esté en `scripts/voice/{idioma}.wav`, con su texto en `{idioma}.txt`.
 
 Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`), [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) compilado con sus modelos de Qwen3-TTS 1.7B Base. La voz de cada idioma se copia de `scripts/voice/{idioma}.wav`, que también es sintética, con su texto al lado.
 

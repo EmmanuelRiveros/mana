@@ -3,6 +3,7 @@
  *
  *   npm run make:audio                                       todo lo que falte, en los idiomas que ya tienen voz
  *   npm run make:audio -- --lang es --units u1 --daily 3     solo esas unidades y los 3 primeros versículos diarios
+ *   npm run make:audio -- --lang pt --seed 43               otra versión, si la primera salió mal
  *   npm run make:audio -- --dry-run                          dice qué falta, sin generar nada
  *
  * Un idioma sin su voz en scripts/voice/ se salta: así no se genera nada hasta haberla aprobado.
@@ -37,7 +38,8 @@ const TTS_LANGUAGES: Record<Language, string> = { es: 'Spanish', en: 'English', 
 const PORT = 8791;
 const SERVER = `http://127.0.0.1:${PORT}`;
 /** Si un audio sale con una duración imposible para su texto, se prueba con la siguiente. */
-const SEEDS = [42, 43, 44];
+const FIRST_SEED = 42;
+const ATTEMPTS = 3;
 const LOUDNESS = -18;
 const MAX_PEAK = -1.5;
 /** Quita los graves que no son voz. */
@@ -50,6 +52,7 @@ const { values: options } = parseArgs({
     lang: { type: 'string' },
     units: { type: 'string' },
     daily: { type: 'string' },
+    seed: { type: 'string', default: String(FIRST_SEED) },
     'dry-run': { type: 'boolean', default: false },
   },
 });
@@ -129,6 +132,7 @@ async function startVoice() {
       wav_b64: readFileSync(join(ROOT, `scripts/voice/${language}.wav`)).toString('base64'),
     });
   }
+  return server;
 }
 
 async function post(path: string, body: object) {
@@ -178,6 +182,10 @@ const secondsOf = (wav: Buffer) => (wav.length - 44) / 2 / 24_000;
 const isPlausible = (text: string, seconds: number) =>
   seconds > text.length / 25 && seconds < text.length / 7 + 2;
 
+const firstSeed = Number(options.seed);
+if (!Number.isInteger(firstSeed) || firstSeed < 0) fail('--seed debe ser un número entero.');
+const seeds = Array.from({ length: ATTEMPTS }, (_, index) => firstSeed + index);
+
 const requested = options.lang ? LANGUAGES.filter((language) => language === options.lang) : LANGUAGES;
 if (requested.length === 0) fail(`--lang debe ser uno de estos: ${LANGUAGES.join(', ')}.`);
 const languages = requested.filter((language) => {
@@ -205,13 +213,15 @@ if (options['dry-run']) {
   const failures: string[] = [];
   let speech = 0;
   let bytes = 0;
-  await startVoice();
+  const server = await startVoice();
+  let closed = false;
+  server.on('exit', () => (closed = true));
   const start = Date.now();
   for (const [index, { language, key, text, file }] of pending.entries()) {
     const input = toSpokenText(text, language);
     try {
       let wav: Buffer | undefined;
-      for (const seed of SEEDS) {
+      for (const seed of seeds) {
         const candidate = await post('/v1/audio/speech', {
           input,
           voice: language,
@@ -239,6 +249,14 @@ if (options['dry-run']) {
       bytes += statSync(file).size;
       console.log(`[${index + 1}/${pending.length}] ${language}/${key} ${secondsOf(wav).toFixed(1)} s`);
     } catch (error) {
+      // Sin servidor fallarían también todos los que quedan. Casi siempre es falta de memoria.
+      await new Promise((done) => setTimeout(done, 1000));
+      if (closed) {
+        rmSync(temporary, { recursive: true, force: true });
+        fail(
+          `El servidor de voz se cerró en ${language}/${key}, quizá por falta de memoria. Cierra programas y repite el comando: seguirá con lo que falte.`,
+        );
+      }
       failures.push(`${language}/${key}: ${error instanceof Error ? error.message : error}`);
     }
   }

@@ -13,6 +13,14 @@ const SOURCE = 'https://ebible.org/Scriptures/porbr2018_usfm.zip';
  */
 const SHA256 = 'd77102f887521fbbd4bc884df1eb3876a53ba5f74735849461be8381b232127e';
 
+/**
+ * Erratas evidentes de la fuente, que se corrigen al importar. La licencia obliga a indicar los cambios: cada una debe
+ * estar también en `changesNote` de src/data/pt/about.json y en la sección 9 del SPEC.
+ */
+const CORRECTIONS: { verse: string; wrong: string; right: string }[] = [
+  { verse: 'JOS 6:20', wrong: 'Logo obedecemos povo subiu', right: 'Logo o povo subiu' },
+];
+
 async function readSource(localPath: string | undefined): Promise<Buffer> {
   if (localPath) return readFile(localPath);
   const response = await fetch(SOURCE);
@@ -69,6 +77,13 @@ for (const book of books) {
       if (clean) verses[`${code} ${chapter}:${verse}`] = clean;
     }
   }
+}
+
+for (const { verse, wrong, right } of CORRECTIONS) {
+  if (!verses[verse]?.includes(wrong)) {
+    throw new Error(`${verse} ya no dice «${wrong}». Si la fuente lo corrigió, quita esa corrección.`);
+  }
+  verses[verse] = verses[verse].replace(wrong, right);
 }
 
 await writeFile(new URL('../sources/blivre.json', import.meta.url), JSON.stringify(verses) + '\n');
