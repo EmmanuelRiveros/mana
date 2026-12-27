@@ -1,0 +1,74 @@
+[
+  {
+    "id": "paloma",
+    "src": "/art/paloma.webp",
+    "width": 800,
+    "height": 1291,
+    "artist": "John Everett Millais",
+    "year": "1851",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Millais_-_Die_R%C3%BCckkehr_der_Taube_zur_Arche_Noah.jpg",
+    "license": "public_domain",
+    "matchNote": "Génesis 8:11: la paloma ya volvió al arca y se ve la ramita verde de olivo que trajo. Las dos jóvenes son un añadido del pintor: el texto habla de Noé."
+  },
+  {
+    "id": "tunica",
+    "src": "/art/tunica.webp",
+    "width": 1000,
+    "height": 765,
+    "artist": "Diego Velázquez",
+    "year": "1630",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_065.jpg",
+    "license": "public_domain",
+    "matchNote": "Génesis 37:31-33: los hermanos muestran a Jacob la túnica manchada de sangre. Es el último suceso del ejercicio, por eso solo sale después de responder."
+  },
+  {
+    "id": "mana",
+    "src": "/art/mana.webp",
+    "width": 1000,
+    "height": 731,
+    "artist": "Nicolas Poussin",
+    "year": "1637–1639",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Manne_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7275.jpg",
+    "license": "public_domain",
+    "matchNote": "Éxodo 16: el pueblo recoge el maná en el desierto, el tema de la lección."
+  },
+  {
+    "id": "tablas",
+    "src": "/art/tablas.webp",
+    "width": 800,
+    "height": 998,
+    "artist": "Rembrandt",
+    "year": "1659",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+    "license": "public_domain",
+    "matchNote": "Éxodo 32:19: Moisés alza las tablas, a punto de romperlas. Es la respuesta del ejercicio."
+  },
+  {
+    "id": "samaritano",
+    "src": "/art/samaritano.webp",
+    "width": 800,
+    "height": 976,
+    "artist": "Vincent van Gogh",
+    "year": "1890",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg",
+    "license": "public_domain",
+    "matchNote": "Lucas 10:34: el samaritano sube al herido a su propio animal, justo la frase del ejercicio."
+  },
+  {
+    "id": "emaus",
+    "src": "/art/emaus.webp",
+    "width": 1000,
+    "height": 711,
+    "artist": "Caravaggio",
+    "year": "1601",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg",
+    "license": "public_domain",
+    "matchNote": "Lucas 24:30-35: en la mesa de Emaús, los dos discípulos reconocen a Jesús."
+  }
+]

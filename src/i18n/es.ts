@@ -167,10 +167,15 @@ export const es = {
     untouched: 'Tu progreso sigue igual que antes.',
     dismiss: 'Entendido',
   },
+  artwork: {
+    enlarge: 'Ampliar cuadro:',
+    licenses: { public_domain: 'dominio público', cc0: 'CC0 (dominio público)' },
+  },
   about: {
     title: (appName: string) => `Acerca de ${appName}`,
     bible: 'La Biblia que usamos',
     credits: 'Créditos',
+    artworks: 'Los cuadros',
     license: 'Licencia:',
     readBible: (abbreviation: string) => `Leer la ${abbreviation} completa`,
   },

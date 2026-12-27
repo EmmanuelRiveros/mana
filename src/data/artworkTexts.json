@@ -1,0 +1,34 @@
+[
+  {
+    "id": "paloma",
+    "title": "El regreso de la paloma al arca",
+    "alt": "Dos jóvenes abrazadas sobre la paja del arca. Una sostiene la paloma blanca y la otra, que la besa, lleva en la mano una ramita verde de olivo.",
+    "note": "El pintor imaginó a dos jóvenes de la familia de Noé recibiendo a la paloma."
+  },
+  {
+    "id": "tunica",
+    "title": "La túnica de José",
+    "alt": "Varios hermanos de José enseñan a su padre una túnica clara manchada de sangre. Jacob, sentado a la derecha, abre los brazos horrorizado mientras un perrito ladra."
+  },
+  {
+    "id": "mana",
+    "title": "Los israelitas recogiendo el maná en el desierto",
+    "alt": "Una multitud en un paisaje rocoso. Unos recogen el maná del suelo, otros lo comparten y, al fondo, varios levantan las manos alrededor de Moisés."
+  },
+  {
+    "id": "tablas",
+    "title": "Moisés rompiendo las tablas de la Ley",
+    "alt": "Moisés, con barba y rostro serio, levanta sobre su cabeza dos tablas de piedra oscura escritas en hebreo, a punto de arrojarlas."
+  },
+  {
+    "id": "samaritano",
+    "title": "El buen samaritano",
+    "alt": "Un hombre con turbante levanta con esfuerzo a un herido con la cabeza vendada para subirlo a su animal. Detrás hay un cofre abierto y un camino entre montañas azules.",
+    "note": "Van Gogh lo pintó a partir de un cuadro de Eugène Delacroix."
+  },
+  {
+    "id": "emaus",
+    "title": "La cena de Emaús",
+    "alt": "Jesús, sentado a la mesa, bendice el pan con la mano extendida. Un discípulo abre los brazos, asombrado, y el otro está a punto de levantarse de la silla. Un hombre los mira de pie."
+  }
+]

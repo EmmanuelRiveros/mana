@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkAchievements } from '../scripts/content-rules';
 import { getAchievements } from '../src/lib/achievements';
-import { migrateProgress } from '../src/lib/migrateProgress';
+import { migrateProgress, PROGRESS_VERSION } from '../src/lib/migrateProgress';
 import { INITIAL_PROGRESS, type Progress } from '../src/lib/progress';
 import type { Achievement } from '../src/types/achievement';
 import type { DailyVerse, Unit } from '../src/types/lesson';
@@ -50,10 +50,10 @@ test('el progreso guardado antes del perfil se conserva entero', () => {
     completedLessonIds: ['u1-l1'],
     lastDailyVerseDate: '2026-12-22',
   };
-  const migrated = migrateProgress(old, 1);
+  const migrated = migrateProgress({ ...old, hearts: 5 }, 1);
   assert.deepEqual({ ...migrated, ...old }, migrated);
   assert.equal(migrated.bestStreak, 4);
   // El 22 de diciembre tocaba este con los 3 versículos de entonces.
   assert.deepEqual(migrated.completedVerseIds, ['dv-isaias-41-10']);
-  assert.equal(migrateProgress(migrated, 2), migrated);
+  assert.equal(migrateProgress(migrated, PROGRESS_VERSION), migrated);
 });

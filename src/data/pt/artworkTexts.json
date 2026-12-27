@@ -1,0 +1,34 @@
+[
+  {
+    "id": "paloma",
+    "title": "O retorno da pomba à arca",
+    "alt": "Duas jovens abraçadas sobre a palha da arca. Uma segura a pomba branca e a outra, que a beija, tem na mão um raminho verde de oliveira.",
+    "note": "O pintor imaginou duas jovens da família de Noé recebendo a pomba."
+  },
+  {
+    "id": "tunica",
+    "title": "A túnica de José",
+    "alt": "Vários irmãos de José mostram ao pai uma túnica clara manchada de sangue. Jacó, sentado à direita, abre os braços horrorizado enquanto um cachorrinho late."
+  },
+  {
+    "id": "mana",
+    "title": "Os israelitas recolhendo o maná no deserto",
+    "alt": "Uma multidão em uma paisagem rochosa. Alguns recolhem o maná do chão, outros o repartem e, ao fundo, vários levantam as mãos ao redor de Moisés."
+  },
+  {
+    "id": "tablas",
+    "title": "Moisés quebrando as tábuas da Lei",
+    "alt": "Moisés, de barba e rosto sério, levanta acima da cabeça duas tábuas de pedra escura escritas em hebraico, prestes a lançá-las ao chão."
+  },
+  {
+    "id": "samaritano",
+    "title": "O bom samaritano",
+    "alt": "Um homem de turbante levanta com esforço um ferido com a cabeça enfaixada para colocá-lo sobre seu animal. Atrás há um baú aberto e um caminho entre montanhas azuis.",
+    "note": "Van Gogh o pintou a partir de um quadro de Eugène Delacroix."
+  },
+  {
+    "id": "emaus",
+    "title": "A ceia em Emaús",
+    "alt": "Jesus, sentado à mesa, abençoa o pão com a mão estendida. Um discípulo abre os braços, admirado, e o outro está prestes a se levantar da cadeira. Um homem os observa em pé."
+  }
+]

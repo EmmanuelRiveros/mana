@@ -26,8 +26,10 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/data/dailyVerses.json`  | 30 versículos diarios                                                           |
 | `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                             |
 | `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                    |
-| `src/data/en/`               | Los mismos 5 archivos en inglés                                                 |
-| `src/data/pt/`               | Los mismos 5 archivos en portugués brasileño                                    |
+| `src/data/artworks.json`     | Los cuadros: imagen, autor, año, fuente y licencia                              |
+| `src/data/artworkTexts.json` | Título, texto alternativo y nota de cada cuadro                                 |
+| `src/data/en/`               | Los mismos archivos en inglés, menos `artworks.json`                            |
+| `src/data/pt/`               | Los mismos archivos en portugués brasileño, menos `artworks.json`               |
 | `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                              |
 | `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                                         |
 | `src/lib/continueLesson.ts`  | A qué lección lleva «Continuar» y qué se guarda de una a medias                 |
@@ -63,6 +65,15 @@ Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VB
 
 Todo lo que añadas en español hay que añadirlo también en `src/data/en/` y `src/data/pt/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
 
+## Añadir un cuadro
+
+1. Busca una pintura que muestre la escena del pasaje y comprueba en su página oficial que está en el dominio público o es CC0.
+2. Guárdala en `public/art/{id}.webp`, a unos 800 o 1000 px de ancho y con calidad 75 a 80.
+3. Añade su ficha a `src/data/artworks.json` y sus textos al `artworkTexts.json` de cada idioma.
+4. Pon `artworkId` y `artworkPlacement` en los 3 `units.json`: `"intro"` en una lección o `"after_answer"` en un ejercicio.
+
+Si falta algo, `npm run check:data` lo dice. Si cambias una imagen ya publicada, sube el número de su caché (`mana-art-1`) en `vite.config.ts`.
+
 ## Generar los audios de lectura
 
 `npm run make:audio` genera en `public/audio/` solo los `.mp3` que falten. Los textos sin audio se leen con la voz del dispositivo, así que se puede hacer poco a poco:
@@ -83,7 +94,7 @@ Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`
 ## Añadir un idioma
 
 1. Añade su código y su nombre en `src/i18n/index.ts`, y sus textos en un archivo como `src/i18n/en.ts`.
-2. Crea su carpeta en `src/data/` con los 5 archivos y añádela en `src/data/index.ts`.
+2. Crea su carpeta en `src/data/` con los mismos 6 archivos que `src/data/en/` y añádela en `src/data/index.ts`.
 3. Pon una voz de referencia y su texto en `scripts/voice/`, y su nombre en `TTS_LANGUAGES` (`scripts/make-audio.ts`).
 4. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y pon su carpeta y su Biblia en `EDITIONS` (`scripts/check-data.ts`).
 

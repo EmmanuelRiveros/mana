@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import type { About } from '../../types/about';
+import type { Artwork } from '../../types/artwork';
 import { Modal } from '../layout/Modal';
 
 interface AboutDialogProps {
   about: About;
+  artworks: Artwork[];
   onClose: () => void;
 }
 
-export function AboutDialog({ about, onClose }: AboutDialogProps) {
+export function AboutDialog({ about, artworks, onClose }: AboutDialogProps) {
   const { bible } = about;
   const t = useMessages();
   return (
@@ -36,6 +38,20 @@ export function AboutDialog({ about, onClose }: AboutDialogProps) {
           <ExternalLink href={bible.sourceUrl}>{t.about.readBible(bible.abbreviation)}</ExternalLink>
         </p>
         <p>{bible.noEndorsementNote}</p>
+      </Section>
+
+      <Section title={t.about.artworks}>
+        <p>{about.artworksNote}</p>
+        <ul className="space-y-2">
+          {artworks.map(({ id, title, artist, year, sourceName, sourceUrl, license }) => (
+            <li key={id}>
+              <cite className="font-bold">{title}</cite> · {artist} · {year}.{' '}
+              <ExternalLink href={sourceUrl}>
+                {sourceName}, {t.artwork.licenses[license]}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
       </Section>
     </Modal>
   );

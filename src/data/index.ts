@@ -1,17 +1,23 @@
 import type { Language } from '../i18n';
+import { joinArtworks } from '../lib/artwork';
 import type { About } from '../types/about';
 import type { Achievement } from '../types/achievement';
+import type { Artwork, ArtworkRecord } from '../types/artwork';
 import type { DailyVerse, Route, Unit } from '../types/lesson';
 import aboutEs from './about.json';
 import achievementsEs from './achievements.json';
+import artworks from './artworks.json';
+import artworkTextsEs from './artworkTexts.json';
 import dailyVersesEs from './dailyVerses.json';
 import aboutEn from './en/about.json';
 import achievementsEn from './en/achievements.json';
+import artworkTextsEn from './en/artworkTexts.json';
 import dailyVersesEn from './en/dailyVerses.json';
 import routesEn from './en/routes.json';
 import unitsEn from './en/units.json';
 import aboutPt from './pt/about.json';
 import achievementsPt from './pt/achievements.json';
+import artworkTextsPt from './pt/artworkTexts.json';
 import dailyVersesPt from './pt/dailyVerses.json';
 import routesPt from './pt/routes.json';
 import unitsPt from './pt/units.json';
@@ -24,6 +30,7 @@ export interface Content {
   dailyVerses: DailyVerse[];
   achievements: Achievement[];
   about: About;
+  artworks: Artwork[];
 }
 
 /**
@@ -40,6 +47,7 @@ export const CONTENT: Record<Language, Content> = {
     dailyVerses: dailyVersesEs as unknown as DailyVerse[],
     achievements: achievementsEs as Achievement[],
     about: aboutEs,
+    artworks: joinArtworks(artworks as ArtworkRecord[], artworkTextsEs),
   },
   en: {
     routes: routesEn,
@@ -47,6 +55,7 @@ export const CONTENT: Record<Language, Content> = {
     dailyVerses: dailyVersesEn as unknown as DailyVerse[],
     achievements: achievementsEn as Achievement[],
     about: aboutEn,
+    artworks: joinArtworks(artworks as ArtworkRecord[], artworkTextsEn),
   },
   pt: {
     routes: routesPt,
@@ -54,5 +63,6 @@ export const CONTENT: Record<Language, Content> = {
     dailyVerses: dailyVersesPt as unknown as DailyVerse[],
     achievements: achievementsPt as Achievement[],
     about: aboutPt,
+    artworks: joinArtworks(artworks as ArtworkRecord[], artworkTextsPt),
   },
 };

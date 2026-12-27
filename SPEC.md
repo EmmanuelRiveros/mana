@@ -24,7 +24,7 @@ Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprend
 - **Animaciones:** `framer-motion`, con transiciones nativas de Tailwind donde basten
 - **Sonidos:** Web Audio API, sin archivos de audio
 - **Lectura en voz alta:** archivos `.mp3` generados con Qwen3-TTS 1.7B Base y, donde falten, la voz del dispositivo (`speechSynthesis`)
-- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura, que se guardan uno a uno al escucharlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
+- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura y los cuadros, que se guardan uno a uno al usarlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
 - **Alojamiento:** Vercel (`vercel.json`)
 
 ---
@@ -105,6 +105,10 @@ export interface Lesson {
   /** 2 o 3 líneas de contexto histórico antes de empezar. */
   contextNote: string;
   xpReward: number;
+  /** Cuadro de `src/data/artworks.json` que ilustra la escena. Va siempre con `artworkPlacement`. */
+  artworkId?: string;
+  /** El cuadro sale en la intro, bajo el versículo. */
+  artworkPlacement?: 'intro';
   exercises: Exercise[];
 }
 
@@ -146,7 +150,8 @@ export interface DailyVerse {
 - **Rutas.** `src/data/routes.json` reparte las unidades: cada una va en una sola ruta, y el orden es el mismo que en `units.json`. Los `id` de unidades y lecciones no cambian nunca, porque el progreso guardado los usa.
 - **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
-- **`npm run check:data`** comprueba el esquema, las respuestas, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+- **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo y una nota opcional. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
+- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
 
@@ -162,6 +167,7 @@ mana-app/
 │   ├── bsb.json               # Lo mismo con la BSB, para el inglés
 │   └── blivre.json            # Lo mismo con la BLIVRE, para el portugués
 ├── public/audio/{idioma}/     # Audios de la lectura en voz alta
+├── public/art/                # Los cuadros, en WebP. Los mismos para todos los idiomas
 ├── scripts/                   # Comprobación de datos, importación de las Biblias, y generación de audios
 │   └── voice/                 # La voz de referencia y su texto
 ├── tests/                     # Pruebas de las reglas
@@ -172,6 +178,7 @@ mana-app/
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch
     │   ├── map/               # DailyVerseCard, ContinueCard, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
+    │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
@@ -182,8 +189,10 @@ mana-app/
     │   ├── dailyVerses.json   # 30 versículos diarios
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
-    │   ├── en/                # Los mismos 5 archivos en inglés
-    │   ├── pt/                # Los mismos 5 archivos en portugués brasileño
+    │   ├── artworks.json      # Los cuadros: imagen, autor, año, fuente y licencia. Uno para todos los idiomas
+    │   ├── artworkTexts.json  # Título, texto alternativo y nota de cada cuadro
+    │   ├── en/                # Los mismos archivos en inglés, menos artworks.json
+    │   ├── pt/                # Los mismos archivos en portugués brasileño, menos artworks.json
     │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
     ├── i18n/                  # Textos de la interfaz: es.ts, en.ts, pt.ts y la lista de idiomas
     ├── hooks/
@@ -214,7 +223,7 @@ Tres pestañas: **Aprender** (HUD y mapa de ruta), **Versículos** y **Perfil**.
 
 ### Barra Superior (HUD)
 
-Muestra la racha de días (fuego), los corazones o vidas (máx. 5) y el XP total. Las vidas se recargan con el tiempo y quedarse sin ellas nunca interrumpe la lección en curso.
+Muestra la racha de días (fuego), los corazones o vidas (máx. 10) y el XP total. Las vidas se recargan con el tiempo y quedarse sin ellas nunca interrumpe la lección en curso.
 
 Reglas del progreso, en `src/lib/progress.ts`:
 
@@ -232,7 +241,7 @@ Devuelve una vida sin esperar los 30 minutos. Se abre desde el aviso de 0 vidas 
 
 - Son 3 ejercicios al azar de las lecciones y versículos del día completados (`src/lib/heartPractice.ts`). Lo que falte para llegar a 3 sale de la primera lección de la ruta abierta.
 - Fallar no quita vidas. Como en las demás prácticas, lo fallado se repasa una vez al final.
-- Al terminar da +1 vida, sin pasar de 5, y cuenta para la racha. No da XP. La cuenta atrás de la siguiente vida no se reinicia.
+- Al terminar da +1 vida, sin pasar de 10, y cuenta para la racha. No da XP. La cuenta atrás de la siguiente vida no se reinicia.
 - La barra superior muestra la etiqueta «Práctica de recuperación».
 - Si se abrió desde el aviso de 0 vidas, al terminar se puede empezar la lección que esperaba.
 
@@ -261,7 +270,7 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 
 ### Motor de Lección (`LessonRunner`)
 
-- **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL, BSB o BLIVRE) y la nota de contexto histórico. Botón «Comenzar práctica».
+- **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL, BSB o BLIVRE) y la nota de contexto histórico. Si la lección tiene un cuadro, va entre el versículo y el contexto. Botón «Comenzar práctica».
 - **Ejercicios:** Barra de progreso superior. Renderizado dinámico según `exercise.type` mediante un diccionario o switch modular.
 - **Tocar o arrastrar:** todo lo que se coloca se puede arrastrar, y tocarlo sigue funcionando igual (también con el teclado). Moverse menos de 6 px cuenta como toque.
   - `timeline_order`: las demás tarjetas se apartan mientras se arrastra una. Al soltarla en otro puesto quedan numeradas todas, tal como se ven. Si vuelve a su puesto, no cambia nada.
@@ -273,6 +282,15 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 - **Repaso:** Los ejercicios fallados vuelven una sola vez al final, con la etiqueta «Repaso». Si se fallan otra vez, no quitan otra vida ni se repiten: se muestra la explicación y se continúa.
 - **Pantalla Final:** Resumen de XP ganado, precisión (%) y actualización de racha. La precisión cuenta solo el primer intento. Una lección se completa al terminarla, sea cual sea la precisión. _(Supuesto)_
 - El Versículo del Día usa el mismo motor.
+
+### Cuadros clásicos
+
+Algunas lecciones acompañan la escena con una pintura en dominio público, con un marco cálido y su pie (_Título · Autor · Año_).
+
+- **En la intro** va a lo ancho, bajo el versículo. **En un ejercicio** sale en el banner, después de responder y nunca antes.
+- Si el banner no cabe entero, se desplaza su texto: «Continuar» queda siempre a la vista. En pantallas bajas el cuadro se hace más pequeño.
+- Al tocarlo se ve entero a pantalla completa. Se cierra con el botón o con `Escape`, sin salir de la lección, y aparece con un fundido, sin desplazarse.
+- Si la imagen no carga, no se muestra nada en su lugar y la lección sigue.
 
 ### Versículos
 
@@ -295,7 +313,7 @@ Si cambia la forma del progreso guardado, salvo por un campo opcional, hay que s
 
 ### Pantalla «Acerca de»
 
-Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perfil. Explica con palabras sencillas qué es la app, qué versión de la Biblia usa y por qué, y muestra los créditos y la licencia de la sección 9. Sus textos salen del `about.json` de cada idioma.
+Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perfil. Explica con palabras sencillas qué es la app, qué versión de la Biblia usa y por qué, y muestra los créditos y la licencia de la sección 9. Sus textos salen del `about.json` de cada idioma, y la lista de cuadros, de `artworks.json`.
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
@@ -399,3 +417,14 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 - **Licencia:** [CC BY 3.0 Brasil](https://creativecommons.org/licenses/by/3.0/br/), según eBible.org y el proyecto. Permite compartir y adaptar el texto, también con fines comerciales, si se da crédito (autores, fuente, licencia y fecha de la versión) y se indican los cambios. Lo cumple la pantalla «Acerca de».
 - **Qué se quita al importar:** notas, títulos, las letras hebreas del Salmo 119 y las marcas de las palabras añadidas por los traductores. Las palabras no cambian, salvo en la errata siguiente.
 - **Errata corregida:** Josué 6:20 dice en la fuente «Logo obedecemos povo subiu à cidade» y la app muestra «Logo o povo subiu à cidade». Es el único cambio de palabras. Lo aplica `CORRECTIONS` en `scripts/import-blivre.ts`, así que se mantiene al volver a importar, y la pantalla «Acerca de» lo indica. Si la fuente cambia ese versículo, la importación se detiene y avisa.
+
+### Cuadros
+
+Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Commons indica que la imagen está en el dominio público: con la plantilla PD-Art, o PD-old en el caso de Van Gogh. Las imágenes solo se redujeron y se pasaron a WebP. Los créditos no son obligatorios, pero la pantalla «Acerca de» los muestra.
+
+- _El regreso de la paloma al arca_, John Everett Millais, 1851: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Millais_-_Die_R%C3%BCckkehr_der_Taube_zur_Arche_Noah.jpg)
+- _La túnica de José_, Diego Velázquez, 1630: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_065.jpg)
+- _Los israelitas recogiendo el maná en el desierto_, Nicolas Poussin, 1637–1639: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:La_Manne_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7275.jpg)
+- _Moisés rompiendo las tablas de la Ley_, Rembrandt, 1659: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg)
+- _El buen samaritano_, Vincent van Gogh, 1890: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg)
+- _La cena de Emaús_, Caravaggio, 1601: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_%281601%29.jpg)

@@ -156,6 +156,8 @@
           {
             "id": "g1-l3-e3",
             "type": "word_order",
+            "artworkId": "paloma",
+            "artworkPlacement": "after_answer",
             "prompt": "Noé solta uma pomba. Complete como ela volta.",
             "reference": "Gênesis 8:11",
             "words": ["oliveira", "bico", "folha"],
@@ -369,6 +371,8 @@
           {
             "id": "g2-l3-e4",
             "type": "timeline_order",
+            "artworkId": "tunica",
+            "artworkPlacement": "after_answer",
             "prompt": "Coloque em ordem o que aconteceu com José, do primeiro ao último.",
             "reference": "Gênesis 37:23-33",
             "events": [
@@ -608,6 +612,8 @@
       {
         "id": "u2-l1",
         "unitId": "u2",
+        "artworkId": "mana",
+        "artworkPlacement": "intro",
         "title": "Pão no deserto",
         "subtitle": "O maná de cada manhã",
         "verseRef": "Êxodo 16:31",
@@ -755,6 +761,8 @@
           {
             "id": "u2-l3-e2",
             "type": "word_order",
+            "artworkId": "tablas",
+            "artworkPlacement": "after_answer",
             "prompt": "O que Moisés fez ao ver o bezerro? Complete a frase.",
             "reference": "Êxodo 32:19",
             "correctOrder": [
@@ -1360,6 +1368,8 @@
           {
             "id": "e2-l2-e4",
             "type": "word_order",
+            "artworkId": "samaritano",
+            "artworkPlacement": "after_answer",
             "prompt": "Complete o que o samaritano fez depois de cuidar das feridas.",
             "reference": "Lucas 10:34",
             "words": ["hospedaria", "animal", "levou-o"],
@@ -1617,6 +1627,8 @@
           {
             "id": "e3-l3-e3",
             "type": "word_order",
+            "artworkId": "emaus",
+            "artworkPlacement": "after_answer",
             "prompt": "Dois discípulos caminharam com Jesus até Emaús sem saber que era ele. Complete como perceberam.",
             "reference": "Lucas 24:35",
             "words": ["partir", "pão", "reconhecido"],

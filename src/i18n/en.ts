@@ -174,10 +174,15 @@ export const en: Messages = {
     untouched: 'Your progress hasn’t changed.',
     dismiss: 'Got it',
   },
+  artwork: {
+    enlarge: 'Enlarge painting:',
+    licenses: { public_domain: 'public domain', cc0: 'CC0 (public domain)' },
+  },
   about: {
     title: (appName) => `About ${appName}`,
     bible: 'The Bible we use',
     credits: 'Credits',
+    artworks: 'The paintings',
     license: 'License:',
     readBible: (abbreviation) => `Read the full ${abbreviation}`,
   },

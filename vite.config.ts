@@ -49,9 +49,9 @@ export default defineConfig({
       // El resto de public/ que hace falta sin conexión. Los íconos del manifest ya se incluyen solos.
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
-        // Los audios pesan mucho para descargarlos al instalar: cada uno se guarda cuando se escucha.
-        globIgnores: ['**/node_modules/**/*', 'audio/**'],
-        // Sin esto, los que se escuchan en la primera visita no se guardarían.
+        // Los audios y los cuadros pesan mucho para descargarlos al instalar: cada uno se guarda al usarlo.
+        globIgnores: ['**/node_modules/**/*', 'audio/**', 'art/**'],
+        // Sin esto, los que se usan en la primera visita no se guardarían.
         clientsClaim: true,
         runtimeCaching: [
           {
@@ -63,6 +63,16 @@ export default defineConfig({
               expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
               // El tipo evita guardar la página principal si un servidor la envía en lugar de un audio que falta.
               cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'audio/mpeg' } },
+            },
+          },
+          {
+            urlPattern: /\/art\/.*\.webp$/,
+            handler: 'CacheFirst',
+            options: {
+              // Al cambiar una imagen ya publicada hay que subir el número, igual que con los audios.
+              cacheName: 'mana-art-1',
+              expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'image/webp' } },
             },
           },
         ],

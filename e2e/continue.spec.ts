@@ -30,7 +30,7 @@ async function openWith(page: Page, state: object, language = 'es') {
     streak: 1,
     bestStreak: 1,
     lastStudyDate: '2026-12-22',
-    hearts: 5,
+    hearts: 10,
     heartsUpdatedAt: Date.parse('2026-12-22T17:55:00Z'),
     completedLessonIds: [],
     lastDailyVerseDate: null,
@@ -44,7 +44,7 @@ async function openWith(page: Page, state: object, language = 'es') {
       localStorage.setItem('mana-settings', settings);
     },
     [
-      JSON.stringify({ version: 2, state: progress }),
+      JSON.stringify({ version: 3, state: progress }),
       JSON.stringify({ version: 2, state: { language, soundOn: false } }),
     ],
   );
@@ -97,7 +97,7 @@ test('«Continuar» no aparece hasta empezar una lección, y retoma el ejercicio
   await expect(dialog.getByText('75 %')).toBeVisible();
   await expect(dialog.getByText(`+${lesson.xpReward}`)).toBeVisible();
   await button(page, t.lesson.backToMap).click();
-  await stat(page, /^Vidas: 4 de 5/);
+  await stat(page, /^Vidas: 9 de 10/);
 
   // Terminada, toca la siguiente, desde su intro.
   await expect(continueCard(page)).toHaveAccessibleName(

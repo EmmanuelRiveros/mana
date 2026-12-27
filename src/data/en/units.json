@@ -159,6 +159,8 @@
           {
             "id": "g1-l3-e3",
             "type": "word_order",
+            "artworkId": "paloma",
+            "artworkPlacement": "after_answer",
             "prompt": "Noah sends out a dove. Complete how it comes back.",
             "reference": "Genesis 8:11",
             "words": ["beak", "plucked", "leaf"],
@@ -388,6 +390,8 @@
           {
             "id": "g2-l3-e4",
             "type": "timeline_order",
+            "artworkId": "tunica",
+            "artworkPlacement": "after_answer",
             "prompt": "Put what happened to Joseph in order, from first to last.",
             "reference": "Genesis 37:23-33",
             "events": [
@@ -640,6 +644,8 @@
       {
         "id": "u2-l1",
         "unitId": "u2",
+        "artworkId": "mana",
+        "artworkPlacement": "intro",
         "title": "Bread in the desert",
         "subtitle": "Manna every morning",
         "verseRef": "Exodus 16:31",
@@ -787,6 +793,8 @@
           {
             "id": "u2-l3-e2",
             "type": "word_order",
+            "artworkId": "tablas",
+            "artworkPlacement": "after_answer",
             "prompt": "What did Moses do when he saw the calf? Complete the sentence.",
             "reference": "Exodus 32:19",
             "words": ["shattering", "mountain", "tablets"],
@@ -1396,6 +1404,8 @@
           {
             "id": "e2-l2-e4",
             "type": "word_order",
+            "artworkId": "samaritano",
+            "artworkPlacement": "after_answer",
             "prompt": "Complete what the Samaritan did after bandaging the wounds.",
             "reference": "Luke 10:34",
             "words": ["inn", "put", "own"],
@@ -1660,6 +1670,8 @@
           {
             "id": "e3-l3-e3",
             "type": "word_order",
+            "artworkId": "emaus",
+            "artworkPlacement": "after_answer",
             "prompt": "Two disciples walked with Jesus to Emmaus without knowing it was him. Complete how they found out.",
             "reference": "Luke 24:35",
             "words": ["breaking", "bread", "recognized"],

@@ -6,6 +6,7 @@ import { PANEL_SPRING, POP_SPRING } from '../../lib/motion';
 import { narrateExplanation } from '../../lib/narration';
 import type { NearMiss, Verdict } from '../../lib/nearMiss';
 import type { Exercise } from '../../types/lesson';
+import { ArtworkPlate } from '../art/ArtworkPlate';
 import { Button } from '../layout/Button';
 import { Citation } from '../layout/Citation';
 import { SpeakButton } from '../layout/SpeakButton';
@@ -77,7 +78,7 @@ interface FeedbackBannerProps {
   onContinue: () => void;
 }
 
-/** Resultado final de un ejercicio, con su explicación. */
+/** Resultado final de un ejercicio, con su explicación y, si lo tiene, su cuadro. */
 export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBannerProps) {
   const t = useMessages();
   const ref = useRef<HTMLDivElement>(null);
@@ -85,19 +86,27 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
   // El botón «Comprobar» desaparece: el foco pasa al panel, que se lee entero y deja su botón a un paso.
   useEffect(() => ref.current?.focus(), []);
   return (
-    <Banner ref={ref} verdict={verdict} className="max-h-[70dvh] shrink-0 overflow-y-auto pt-4 pb-safe-6">
-      <p className="mt-2 leading-snug">{exercise.explanation}</p>
-      <div className="-mr-2 flex items-center justify-between gap-3">
-        <p className="text-sm font-bold">
-          <Citation reference={exercise.reference} />
-        </p>
-        <SpeakButton
-          narration={narrateExplanation(exercise)}
-          label={t.speech.explanation}
-          className="-my-1.5"
-        />
+    <Banner ref={ref} verdict={verdict} className="flex max-h-[70dvh] shrink-0 flex-col pt-4 pb-safe-6">
+      {/* Si no cabe todo, se desplaza solo esto: «Continuar» queda siempre a la vista. */}
+      <div className="-mx-5 mt-2 min-h-0 overflow-y-auto px-5 pb-1.5">
+        <p className="leading-snug">{exercise.explanation}</p>
+        <div className="-mr-2 flex items-center justify-between gap-3">
+          <p className="text-sm font-bold">
+            <Citation reference={exercise.reference} />
+          </p>
+          <SpeakButton
+            narration={narrateExplanation(exercise)}
+            label={t.speech.explanation}
+            className="-my-1.5"
+          />
+        </div>
+        {exercise.artworkPlacement === 'after_answer' && exercise.artworkId && (
+          <div className="mt-2">
+            <ArtworkPlate artworkId={exercise.artworkId} layout="row" />
+          </div>
+        )}
       </div>
-      <Button tone={STYLES[verdict].tone} className="mt-2" onClick={onContinue}>
+      <Button tone={STYLES[verdict].tone} className="mt-0.5 shrink-0" onClick={onContinue}>
         {t.lesson.continue}
       </Button>
     </Banner>

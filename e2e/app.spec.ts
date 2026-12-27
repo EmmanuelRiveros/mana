@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { pickHeartPractice } from '../src/lib/heartPractice';
+import { INITIAL_PROGRESS, MAX_HEARTS } from '../src/lib/progress';
 import {
   answer,
   button,
@@ -44,7 +45,7 @@ for (const route of spanish.routes) {
     const xp = lessons.reduce((sum, lesson) => sum + lesson.xpReward, 0);
     await stat(page, `Experiencia: ${xp} XP`);
     await stat(page, 'Racha: 1 día');
-    await stat(page, 'Vidas: 5 de 5');
+    await stat(page, 'Vidas: 10 de 10');
     await expect(page.getByText('Completada', { exact: true })).toHaveCount(lessons.length);
     expect(problems).toEqual([]);
   });
@@ -107,6 +108,13 @@ test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => 
 test('sin vidas se termina la lección en curso, pero una nueva espera a la próxima vida', async ({
   page,
 }) => {
+  await page.addInitScript(
+    (saved) => localStorage.setItem('mana-progress', saved),
+    JSON.stringify({
+      version: 3,
+      state: { ...INITIAL_PROGRESS, hearts: 5, heartsUpdatedAt: Date.parse('2026-12-22T18:00:00Z') },
+    }),
+  );
   const problems = await openApp(page);
   await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(false, 4));
@@ -116,7 +124,7 @@ test('sin vidas se termina la lección en curso, pero una nueva espera a la pró
   await play(page, lessons[1].exercises, all(false, 4));
   await expect(page.getByRole('dialog').getByText(`+${lessons[1].xpReward}`)).toBeVisible();
   await button(page, 'Volver al mapa').click();
-  await stat(page, /^Vidas: 0 de 5/);
+  await stat(page, /^Vidas: 0 de 10/);
 
   await lessonNode(page, lessons[2]).click();
   const dialog = page.getByRole('dialog');
@@ -150,7 +158,7 @@ test('lo fallado se repasa una vez, sin quitar otra vida ni cambiar la precisió
   await expect(dialog.getByText('2 de 4 a la primera')).toBeVisible();
   await expect(dialog.getByText(`+${lessons[0].xpReward}`)).toBeVisible();
   await button(page, 'Volver al mapa').click();
-  await stat(page, /^Vidas: 3 de 5/);
+  await stat(page, /^Vidas: 8 de 10/);
 });
 
 test('ordenar sucesos: al fallar se distingue la solución del error', async ({ page }) => {
@@ -221,7 +229,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect.poll(isUncovered, { message: 'el aviso tapa la última tarjeta' }).toBe(true);
   }
   const hearts = (page: Page, count: number) =>
-    expect(page.getByRole('dialog').getByText(t.hud.hearts(count, 5))).toBeAttached();
+    expect(page.getByRole('dialog').getByText(t.hud.hearts(count, MAX_HEARTS))).toBeAttached();
 
   test(`casi: avisa sin quitar vida y al corregir cuenta como acierto (${edition.name})`, async ({
     page,
@@ -236,7 +244,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(banner(page).locator('[data-mood="encourage"]')).toBeAttached();
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
     await expect(dialog.getByText(t.exercise.correctOrder)).toHaveCount(0);
-    await hearts(page, 5);
+    await hearts(page, MAX_HEARTS);
     await expectGoodLayout(page, t.lesson.check);
     await expectFlagged(page, [fourth, third]);
     await expectLastCardReachable(page);
@@ -246,7 +254,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(button(page, t.lesson.check)).toBeDisabled();
     await button(page, t.lesson.check).click({ force: true });
     await expect(banner(page)).toBeVisible();
-    await hearts(page, 5);
+    await hearts(page, MAX_HEARTS);
 
     // Basta con tocar una tarjeta: el aviso y el resaltado se van. Volver al mismo orden sigue bloqueado.
     await tapEvents(page, exercise, [third]);
@@ -262,12 +270,12 @@ for (const edition of [spanish, english, portuguese]) {
     await button(page, t.lesson.check).click();
     await expect(dialog.getByText(t.lesson.correct)).toBeVisible();
     await expect(dialog.getByText(exercise.explanation)).toBeVisible();
-    await hearts(page, 5);
+    await hearts(page, MAX_HEARTS);
     // Era el último: si hubiera ido al repaso, no saldría el resumen.
     await button(page, t.lesson.continue).click();
     await expect(dialog.getByText(t.summary.percent(100))).toBeVisible();
     await button(page, t.lesson.backToMap).click();
-    await stat(page, t.hud.hearts(5, 5));
+    await stat(page, t.hud.hearts(MAX_HEARTS, MAX_HEARTS));
     expect(problems).toEqual([]);
   });
 
@@ -277,7 +285,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(banner(page)).toContainText(t.lesson.almost);
     await expect(banner(page)).toContainText(t.lesson.almostMoveOne);
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
-    await hearts(page, 5);
+    await hearts(page, MAX_HEARTS);
     await expectGoodLayout(page, t.lesson.check);
     await expectFlagged(page, [fourth]);
     await expectLastCardReachable(page);
@@ -288,7 +296,7 @@ for (const edition of [spanish, english, portuguese]) {
     await tapEvents(page, exercise, [fourth, fourth]);
     await button(page, t.lesson.check).click();
     await expect(dialog.getByText(t.lesson.correct)).toBeVisible();
-    await hearts(page, 5);
+    await hearts(page, MAX_HEARTS);
     await button(page, t.lesson.continue).click();
     await expect(dialog.getByText(t.summary.percent(100))).toBeVisible();
     expect(problems).toEqual([]);
@@ -305,7 +313,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(dialog.getByText(t.lesson.wrong)).toBeVisible();
     await expect(dialog.getByRole('heading', { name: t.exercise.correctOrder })).toBeVisible();
     await expect(dialog.getByText(exercise.explanation)).toBeVisible();
-    await hearts(page, 4);
+    await hearts(page, 9);
     await button(page, t.lesson.continue).click();
 
     await expect(dialog.getByText(t.lesson.retry, { exact: true })).toBeVisible();
@@ -319,7 +327,7 @@ for (const edition of [spanish, english, portuguese]) {
     // Se repasa una sola vez y sin quitar otra vida.
     await expect(dialog.getByText(t.summary.percent(75))).toBeVisible();
     await button(page, t.lesson.backToMap).click();
-    await stat(page, new RegExp(`^${t.hud.hearts(4, 5)}`));
+    await stat(page, new RegExp(`^${t.hud.hearts(9, MAX_HEARTS)}`));
     expect(problems).toEqual([]);
   });
 
@@ -331,7 +339,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(button(page, t.lesson.check)).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(banner(page)).toBeVisible();
-    await hearts(page, 5);
+    await hearts(page, MAX_HEARTS);
     // El orden es 1, 2, 4, 3: el foco vuelve atrás hasta la penúltima tarjeta, y al quitarla y ponerla queda bien.
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Shift+Tab');
@@ -689,7 +697,7 @@ async function prepareHeartPractice(
     },
     [
       JSON.stringify({
-        version: 2,
+        version: 3,
         state: { ...state, heartsUpdatedAt: Date.parse('2026-12-22T17:50:00Z') },
       }),
       JSON.stringify({ version: 2, state: { language: edition.language, soundOn: true } }),
@@ -714,7 +722,7 @@ for (const [name, edition] of Object.entries({ español: spanish, inglés: engli
     // Falla dos y no pasa nada: ni pierde vidas ni sale el aviso de «modo práctica».
     await play(page, exercises, [false, true, false], false, edition);
     await expect(dialog.getByText(t.lesson.practiceMode)).toHaveCount(0);
-    await expect(dialog.getByText(t.countOf(1, 5), { exact: true })).toBeVisible();
+    await expect(dialog.getByText(t.countOf(1, MAX_HEARTS), { exact: true })).toBeVisible();
     await expect(dialog.getByText(t.heartPractice.gained)).toBeVisible();
     await expect(dialog.getByText(t.summary.xp)).toHaveCount(0);
     await button(page, t.lesson.backToMap).click();
@@ -724,13 +732,13 @@ for (const [name, edition] of Object.entries({ español: spanish, inglés: engli
     await expect(dialog.getByText(lessons[2].verseText)).toBeVisible();
     await button(page, t.exit.open).click();
     await stat(page, t.hud.xp(25));
-    await stat(page, new RegExp(`^${t.hud.hearts(1, 5)}`));
+    await stat(page, new RegExp(`^${t.hud.hearts(1, MAX_HEARTS)}`));
     await stat(page, t.hud.streak(4, true));
     expect(problems).toEqual([]);
   });
 
   test(`las vidas del HUD abren la práctica mientras falte alguna (${name})`, async ({ page }) => {
-    const exercises = await prepareHeartPractice(page, 4, [], edition);
+    const exercises = await prepareHeartPractice(page, MAX_HEARTS - 1, [], edition);
     const problems = await openApp(page);
     const hearts = page.locator('header').getByRole('button', { name: t.hud.recoverHeart });
     await expectNoOverflow(page);
@@ -738,7 +746,7 @@ for (const [name, edition] of Object.entries({ español: spanish, inglés: engli
     expect(exercises.every((exercise) => lessons[0].exercises.includes(exercise))).toBe(true);
     await play(page, exercises, all(true, 3), true, edition);
     await button(page, t.lesson.backToMap).click();
-    await stat(page, t.hud.hearts(5, 5));
+    await stat(page, t.hud.hearts(MAX_HEARTS, MAX_HEARTS));
     await expect(hearts).toHaveCount(0);
     await stat(page, t.hud.xp(25));
     expect(problems).toEqual([]);

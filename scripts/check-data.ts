@@ -1,7 +1,13 @@
 /** Comprueba el contenido de cada idioma. Se ejecuta en cada build: npm run check:data */
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { LANGUAGE_NAMES, LANGUAGES, type Language } from '../src/i18n';
-import { checkAchievements, checkContent, checkRoutes, checkTranslation } from './content-rules';
+import {
+  checkAchievements,
+  checkArtworks,
+  checkContent,
+  checkRoutes,
+  checkTranslation,
+} from './content-rules';
 
 /** La carpeta de cada idioma y la Biblia de donde salen sus citas. */
 const EDITIONS: Record<Language, { folder: string; bible: string }> = {
@@ -15,25 +21,28 @@ async function readJson(path: string) {
 }
 
 async function readContent(language: Language) {
-  const [routes, units, dailyVerses, achievements] = await Promise.all(
-    ['routes', 'units', 'dailyVerses', 'achievements'].map((name) =>
+  const [routes, units, dailyVerses, achievements, artworkTexts] = await Promise.all(
+    ['routes', 'units', 'dailyVerses', 'achievements', 'artworkTexts'].map((name) =>
       readJson(`${EDITIONS[language].folder}/${name}.json`),
     ),
   );
-  return { language, routes, units, dailyVerses, achievements };
+  return { language, routes, units, dailyVerses, achievements, artworkTexts };
 }
 
+const artworks = await readJson('../src/data/artworks.json');
+const artworkFiles = await readdir(new URL('../public/art', import.meta.url));
 const spanish = await readContent('es');
 const errors: string[] = [];
 for (const language of LANGUAGES) {
   const content = await readContent(language);
-  const { routes, units, dailyVerses, achievements } = content;
+  const { routes, units, dailyVerses, achievements, artworkTexts } = content;
   const bible = await readJson(`../sources/${EDITIONS[language].bible}.json`);
   errors.push(
     ...[
       ...checkContent(units, dailyVerses, bible, language),
       ...checkRoutes(routes, units),
       ...checkAchievements(achievements, units, dailyVerses),
+      ...checkArtworks(artworks, artworkTexts, units, dailyVerses, artworkFiles),
       ...checkTranslation(spanish, content),
     ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
   );
@@ -45,4 +54,6 @@ if (errors.length > 0) {
 const checked = LANGUAGES.map(
   (language) => `${LANGUAGE_NAMES[language]} (${EDITIONS[language].bible.toUpperCase()})`,
 );
-console.log(`Datos correctos: esquema, respuestas, rutas, logros, citas y paridad en ${checked.join(', ')}.`);
+console.log(
+  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, citas y paridad en ${checked.join(', ')}.`,
+);

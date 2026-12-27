@@ -17,7 +17,7 @@ const PROGRESS = {
   streak: 3,
   bestStreak: 4,
   lastStudyDate: '2026-12-21',
-  hearts: 5,
+  hearts: 10,
   heartsUpdatedAt: 0,
   completedLessonIds: lessons.slice(0, 2).map((lesson) => lesson.id),
   lastDailyVerseDate: null,
@@ -36,7 +36,7 @@ async function openSettings(page: Page, { t, language } = spanish) {
       localStorage.setItem('mana-settings', settings);
     },
     [
-      JSON.stringify({ version: 2, state: PROGRESS }),
+      JSON.stringify({ version: 3, state: PROGRESS }),
       JSON.stringify({ version: 2, state: { language, soundOn: false, autoRead: true, speechRate: 1.25 } }),
     ],
   );
@@ -69,7 +69,7 @@ test('el progreso se exporta, se reinicia y se recupera de la copia sin tocar lo
   const download = await downloading;
   expect(download.suggestedFilename()).toBe('mana-progreso-2026-12-22.json');
   const copy = readFileSync(await download.path(), 'utf8');
-  expect(JSON.parse(copy)).toMatchObject({ app: 'mana', version: 2, progress: PROGRESS });
+  expect(JSON.parse(copy)).toMatchObject({ app: 'mana', version: 3, progress: PROGRESS });
   await expect(page.getByRole('status').filter({ hasText: t.transfer.exported })).toBeVisible();
 
   await button(page, t.settings.reset).click();

@@ -165,6 +165,8 @@
           {
             "id": "g1-l3-e3",
             "type": "word_order",
+            "artworkId": "paloma",
+            "artworkPlacement": "after_answer",
             "prompt": "Noé envía una paloma. Completa cómo regresa.",
             "reference": "Génesis 8:11",
             "words": ["olivo", "pico", "hoja"],
@@ -382,6 +384,8 @@
           {
             "id": "g2-l3-e4",
             "type": "timeline_order",
+            "artworkId": "tunica",
+            "artworkPlacement": "after_answer",
             "prompt": "Ordena lo que le pasó a José, de lo primero a lo último.",
             "reference": "Génesis 37:23-33",
             "events": [
@@ -621,6 +625,8 @@
       {
         "id": "u2-l1",
         "unitId": "u2",
+        "artworkId": "mana",
+        "artworkPlacement": "intro",
         "title": "Pan en el desierto",
         "subtitle": "El maná de cada mañana",
         "verseRef": "Éxodo 16:31",
@@ -768,6 +774,8 @@
           {
             "id": "u2-l3-e2",
             "type": "word_order",
+            "artworkId": "tablas",
+            "artworkPlacement": "after_answer",
             "prompt": "¿Qué hizo Moisés al ver el becerro? Completa la frase.",
             "reference": "Éxodo 32:19",
             "correctOrder": [
@@ -1408,6 +1416,8 @@
           {
             "id": "e2-l2-e4",
             "type": "word_order",
+            "artworkId": "samaritano",
+            "artworkPlacement": "after_answer",
             "prompt": "Completa lo que hizo el samaritano después de vendar las heridas.",
             "reference": "Lucas 10:34",
             "words": ["posada", "hombre", "asno"],
@@ -1679,6 +1689,8 @@
           {
             "id": "e3-l3-e3",
             "type": "word_order",
+            "artworkId": "emaus",
+            "artworkPlacement": "after_answer",
             "prompt": "Dos discípulos caminaron con Jesús hasta Emaús sin saber que era él. Completa cómo se dieron cuenta.",
             "reference": "Lucas 24:35",
             "words": ["partió", "pan", "reconocido"],

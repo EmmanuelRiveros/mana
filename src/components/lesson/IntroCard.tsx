@@ -1,5 +1,6 @@
 import { useMessages } from '../../hooks/useLanguage';
 import { narrateContext, narrateVerse } from '../../lib/narration';
+import { ArtworkPlate } from '../art/ArtworkPlate';
 import { Citation } from '../layout/Citation';
 import { SpeakButton } from '../layout/SpeakButton';
 import { Mascot } from '../Mascot';
@@ -27,6 +28,7 @@ export function IntroCard({ study }: { study: Study }) {
               />
             </figcaption>
           </figure>
+          {study.artworkId && <ArtworkPlate artworkId={study.artworkId} layout="wide" />}
           <section>
             <div className="flex items-center justify-between gap-3">
               <h3 className="font-bold">{t.lesson.context}</h3>

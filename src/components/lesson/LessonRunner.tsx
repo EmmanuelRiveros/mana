@@ -33,6 +33,8 @@ export interface Study {
   title: string;
   /** Versículo de la intro. La práctica de recuperación mezcla ejercicios y no tiene uno. */
   passage: { id: string; reference: string; text: string; context: string } | null;
+  /** Cuadro de la intro. */
+  artworkId?: string;
   exercises: Exercise[];
   reward: Reward;
 }
