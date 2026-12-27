@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import { useRevealWhen } from '../../hooks/useRevealWhen';
 import { MOVE_SPRING } from '../../lib/motion';
+import { findNearMiss } from '../../lib/nearMiss';
 import type { TimelineOrderExercise } from '../../types/lesson';
 import type { ExerciseProps } from './types';
 
@@ -27,6 +28,7 @@ export function TimelineOrder({ exercise, checked, onAnswer }: ExerciseProps<Tim
     setOrder(next);
     onAnswer(
       next.length === events.length ? next.every((other, index) => other === correctOrderIds[index]) : null,
+      findNearMiss(next, correctOrderIds),
     );
   }
 

@@ -38,6 +38,10 @@ export const pt: Messages = {
     continue: 'Continuar',
     backToMap: 'Voltar ao mapa',
     correct: 'Correto!',
+    almost: 'Quase lá!',
+    almostDetail: (correctCount, total) =>
+      `${correctCount} de ${total} ${correctCount === 1 ? 'está' : 'estão'} no lugar certo; só falta trocar dois.`,
+    fix: 'Corrigir',
     wrong: 'Desta vez não',
     retry: 'Revisão',
     practiceMode: 'Modo prática.',

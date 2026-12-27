@@ -38,6 +38,10 @@ export const en: Messages = {
     continue: 'Continue',
     backToMap: 'Back to the map',
     correct: 'Correct!',
+    almost: 'Almost there!',
+    almostDetail: (correctCount, total) =>
+      `${correctCount} of ${total} ${correctCount === 1 ? 'is' : 'are'} in the right place. You just need to swap two.`,
+    fix: 'Fix it',
     wrong: 'Not this time',
     retry: 'Review',
     practiceMode: 'Practice mode.',

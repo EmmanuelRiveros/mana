@@ -242,7 +242,7 @@ Una paloma dibujada en SVG (`src/components/Mascot.tsx`), decorativa y sin texto
 
 - `neutral`: intro de la práctica, bienvenida en Aprender y pestaña Versículos vacía.
 - `celebrate`: al acertar, en «¡Completado!» y al recuperar una vida. Se agacha, salta y aletea.
-- `encourage`: al fallar. Se inclina, asiente y late un corazón.
+- `encourage`: al fallar y en el aviso «¡Casi lo tienes!». Se inclina, asiente y late un corazón.
 - `resting`: aviso de 0 vidas y Aprender sin racha.
 
 Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movimiento» se queda quieta. En el teléfono en horizontal se quita del banner para dejar sitio al ejercicio.
@@ -260,6 +260,7 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 - **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL, BSB o BLIVRE) y la nota de contexto histórico. Botón «Comenzar práctica».
 - **Ejercicios:** Barra de progreso superior. Renderizado dinámico según `exercise.type` mediante un diccionario o switch modular.
 - **Banner de Feedback:** Al comprobar la respuesta, se desliza un panel inferior verde (correcto) o rojo (incorrecto) que muestra `explanation` y el botón «Continuar».
+- **Casi en `timeline_order`** (`src/lib/nearMiss.ts`): si solo falta intercambiar dos sucesos, el primer intento no cuenta como fallo. Un banner ámbar dice cuántos están en su lugar, sin señalar cuáles ni mostrar `explanation`, y «Corregir» deja editar el mismo orden. No se puede comprobar otra vez sin cambiarlo. Si entonces acierta, cuenta como acierto a la primera; si no, es un fallo normal. Hay un aviso por turno, y el repaso es un turno nuevo.
 - **Repaso:** Los ejercicios fallados vuelven una sola vez al final, con la etiqueta «Repaso». Si se fallan otra vez, no quitan otra vida ni se repiten: se muestra la explicación y se continúa.
 - **Pantalla Final:** Resumen de XP ganado, precisión (%) y actualización de racha. La precisión cuenta solo el primer intento. Una lección se completa al terminarla, sea cual sea la precisión. _(Supuesto)_
 - El Versículo del Día usa el mismo motor.
@@ -322,7 +323,7 @@ Los movimientos se tienen que notar: usan springs que llegan a su sitio en 300 o
 - **Fichas y sucesos:** las palabras se levantan, vuelan a su hueco y rebotan al llegar. Los sucesos crecen un momento al tocarlos y suben por encima de los demás. Al comprobar, se recolocan en el orden correcto.
 - **HUD:** la barra de progreso se llena con suavidad y los iconos saltan cuando cambia su número.
 - **Mapa y resumen:** la lección disponible late con suavidad y los datos de «¡Completado!» entran uno tras otro, con una lluvia ligera de confeti (`src/components/lesson/Confetti.tsx`) desde la paloma.
-- **Sonidos** (`src/lib/sounds.ts`): un «ding» al acertar, un tono suave al fallar y una fanfarria corta al terminar. Se silencian en Perfil y el ajuste se recuerda.
+- **Sonidos** (`src/lib/sounds.ts`): un «ding» al acertar, dos notas suaves que suben en «¡Casi lo tienes!», un tono grave al fallar y una fanfarria corta al terminar. Se silencian en Perfil y el ajuste se recuerda.
 
 ### Lectura en voz alta
 

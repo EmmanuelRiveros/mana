@@ -7,6 +7,7 @@ import { speakAll, useStopSpeaking } from '../../hooks/useSpeech';
 import { REACTION, SLIDE } from '../../lib/motion';
 import { narrateContext, narrateExercise, narratePrompt, narrateVerse } from '../../lib/narration';
 import { MAX_HEARTS } from '../../lib/progress';
+import { isSameTry, judge, type NearMiss } from '../../lib/nearMiss';
 import type { SoundName } from '../../lib/sounds';
 import { stopSpeaking } from '../../lib/speech';
 import { useSettingsStore } from '../../store/useSettingsStore';
@@ -17,7 +18,7 @@ import { SpeakButton } from '../layout/SpeakButton';
 import { Confetti } from './Confetti';
 import { ExerciseView } from './ExerciseView';
 import { ExitDialog } from './ExitDialog';
-import { FeedbackBanner } from './FeedbackBanner';
+import { FeedbackBanner, NearMissBanner } from './FeedbackBanner';
 import { IntroCard } from './IntroCard';
 import { ProgressBar } from './ProgressBar';
 import { ScreenTitle } from './ScreenTitle';
@@ -63,6 +64,12 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
+  /** Presente cuando a la respuesta actual solo le falta intercambiar dos sucesos. */
+  const [nearMiss, setNearMiss] = useState<NearMiss>();
+  /** La respuesta que recibió el aviso «¡Casi lo tienes!» en este turno. Solo hay un aviso por turno. */
+  const [warned, setWarned] = useState<NearMiss>();
+  const [warningOpen, setWarningOpen] = useState(false);
+  const exerciseRef = useRef<HTMLDivElement>(null);
   /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */
   const [correctCount, setCorrectCount] = useState(0);
   const [confirmingExit, setConfirmingExit] = useState(false);
@@ -98,10 +105,21 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
     // Solo al entrar a cada pantalla: el resto no cambia mientras está abierta.
   }, [step]);
 
+  // «Corregir» desaparece al pulsarlo: el foco vuelve al ejercicio, para seguir desde ahí con el teclado.
+  useEffect(() => {
+    if (warned && !warningOpen) exerciseRef.current?.querySelector('button')?.focus();
+  }, [warned, warningOpen]);
+
   function check() {
     stopSpeaking();
+    const verdict = judge(answer === true, nearMiss, warned);
+    onSound(verdict);
+    if (verdict === 'almost') {
+      setWarned(nearMiss);
+      setWarningOpen(true);
+      return;
+    }
     setChecked(true);
-    onSound(answer ? 'correct' : 'wrong');
     if (!turn || turn.isRetry) return;
     if (answer) {
       setCorrectCount(correctCount + 1);
@@ -119,6 +137,8 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
     }
     setStep(step + 1);
     setAnswer(null);
+    setNearMiss(undefined);
+    setWarned(undefined);
     setChecked(false);
   }
 
@@ -199,10 +219,20 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
                   </div>
                 </div>
                 <motion.div
+                  ref={exerciseRef}
+                  // Con el aviso abierto no se edita: primero hay que pulsar «Corregir».
+                  inert={warningOpen}
                   variants={REACTION}
                   animate={checked ? (answer ? 'correct' : 'wrong') : undefined}
                 >
-                  <ExerciseView exercise={turn.exercise} checked={checked} onAnswer={setAnswer} />
+                  <ExerciseView
+                    exercise={turn.exercise}
+                    checked={checked}
+                    onAnswer={(isCorrect, nearMiss) => {
+                      setAnswer(isCorrect);
+                      setNearMiss(nearMiss);
+                    }}
+                  />
                 </motion.div>
               </>
             )}
@@ -221,6 +251,8 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
 
         {turn && checked ? (
           <FeedbackBanner exercise={turn.exercise} isCorrect={answer === true} onContinue={goToNext} />
+        ) : warned && warningOpen ? (
+          <NearMissBanner nearMiss={warned} onFix={() => setWarningOpen(false)} />
         ) : (
           <footer className="relative px-5 pt-2 pb-safe-6">
             {/* Difumina el texto que sigue por debajo, para que no quede cortado contra el botón. */}
@@ -230,7 +262,7 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
             />
             {step === 0 && <Button onClick={goToNext}>{t.lesson.start}</Button>}
             {turn && (
-              <Button disabled={answer === null} onClick={check}>
+              <Button disabled={answer === null || isSameTry(nearMiss, warned)} onClick={check}>
                 {t.lesson.check}
               </Button>
             )}

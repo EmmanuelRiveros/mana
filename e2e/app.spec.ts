@@ -17,6 +17,7 @@ import {
   routePicker,
   spanish,
   stat,
+  tapEvents,
   verseCard,
 } from './helpers';
 
@@ -167,6 +168,122 @@ test('ordenar sucesos: al fallar se distingue la solución del error', async ({ 
   await expect(dialog.getByRole('listitem')).toHaveCount(4);
   await expect(dialog.getByText(/^Lo pusiste en el puesto \d$/)).toHaveCount(4);
 });
+
+for (const edition of [spanish, english, portuguese]) {
+  const { t } = edition;
+  const lesson = edition.lessons[0];
+  const exercise = lesson.exercises.find((candidate) => candidate.type === 'timeline_order')!;
+  const [first, second, third, fourth] = exercise.correctOrderIds;
+
+  /** Acierta todo hasta el ejercicio de ordenar, que es el último, y lo comprueba con dos sucesos cambiados. */
+  async function checkSwapped(page: Page) {
+    await page.addInitScript(
+      (saved) => localStorage.setItem('mana-settings', saved),
+      JSON.stringify({ version: 2, state: { language: edition.language, soundOn: true } }),
+    );
+    const problems = await openApp(page);
+    await lessonNode(page, lesson).click();
+    await button(page, t.lesson.start).click();
+    for (const other of lesson.exercises.slice(0, -1)) {
+      await answer(page, other, true, edition);
+      await button(page, t.lesson.check).click();
+      await button(page, t.lesson.continue).click();
+    }
+    await tapEvents(page, exercise, [first, second, fourth, third]);
+    await button(page, t.lesson.check).click();
+    return problems;
+  }
+
+  const banner = (page: Page) => page.locator('[data-verdict="almost"]');
+  const hearts = (page: Page, count: number) =>
+    expect(page.getByRole('dialog').getByText(t.hud.hearts(count, 5))).toBeAttached();
+
+  test(`casi: avisa sin quitar vida y al corregir cuenta como acierto (${edition.name})`, async ({
+    page,
+  }) => {
+    const problems = await checkSwapped(page);
+    const dialog = page.getByRole('dialog');
+    await expect(banner(page)).toContainText(t.lesson.almost);
+    await expect(banner(page)).toContainText(t.lesson.almostDetail(2, 4));
+    await expect(banner(page)).toBeFocused();
+    await expect(banner(page).locator('[data-mood="encourage"]')).toBeAttached();
+    await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
+    await expect(dialog.getByText(t.exercise.correctOrder)).toHaveCount(0);
+    await hearts(page, 5);
+    await expectGoodLayout(page, t.lesson.fix);
+
+    // Se conserva el orden, y no se puede comprobar otra vez sin cambiarlo.
+    await button(page, t.lesson.fix).click();
+    await expect(banner(page)).toHaveCount(0);
+    await expect(dialog.getByRole('listitem').first().getByRole('button')).toBeFocused();
+    await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
+    await expect(button(page, t.lesson.check)).toBeDisabled();
+    await tapEvents(page, exercise, [third, third]);
+    await expect(button(page, t.lesson.check)).toBeDisabled();
+
+    await tapEvents(page, exercise, [fourth, fourth]);
+    await button(page, t.lesson.check).click();
+    await expect(dialog.getByText(t.lesson.correct)).toBeVisible();
+    await expect(dialog.getByText(exercise.explanation)).toBeVisible();
+    await hearts(page, 5);
+    // Era el último: si hubiera ido al repaso, no saldría el resumen.
+    await button(page, t.lesson.continue).click();
+    await expect(dialog.getByText(t.summary.percent(100))).toBeVisible();
+    await button(page, t.lesson.backToMap).click();
+    await stat(page, t.hud.hearts(5, 5));
+    expect(problems).toEqual([]);
+  });
+
+  test(`casi: volver a equivocarse es un fallo normal, y el repaso avisa de nuevo (${edition.name})`, async ({
+    page,
+  }) => {
+    const problems = await checkSwapped(page);
+    const dialog = page.getByRole('dialog');
+    await button(page, t.lesson.fix).click();
+    // Otro par cambiado: ya no hay segundo aviso.
+    await tapEvents(page, exercise, [first, second, third, fourth, second, first, third, fourth]);
+    await button(page, t.lesson.check).click();
+    await expect(dialog.getByText(t.lesson.wrong)).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: t.exercise.correctOrder })).toBeVisible();
+    await expect(dialog.getByText(exercise.explanation)).toBeVisible();
+    await hearts(page, 4);
+    await button(page, t.lesson.continue).click();
+
+    await expect(dialog.getByText(t.lesson.retry, { exact: true })).toBeVisible();
+    await tapEvents(page, exercise, [second, first, third, fourth]);
+    await button(page, t.lesson.check).click();
+    await expect(banner(page)).toBeVisible();
+    await button(page, t.lesson.fix).click();
+    await tapEvents(page, exercise, [third, third]);
+    await button(page, t.lesson.check).click();
+    await expect(dialog.getByText(t.lesson.wrong)).toBeVisible();
+    await button(page, t.lesson.continue).click();
+    // Se repasa una sola vez y sin quitar otra vida.
+    await expect(dialog.getByText(t.summary.percent(75))).toBeVisible();
+    await button(page, t.lesson.backToMap).click();
+    await stat(page, new RegExp(`^${t.hud.hearts(4, 5)}`));
+    expect(problems).toEqual([]);
+  });
+
+  if (edition !== spanish) continue;
+  test('casi: con «reducir movimiento» el aviso no se desliza', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // Guarda todos los desplazamientos del aviso desde que aparece.
+    await page.addInitScript(() => {
+      const seen: string[] = ((window as unknown as { moves: string[] }).moves = []);
+      const look = () => {
+        const element = document.querySelector('[data-verdict="almost"]');
+        if (element) seen.push(getComputedStyle(element).transform);
+      };
+      new MutationObserver(look).observe(document, { subtree: true, childList: true, attributes: true });
+    });
+    await checkSwapped(page);
+    await expectGoodLayout(page, t.lesson.fix);
+    const moves = await page.evaluate(() => (window as unknown as { moves: string[] }).moves);
+    expect(moves.length).toBeGreaterThan(0);
+    expect([...new Set(moves)]).toEqual(['none']);
+  });
+}
 
 for (const [index, day] of ['2026-12-22', '2026-12-23', '2026-12-24'].entries()) {
   test(`el versículo del día se juega y cambia de fecha (${index + 1} de 3)`, async ({ page }) => {

@@ -3,7 +3,7 @@ import { motion, useReducedMotion, type TargetAndTransition, type Transition } f
 /**
  * - `neutral`: tranquila y curiosa, para dar la bienvenida.
  * - `celebrate`: salta de alegría al acertar o al terminar.
- * - `encourage`: acompaña con cariño tras un fallo.
+ * - `encourage`: acompaña con cariño tras un fallo o un casi.
  * - `resting`: dormida, cuando no quedan vidas o la racha está en pausa.
  */
 export type MascotMood = 'neutral' | 'celebrate' | 'encourage' | 'resting';

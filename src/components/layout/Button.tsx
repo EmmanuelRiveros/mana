@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes } from 'react';
 
 const TONES = {
   success: 'border-emerald-900 bg-emerald-700 text-white',
+  warning: 'border-amber-900 bg-amber-700 text-white',
   danger: 'border-rose-900 bg-rose-700 text-white',
   neutral: 'border-stone-300 bg-white text-stone-800',
 };

@@ -36,6 +36,10 @@ export const es = {
     continue: 'Continuar',
     backToMap: 'Volver al mapa',
     correct: '¡Correcto!',
+    almost: '¡Casi lo tienes!',
+    almostDetail: (correctCount: number, total: number) =>
+      `${correctCount} de ${total} ${correctCount === 1 ? 'está' : 'están'} en su lugar; solo te falta intercambiar dos.`,
+    fix: 'Corregir',
     wrong: 'Esta vez no',
     retry: 'Repaso',
     practiceMode: 'Modo práctica.',

@@ -1,6 +1,6 @@
 /** Sonidos cortos generados con Web Audio, sin archivos. */
 
-export type SoundName = 'correct' | 'wrong' | 'finish';
+export type SoundName = 'correct' | 'almost' | 'wrong' | 'finish';
 
 interface Note {
   frequency: number;
@@ -17,6 +17,15 @@ const SOUNDS: Record<SoundName, { type: OscillatorType; volume: number; notes: N
     notes: [
       { frequency: 659, start: 0, duration: 0.12 },
       { frequency: 880, start: 0.08, duration: 0.3 },
+    ],
+  },
+  // Dos notas medias que suben despacio, más bajas y suaves que el acierto.
+  almost: {
+    type: 'sine',
+    volume: 0.14,
+    notes: [
+      { frequency: 392, start: 0, duration: 0.2 },
+      { frequency: 494, start: 0.15, duration: 0.35 },
     ],
   },
   // Dos notas graves que bajan, sin aspereza.

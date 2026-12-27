@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { LANGUAGE_NAMES, MESSAGES, type Language } from '../src/i18n';
-import type { DailyVerse, Exercise, Lesson, Route, Unit } from '../src/types/lesson';
+import type { DailyVerse, Exercise, Lesson, Route, TimelineOrderExercise, Unit } from '../src/types/lesson';
 
 const read = (file: string) =>
   JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
@@ -60,6 +60,14 @@ export const verseCard = (page: Page) => page.locator('main > button').first();
 export const stat = (page: Page, text: string | RegExp) =>
   expect(page.locator('header').first().getByText(text)).toBeAttached();
 
+/** Toca los sucesos en ese orden: los elige o, si ya lo estaban, los quita. */
+export async function tapEvents(page: Page, { events }: TimelineOrderExercise, ids: string[]) {
+  for (const id of ids) {
+    const { label } = events.find((event) => event.id === id)!;
+    await page.getByRole('dialog').getByRole('button', { name: label }).click();
+  }
+}
+
 /** Contesta un ejercicio de cualquier tipo, bien o mal, sin comprobarlo todavía. */
 export async function answer(page: Page, exercise: Exercise, correct: boolean, { t } = spanish) {
   const dialog = page.getByRole('dialog');
@@ -82,11 +90,7 @@ export async function answer(page: Page, exercise: Exercise, correct: boolean, {
     }
     case 'timeline_order': {
       const ids = correct ? exercise.correctOrderIds : [...exercise.correctOrderIds].reverse();
-      for (const id of ids) {
-        await dialog
-          .getByRole('button', { name: exercise.events.find((event) => event.id === id)!.label })
-          .click();
-      }
+      return tapEvents(page, exercise, ids);
     }
   }
 }
