@@ -1,6 +1,7 @@
 import { toDayNumber } from './date';
 import type { Progress } from './progress';
 
+/** Los campos de `LastLesson` no la suben: son opcionales y, si faltan, la tienda usa su valor inicial. */
 export const PROGRESS_VERSION = 2;
 
 /** Versículos que se turnaban con la versión 1. El banco actual es mayor y da otro para la misma fecha. */

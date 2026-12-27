@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useHearts } from '../../hooks/useHearts';
 import { useLanguage, useMessages } from '../../hooks/useLanguage';
 import { speakAll, useStopSpeaking } from '../../hooks/useSpeech';
+import type { LessonPoint } from '../../lib/continueLesson';
 import { REACTION, SLIDE } from '../../lib/motion';
 import { narrateContext, narrateExercise, narratePrompt, narrateVerse } from '../../lib/narration';
 import { MAX_HEARTS } from '../../lib/progress';
@@ -44,24 +45,41 @@ interface Turn {
 
 interface LessonRunnerProps {
   study: Study;
+  /** Dónde seguir una lección a medias. Sin él, empieza por la intro. */
+  startAt?: LessonPoint | null;
   streak: number;
   onSound: (name: SoundName) => void;
   onMistake: () => void;
+  /** Al empezar el primer ejercicio. */
+  onStart?: () => void;
+  /** Al empezar y tras cada respuesta. Quien lo usa guarda el avance; sin él, salir lo pierde. */
+  onAdvance?: (point: LessonPoint) => void;
   onComplete: () => void;
   onExit: () => void;
 }
 
 /** Motor de lección a pantalla completa: intro, ejercicios con feedback y resumen. */
-export function LessonRunner({ study, streak, onSound, onMistake, onComplete, onExit }: LessonRunnerProps) {
+export function LessonRunner({
+  study,
+  startAt,
+  streak,
+  onSound,
+  onMistake,
+  onStart,
+  onAdvance,
+  onComplete,
+  onExit,
+}: LessonRunnerProps) {
   const { exercises, reward } = study;
   const isHeartPractice = reward.type === 'heart';
   const t = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
-  const [turns, setTurns] = useState<Turn[]>(() =>
-    exercises.map((exercise) => ({ exercise, isRetry: false })),
-  );
+  const [turns, setTurns] = useState<Turn[]>(() => [
+    ...exercises.map((exercise) => ({ exercise, isRetry: false })),
+    ...(startAt?.failedIndexes ?? []).map((index) => ({ exercise: exercises[index], isRetry: true })),
+  ]);
   /** 0 es la intro, de 1 a N los turnos y N + 1 el resumen. */
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(startAt ? startAt.exerciseIndex + 1 : 0);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const [checked, setChecked] = useState(false);
   /** Presente cuando a la respuesta actual solo le queda un error al ordenar. */
@@ -74,7 +92,9 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
   /** El orden sigue siendo el avisado: comprobarlo otra vez solo quitaría una vida. */
   const blocked = isSameTry(nearMiss, warned);
   /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */
-  const [correctCount, setCorrectCount] = useState(0);
+  const [correctCount, setCorrectCount] = useState(() =>
+    startAt ? Math.min(startAt.exerciseIndex, exercises.length) - startAt.failedIndexes.length : 0,
+  );
   const [confirmingExit, setConfirmingExit] = useState(false);
   const [heartGained, setHeartGained] = useState(false);
   const { hearts } = useHearts();
@@ -108,6 +128,19 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
     // Solo al entrar a cada pantalla: el resto no cambia mientras está abierta.
   }, [step]);
 
+  /**
+   * Se avanza al comprobar y no al pulsar «Continuar»: así, cerrar la app no deja contestar otra vez. La última
+   * respuesta es la excepción, porque sin ella ya no quedaría nada que seguir.
+   */
+  function saveAdvance(currentTurns: Turn[], nextIndex: number) {
+    onAdvance?.({
+      exerciseIndex: Math.min(nextIndex, currentTurns.length - 1),
+      failedIndexes: currentTurns
+        .filter((other) => other.isRetry)
+        .map((other) => exercises.indexOf(other.exercise)),
+    });
+  }
+
   function check() {
     if (blocked) return;
     stopSpeaking();
@@ -119,16 +152,24 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
       return;
     }
     setChecked(true);
-    if (!turn || turn.isRetry) return;
+    if (!turn) return;
+    const failed = !answer && !turn.isRetry;
+    const nextTurns = failed ? [...turns, { exercise: turn.exercise, isRetry: true }] : turns;
+    saveAdvance(nextTurns, step);
+    if (turn.isRetry) return;
     if (answer) {
       setCorrectCount(correctCount + 1);
     } else {
-      setTurns([...turns, { exercise: turn.exercise, isRetry: true }]);
+      setTurns(nextTurns);
       if (!isHeartPractice) onMistake();
     }
   }
 
   function goToNext() {
+    if (step === 0) {
+      onStart?.();
+      saveAdvance(turns, 0);
+    }
     if (step === turns.length) {
       setHeartGained(isHeartPractice && hearts < MAX_HEARTS);
       onComplete();
@@ -277,7 +318,13 @@ export function LessonRunner({ study, streak, onSound, onMistake, onComplete, on
         {finished && <Confetti />}
       </div>
 
-      {confirmingExit && <ExitDialog onStay={() => setConfirmingExit(false)} onExit={onExit} />}
+      {confirmingExit && (
+        <ExitDialog
+          isSaved={onAdvance !== undefined}
+          onStay={() => setConfirmingExit(false)}
+          onExit={onExit}
+        />
+      )}
     </dialog>
   );
 }

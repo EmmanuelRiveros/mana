@@ -1,3 +1,4 @@
+import { readLastLesson, type LastLesson } from './continueLesson';
 import { toDateKey } from './date';
 import { migrateProgress, PROGRESS_VERSION } from './migrateProgress';
 import { MAX_HEARTS, type Progress } from './progress';
@@ -10,7 +11,7 @@ const APP_ID = 'mana';
 export const MAX_FILE_BYTES = 1_000_000;
 
 /** El nombre y el avatar solo vienen si el archivo los trae. */
-export type SavedProgress = Progress & Partial<Profile>;
+export type SavedProgress = Progress & LastLesson & Partial<Profile>;
 
 export type ImportError = 'not_mana' | 'newer_version' | 'damaged';
 export type ImportResult =
@@ -34,8 +35,15 @@ function pickProgress(state: Progress): Progress {
   };
 }
 
-export function serializeProgress(state: Progress & Profile, now: Date): string {
-  const progress = { ...pickProgress(state), name: state.name, avatarId: state.avatarId };
+export function serializeProgress(state: Progress & LastLesson & Profile, now: Date): string {
+  const progress = {
+    ...pickProgress(state),
+    lastRouteId: state.lastRouteId,
+    lastLessonId: state.lastLessonId,
+    inProgressLesson: state.inProgressLesson,
+    name: state.name,
+    avatarId: state.avatarId,
+  };
   return JSON.stringify(
     { app: APP_ID, version: PROGRESS_VERSION, exportedAt: now.toISOString(), progress },
     null,
@@ -118,6 +126,7 @@ export function parseProgressFile(text: string, now: Date): ImportResult {
       // Los repetidos contarían de más en las estadísticas y los logros.
       completedLessonIds: [...new Set(migrated.completedLessonIds)],
       completedVerseIds: [...new Set(migrated.completedVerseIds)],
+      ...readLastLesson(data),
       ...profile,
     },
   };

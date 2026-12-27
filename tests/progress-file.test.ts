@@ -1,12 +1,25 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { INITIAL_LAST_LESSON, type LastLesson } from '../src/lib/continueLesson';
 import { PROGRESS_VERSION } from '../src/lib/migrateProgress';
 import { INITIAL_PROGRESS, type Progress } from '../src/lib/progress';
 import { getExportFileName, parseProgressFile, serializeProgress } from '../src/lib/progressFile';
 import { MAX_NAME_LENGTH, type Profile } from '../src/types/profile';
 
 const NOW = new Date(2026, 11, 27, 23, 30);
-const STATE: Progress & Profile = {
+const LAST_LESSON: LastLesson = {
+  lastRouteId: 'genesis',
+  lastLessonId: 'g1-l3',
+  inProgressLesson: {
+    routeId: 'genesis',
+    lessonId: 'g1-l3',
+    exerciseIndex: 3,
+    exerciseCount: 4,
+    failedIndexes: [1],
+  },
+};
+/** Como se guardaba antes de «Continuar». */
+const OLD_STATE: Progress & Profile = {
   xp: 45,
   streak: 3,
   bestStreak: 5,
@@ -19,8 +32,15 @@ const STATE: Progress & Profile = {
   name: 'Noemí',
   avatarId: 'fish',
 };
+const STATE = { ...OLD_STATE, ...LAST_LESSON };
 /** Como la guardaba la versión 1: sin mejor racha ni versículos completados. */
-const { bestStreak: _best, completedVerseIds: _verses, name: _name, avatarId: _avatar, ...STATE_V1 } = STATE;
+const {
+  bestStreak: _best,
+  completedVerseIds: _verses,
+  name: _name,
+  avatarId: _avatar,
+  ...STATE_V1
+} = OLD_STATE;
 
 const file = (progress: unknown, extra: object = {}) =>
   JSON.stringify({ app: 'mana', version: PROGRESS_VERSION, progress, ...extra });
@@ -50,9 +70,9 @@ test('lo exportado se importa igual', () => {
   assert.deepEqual(result.progress, STATE);
   assert.deepEqual(result.exportedAt, NOW);
   const { name, avatarId, ...empty } = read(
-    serializeProgress({ ...INITIAL_PROGRESS, name: '', avatarId: 'sun' }, NOW),
+    serializeProgress({ ...INITIAL_PROGRESS, ...INITIAL_LAST_LESSON, name: '', avatarId: 'sun' }, NOW),
   ).progress;
-  assert.deepEqual(empty, INITIAL_PROGRESS);
+  assert.deepEqual(empty, { ...INITIAL_PROGRESS, ...INITIAL_LAST_LESSON });
   assert.deepEqual([name, avatarId], ['', 'sun']);
 });
 
@@ -60,6 +80,7 @@ test('una copia de la versión 1 se pone al día sin perder nada', () => {
   const { progress } = read(file(STATE_V1, { version: 1 }));
   assert.deepEqual(progress, {
     ...STATE_V1,
+    ...INITIAL_LAST_LESSON,
     bestStreak: 3,
     completedVerseIds: progress.completedVerseIds,
   });
@@ -130,4 +151,28 @@ test('lo importado se deja coherente y no trae nada de más', () => {
   assert.equal(progress.name, 'n'.repeat(MAX_NAME_LENGTH));
   assert.ok(!('completeLesson' in progress));
   assert.equal(exportedAt, null);
+});
+
+test('la última lección es opcional: si falta o no sirve, el resto de la copia se recupera igual', () => {
+  assert.deepEqual(read(file(OLD_STATE)).progress, { ...OLD_STATE, ...INITIAL_LAST_LESSON });
+  const inProgress = LAST_LESSON.inProgressLesson!;
+  const { exerciseCount: _count, ...incomplete } = inProgress;
+  for (const inProgressLesson of [
+    'g1-l3',
+    [],
+    incomplete,
+    { ...inProgress, lessonId: '' },
+    { ...inProgress, exerciseIndex: -1 },
+    { ...inProgress, exerciseIndex: 1.5 },
+    { ...inProgress, exerciseIndex: 5 },
+    { ...inProgress, failedIndexes: null },
+    { ...inProgress, failedIndexes: ['1'] },
+    { ...inProgress, failedIndexes: [3] },
+    { ...inProgress, failedIndexes: [1, 1] },
+  ])
+    assert.deepEqual(
+      read(file({ ...STATE, lastRouteId: 7, inProgressLesson })).progress,
+      { ...STATE, lastRouteId: null, inProgressLesson: null },
+      JSON.stringify(inProgressLesson),
+    );
 });

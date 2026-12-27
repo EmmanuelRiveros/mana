@@ -170,7 +170,7 @@ mana-app/
     ├── components/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch
-    │   ├── map/               # DailyVerseCard, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
+    │   ├── map/               # DailyVerseCard, ContinueCard, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
@@ -192,10 +192,10 @@ mana-app/
     │   ├── useSpeech.ts       # Qué se está leyendo, cuándo se detiene y cómo leer varios textos seguidos
     │   ├── useTabs.ts         # Pestaña abierta y altura a la que se dejó cada una
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
-    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
+    ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, «Continuar», práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
     ├── store/
     │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura y ruta elegida
-    │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, nombre y avatar
+    │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, última lección, nombre y avatar
     ├── types/
     │   ├── lesson.ts
     │   ├── achievement.ts
@@ -220,7 +220,7 @@ Reglas del progreso, en `src/lib/progress.ts`:
 
 - Cada fallo al primer intento quita una vida. Se recupera una cada 30 minutos y, mientras falte alguna, el HUD muestra la cuenta atrás de la próxima.
 - Si las vidas se acaban a mitad de una lección, sigue en modo práctica: aparece un aviso, pero se puede terminar y ganar su XP.
-- Con 0 vidas no se empieza nada nuevo: un panel muestra el tiempo que falta para la próxima, ofrece la práctica de recuperación y deja empezar en cuanto se recupera una. Lo ya completado sí se puede repasar. _(Supuesto)_
+- Con 0 vidas no se empieza nada nuevo: un panel muestra el tiempo que falta para la próxima, ofrece la práctica de recuperación y deja empezar en cuanto se recupera una. Lo ya completado sí se puede repasar, y una lección a medias se puede seguir con «Continuar». _(Supuesto)_
 - La racha sube una vez por día, al completar una lección o el versículo del día. Vuelve a 0 si pasa un día entero sin practicar.
 - El versículo del día depende solo de la fecha local: los `"default"` se turnan en el orden del archivo, según el número de día módulo la cantidad que haya. Cambia solo a medianoche y con 30 no se repite ninguno en 30 días. Uno con fecha exacta tiene prioridad ese día.
 - Si una práctica del versículo termina pasada la medianoche, cuenta para su día y el nuevo sigue pendiente.
@@ -251,6 +251,10 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 
 - Sin racha, un saludo breve con la mascota. Desaparece al practicar.
 - Tarjeta destacada arriba para el «Versículo del Día» (muestra estado pendiente o completado).
+- Debajo, «Continuar» (`src/lib/continueLesson.ts`) abre con un toque, en este orden: la lección a medias, en el ejercicio donde se quedó; la siguiente de la última ruta usada; o la primera pendiente de las demás rutas. No aparece si no se ha empezado ninguna lección o si ya están todas.
+  - El avance se guarda al comprobar cada respuesta, así que cerrar la app no permite contestar otra vez. Salir de la lección también lo conserva. Lo fallado sigue pendiente de repaso.
+  - Solo hay una lección a medias: empezar otra sin completar la reemplaza. Los repasos de lecciones completadas no se guardan a medias. Desde el mapa, una lección empieza siempre por su intro. _(Supuesto)_
+  - Si una actualización cambia cuántos ejercicios tiene la lección, el avance se descarta y se abre desde el inicio.
 - La ruta abierta es el título del mapa, en una sola fila con sus lecciones completadas. Al tocarla sube un panel con todas las rutas y el progreso de cada una; elegir una la abre y cierra el panel. Así la fila mide lo mismo con 2 rutas que con 20 y no compite con el versículo del día.
 - La primera lección de cada ruta está siempre abierta. La app recuerda la ruta elegida; si no se ha elegido ninguna, abre la de la última lección completada o, sin progreso, la primera.
 - Camino vertical de nodos por unidad, solo con las de la ruta elegida. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
@@ -285,7 +289,9 @@ Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
 - **Ajustes:** idioma, sonidos, lectura automática (apagada al principio), velocidad de lectura, exportar e importar el progreso, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática, su velocidad y la ruta elegida. _(Supuesto)_
 - **Copia del progreso** (`src/lib/progressFile.ts`): exportar descarga `mana-progreso-AAAA-MM-DD.json` con `{ app, version, exportedAt, progress }`, que incluye el nombre y el avatar. Importar comprueba el archivo dato por dato, pone al día las versiones anteriores y pide confirmación antes de reemplazar el progreso. Si el archivo no sirve, explica por qué y no cambia nada. Los ajustes del dispositivo no entran en la copia.
 
-Si cambia la forma del progreso guardado, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
+La copia lleva también la última lección y la que está a medias. Si faltan o no sirven, quedan vacías y el resto se importa igual.
+
+Si cambia la forma del progreso guardado, salvo por un campo opcional, hay que subir `PROGRESS_VERSION` y convertir el anterior en `src/lib/migrateProgress.ts`.
 
 ### Pantalla «Acerca de»
 

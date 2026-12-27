@@ -5,6 +5,7 @@ import { BottomNav } from './components/layout/BottomNav';
 import { TopBar } from './components/layout/TopBar';
 import { LessonRunner, type Study } from './components/lesson/LessonRunner';
 import { NoHeartsDialog } from './components/lesson/NoHeartsDialog';
+import { ContinueCard } from './components/map/ContinueCard';
 import { DailyVerseCard } from './components/map/DailyVerseCard';
 import { RoutePicker } from './components/map/RoutePicker';
 import { StreakGreeting } from './components/map/StreakGreeting';
@@ -16,6 +17,7 @@ import { useContent, useLanguage, useMessages } from './hooks/useLanguage';
 import { useStopSpeaking } from './hooks/useSpeech';
 import { useNow } from './hooks/useNow';
 import { useTabs } from './hooks/useTabs';
+import { getContinueTarget, type LessonPoint } from './lib/continueLesson';
 import { getDailyVerse } from './lib/dailyVerse';
 import { toDateKey } from './lib/date';
 import { pickHeartPractice } from './lib/heartPractice';
@@ -25,10 +27,14 @@ import { getCurrentRoute, getRouteUnits } from './lib/routes';
 import { playSound } from './lib/sounds';
 import { useProgressStore } from './store/useProgressStore';
 import { useSettingsStore } from './store/useSettingsStore';
-import type { DailyVerse, Lesson } from './types/lesson';
+import type { DailyVerse, Lesson, Route } from './types/lesson';
 
 interface Session {
   study: Study;
+  /** Dónde seguir una lección a medias. */
+  startAt?: LessonPoint | null;
+  onStart?: () => void;
+  onAdvance?: (point: LessonPoint) => void;
   onComplete: () => void;
 }
 
@@ -53,6 +59,8 @@ export default function App() {
   const routeUnits = getRouteUnits(route, units);
   const routeLessons = routeUnits.flatMap((unit) => unit.lessons);
 
+  const continueTarget = getContinueTarget(routes, units, progress);
+
   // Los lectores de pantalla y el navegador necesitan saber en qué idioma está la página.
   useEffect(() => {
     document.documentElement.lang = language;
@@ -60,13 +68,13 @@ export default function App() {
 
   useStopSpeaking(tab);
 
-  /** Sin vidas no se empieza nada nuevo, pero sí se puede repasar. */
+  /** Sin vidas no se empieza nada nuevo, pero sí se puede repasar o seguir lo que quedó a medias. */
   function open(next: Session, isReview: boolean) {
-    if (!isReview && getHearts(progress, new Date()) === 0) setWaiting(next);
+    if (!isReview && !next.startAt && getHearts(progress, new Date()) === 0) setWaiting(next);
     else setSession(next);
   }
 
-  function openLesson(lesson: Lesson) {
+  function openLesson({ id: routeId }: Route, lesson: Lesson, startAt: LessonPoint | null = null) {
     const isReview = progress.completedLessonIds.includes(lesson.id);
     const study: Study = {
       title: lesson.title,
@@ -79,7 +87,24 @@ export default function App() {
       exercises: lesson.exercises,
       reward: { type: 'xp', amount: isReview ? 0 : lesson.xpReward },
     };
-    open({ study, onComplete: () => progress.completeLesson(lesson.id, lesson.xpReward) }, isReview);
+    const saveAdvance = (point: LessonPoint) =>
+      progress.saveInProgressLesson({
+        routeId,
+        lessonId: lesson.id,
+        exerciseCount: lesson.exercises.length,
+        ...point,
+      });
+    open(
+      {
+        study,
+        startAt,
+        onStart: () => progress.startLesson(routeId, lesson.id),
+        // Un repaso no se guarda a medias: «Continuar» dejaría de llevar a lo que falta.
+        onAdvance: isReview ? undefined : saveAdvance,
+        onComplete: () => progress.completeLesson(routeId, lesson.id, lesson.xpReward),
+      },
+      isReview,
+    );
   }
 
   function openVerse(dailyVerse: DailyVerse) {
@@ -117,6 +142,17 @@ export default function App() {
           <main className="space-y-8 px-5 pt-5 pb-safe-28">
             {shownStreak === 0 && <StreakGreeting isNew={progress.lastStudyDate === null} />}
             {verse && <DailyVerseCard verse={verse} done={verseDone} onOpen={() => openVerse(verse)} />}
+            {continueTarget && (
+              <ContinueCard
+                target={continueTarget}
+                onOpen={() => {
+                  const { route, lesson, point } = continueTarget;
+                  // El mapa queda en la ruta de la lección, para verla al volver.
+                  setRoute(route.id);
+                  openLesson(route, lesson, point);
+                }}
+              />
+            )}
             <RoutePicker
               routes={routes}
               units={units}
@@ -139,7 +175,7 @@ export default function App() {
                     unit={unit}
                     lessonIds={routeLessons.map((lesson) => lesson.id)}
                     completedIds={progress.completedLessonIds}
-                    onOpenLesson={openLesson}
+                    onOpenLesson={(lesson) => openLesson(route, lesson)}
                   />
                 ))}
               </motion.div>
@@ -181,9 +217,12 @@ export default function App() {
       {session && (
         <LessonRunner
           study={session.study}
+          startAt={session.startAt}
           streak={getStreak(progress, now)}
           onSound={(name) => soundOn && playSound(name)}
           onMistake={progress.loseHeart}
+          onStart={session.onStart}
+          onAdvance={session.onAdvance}
           onComplete={session.onComplete}
           onExit={() => setSession(null)}
         />

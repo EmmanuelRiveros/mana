@@ -25,6 +25,8 @@ const PROGRESS = {
   name: 'Rut',
   avatarId: 'fish',
 };
+/** Una copia anterior a «Continuar» no trae la última lección, y al importarla queda vacía. */
+const NO_LAST_LESSON = { lastRouteId: null, lastLessonId: null, inProgressLesson: null };
 
 async function openSettings(page: Page, { t, language } = spanish) {
   await page.addInitScript(
@@ -90,7 +92,7 @@ test('el progreso se exporta, se reinicia y se recupera de la copia sin tocar lo
   await button(page, t.transfer.confirm).click();
   await expect(page.getByRole('status').filter({ hasText: t.transfer.imported })).toBeVisible();
   await page.reload();
-  expect(await savedProgress(page)).toEqual(PROGRESS);
+  expect(await savedProgress(page)).toEqual({ ...PROGRESS, ...NO_LAST_LESSON });
   await button(page, t.nav.profile).click();
   await expect(page.getByText('Rut', { exact: true })).toBeVisible();
   await expect(page.getByRole('switch', { name: t.settings.sounds })).not.toBeChecked();

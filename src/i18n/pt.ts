@@ -23,6 +23,11 @@ export const pt: Messages = {
     pausedDetail: 'Pratique alguns minutos hoje e comece uma nova.',
   },
   dailyVerse: { title: 'Versículo do dia', done: 'Concluído', pending: 'Pendente' },
+  continueCard: {
+    title: 'Continuar',
+    progress: (done, total) => `${done} de ${total} exercícios`,
+    label: (lesson, route, progress) => `Continuar: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
+  },
   map: {
     status: { locked: 'Bloqueada', available: 'Começar', completed: 'Concluída' },
     routes: 'Escolha uma rota',
@@ -90,6 +95,7 @@ export const pt: Messages = {
     open: 'Sair',
     title: 'Quer sair?',
     detail: 'Se sair agora, você terá que começar esta prática do início.',
+    savedDetail: 'Seu avanço fica salvo. Você pode seguir daqui com “Continuar”, em Aprender.',
     stay: 'Continuar praticando',
     confirm: 'Sair',
   },

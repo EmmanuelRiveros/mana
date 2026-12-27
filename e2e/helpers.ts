@@ -33,20 +33,27 @@ export const { dailyVerses, lessons } = spanish;
 /** Las lecciones de «Éxodo y Tierra Prometida», las únicas que había antes de las rutas. */
 export const exodusLessons = spanish.lessonsOf(spanish.routes[1]);
 
-/** Abre la app con el reloj controlado, para probar cambios de día y recarga de vidas. */
-export async function openApp(page: Page, time = '2026-12-22T18:00:00Z') {
+/**
+ * Abre la app con el reloj simulado en `time`, o con el de verdad si es `null`. Hace falta el de
+ * verdad para recargar y seguir jugando: tras recargar, el simulado no vuelve a cero, pero la línea
+ * de tiempo de las animaciones sí, y cada salida se alarga tanto como llevara abierta la app.
+ */
+export async function openApp(page: Page, time: string | null = '2026-12-22T18:00:00Z') {
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(String(error)));
   page.on('console', (message) => {
     if (['error', 'warning'].includes(message.type())) problems.push(message.text());
   });
-  await page.clock.install({ time: new Date(time) });
+  if (time) await page.clock.install({ time: new Date(time) });
   await page.goto('/');
   return problems;
 }
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
-export const lessonNode = (page: Page, lesson: Lesson) => page.getByRole('button', { name: lesson.title });
+/** El nodo del mapa. Está en una unidad; la tarjeta «Continuar», que también lleva el título, no. */
+export const lessonNode = (page: Page, lesson: Lesson) =>
+  page.locator('main section').getByRole('button', { name: lesson.title });
+export const continueCard = (page: Page) => page.locator('[data-continue]');
 /** El título del mapa, que dice qué ruta está abierta y deja cambiarla. */
 export const routePicker = (page: Page, { t } = spanish) =>
   page.getByRole('button', { name: `${t.map.changeRoute}:` });
