@@ -28,6 +28,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                    |
 | `src/data/artworks.json`     | Los cuadros: imagen, autor, año, fuente y licencia                              |
 | `src/data/artworkTexts.json` | Título, texto alternativo y nota de cada cuadro                                 |
+| `src/data/glossary.json`     | El glosario: lugares, palabras clave y notas históricas                         |
 | `src/data/en/`               | Los mismos archivos en inglés, menos `artworks.json`                            |
 | `src/data/pt/`               | Los mismos archivos en portugués brasileño, menos `artworks.json`               |
 | `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                              |
@@ -36,6 +37,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/lib/guidePlacement.ts`  | Dónde se coloca la tarjeta de la guía rápida                                    |
 | `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida                     |
 | `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                                       |
+| `src/lib/glossary.ts`        | Qué palabras se subrayan en las lecciones y cómo se busca en «Explorar»         |
 | `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                                    |
 | `src/lib/motion.ts`          | Duración y forma de las animaciones                                             |
 | `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                             |
@@ -75,6 +77,10 @@ Para probarlas en tu equipo, copia `.env.example` como `.env.local`. Quien use l
 Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL, la BSB o la BLIVRE, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
 
 Todo lo que añadas en español hay que añadirlo también en `src/data/en/` y `src/data/pt/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
+
+## Añadir una entrada al glosario
+
+Añádela en `src/data/glossary.json`, `src/data/en/glossary.json` y `src/data/pt/glossary.json`, con el mismo `id`. En `terms` van todas las formas que se deben subrayar, tal como se escriben: plurales, mayúsculas y acentos. Si una de ellas sale en alguna frase con otro sentido, pon esa frase en `exceptions`. `npm run check:data` avisa si falta algo, si un pasaje no existe o si una lección de `relatedLessons` no nombra la palabra.
 
 ## Añadir un cuadro
 

@@ -5,7 +5,13 @@ export const es = {
   days,
   countOf: (count: number, total: number) => `${count} de ${total}`,
   close: 'Cerrar',
-  nav: { label: 'Secciones', learn: 'Aprender', verses: 'Versículos', profile: 'Perfil' },
+  nav: {
+    label: 'Secciones',
+    learn: 'Aprender',
+    verses: 'Versículos',
+    explore: 'Explorar',
+    profile: 'Perfil',
+  },
   hud: {
     streak: (count: number, studiedToday: boolean) =>
       `Racha: ${days(count)}${studiedToday ? '' : '. Hoy aún no has practicado'}`,
@@ -136,6 +142,25 @@ export const es = {
     emptyDetail: 'Cada lección y cada versículo del día que completes añade uno a esta lista.',
     goToLearn: 'Ir a Aprender',
     daily: 'Versículos del día',
+  },
+  glossary: {
+    category: { place: 'Lugar', term: 'Palabra clave', note: 'Nota histórica' },
+    readMore: 'Leer más',
+    etymology: 'Origen del nombre',
+    location: 'Dónde está',
+    keyMoments: 'Momentos clave',
+    disclaimer: 'Para tener en cuenta',
+    relatedLessons: 'Aparece en estas lecciones',
+  },
+  explore: {
+    search: 'Buscar en el glosario',
+    placeholder: 'Busca un lugar o una palabra',
+    filters: 'Filtrar por tipo',
+    all: 'Todo',
+    category: { place: 'Lugares', term: 'Palabras clave', note: 'Notas históricas' },
+    results: (count: number) => (count === 1 ? '1 resultado' : `${count} resultados`),
+    emptyTitle: 'No encontramos nada',
+    emptyDetail: 'Prueba con otra palabra o elige «Todo».',
   },
   profile: {
     noName: '¿Cómo te llamas?',

@@ -151,7 +151,8 @@ export interface DailyVerse {
 - **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
 - **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo y una nota opcional. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
-- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+- **Glosario.** `glossary.json`, uno por idioma, sigue los tipos de `src/types/glossary.ts`. `terms` son las formas que se subrayan, escritas tal como salen en los textos, y `exceptions`, las frases que las contienen pero hablan de otra cosa (en portugués, «arca do tesouro» no es el arca de Noé). Las dos cambian con el idioma; `id`, categoría, pasajes, lecciones relacionadas y qué campos opcionales hay van a la par. `relatedLessons` solo admite lecciones donde la palabra aparece de verdad. Lo que se discute se dice en `disclaimer`. Los textos son redacción propia.
+- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
 
@@ -181,6 +182,7 @@ mana-app/
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
     │   ├── verses/            # VersesTab, VerseCard
+    │   ├── glossary/          # AnnotatedText (palabras subrayadas), GlossaryPeek (globo), GlossarySheet (ficha), ExploreTab, CategoryLabel
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
     │   ├── report/            # ReportDialog (enviar una sugerencia o avisar de un error)
@@ -193,6 +195,7 @@ mana-app/
     │   ├── about.json         # Textos de la pantalla «Acerca de»
     │   ├── artworks.json      # Los cuadros: imagen, autor, año, fuente y licencia. Uno para todos los idiomas
     │   ├── artworkTexts.json  # Título, texto alternativo y nota de cada cuadro
+    │   ├── glossary.json      # Lugares, palabras clave y notas históricas
     │   ├── en/                # Los mismos archivos en inglés, menos artworks.json
     │   ├── pt/                # Los mismos archivos en portugués brasileño, menos artworks.json
     │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
@@ -210,6 +213,7 @@ mana-app/
     ├── types/
     │   ├── lesson.ts
     │   ├── achievement.ts
+    │   ├── glossary.ts
     │   ├── profile.ts
     │   └── about.ts
     └── App.tsx
@@ -221,7 +225,7 @@ mana-app/
 
 ### Barra de Navegación Inferior
 
-Tres pestañas: **Aprender** (HUD y mapa de ruta), **Versículos** y **Perfil**. Al volver a una pestaña se conserva la altura a la que se dejó. Las lecciones se abren a pantalla completa, por encima de la barra.
+Cuatro pestañas: **Aprender** (HUD y mapa de ruta), **Versículos**, **Explorar** y **Perfil**. Con la letra del teléfono más grande, sus nombres crecen solo hasta donde caben enteros. Al volver a una pestaña se conserva la altura a la que se dejó. Las lecciones se abren a pantalla completa, por encima de la barra.
 
 ### Barra Superior (HUD)
 
@@ -310,6 +314,17 @@ Algunas lecciones acompañan la escena con una pintura en dominio público, con 
 ### Versículos
 
 Lista de los versículos ya desbloqueados: los de las lecciones completadas, agrupados por unidad, y los versículos del día completados. Si no hay ninguno, lo explica y lleva a Aprender.
+
+### Glosario y «Explorar»
+
+15 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
+
+- **En la lección** (`AnnotatedText`): la primera aparición de cada entrada en un texto va con un subrayado punteado (`src/lib/glossary.ts`). Solo en el versículo y el contexto de la intro, y en la explicación tras responder. Nunca en enunciados, fichas, huecos ni opciones, para no dar pistas ni causar toques por error.
+- Se buscan palabras enteras, con sus acentos y mayúsculas. Si dos formas coinciden, gana la más larga: «Arca del Pacto» no es «arca».
+- **Globo** (`GlossaryPeek`): al tocar una palabra sale a su lado, con el tipo, el título, la definición breve y «Leer más». Se cierra con `×`, tocando fuera o con `Escape`.
+- **Ficha** (`GlossarySheet`): origen del nombre, dónde está, momentos clave con su pasaje, lo que se discute y las lecciones donde aparece, que solo se nombran. Al cerrarla, el foco vuelve a la palabra.
+- Nada de esto cambia la lección ni detiene la lectura en voz alta.
+- **Pestaña «Explorar»:** todas las entradas, con un buscador que no distingue acentos ni mayúsculas (título, apodo, formas y definición breve) y filtros por tipo. Se conservan al cambiar de pestaña, hasta cerrar la app.
 
 ### Perfil
 

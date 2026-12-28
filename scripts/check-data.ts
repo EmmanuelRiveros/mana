@@ -5,6 +5,7 @@ import {
   checkAchievements,
   checkArtworks,
   checkContent,
+  checkGlossary,
   checkRoutes,
   checkTranslation,
 } from './content-rules';
@@ -21,12 +22,12 @@ async function readJson(path: string) {
 }
 
 async function readContent(language: Language) {
-  const [routes, units, dailyVerses, achievements, artworkTexts] = await Promise.all(
-    ['routes', 'units', 'dailyVerses', 'achievements', 'artworkTexts'].map((name) =>
+  const [routes, units, dailyVerses, achievements, artworkTexts, glossary] = await Promise.all(
+    ['routes', 'units', 'dailyVerses', 'achievements', 'artworkTexts', 'glossary'].map((name) =>
       readJson(`${EDITIONS[language].folder}/${name}.json`),
     ),
   );
-  return { language, routes, units, dailyVerses, achievements, artworkTexts };
+  return { language, routes, units, dailyVerses, achievements, artworkTexts, glossary };
 }
 
 const artworks = await readJson('../src/data/artworks.json');
@@ -35,7 +36,7 @@ const spanish = await readContent('es');
 const errors: string[] = [];
 for (const language of LANGUAGES) {
   const content = await readContent(language);
-  const { routes, units, dailyVerses, achievements, artworkTexts } = content;
+  const { routes, units, dailyVerses, achievements, artworkTexts, glossary } = content;
   const bible = await readJson(`../sources/${EDITIONS[language].bible}.json`);
   errors.push(
     ...[
@@ -43,6 +44,7 @@ for (const language of LANGUAGES) {
       ...checkRoutes(routes, units),
       ...checkAchievements(achievements, units, dailyVerses),
       ...checkArtworks(artworks, artworkTexts, units, dailyVerses, artworkFiles),
+      ...checkGlossary(glossary, units, bible, language),
       ...checkTranslation(spanish, content),
     ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
   );
@@ -55,5 +57,5 @@ const checked = LANGUAGES.map(
   (language) => `${LANGUAGE_NAMES[language]} (${EDITIONS[language].bible.toUpperCase()})`,
 );
 console.log(
-  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, citas y paridad en ${checked.join(', ')}.`,
+  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, citas y paridad en ${checked.join(', ')}.`,
 );

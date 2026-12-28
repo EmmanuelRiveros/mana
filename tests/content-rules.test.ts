@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { checkArtworks, checkContent, checkTranslation } from '../scripts/content-rules';
+import { checkArtworks, checkContent, checkGlossary, checkTranslation } from '../scripts/content-rules';
 import type { Language } from '../src/i18n';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -21,11 +21,13 @@ const readContent = (language: Language, folder: string) => ({
   dailyVerses: read(`${folder}/dailyVerses.json`),
   achievements: read(`${folder}/achievements.json`),
   artworkTexts: read(`${folder}/artworkTexts.json`),
+  glossary: read(`${folder}/glossary.json`),
 });
 const spanish = readContent('es', '../src/data');
 
 test('el contenido actual no tiene errores en ningún idioma', () => {
   assert.deepEqual(checkContent(spanish.units, spanish.dailyVerses, bible, 'es'), []);
+  assert.deepEqual(checkGlossary(spanish.glossary, spanish.units, bible, 'es'), []);
   for (const [language, source] of [
     ['en', 'bsb'],
     ['pt', 'blivre'],
@@ -33,6 +35,7 @@ test('el contenido actual no tiene errores en ningún idioma', () => {
     const content = readContent(language, `../src/data/${language}`);
     const itsBible = read(`../sources/${source}.json`);
     assert.deepEqual(checkContent(content.units, content.dailyVerses, itsBible, language), []);
+    assert.deepEqual(checkGlossary(content.glossary, content.units, itsBible, language), []);
     assert.deepEqual(checkTranslation(spanish, content), []);
   }
 });
@@ -129,6 +132,49 @@ test('detecta una traducción que no encaja con el español', () => {
     errorsWith((en) => (en.achievements[0].rule.goal = 2)),
     /first-lesson: no coincide/,
   );
+  assert.match(
+    errorsWith((en) => en.glossary.pop()),
+    /no son los mismos/,
+  );
+  assert.match(
+    errorsWith((en) => (en.glossary[0].category = 'term')),
+    /jerico: no coincide/,
+  );
+  assert.match(
+    errorsWith((en) => delete en.glossary[0].locationNote),
+    /jerico: no coincide/,
+  );
+  assert.match(
+    errorsWith((en) => (en.glossary[0].keyMoments[1].reference = 'Joshua 6:21')),
+    /jerico: no coincide/,
+  );
+  assert.match(
+    errorsWith((en) => en.glossary[0].relatedLessons.pop()),
+    /jerico: no coincide/,
+  );
+});
+
+test('detecta una entrada del glosario incompleta o que no encaja', () => {
+  const errorsWith = (change: (glossary: any) => void) => {
+    const glossary = structuredClone(spanish.glossary);
+    change(glossary);
+    return checkGlossary(glossary, spanish.units, bible, 'es').join('\n');
+  };
+  const cases: [(glossary: any) => void, RegExp][] = [
+    [(g) => (g[1].id = g[0].id), /hay ids repetidos/],
+    [(g) => (g[0].category = 'otra'), /jerico: no existe la categoría «otra»/],
+    [(g) => delete g[0].shortDef, /jerico: falta el texto de «shortDef»/],
+    [(g) => (g[0].etymology = ' '), /jerico: el texto de «etymology» está vacío/],
+    [(g) => (g[0].etimology = 'x'), /jerico: sobran campos: etimology/],
+    [(g) => (g[0].terms = []), /jerico: hace falta al menos una forma/],
+    [(g) => (g[0].terms = ['Jericó'.normalize('NFD')]), /está mal escrito/],
+    [(g) => g[1].terms.push('Jericó'), /«Jericó» está repetido/],
+    [(g) => (g[0].exceptions = ['otra cosa']), /«otra cosa» no contiene ninguna/],
+    [(g) => (g[0].keyMoments[0].reference = 'Josué 99:1'), /no existe la referencia «Josué 99:1»/],
+    [(g) => (g[0].relatedLessons = ['x9-l9']), /jerico: no existe la lección «x9-l9»/],
+    [(g) => (g[0].relatedLessons = ['g1-l1']), /jerico: no aparece en la lección «g1-l1»/],
+  ];
+  for (const [change, expected] of cases) assert.match(errorsWith(change), expected);
 });
 
 // u[2] es «El Éxodo y la Libertad».

@@ -133,7 +133,7 @@ test('los textos de las pestañas se ven enteros, también sobre la barra de ges
     await page.setViewportSize({ width, height });
     for (const inset of [0, 34]) {
       await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: inset, bottomMax: inset } });
-      for (const id of ['learn', 'verses', 'profile'] as const) {
+      for (const id of ['learn', 'verses', 'explore', 'profile'] as const) {
         const tab = button(page, t.nav[id]);
         await expect
           .poll(async () => {

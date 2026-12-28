@@ -7,7 +7,7 @@ export const pt: Messages = {
   days,
   countOf: (count, total) => `${count} de ${total}`,
   close: 'Fechar',
-  nav: { label: 'Seções', learn: 'Aprender', verses: 'Versículos', profile: 'Perfil' },
+  nav: { label: 'Seções', learn: 'Aprender', verses: 'Versículos', explore: 'Explorar', profile: 'Perfil' },
   hud: {
     streak: (count, studiedToday) =>
       `Sequência: ${days(count)}${studiedToday ? '' : '. Você ainda não praticou hoje'}`,
@@ -135,6 +135,25 @@ export const pt: Messages = {
     emptyDetail: 'Cada lição e cada versículo do dia que você concluir acrescenta um a esta lista.',
     goToLearn: 'Ir para Aprender',
     daily: 'Versículos do dia',
+  },
+  glossary: {
+    category: { place: 'Lugar', term: 'Palavra-chave', note: 'Nota histórica' },
+    readMore: 'Ler mais',
+    etymology: 'Origem do nome',
+    location: 'Onde fica',
+    keyMoments: 'Momentos-chave',
+    disclaimer: 'Para levar em conta',
+    relatedLessons: 'Aparece nestas lições',
+  },
+  explore: {
+    search: 'Buscar no glossário',
+    placeholder: 'Busque um lugar ou uma palavra',
+    filters: 'Filtrar por tipo',
+    all: 'Tudo',
+    category: { place: 'Lugares', term: 'Palavras-chave', note: 'Notas históricas' },
+    results: (count) => (count === 1 ? '1 resultado' : `${count} resultados`),
+    emptyTitle: 'Não encontramos nada',
+    emptyDetail: 'Tente outra palavra ou escolha “Tudo”.',
   },
   profile: {
     noName: 'Como você se chama?',

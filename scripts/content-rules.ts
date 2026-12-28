@@ -1,7 +1,9 @@
 import type { Language } from '../src/i18n';
+import { annotateText } from '../src/lib/glossary';
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
 import type { ArtworkLicense, ArtworkRecord, ArtworkText } from '../src/types/artwork';
+import type { GlossaryCategory, GlossaryEntry } from '../src/types/glossary';
 import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
 
 type Bible = Record<string, string>;
@@ -10,8 +12,13 @@ type Bible = Record<string, string>;
 const BOOK_NAMES: Record<string, Record<Language, string>> = {
   GEN: { es: 'Génesis', en: 'Genesis', pt: 'Gênesis' },
   EXO: { es: 'Éxodo', en: 'Exodus', pt: 'Êxodo' },
+  NUM: { es: 'Números', en: 'Numbers', pt: 'Números' },
+  DEU: { es: 'Deuteronomio', en: 'Deuteronomy', pt: 'Deuteronômio' },
   JOS: { es: 'Josué', en: 'Joshua', pt: 'Josué' },
   '1SA': { es: '1 Samuel', en: '1 Samuel', pt: '1 Samuel' },
+  '2SA': { es: '2 Samuel', en: '2 Samuel', pt: '2 Samuel' },
+  '1KI': { es: '1 Reyes', en: '1 Kings', pt: '1 Reis' },
+  '2KI': { es: '2 Reyes', en: '2 Kings', pt: '2 Reis' },
   PSA: { es: 'Salmo', en: 'Psalm', pt: 'Salmo' },
   PRO: { es: 'Proverbios', en: 'Proverbs', pt: 'Provérbios' },
   ISA: { es: 'Isaías', en: 'Isaiah', pt: 'Isaías' },
@@ -26,6 +33,7 @@ const BOOK_NAMES: Record<string, Record<Language, string>> = {
   ACT: { es: 'Hechos', en: 'Acts', pt: 'Atos' },
   ROM: { es: 'Romanos', en: 'Romans', pt: 'Romanos' },
   '1CO': { es: '1 Corintios', en: '1 Corinthians', pt: '1 Coríntios' },
+  GAL: { es: 'Gálatas', en: 'Galatians', pt: 'Gálatas' },
   EPH: { es: 'Efesios', en: 'Ephesians', pt: 'Efésios' },
   PHP: { es: 'Filipenses', en: 'Philippians', pt: 'Filipenses' },
   '2TI': { es: '2 Timoteo', en: '2 Timothy', pt: '2 Timóteo' },
@@ -339,6 +347,101 @@ export function checkArtworks(
   return errors;
 }
 
+const GLOSSARY_CATEGORIES: Record<GlossaryCategory, true> = { place: true, term: true, note: true };
+const GLOSSARY_FIELDS: Record<keyof GlossaryEntry, true> = {
+  id: true,
+  category: true,
+  title: true,
+  nickname: true,
+  terms: true,
+  exceptions: true,
+  shortDef: true,
+  etymology: true,
+  locationNote: true,
+  keyMoments: true,
+  relatedLessons: true,
+  disclaimer: true,
+};
+
+/** Todo lo que se lee en una lección, también en sus ejercicios. */
+const readLesson = ({ title, subtitle, verseText, contextNote, exercises }: Lesson) =>
+  [
+    title,
+    subtitle,
+    verseText,
+    contextNote,
+    ...exercises.flatMap((exercise) => [
+      exercise.prompt,
+      exercise.explanation,
+      ...(exercise.type === 'true_false' ? [exercise.statement] : []),
+      ...(exercise.type === 'timeline_order' ? exercise.events.map((event) => event.label) : []),
+    ]),
+  ].join('\n');
+
+/** Revisa el glosario de un idioma: campos, formas que se subrayan, pasajes y lecciones relacionadas. */
+export function checkGlossary(
+  glossary: GlossaryEntry[],
+  units: Unit[],
+  bible: Bible,
+  language: Language,
+): string[] {
+  const errors: string[] = [];
+  const expect = (condition: boolean, id: string, message: string) => {
+    if (!condition) errors.push(`${id}: ${message}`);
+  };
+  const isText = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+  /** Con espacios de más o con los acentos separados de su letra, una forma no se encontraría nunca. */
+  const isTerm = (term: string) => isText(term) && term === term.trim().normalize('NFC');
+  const lessons = units.flatMap((unit) => unit.lessons);
+
+  expect(!hasDuplicates(glossary.map(({ id }) => id)), 'glossary', 'hay ids repetidos');
+  const allTerms = glossary.flatMap(({ terms = [], exceptions = [] }) => [...terms, ...exceptions]);
+  for (const term of new Set(allTerms.filter((term, index) => allTerms.indexOf(term) !== index))) {
+    errors.push(`glossary: «${term}» está repetido`);
+  }
+
+  for (const entry of glossary) {
+    const { id, category, terms = [], exceptions = [], keyMoments, relatedLessons } = entry;
+    expect(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id), id, 'el id debe ir en minúsculas, sin acentos y con guiones');
+    expect(Object.hasOwn(GLOSSARY_CATEGORIES, category), id, `no existe la categoría «${category}»`);
+    const unknown = Object.keys(entry).filter((field) => !Object.hasOwn(GLOSSARY_FIELDS, field));
+    expect(unknown.length === 0, id, `sobran campos: ${unknown.join(', ')}`);
+    for (const field of ['title', 'shortDef'] as const) {
+      expect(isText(entry[field]), id, `falta el texto de «${field}»`);
+    }
+    for (const field of ['nickname', 'etymology', 'locationNote', 'disclaimer'] as const) {
+      expect(!(field in entry) || isText(entry[field]), id, `el texto de «${field}» está vacío`);
+    }
+    expect(terms.length > 0, id, 'hace falta al menos una forma en «terms»');
+    for (const term of [...terms, ...exceptions]) expect(isTerm(term), id, `«${term}» está mal escrito`);
+    for (const exception of exceptions) {
+      const hasTerm = annotateText(exception, [{ ...entry, exceptions: [] }]).some(({ entryId }) => entryId);
+      expect(hasTerm, id, `la excepción «${exception}» no contiene ninguna de sus formas`);
+    }
+
+    expect(keyMoments?.length !== 0, id, '«keyMoments» está vacío');
+    for (const { reference, text } of keyMoments ?? []) {
+      expect(isText(text), id, `falta el texto de ${reference}`);
+      const exists = readPassage(reference, bible, language) !== undefined;
+      expect(exists, id, `no existe la referencia «${reference}»`);
+    }
+    expect(!hasDuplicates((keyMoments ?? []).map(({ reference }) => reference)), id, 'repite un pasaje');
+
+    expect(relatedLessons?.length !== 0, id, '«relatedLessons» está vacío');
+    expect(!hasDuplicates(relatedLessons ?? []), id, 'repite una lección');
+    for (const lessonId of relatedLessons ?? []) {
+      const lesson = lessons.find((other) => other.id === lessonId);
+      if (!lesson) {
+        errors.push(`${id}: no existe la lección «${lessonId}»`);
+        continue;
+      }
+      const appears = annotateText(readLesson(lesson), glossary).some(({ entryId }) => entryId === id);
+      expect(appears, id, `no aparece en la lección «${lessonId}»`);
+    }
+  }
+  return errors;
+}
+
 interface Translatable {
   language: Language;
   routes: Route[];
@@ -346,11 +449,12 @@ interface Translatable {
   dailyVerses: DailyVerse[];
   achievements: Achievement[];
   artworkTexts: ArtworkText[];
+  glossary: GlossaryEntry[];
 }
 
 /** Lo que no cambia con el idioma. */
 function getSharedData(content: Translatable): [string, unknown][] {
-  const { language, routes, units, dailyVerses, achievements, artworkTexts } = content;
+  const { language, routes, units, dailyVerses, achievements, artworkTexts, glossary } = content;
   const artwork = ({ artworkId, artworkPlacement }: Lesson | Exercise) => [artworkId, artworkPlacement];
   const passage = (reference: string) => parseReference(reference, language) ?? reference;
   /** La respuesta, sin sus palabras: qué opción es, si es verdad o en qué orden van los sucesos. */
@@ -388,6 +492,16 @@ function getSharedData(content: Translatable): [string, unknown][] {
     ]),
     ...achievements.map(({ id, icon, rule }): [string, unknown] => [id, [icon, rule]]),
     ...artworkTexts.map(({ id, note }): [string, unknown] => [id, note !== undefined]),
+    ...glossary.map((entry): [string, unknown] => [
+      entry.id,
+      [
+        entry.category,
+        // Las formas y las excepciones dependen de cada idioma. El resto de campos opcionales va a la par.
+        ['nickname', 'etymology', 'locationNote', 'disclaimer'].map((field) => field in entry),
+        entry.keyMoments?.map(({ reference }) => passage(reference)),
+        entry.relatedLessons,
+      ],
+    ]),
   ];
 }
 

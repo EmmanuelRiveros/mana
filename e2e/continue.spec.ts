@@ -295,7 +295,7 @@ test('el botón principal solo está en Aprender, y con el teclado no tapa las l
     expect(node.y + node.height).toBeLessThanOrEqual(main.y);
     expect(node.y).toBeGreaterThanOrEqual(headerEnd);
   }
-  for (const id of ['verses', 'profile'] as const) {
+  for (const id of ['verses', 'explore', 'profile'] as const) {
     await button(page, t.nav[id]).click();
     await expect(continueButton(page)).toHaveCount(0);
   }

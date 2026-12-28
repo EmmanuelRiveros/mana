@@ -1,0 +1,436 @@
+[
+  {
+    "id": "jerico",
+    "category": "place",
+    "title": "Jericó",
+    "nickname": "Ciudad de las palmeras",
+    "terms": ["Jericó"],
+    "shortDef": "Ciudad muy antigua, un oasis junto al río Jordán. Fue la primera que Israel encontró al entrar en Canaán.",
+    "etymology": "No hay acuerdo sobre su origen. Suele relacionarse con la raíz hebrea reaẖ, «aroma», o con Yareaẖ, «luna».",
+    "locationNote": "Está en el valle del Jordán, a unos 250 metros bajo el nivel del mar. De allí a Jerusalén hay unos 27 kilómetros de camino, casi todo de subida: más o menos 1000 metros de desnivel.",
+    "keyMoments": [
+      {
+        "reference": "Deuteronomio 34:3",
+        "text": "Moisés ve la tierra prometida desde lejos, y el texto llama a Jericó la ciudad de las palmeras."
+      },
+      {
+        "reference": "Josué 6:20",
+        "text": "Las murallas caen ante Josué y el pueblo."
+      },
+      {
+        "reference": "2 Reyes 2:19-22",
+        "text": "Eliseo sana el manantial de la ciudad."
+      },
+      {
+        "reference": "Lucas 10:30-37",
+        "text": "El camino que baja de Jerusalén a Jericó es el escenario del buen samaritano."
+      },
+      {
+        "reference": "Marcos 10:46-52",
+        "text": "Bartimeo, un hombre ciego que pedía limosna, recupera la vista."
+      },
+      {
+        "reference": "Lucas 19:1-9",
+        "text": "Zaqueo sube a un árbol para ver a Jesús, y Jesús se queda en su casa."
+      }
+    ],
+    "relatedLessons": ["u3-l1", "u3-l3", "e2-l2"],
+    "disclaimer": "Los arqueólogos no coinciden en la fecha de las murallas caídas que se han encontrado allí, ni en si son las del relato de Josué."
+  },
+  {
+    "id": "jerusalen",
+    "category": "place",
+    "title": "Jerusalén",
+    "nickname": "Ciudad de David",
+    "terms": ["Jerusalén"],
+    "shortDef": "La ciudad del templo, corazón de la vida de Israel. Aquí Jesús celebró la Última Cena y aquí nació la primera iglesia.",
+    "etymology": "Suele explicarse como «fundación de Shalem», un antiguo nombre propio. Como shalem se parece a shalom, «paz», también se la llama «ciudad de paz».",
+    "locationNote": "Está en las montañas de Judea, a unos 750 metros de altura. Por eso la Biblia habla de «subir» a Jerusalén.",
+    "keyMoments": [
+      {
+        "reference": "2 Samuel 5:6-9",
+        "text": "David conquista la ciudad y se queda a vivir en ella."
+      },
+      {
+        "reference": "1 Reyes 6:1",
+        "text": "Salomón empieza a construir el templo."
+      },
+      {
+        "reference": "Lucas 2:41-46",
+        "text": "Jesús, con doce años, conversa con los maestros en el templo."
+      },
+      {
+        "reference": "Hechos 2:5",
+        "text": "En Pentecostés hay allí visitantes de muchas naciones."
+      }
+    ],
+    "relatedLessons": ["e3-l1", "h1-l1", "h1-l2"]
+  },
+  {
+    "id": "emaus",
+    "category": "place",
+    "title": "Emaús",
+    "terms": ["Emaús"],
+    "shortDef": "La aldea a la que iban dos discípulos cuando Jesús resucitado se les unió en el camino.",
+    "etymology": "Suele relacionarse con una palabra semítica para «manantial de agua caliente», aunque no es seguro.",
+    "locationNote": "Lucas la sitúa a 60 estadios de Jerusalén, unos 11 kilómetros: dos o tres horas a pie.",
+    "keyMoments": [
+      {
+        "reference": "Lucas 24:13",
+        "text": "Dos discípulos caminan hacia Emaús."
+      },
+      {
+        "reference": "Lucas 24:15",
+        "text": "Jesús se acerca y camina con ellos, pero no lo reconocen."
+      },
+      {
+        "reference": "Lucas 24:30-31",
+        "text": "Lo reconocen cuando parte el pan."
+      },
+      {
+        "reference": "Lucas 24:33",
+        "text": "Vuelven enseguida a Jerusalén para contarlo."
+      }
+    ],
+    "relatedLessons": ["e3-l3"],
+    "disclaimer": "No se sabe con certeza dónde estaba. Algunos manuscritos antiguos dicen 160 estadios, unos 30 kilómetros, y hay varios lugares propuestos."
+  },
+  {
+    "id": "egipto",
+    "category": "place",
+    "title": "Egipto",
+    "terms": ["Egipto", "egipcio", "egipcios", "egipcia", "egipcias"],
+    "shortDef": "El gran país del Nilo. En la Biblia es refugio en tiempos de hambre y también el lugar de la esclavitud de Israel.",
+    "etymology": "El nombre llega del griego Aigyptos, que viene de un nombre egipcio de la ciudad de Menfis. En hebreo se llama Mitsráyim.",
+    "locationNote": "En el noreste de África, a lo largo del río Nilo. Entre Egipto y Canaán está la península del Sinaí.",
+    "keyMoments": [
+      {
+        "reference": "Génesis 12:10",
+        "text": "Abram va a Egipto por una hambruna."
+      },
+      {
+        "reference": "Génesis 45:4",
+        "text": "José, vendido como esclavo, se da a conocer a sus hermanos."
+      },
+      {
+        "reference": "Éxodo 12:41",
+        "text": "Israel sale de Egipto."
+      },
+      {
+        "reference": "Mateo 2:14-15",
+        "text": "José, María y Jesús se refugian allí de Herodes."
+      }
+    ],
+    "relatedLessons": ["g2-l3", "u1-l1", "u1-l2", "u1-l3"]
+  },
+  {
+    "id": "sinai",
+    "category": "place",
+    "title": "Monte Sinaí",
+    "nickname": "Horeb",
+    "terms": ["Sinaí", "Horeb"],
+    "shortDef": "La montaña donde Dios llamó a Moisés y donde hizo su pacto con Israel. La Biblia también la llama Horeb.",
+    "etymology": "El origen de «Sinaí» no está claro. «Horeb» suele relacionarse con una raíz hebrea que significa «seco».",
+    "locationNote": "La tradición la sitúa en Yebel Musa, «monte de Moisés», de 2285 metros, en el sur de la península del Sinaí.",
+    "keyMoments": [
+      {
+        "reference": "Éxodo 3:1",
+        "text": "Moisés llega con las ovejas y encuentra la zarza que ardía."
+      },
+      {
+        "reference": "Éxodo 19:18-20",
+        "text": "El monte se cubre de humo, y Moisés sube."
+      },
+      {
+        "reference": "Éxodo 34:28",
+        "text": "Moisés pasa allí cuarenta días, y los Diez Mandamientos quedan escritos en las tablas."
+      },
+      {
+        "reference": "1 Reyes 19:8",
+        "text": "Elías camina hasta el monte en un momento de desánimo."
+      }
+    ],
+    "relatedLessons": ["u1-l1", "u2-l2"],
+    "disclaimer": "No se sabe con certeza qué montaña era. Se han propuesto varias, dentro y fuera de la península."
+  },
+  {
+    "id": "ararat",
+    "category": "place",
+    "title": "Ararat",
+    "terms": ["Ararat"],
+    "shortDef": "La región montañosa donde se posó el arca de Noé cuando bajaron las aguas.",
+    "etymology": "Corresponde a Urartu, el nombre que los asirios daban a un antiguo reino de esa zona.",
+    "locationNote": "Tierras altas entre el este de la actual Turquía y Armenia. El monte que hoy se llama Ararat, en Turquía, pasa de los 5100 metros.",
+    "keyMoments": [
+      {
+        "reference": "Génesis 8:4",
+        "text": "El arca se posa allí después del diluvio."
+      }
+    ],
+    "relatedLessons": ["g1-l3"],
+    "disclaimer": "El texto hebreo habla de «los montes de Ararat», sin señalar una cumbre. La relación con el monte actual se extendió en la Edad Media; otra tradición antigua señala el monte Judi, más al sur."
+  },
+  {
+    "id": "mana",
+    "category": "term",
+    "title": "Maná",
+    "nickname": "Pan del cielo",
+    "terms": ["maná", "Maná"],
+    "shortDef": "El alimento que Dios dio a Israel cada mañana en el desierto. Duró cuarenta años, y de ahí viene el nombre de esta app.",
+    "etymology": "Suele relacionarse con la pregunta hebrea man hu, «¿qué es?», que hizo el pueblo al verlo.",
+    "keyMoments": [
+      {
+        "reference": "Éxodo 16:15",
+        "text": "El pueblo lo ve por primera vez y pregunta qué es."
+      },
+      {
+        "reference": "Éxodo 16:35",
+        "text": "Israel lo come durante cuarenta años."
+      },
+      {
+        "reference": "Josué 5:12",
+        "text": "Deja de caer cuando ya comen de los frutos de Canaán."
+      },
+      {
+        "reference": "Juan 6:31-35",
+        "text": "Jesús recuerda el maná y se presenta como el pan de vida."
+      }
+    ],
+    "relatedLessons": ["u2-l1", "u3-l2"]
+  },
+  {
+    "id": "pacto",
+    "category": "term",
+    "title": "Pacto",
+    "nickname": "Acuerdo o alianza",
+    "terms": ["pacto", "mi acuerdo"],
+    "shortDef": "Un compromiso solemne que une a dos partes. En la Biblia, Dios lo hace con Noé, con Abraham y con todo Israel.",
+    "etymology": "En hebreo es berit, de origen discutido. La versión que usamos, la VBL, lo traduce unas veces «pacto» y otras «acuerdo».",
+    "keyMoments": [
+      {
+        "reference": "Génesis 9:9-13",
+        "text": "Dios se compromete con Noé y con todo ser vivo; el arcoíris es la señal."
+      },
+      {
+        "reference": "Génesis 17:7",
+        "text": "Dios promete a Abraham un pacto para siempre."
+      },
+      {
+        "reference": "Éxodo 24:7-8",
+        "text": "Israel acepta el pacto en el Sinaí."
+      },
+      {
+        "reference": "Jeremías 31:31",
+        "text": "Jeremías anuncia un pacto nuevo."
+      },
+      {
+        "reference": "Lucas 22:20",
+        "text": "En la Última Cena, Jesús habla del nuevo pacto."
+      }
+    ],
+    "relatedLessons": ["g1-l3", "u2-l2", "u2-l3"]
+  },
+  {
+    "id": "arca-de-noe",
+    "category": "term",
+    "title": "Arca de Noé",
+    "terms": ["arca", "arca de Noé"],
+    "shortDef": "La enorme embarcación de madera en la que Noé, su familia y los animales pasaron el diluvio.",
+    "etymology": "En hebreo es tevá, la misma palabra que se usa para la cesta en la que pusieron al bebé Moisés. El Arca del Pacto lleva otra: arón, «cofre».",
+    "keyMoments": [
+      {
+        "reference": "Génesis 6:14-16",
+        "text": "Dios le da las medidas: 300 codos de largo, 50 de ancho y 30 de alto."
+      },
+      {
+        "reference": "Génesis 7:7",
+        "text": "Noé entra con su familia."
+      },
+      {
+        "reference": "Génesis 8:4",
+        "text": "El arca se posa en Ararat."
+      },
+      {
+        "reference": "Génesis 8:11",
+        "text": "La paloma vuelve con una hoja de olivo."
+      }
+    ],
+    "relatedLessons": ["g1-l3"],
+    "disclaimer": "Entre los creyentes hay distintas lecturas del diluvio: que cubrió toda la tierra, que fue regional o que el relato es sobre todo simbólico."
+  },
+  {
+    "id": "arca-del-pacto",
+    "category": "term",
+    "title": "Arca del Pacto",
+    "terms": ["Arca del Pacto", "arca del pacto"],
+    "shortDef": "El cofre de madera cubierto de oro que guardaba las tablas de la ley. Para Israel era señal de que Dios iba con ellos.",
+    "etymology": "En hebreo se usa arón, «cofre» o «caja». No tiene que ver con el arca de Noé, que en hebreo lleva otra palabra.",
+    "keyMoments": [
+      {
+        "reference": "Éxodo 25:10-22",
+        "text": "Dios explica cómo hacerla: dos codos y medio de largo, poco más de un metro."
+      },
+      {
+        "reference": "Josué 3:14-17",
+        "text": "Los sacerdotes la llevan delante al cruzar el Jordán."
+      },
+      {
+        "reference": "Josué 6:6",
+        "text": "La llevan también alrededor de Jericó."
+      },
+      {
+        "reference": "1 Reyes 8:6-9",
+        "text": "Salomón la coloca en el templo de Jerusalén."
+      }
+    ],
+    "relatedLessons": ["u3-l2"],
+    "disclaimer": "No se sabe qué fue de ella. Hay muchas tradiciones sobre su paradero, y ninguna está confirmada."
+  },
+  {
+    "id": "pascua",
+    "category": "term",
+    "title": "Pascua",
+    "nickname": "Pésaj",
+    "terms": ["Pascua"],
+    "shortDef": "La fiesta que recuerda la noche en que Israel salió libre de Egipto. Jesús la celebraba, y la Última Cena fue en esos días.",
+    "etymology": "Viene del hebreo pésaj. Suele explicarse como «pasar de largo», aunque algunos estudiosos prefieren «proteger».",
+    "keyMoments": [
+      {
+        "reference": "Éxodo 12:11-14",
+        "text": "Israel la celebra por primera vez, listo para salir de viaje."
+      },
+      {
+        "reference": "Josué 5:10",
+        "text": "El pueblo la celebra al llegar a Canaán."
+      },
+      {
+        "reference": "Lucas 2:41-42",
+        "text": "La familia de Jesús viaja cada año a Jerusalén para la fiesta."
+      },
+      {
+        "reference": "Lucas 22:15",
+        "text": "Jesús desea compartirla con sus discípulos."
+      }
+    ],
+    "relatedLessons": ["u1-l2", "e3-l1", "h1-l1"],
+    "disclaimer": "Hoy «Pascua» nombra dos fiestas: Pésaj, la judía, y la cristiana, que celebra la resurrección de Jesús."
+  },
+  {
+    "id": "levita",
+    "category": "term",
+    "title": "Levita",
+    "terms": ["levita", "levitas", "Levita", "Levitas"],
+    "shortDef": "Alguien de la tribu de Leví, dedicada a servir en el culto. Los levitas ayudaban a los sacerdotes en el templo.",
+    "etymology": "Viene de Leví, uno de los hijos de Jacob. Génesis relaciona ese nombre con la idea de «unirse».",
+    "keyMoments": [
+      {
+        "reference": "Números 3:6-7",
+        "text": "La tribu de Leví recibe el encargo de ayudar a los sacerdotes."
+      },
+      {
+        "reference": "Deuteronomio 10:8",
+        "text": "Los levitas llevan el Arca del Pacto."
+      },
+      {
+        "reference": "Lucas 10:32",
+        "text": "Un levita pasa de largo en la historia del buen samaritano."
+      },
+      {
+        "reference": "Hechos 4:36",
+        "text": "Bernabé, compañero de Pablo, era levita."
+      }
+    ],
+    "relatedLessons": ["e2-l2"]
+  },
+  {
+    "id": "samaritano",
+    "category": "term",
+    "title": "Samaritano",
+    "terms": ["samaritano", "samaritanos", "samaritana", "samaritanas"],
+    "shortDef": "Habitante de Samaria, entre Judea y Galilea. Judíos y samaritanos compartían raíces, pero llevaban siglos distanciados.",
+    "etymology": "Viene de Samaria. Los propios samaritanos explican su nombre como «guardianes», los que guardan la ley.",
+    "locationNote": "Su monte sagrado es el Gerizim, cerca de la actual Nablus. Allí sigue viviendo parte de la comunidad, que hoy tiene menos de mil personas.",
+    "keyMoments": [
+      {
+        "reference": "2 Reyes 17:24",
+        "text": "Asiria lleva gente de otros pueblos a vivir en Samaria."
+      },
+      {
+        "reference": "Juan 4:7-9",
+        "text": "Jesús le pide agua a una mujer samaritana."
+      },
+      {
+        "reference": "Lucas 10:33",
+        "text": "Un samaritano se detiene a ayudar al hombre herido."
+      },
+      {
+        "reference": "Lucas 17:16",
+        "text": "De diez enfermos sanados, vuelve a dar las gracias un samaritano."
+      },
+      {
+        "reference": "Hechos 8:5",
+        "text": "Felipe anuncia el mensaje de Jesús en Samaria."
+      }
+    ],
+    "relatedLessons": ["e2-l2"],
+    "disclaimer": "Hay distintas explicaciones de su origen. Ellos se consideran descendientes del antiguo Israel; 2 Reyes habla de pueblos traídos por Asiria, y muchos historiadores piensan que hubo una mezcla de ambos."
+  },
+  {
+    "id": "cruz",
+    "category": "note",
+    "title": "Cruz",
+    "terms": ["cruz", "crucifixión", "crucificaron"],
+    "shortDef": "El instrumento de ejecución romano en el que murió Jesús. Los Evangelios usan la palabra griega staurós.",
+    "etymology": "Staurós significaba al principio «poste» o «estaca», y pasó a usarse también para la cruz. Otros pasajes dicen xýlon, «madera» o «madero». Las palabras por sí solas no aclaran qué forma tenía.",
+    "keyMoments": [
+      {
+        "reference": "Lucas 23:26",
+        "text": "Simón de Cirene la carga detrás de Jesús."
+      },
+      {
+        "reference": "Juan 19:17-19",
+        "text": "Pilato manda poner un letrero sobre Jesús."
+      },
+      {
+        "reference": "Hechos 5:30",
+        "text": "Pedro usa la palabra griega xýlon."
+      },
+      {
+        "reference": "Gálatas 3:13",
+        "text": "Pablo también usa xýlon, al citar Deuteronomio."
+      }
+    ],
+    "relatedLessons": ["e3-l2"],
+    "disclaimer": "La mayoría de las Biblias traduce «cruz». Algunas tradiciones cristianas prefieren «madero» o «poste»."
+  },
+  {
+    "id": "mar-rojo",
+    "category": "note",
+    "title": "Mar Rojo",
+    "nickname": "Mar de los Juncos",
+    "terms": ["mar Rojo", "Mar Rojo", "mar de los Juncos"],
+    "shortDef": "El mar que Israel cruzó al salir de Egipto. En hebreo se llama yam suf, que muchos traducen «mar de los Juncos».",
+    "etymology": "Suf significa «juncos», como los del Nilo donde escondieron al bebé Moisés. «Mar Rojo» viene de la antigua traducción griega.",
+    "locationNote": "Se han propuesto los lagos y humedales entre el delta del Nilo y el golfo de Suez, y también los golfos de Suez y de Áqaba.",
+    "keyMoments": [
+      {
+        "reference": "Éxodo 13:18",
+        "text": "Dios lleva a Israel por el camino del desierto, hacia el mar."
+      },
+      {
+        "reference": "Éxodo 14:21-22",
+        "text": "El mar se abre y el pueblo cruza en seco."
+      },
+      {
+        "reference": "Josué 2:10",
+        "text": "Rahab cuenta que la noticia llegó hasta Jericó."
+      },
+      {
+        "reference": "1 Reyes 9:26",
+        "text": "El mismo nombre aparece en la época de Salomón, para el puerto de sus barcos."
+      }
+    ],
+    "relatedLessons": ["u1-l3", "u3-l1", "u3-l2"],
+    "disclaimer": "No hay acuerdo sobre la traducción del nombre ni sobre el lugar exacto del cruce."
+  }
+]

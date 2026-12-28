@@ -7,6 +7,7 @@ import { narrateExplanation } from '../../lib/narration';
 import type { NearMiss, Verdict } from '../../lib/nearMiss';
 import type { Exercise } from '../../types/lesson';
 import { ArtworkPlate } from '../art/ArtworkPlate';
+import { AnnotatedText } from '../glossary/AnnotatedText';
 import { Button } from '../layout/Button';
 import { Citation } from '../layout/Citation';
 import { SpeakButton } from '../layout/SpeakButton';
@@ -98,7 +99,9 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
     >
       {/* Si no cabe todo, se desplaza solo esto: «Continuar» queda siempre a la vista. */}
       <div className="-mx-5 mt-2 min-h-0 overflow-y-auto px-5 pb-1.5">
-        <p className="leading-snug">{exercise.explanation}</p>
+        <p className="leading-snug">
+          <AnnotatedText>{exercise.explanation}</AnnotatedText>
+        </p>
         <p className="mt-1.5 text-sm font-bold">
           <Citation reference={exercise.reference} />
         </p>

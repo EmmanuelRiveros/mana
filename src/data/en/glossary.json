@@ -1,0 +1,437 @@
+[
+  {
+    "id": "jerico",
+    "category": "place",
+    "title": "Jericho",
+    "nickname": "City of Palms",
+    "terms": ["Jericho"],
+    "shortDef": "A very old city, an oasis near the Jordan River. It was the first one Israel came to on entering Canaan.",
+    "etymology": "Its origin is not settled. It is usually linked to the Hebrew root reaẖ, “fragrance,” or to Yareaẖ, “moon.”",
+    "locationNote": "It lies in the Jordan Valley, about 850 feet below sea level. The road from there to Jerusalem is about 17 miles long and almost all uphill: a climb of roughly 3,300 feet.",
+    "keyMoments": [
+      {
+        "reference": "Deuteronomy 34:3",
+        "text": "Moses sees the promised land from afar, and the text calls Jericho the City of Palms."
+      },
+      {
+        "reference": "Joshua 6:20",
+        "text": "The walls fall before Joshua and the people."
+      },
+      {
+        "reference": "2 Kings 2:19-22",
+        "text": "Elisha heals the city’s spring."
+      },
+      {
+        "reference": "Luke 10:30-37",
+        "text": "The road down from Jerusalem to Jericho is the setting of the good Samaritan."
+      },
+      {
+        "reference": "Mark 10:46-52",
+        "text": "Bartimaeus, a blind man who was begging, receives his sight."
+      },
+      {
+        "reference": "Luke 19:1-9",
+        "text": "Zacchaeus climbs a tree to see Jesus, and Jesus stays at his house."
+      }
+    ],
+    "relatedLessons": ["u3-l1", "u3-l3", "e2-l2"],
+    "disclaimer": "Archaeologists do not agree on the date of the fallen walls found there, or on whether they are the ones in Joshua’s account."
+  },
+  {
+    "id": "jerusalen",
+    "category": "place",
+    "title": "Jerusalem",
+    "nickname": "City of David",
+    "terms": ["Jerusalem"],
+    "shortDef": "The city of the temple, at the heart of Israel’s life. Jesus shared the Last Supper here, and here the first church was born.",
+    "etymology": "It is usually explained as “foundation of Shalem,” an ancient proper name. Because shalem sounds like shalom, “peace,” it is also called the “city of peace.”",
+    "locationNote": "It stands in the hills of Judea, about 2,500 feet above sea level. That is why the Bible speaks of “going up” to Jerusalem.",
+    "keyMoments": [
+      {
+        "reference": "2 Samuel 5:6-9",
+        "text": "David captures the city and makes his home there."
+      },
+      {
+        "reference": "1 Kings 6:1",
+        "text": "Solomon begins to build the temple."
+      },
+      {
+        "reference": "Luke 2:41-46",
+        "text": "Jesus, at twelve years old, talks with the teachers in the temple."
+      },
+      {
+        "reference": "Acts 2:5",
+        "text": "At Pentecost there are visitors there from many nations."
+      }
+    ],
+    "relatedLessons": ["e3-l1", "h1-l1", "h1-l2"]
+  },
+  {
+    "id": "emaus",
+    "category": "place",
+    "title": "Emmaus",
+    "terms": ["Emmaus"],
+    "shortDef": "The village two disciples were walking to when the risen Jesus joined them on the road.",
+    "etymology": "It is often linked to a Semitic word for “warm spring,” though this is not certain.",
+    "locationNote": "Luke places it 60 stadia from Jerusalem, about 7 miles: a walk of two or three hours.",
+    "keyMoments": [
+      {
+        "reference": "Luke 24:13",
+        "text": "Two disciples walk toward Emmaus."
+      },
+      {
+        "reference": "Luke 24:15",
+        "text": "Jesus comes near and walks with them, but they do not recognize Him."
+      },
+      {
+        "reference": "Luke 24:30-31",
+        "text": "They recognize Him when He breaks the bread."
+      },
+      {
+        "reference": "Luke 24:33",
+        "text": "They return to Jerusalem at once to tell the others."
+      }
+    ],
+    "relatedLessons": ["e3-l3"],
+    "disclaimer": "No one knows for certain where it was. Some ancient manuscripts say 160 stadia, about 19 miles, and several places have been proposed."
+  },
+  {
+    "id": "egipto",
+    "category": "place",
+    "title": "Egypt",
+    "terms": ["Egypt", "Egyptian", "Egyptians"],
+    "shortDef": "The great land of the Nile. In the Bible it is a refuge in times of famine, and also the place where Israel was enslaved.",
+    "etymology": "The name comes through the Greek Aigyptos, from an Egyptian name for the city of Memphis. In Hebrew it is called Mitzrayim.",
+    "locationNote": "In northeast Africa, along the Nile River. The Sinai Peninsula lies between Egypt and Canaan.",
+    "keyMoments": [
+      {
+        "reference": "Genesis 12:10",
+        "text": "Abram goes to Egypt because of a famine."
+      },
+      {
+        "reference": "Genesis 45:4",
+        "text": "Joseph, once sold as a slave, makes himself known to his brothers."
+      },
+      {
+        "reference": "Exodus 12:41",
+        "text": "Israel leaves Egypt."
+      },
+      {
+        "reference": "Matthew 2:14-15",
+        "text": "Joseph, Mary, and Jesus take refuge there from Herod."
+      }
+    ],
+    "relatedLessons": ["g2-l3", "u1-l1", "u1-l2", "u1-l3"]
+  },
+  {
+    "id": "sinai",
+    "category": "place",
+    "title": "Mount Sinai",
+    "nickname": "Horeb",
+    "terms": ["Sinai", "Horeb"],
+    "shortDef": "The mountain where God called Moses and made His covenant with Israel. The Bible also calls it Horeb.",
+    "etymology": "The origin of “Sinai” is unclear. “Horeb” is usually linked to a Hebrew root meaning “dry.”",
+    "locationNote": "Tradition places it at Jebel Musa, “mountain of Moses,” 7,497 feet high, in the south of the Sinai Peninsula.",
+    "keyMoments": [
+      {
+        "reference": "Exodus 3:1",
+        "text": "Moses arrives with the sheep and finds the burning bush."
+      },
+      {
+        "reference": "Exodus 19:18-20",
+        "text": "Smoke covers the mountain, and Moses goes up."
+      },
+      {
+        "reference": "Exodus 34:28",
+        "text": "Moses spends forty days there, and the Ten Commandments are written on the tablets."
+      },
+      {
+        "reference": "1 Kings 19:8",
+        "text": "Elijah walks to the mountain at a time of discouragement."
+      }
+    ],
+    "relatedLessons": ["u1-l1", "u2-l2"],
+    "disclaimer": "No one knows for certain which mountain it was. Several have been proposed, inside and outside the peninsula."
+  },
+  {
+    "id": "ararat",
+    "category": "place",
+    "title": "Ararat",
+    "terms": ["Ararat"],
+    "shortDef": "The mountain region where Noah’s ark came to rest when the waters went down.",
+    "etymology": "It matches Urartu, the Assyrian name for an ancient kingdom in that area.",
+    "locationNote": "Highlands between the east of today’s Turkey and Armenia. The mountain now called Ararat, in Turkey, is over 16,800 feet high.",
+    "keyMoments": [
+      {
+        "reference": "Genesis 8:4",
+        "text": "The ark comes to rest there after the flood."
+      }
+    ],
+    "relatedLessons": ["g1-l3"],
+    "disclaimer": "The Hebrew text speaks of “the mountains of Ararat,” without naming a peak. The link with today’s mountain spread in the Middle Ages; another ancient tradition points to Mount Judi, farther south."
+  },
+  {
+    "id": "mana",
+    "category": "term",
+    "title": "Manna",
+    "nickname": "Bread from heaven",
+    "terms": ["manna", "Manna"],
+    "shortDef": "The food God gave Israel each morning in the wilderness. It lasted forty years, and this app is named after it.",
+    "etymology": "It is often linked to the Hebrew question man hu, “what is it?”, which the people asked when they saw it.",
+    "keyMoments": [
+      {
+        "reference": "Exodus 16:15",
+        "text": "The people see it for the first time and ask what it is."
+      },
+      {
+        "reference": "Exodus 16:35",
+        "text": "Israel eats it for forty years."
+      },
+      {
+        "reference": "Joshua 5:12",
+        "text": "It stops once they eat from the crops of Canaan."
+      },
+      {
+        "reference": "John 6:31-35",
+        "text": "Jesus recalls the manna and presents Himself as the bread of life."
+      }
+    ],
+    "relatedLessons": ["u2-l1", "u3-l2"]
+  },
+  {
+    "id": "pacto",
+    "category": "term",
+    "title": "Covenant",
+    "nickname": "Solemn agreement",
+    "terms": ["covenant"],
+    "shortDef": "A solemn commitment that binds two parties. In the Bible, God makes one with Noah, with Abraham, and with all Israel.",
+    "etymology": "The Hebrew word is berit, whose origin is debated. It was also the everyday word for an agreement between people.",
+    "keyMoments": [
+      {
+        "reference": "Genesis 9:9-13",
+        "text": "God commits Himself to Noah and every living thing; the rainbow is the sign."
+      },
+      {
+        "reference": "Genesis 17:7",
+        "text": "God promises Abraham an everlasting covenant."
+      },
+      {
+        "reference": "Exodus 24:7-8",
+        "text": "Israel accepts the covenant at Sinai."
+      },
+      {
+        "reference": "Jeremiah 31:31",
+        "text": "Jeremiah announces a new covenant."
+      },
+      {
+        "reference": "Luke 22:20",
+        "text": "At the Last Supper, Jesus speaks of the new covenant."
+      }
+    ],
+    "relatedLessons": ["g1-l3", "u2-l2", "u2-l3"]
+  },
+  {
+    "id": "arca-de-noe",
+    "category": "term",
+    "title": "Noah’s Ark",
+    "terms": ["ark", "Noah’s ark"],
+    "shortDef": "The huge wooden vessel in which Noah, his family, and the animals came through the flood.",
+    "etymology": "In Hebrew it is tevah, the same word used for the basket that held the baby Moses. The Ark of the Covenant uses another: aron, “chest.”",
+    "keyMoments": [
+      {
+        "reference": "Genesis 6:14-16",
+        "text": "God gives him the measurements: 300 cubits long, 50 wide, and 30 high."
+      },
+      {
+        "reference": "Genesis 7:7",
+        "text": "Noah goes in with his family."
+      },
+      {
+        "reference": "Genesis 8:4",
+        "text": "The ark comes to rest on Ararat."
+      },
+      {
+        "reference": "Genesis 8:11",
+        "text": "The dove returns with an olive leaf."
+      }
+    ],
+    "relatedLessons": ["g1-l3"],
+    "disclaimer": "Believers read the flood in different ways: that it covered the whole earth, that it was regional, or that the account is mainly symbolic."
+  },
+  {
+    "id": "arca-del-pacto",
+    "category": "term",
+    "title": "Ark of the Covenant",
+    "terms": ["Ark of the Covenant", "ark of the covenant"],
+    "shortDef": "The gold-covered wooden chest that held the tablets of the law. For Israel it was a sign that God went with them.",
+    "etymology": "Hebrew uses aron, “chest” or “box.” It is unrelated to Noah’s ark, which has a different word in Hebrew.",
+    "keyMoments": [
+      {
+        "reference": "Exodus 25:10-22",
+        "text": "God explains how to make it: two and a half cubits long, a little under 4 feet."
+      },
+      {
+        "reference": "Joshua 3:14-17",
+        "text": "The priests carry it ahead when crossing the Jordan."
+      },
+      {
+        "reference": "Joshua 6:6",
+        "text": "They also carry it around Jericho."
+      },
+      {
+        "reference": "1 Kings 8:6-9",
+        "text": "Solomon places it in the temple in Jerusalem."
+      }
+    ],
+    "relatedLessons": ["u3-l2"],
+    "disclaimer": "No one knows what became of it. There are many traditions about where it is, and none has been confirmed."
+  },
+  {
+    "id": "pascua",
+    "category": "term",
+    "title": "Passover",
+    "nickname": "Pesach",
+    "terms": ["Passover"],
+    "shortDef": "The feast that remembers the night Israel left Egypt in freedom. Jesus kept it, and the Last Supper took place during those days.",
+    "etymology": "It translates the Hebrew pesach. It is usually explained as “to pass over,” though some scholars prefer “to protect.”",
+    "keyMoments": [
+      {
+        "reference": "Exodus 12:11-14",
+        "text": "Israel keeps it for the first time, ready to set out."
+      },
+      {
+        "reference": "Joshua 5:10",
+        "text": "The people celebrate it on reaching Canaan."
+      },
+      {
+        "reference": "Luke 2:41-42",
+        "text": "Jesus’ family travels to Jerusalem for the feast every year."
+      },
+      {
+        "reference": "Luke 22:15",
+        "text": "Jesus longs to share it with His disciples."
+      }
+    ],
+    "relatedLessons": ["u1-l2", "e3-l1", "h1-l1"],
+    "disclaimer": "Passover is the Jewish feast, still kept today. Easter, the Christian feast of the resurrection, has the same name as Passover in many languages."
+  },
+  {
+    "id": "levita",
+    "category": "term",
+    "title": "Levite",
+    "terms": ["Levite", "Levites"],
+    "shortDef": "Someone from the tribe of Levi, set apart to serve in worship. Levites helped the priests in the temple.",
+    "etymology": "It comes from Levi, one of Jacob’s sons. Genesis links that name to the idea of “joining.”",
+    "keyMoments": [
+      {
+        "reference": "Numbers 3:6-7",
+        "text": "The tribe of Levi is given the task of helping the priests."
+      },
+      {
+        "reference": "Deuteronomy 10:8",
+        "text": "The Levites carry the Ark of the Covenant."
+      },
+      {
+        "reference": "Luke 10:32",
+        "text": "A Levite passes by in the story of the good Samaritan."
+      },
+      {
+        "reference": "Acts 4:36",
+        "text": "Barnabas, Paul’s companion, was a Levite."
+      }
+    ],
+    "relatedLessons": ["e2-l2"]
+  },
+  {
+    "id": "samaritano",
+    "category": "term",
+    "title": "Samaritan",
+    "terms": ["Samaritan", "Samaritans"],
+    "shortDef": "Someone from Samaria, between Judea and Galilee. Jews and Samaritans shared the same roots but had been estranged for centuries.",
+    "etymology": "It comes from Samaria. Samaritans themselves explain their name as “keepers,” those who keep the law.",
+    "locationNote": "Their holy mountain is Gerizim, near today’s Nablus. Part of the community, now fewer than a thousand people, still lives there.",
+    "keyMoments": [
+      {
+        "reference": "2 Kings 17:24",
+        "text": "Assyria settles people from other nations in Samaria."
+      },
+      {
+        "reference": "John 4:7-9",
+        "text": "Jesus asks a Samaritan woman for water."
+      },
+      {
+        "reference": "Luke 10:33",
+        "text": "A Samaritan stops to help the wounded man."
+      },
+      {
+        "reference": "Luke 17:16",
+        "text": "Of ten sick people who are healed, a Samaritan comes back to give thanks."
+      },
+      {
+        "reference": "Acts 8:5",
+        "text": "Philip brings the message of Jesus to Samaria."
+      }
+    ],
+    "relatedLessons": ["e2-l2"],
+    "disclaimer": "Their origin is explained in different ways. They see themselves as descendants of ancient Israel; 2 Kings speaks of peoples brought in by Assyria, and many historians think there was a mixture of both."
+  },
+  {
+    "id": "cruz",
+    "category": "note",
+    "title": "Cross",
+    "terms": ["cross", "crucifixion", "Crucifixion", "crucified"],
+    "exceptions": ["cross the", "cross it", "cross over", "to cross"],
+    "shortDef": "The Roman instrument of execution on which Jesus died. The Gospels use the Greek word stauros.",
+    "etymology": "Stauros first meant “post” or “stake,” and came to be used for the cross as well. Other passages say xylon, “wood” or “tree.” The words alone do not settle what shape it had.",
+    "keyMoments": [
+      {
+        "reference": "Luke 23:26",
+        "text": "Simon of Cyrene carries it behind Jesus."
+      },
+      {
+        "reference": "John 19:17-19",
+        "text": "Pilate has a sign placed above Jesus."
+      },
+      {
+        "reference": "Acts 5:30",
+        "text": "Peter uses the Greek word xylon."
+      },
+      {
+        "reference": "Galatians 3:13",
+        "text": "Paul also uses xylon, quoting Deuteronomy."
+      }
+    ],
+    "relatedLessons": ["e3-l2"],
+    "disclaimer": "Most Bibles translate “cross.” Some Christian traditions prefer “stake” or “tree.”"
+  },
+  {
+    "id": "mar-rojo",
+    "category": "note",
+    "title": "Red Sea",
+    "nickname": "Sea of Reeds",
+    "terms": ["Red Sea", "Sea of Reeds"],
+    "shortDef": "The sea Israel crossed on leaving Egypt. In Hebrew it is called yam suf, which many translate “Sea of Reeds.”",
+    "etymology": "Suf means “reeds,” like those of the Nile where the baby Moses was hidden. “Red Sea” comes from the ancient Greek translation.",
+    "locationNote": "Proposals include the lakes and wetlands between the Nile Delta and the Gulf of Suez, as well as the gulfs of Suez and Aqaba.",
+    "keyMoments": [
+      {
+        "reference": "Exodus 13:18",
+        "text": "God leads Israel by the way of the wilderness, toward the sea."
+      },
+      {
+        "reference": "Exodus 14:21-22",
+        "text": "The sea opens and the people cross on dry ground."
+      },
+      {
+        "reference": "Joshua 2:10",
+        "text": "Rahab says the news had reached Jericho."
+      },
+      {
+        "reference": "1 Kings 9:26",
+        "text": "The same name appears in Solomon’s time, for the port of his ships."
+      }
+    ],
+    "relatedLessons": ["u1-l3", "u3-l1", "u3-l2"],
+    "disclaimer": "There is no agreement on how to translate the name or on exactly where the crossing took place."
+  }
+]

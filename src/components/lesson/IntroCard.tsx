@@ -1,6 +1,7 @@
 import { useMessages } from '../../hooks/useLanguage';
 import { narrateContext, narrateVerse } from '../../lib/narration';
 import { ArtworkPlate } from '../art/ArtworkPlate';
+import { AnnotatedText } from '../glossary/AnnotatedText';
 import { Citation } from '../layout/Citation';
 import { SpeakButton } from '../layout/SpeakButton';
 import { Mascot } from '../Mascot';
@@ -19,7 +20,9 @@ export function IntroCard({ study }: { study: Study }) {
       {passage ? (
         <>
           <figure className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-5">
-            <blockquote className="font-serif text-xl leading-relaxed">{passage.text}</blockquote>
+            <blockquote className="font-serif text-xl leading-relaxed">
+              <AnnotatedText>{passage.text}</AnnotatedText>
+            </blockquote>
             <figcaption className="mt-1 -mr-2 -mb-2 flex items-center justify-between gap-3 font-bold text-amber-900">
               <Citation reference={passage.reference} />
               <SpeakButton
@@ -34,7 +37,9 @@ export function IntroCard({ study }: { study: Study }) {
               <h3 className="font-bold">{t.lesson.context}</h3>
               <SpeakButton narration={narrateContext(passage.id, passage.context)} label={t.speech.context} />
             </div>
-            <p className="leading-relaxed">{passage.context}</p>
+            <p className="leading-relaxed">
+              <AnnotatedText>{passage.context}</AnnotatedText>
+            </p>
           </section>
         </>
       ) : (

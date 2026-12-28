@@ -7,7 +7,7 @@ export const en: Messages = {
   days,
   countOf: (count, total) => `${count} of ${total}`,
   close: 'Close',
-  nav: { label: 'Sections', learn: 'Learn', verses: 'Verses', profile: 'Profile' },
+  nav: { label: 'Sections', learn: 'Learn', verses: 'Verses', explore: 'Explore', profile: 'Profile' },
   hud: {
     streak: (count, studiedToday) =>
       `Streak: ${days(count)}${studiedToday ? '' : '. You haven’t practiced yet today'}`,
@@ -135,6 +135,25 @@ export const en: Messages = {
     emptyDetail: 'Every lesson and every verse of the day you complete adds one to this list.',
     goToLearn: 'Go to Learn',
     daily: 'Verses of the day',
+  },
+  glossary: {
+    category: { place: 'Place', term: 'Key word', note: 'Historical note' },
+    readMore: 'Read more',
+    etymology: 'Origin of the name',
+    location: 'Where it is',
+    keyMoments: 'Key moments',
+    disclaimer: 'Worth knowing',
+    relatedLessons: 'Appears in these lessons',
+  },
+  explore: {
+    search: 'Search the glossary',
+    placeholder: 'Search for a place or a word',
+    filters: 'Filter by type',
+    all: 'All',
+    category: { place: 'Places', term: 'Key words', note: 'Historical notes' },
+    results: (count) => (count === 1 ? '1 result' : `${count} results`),
+    emptyTitle: 'Nothing found',
+    emptyDetail: 'Try another word or choose “All.”',
   },
   profile: {
     noName: 'What’s your name?',
