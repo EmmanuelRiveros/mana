@@ -113,7 +113,7 @@ export function FeedbackBanner({ exercise, isCorrect, onReadPassage, onContinue 
           </div>
         )}
       </div>
-      <Button tone={STYLES[verdict].tone} className="mt-1.5 shrink-0" onClick={onContinue}>
+      <Button tone={STYLES[verdict].tone} className="mt-2 shrink-0" onClick={onContinue}>
         {t.lesson.continue}
       </Button>
     </Banner>
