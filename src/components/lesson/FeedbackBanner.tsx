@@ -67,8 +67,8 @@ function Banner({ verdict, className, ref, action, children }: BannerProps) {
           <Icon aria-hidden className="size-6" />
         </motion.span>
         <p className="mr-auto">{t.lesson[verdict]}</p>
-        <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden" />
         {action}
+        <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden" />
       </div>
       {children}
     </motion.div>
