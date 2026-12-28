@@ -102,11 +102,11 @@ test('detecta un cuadro que falta, sin textos, sin licencia o mal colocado', () 
     change(data);
     return checkArtworks(data.artworks, data.texts, data.units, data.daily, data.files).join('\n');
   };
-  // units[0].lessons[2].exercises[2] es g1-l3-e3, con «paloma»; units[3].lessons[0] es u2-l1, con «mana».
+  // units[0].lessons[3].exercises[2] es g1-l3-e3, con «paloma»; units[3].lessons[0] es u2-l1, con «mana».
   const cases: [(data: any) => void, RegExp][] = [
-    [(d) => (d.units[0].lessons[2].exercises[2].artworkId = 'otro'), /g1-l3-e3: no existe el cuadro «otro»/],
-    [(d) => delete d.units[0].lessons[2].exercises[2].artworkId, /g1-l3-e3: no existe el cuadro/],
-    [(d) => (d.units[0].lessons[2].exercises[2].artworkPlacement = 'intro'), /debe ser «after_answer»/],
+    [(d) => (d.units[0].lessons[3].exercises[2].artworkId = 'otro'), /g1-l3-e3: no existe el cuadro «otro»/],
+    [(d) => delete d.units[0].lessons[3].exercises[2].artworkId, /g1-l3-e3: no existe el cuadro/],
+    [(d) => (d.units[0].lessons[3].exercises[2].artworkPlacement = 'intro'), /debe ser «after_answer»/],
     [(d) => delete d.units[3].lessons[0].artworkPlacement, /u2-l1: artworkPlacement debe ser «intro»/],
     [(d) => (d.daily[0].exercises[0].artworkId = 'otro'), /no existe el cuadro «otro»/],
     [(d) => d.files.splice(d.files.indexOf('paloma.webp'), 1), /paloma: no existe public\/art\/paloma.webp/],
@@ -158,7 +158,7 @@ test('detecta una traducción que no encaja con el español', () => {
     /u1-l1-e1: no coincide/,
   );
   assert.match(
-    errorsWith((en) => delete en.units[0].lessons[2].exercises[2].artworkId),
+    errorsWith((en) => delete en.units[0].lessons[3].exercises[2].artworkId),
     /g1-l3-e3: no coincide/,
   );
   assert.match(

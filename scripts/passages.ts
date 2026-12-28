@@ -36,6 +36,8 @@ export const CORRECTIONS: Record<Language, Correction[]> = {
     { verse: 'GEN 8:19', wrong: 'todosagrupados', right: 'todos agrupados' },
     { verse: 'GEN 18:8', wrong: 'yleche', right: 'y leche' },
     { verse: 'GEN 18:10', wrong: '”.Y Sara', right: '”. Y Sara' },
+    { verse: 'GEN 27:25', wrong: '”.Así', right: '”. Así' },
+    { verse: 'GEN 27:31', wrong: 'Esaúle', right: 'Esaú le' },
     { verse: 'EXO 12:11', wrong: 'vestidosy', right: 'vestidos y' },
     { verse: 'EXO 12:13', wrong: 'ustedesni', right: 'ustedes ni' },
     { verse: 'EXO 12:23', wrong: 'porencima', right: 'por encima' },

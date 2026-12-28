@@ -135,6 +135,72 @@
         ]
       },
       {
+        "id": "g1-l4",
+        "unitId": "g1",
+        "title": "Caín y Abel",
+        "subtitle": "Dos hermanos y una ofrenda",
+        "verseRef": "Génesis 4:9",
+        "verseText": "“¿Dónde está tu hermano Abel?” le preguntó el Señor a Caín. “¿Cómo podría saberlo?” respondió Caín. “¿Acaso se supone que debo ser el cuidador de mi hermano?”",
+        "contextNote": "Caín y Abel son hijos de Adán y Eva. Caín cultiva la tierra y Abel cuida ovejas. Un día, los dos llevan una ofrenda, es decir, un regalo para Dios. A Dios le agrada la de Abel, pero no la de Caín, y Caín se enoja mucho.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "Abel cuidaba ovejas. ¿Qué llevó como ofrenda?",
+            "reference": "Génesis 4:3-4",
+            "options": ["Parte de su cosecha", "Lo mejor de su rebaño", "Pan recién hecho"],
+            "correctIndex": 1,
+            "explanation": "Abel llevó crías de su rebaño, “eligiendo las mejores partes como ofrenda”. Caín llevó parte de su cosecha. El relato no explica por qué a Dios le agradó solo una."
+          },
+          {
+            "id": "g1-l4-e2",
+            "type": "fill_blank",
+            "prompt": "Caín está furioso y Dios le da un consejo. Complétalo.",
+            "reference": "Génesis 4:7",
+            "sentenceParts": ["El pecado desea apoderarse de ti, pero tú debes mantener el ", ""],
+            "options": ["silencio", "control", "secreto"],
+            "correctAnswer": "control",
+            "explanation": "Dios le habla a Caín antes de que haga algo malo. Le dice que el enojo no tiene por qué dominarlo: todavía puede elegir."
+          },
+          {
+            "id": "g1-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia de Caín, de lo primero a lo último.",
+            "reference": "Génesis 4:3-16",
+            "events": [
+              {
+                "id": "muerte",
+                "label": "Caín ataca a Abel y lo mata"
+              },
+              {
+                "id": "lejos",
+                "label": "Caín se va a vivir lejos"
+              },
+              {
+                "id": "ofrendas",
+                "label": "Los dos hermanos llevan sus ofrendas"
+              },
+              {
+                "id": "consejo",
+                "label": "Dios le aconseja a Caín que se controle"
+              }
+            ],
+            "correctOrderIds": ["ofrendas", "consejo", "muerte", "lejos"],
+            "explanation": "Caín no escuchó el consejo. Cuando Dios le preguntó por Abel, respondió: “¿Acaso se supone que debo ser el cuidador de mi hermano?”"
+          },
+          {
+            "id": "g1-l4-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Génesis 4:13-16",
+            "statement": "Como castigo, Dios dejó que cualquiera matara a Caín.",
+            "isTrue": false,
+            "explanation": "Caín tuvo que irse lejos, pero Dios “puso una marca sobre Caín para que ninguno lo matase”. El relato no dice cómo era esa marca."
+          }
+        ]
+      },
+      {
         "id": "g1-l3",
         "unitId": "g1",
         "title": "Noé y el arca",
@@ -199,6 +265,76 @@
             ],
             "correctOrderIds": ["ararat", "cuervo", "paloma", "altar"],
             "explanation": "Noé soltó la paloma tres veces. La primera volvió porque no encontró dónde posarse, y la tercera ya no regresó."
+          }
+        ]
+      },
+      {
+        "id": "g1-l5",
+        "unitId": "g1",
+        "title": "La torre de Babel",
+        "subtitle": "Una ciudad sin terminar",
+        "verseRef": "Génesis 11:4",
+        "verseText": "Y entonces dijeron: “Construyamos ahora una ciudad para nosotros mismos con una torre cuya cúspide llegue hasta el cielo. Así lograremos tener una gran reputación y no andaremos dispersos por todo el mundo”.",
+        "contextNote": "Pasó el tiempo después del diluvio y la familia de Noé creció mucho. Todos hablan el mismo idioma y se instalan en una llanura de Mesopotamia, en el actual Irak. Allí se construían torres escalonadas de ladrillo, llamadas zigurats.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g1-l5-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Para qué querían construir la ciudad y la torre?",
+            "reference": "Génesis 11:4",
+            "options": [
+              "Para protegerse de otro diluvio",
+              "Para guardar sus cosechas",
+              "Para ser famosos y no separarse"
+            ],
+            "correctIndex": 2,
+            "explanation": "Querían “tener una gran reputación” y quedarse juntos en un solo lugar. Pero Dios le había pedido a la familia de Noé que llenara la tierra."
+          },
+          {
+            "id": "g1-l5-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Génesis 11:3",
+            "statement": "La torre de Babel se construyó con bloques de piedra.",
+            "isTrue": false,
+            "explanation": "“Usaron ladrillo en lugar de piedra”, dice el relato. En esa llanura había poca piedra, pero mucho barro para hacer ladrillos."
+          },
+          {
+            "id": "g1-l5-e3",
+            "type": "word_order",
+            "prompt": "Dios decide detener la obra. Completa lo que dice.",
+            "reference": "Génesis 11:7",
+            "words": ["entender", "idioma", "puedan"],
+            "correctOrder": ["confundir", "su", "idioma", "para", "que", "no", "puedan", "entender"],
+            "prefilledIndexes": [0, 1, 3, 4, 5],
+            "explanation": "Sin un idioma en común, ya no podían ponerse de acuerdo para seguir construyendo."
+          },
+          {
+            "id": "g1-l5-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia de Babel, de lo primero a lo último.",
+            "reference": "Génesis 11:2-9",
+            "events": [
+              {
+                "id": "idiomas",
+                "label": "Dios confunde su idioma"
+              },
+              {
+                "id": "llanura",
+                "label": "La gente se instala en una llanura"
+              },
+              {
+                "id": "dispersion",
+                "label": "Se dispersan por todo el mundo"
+              },
+              {
+                "id": "plan",
+                "label": "Deciden construir una ciudad y una torre"
+              }
+            ],
+            "correctOrderIds": ["llanura", "plan", "idiomas", "dispersion"],
+            "explanation": "“Por eso la ciudad fue llamada Babel”, explica el relato. En hebreo, ese nombre suena parecido a la palabra «confundir»."
           }
         ]
       }
@@ -331,6 +467,136 @@
         ]
       },
       {
+        "id": "g2-l4",
+        "unitId": "g2",
+        "title": "Jacob y Esaú",
+        "subtitle": "Un guisado y una bendición",
+        "verseRef": "Génesis 27:22",
+        "verseText": "Así que Jacob se acercó a su padre Isaac, quien al tocarlo dijo: “Es la voz de Jacob, pero son las manos de Esaú”.",
+        "contextNote": "Isaac, el hijo de Abraham, tuvo gemelos con su esposa Rebeca. Esaú nació primero, así que le tocaban derechos especiales, como recibir más herencia. Jacob, el menor, los quería para él. En el versículo, Isaac ya es anciano y casi no ve.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "Esaú vuelve del campo muerto de hambre. ¿Qué le da a Jacob a cambio de un guisado?",
+            "reference": "Génesis 25:29-34",
+            "options": ["Sus derechos de hijo mayor", "Su arco y sus flechas", "Un animal que cazó"],
+            "correctIndex": 0,
+            "explanation": "Esaú pensó solo en el hambre que tenía: “¿De qué me sirven esos derechos de primogénito?” Primogénito significa el primer hijo que nace."
+          },
+          {
+            "id": "g2-l4-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Génesis 27:5-10",
+            "statement": "Rebeca ideó un plan para que Jacob recibiera la bendición de Esaú.",
+            "isTrue": true,
+            "explanation": "Isaac quería bendecir a Esaú antes de morir. Rebeca lo oyó y le dijo a Jacob: “haz exactamente lo que yo te diré”. Jacob se hizo pasar por su hermano."
+          },
+          {
+            "id": "g2-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena el engaño a Isaac, de lo primero a lo último.",
+            "reference": "Génesis 27:14-43",
+            "events": [
+              {
+                "id": "bendicion",
+                "label": "Isaac bendice a Jacob"
+              },
+              {
+                "id": "huida",
+                "label": "Rebeca le dice a Jacob que se vaya lejos"
+              },
+              {
+                "id": "comida",
+                "label": "Rebeca prepara la comida favorita de Isaac"
+              },
+              {
+                "id": "disfraz",
+                "label": "Jacob se pone la ropa de Esaú"
+              }
+            ],
+            "correctOrderIds": ["comida", "disfraz", "bendicion", "huida"],
+            "explanation": "Esaú se enojó tanto que quería matar a Jacob. Por eso Rebeca lo mandó a casa de Labán, el hermano de ella."
+          },
+          {
+            "id": "g2-l4-e4",
+            "type": "fill_blank",
+            "prompt": "Esaú llega tarde. ¿Qué dice Isaac que le robó Jacob?",
+            "reference": "Génesis 27:33-35",
+            "sentenceParts": ["¡Él se ha robado tu ", "!"],
+            "options": ["comida", "espada", "bendición"],
+            "correctAnswer": "bendición",
+            "explanation": "La bendición de un padre era un anuncio solemne sobre el futuro de su hijo. Una vez dicha, Isaac ya no podía retirarla."
+          }
+        ]
+      },
+      {
+        "id": "g2-l5",
+        "unitId": "g2",
+        "title": "El sueño de Jacob",
+        "subtitle": "Una escalera hasta el cielo",
+        "verseRef": "Génesis 28:12",
+        "verseText": "Y Jacob tuvo un sueño en el que veía una escalera que comenzaba en la tierra, y llegaba hasta el cielo. Vio a los ángeles de Dios que subían y bajaban en ella.",
+        "contextNote": "Jacob engañó a su padre y ahora huye de su hermano Esaú. Camina hacia Harán, donde vive su tío Labán. Es un viaje de cientos de kilómetros. Una noche, lejos de casa, se acuesta a dormir en el suelo y tiene un sueño.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l5-e1",
+            "type": "multiple_choice",
+            "prompt": "Jacob duerme al aire libre. ¿Qué pone bajo su cabeza?",
+            "reference": "Génesis 28:11",
+            "options": ["Su manto doblado", "Una piedra", "Un saco de grano"],
+            "correctIndex": 1,
+            "explanation": "“Tomó una piedra, la puso bajo su cabeza, y se acostó a dormir.” No era un lugar cómodo, y Jacob estaba lejos de su familia."
+          },
+          {
+            "id": "g2-l5-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Génesis 28:12-13",
+            "statement": "En el sueño, Jacob sube por la escalera hasta el cielo.",
+            "isTrue": false,
+            "explanation": "Jacob solo mira. Quienes usan la escalera son “los ángeles de Dios que subían y bajaban en ella”. Es Dios quien se acerca a hablar con él."
+          },
+          {
+            "id": "g2-l5-e3",
+            "type": "fill_blank",
+            "prompt": "En el sueño, Dios le habla a Jacob. ¿Qué le promete?",
+            "reference": "Génesis 28:15",
+            "sentenceParts": ["Yo estoy contigo y te ", " dondequiera que vayas."],
+            "options": ["castigaré", "cuidaré", "olvidaré"],
+            "correctAnswer": "cuidaré",
+            "explanation": "Jacob acababa de engañar a su padre. Aun así, Dios promete acompañarlo y traerlo de regreso a su tierra."
+          },
+          {
+            "id": "g2-l5-e4",
+            "type": "word_order",
+            "prompt": "Jacob se despierta asombrado. Completa lo que dice.",
+            "reference": "Génesis 28:16-19",
+            "words": ["cuenta", "Señor", "dado"],
+            "correctOrder": [
+              "El",
+              "Señor",
+              "está",
+              "aquí,",
+              "en",
+              "este",
+              "lugar,",
+              "y",
+              "no",
+              "me",
+              "había",
+              "dado",
+              "cuenta"
+            ],
+            "prefilledIndexes": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "explanation": "Jacob levantó la piedra como un pilar para recordar ese momento. Llamó al lugar Betel, que en hebreo significa “casa de Dios”."
+          }
+        ]
+      },
+      {
         "id": "g2-l3",
         "unitId": "g2",
         "title": "José vendido por sus hermanos",
@@ -408,6 +674,88 @@
             ],
             "correctOrderIds": ["tunica", "fosa", "venta", "jacob"],
             "explanation": "Los hermanos mancharon la túnica con sangre de cabra. Jacob creyó que un animal salvaje había matado a José, pero él iba camino a Egipto."
+          }
+        ]
+      },
+      {
+        "id": "g2-l6",
+        "unitId": "g2",
+        "title": "José perdona a sus hermanos",
+        "subtitle": "De la cárcel al palacio",
+        "verseRef": "Génesis 45:5",
+        "verseText": "Pero no se preocupen ni se enojen con ustedes mismos por haberme vendido como esclavo aquí, porque fue Dios quien me envió antes que ustedes para salvar vidas.",
+        "contextNote": "Vendido por sus hermanos, José fue esclavo en Egipto y acabó en la cárcel por una acusación falsa. Allí explicó los sueños de otros presos. Dos años después, el faraón, el rey de Egipto, tiene un sueño que nadie entiende y lo manda llamar.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g2-l6-e1",
+            "type": "multiple_choice",
+            "prompt": "El faraón soñó con siete vacas gordas y siete flacas. ¿Qué significaba?",
+            "reference": "Génesis 41:29-41",
+            "options": [
+              "Siete guerras y siete victorias",
+              "Siete hijos y siete hijas",
+              "Siete años con comida y siete de hambre"
+            ],
+            "correctIndex": 2,
+            "explanation": "José también propuso guardar comida durante los años buenos. Al faraón le gustó la idea y le dijo: “te pongo a cargo de todo el país de Egipto”."
+          },
+          {
+            "id": "g2-l6-e2",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que vivió José, de lo primero a lo último.",
+            "reference": "Génesis 41:14-57",
+            "events": [
+              {
+                "id": "guarda",
+                "label": "Guarda grano durante los años buenos"
+              },
+              {
+                "id": "vende",
+                "label": "Vende grano cuando llega el hambre"
+              },
+              {
+                "id": "carcel",
+                "label": "Lo sacan de la cárcel para ver al faraón"
+              },
+              {
+                "id": "gobierno",
+                "label": "El faraón lo pone a cargo de Egipto"
+              }
+            ],
+            "correctOrderIds": ["carcel", "gobierno", "guarda", "vende"],
+            "explanation": "Gracias al plan de José, Egipto tuvo comida cuando faltaba en todas partes. Llegó gente de otros países a comprarla, también desde Canaán, donde vivía su familia."
+          },
+          {
+            "id": "g2-l6-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Génesis 42:6-8",
+            "statement": "Cuando sus hermanos fueron a comprar comida, reconocieron a José enseguida.",
+            "isTrue": false,
+            "explanation": "José sí los reconoció, pero “ellos no lo reconocieron a él”. Habían pasado unos veinte años. Al inclinarse ante él, se cumplió el sueño que José tuvo de joven."
+          },
+          {
+            "id": "g2-l6-e4",
+            "type": "word_order",
+            "prompt": "Más adelante, José les dice quién es. Complétalo.",
+            "reference": "Génesis 45:4-15",
+            "words": ["Egipto", "hermano", "vendieron"],
+            "correctOrder": [
+              "Soy",
+              "su",
+              "hermano",
+              "José,",
+              "a",
+              "quien",
+              "vendieron",
+              "como",
+              "esclavo",
+              "en",
+              "Egipto"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 8, 9],
+            "explanation": "José podía vengarse, pero besó a sus hermanos y lloró con ellos. También invitó a toda la familia a vivir en Egipto, donde tendrían comida."
           }
         ]
       }

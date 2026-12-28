@@ -125,6 +125,72 @@
         ]
       },
       {
+        "id": "g1-l4",
+        "unitId": "g1",
+        "title": "Cain and Abel",
+        "subtitle": "Two brothers and an offering",
+        "verseRef": "Genesis 4:9",
+        "verseText": "And the LORD said to Cain, “Where is your brother Abel?” “I do not know!” he answered. “Am I my brother’s keeper?”",
+        "contextNote": "Cain and Abel are sons of Adam and Eve. Cain farms the land and Abel looks after sheep. One day they each bring an offering, which is a gift for God. God is pleased with Abel’s offering but not with Cain’s, and Cain becomes very angry.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "Abel looked after sheep. What did he bring as an offering?",
+            "reference": "Genesis 4:3-4",
+            "options": ["Part of his harvest", "The best of his flock", "Freshly baked bread"],
+            "correctIndex": 1,
+            "explanation": "Abel brought “the best portions of the firstborn of his flock.” Cain brought part of his harvest. The story does not explain why God was pleased with only one of them."
+          },
+          {
+            "id": "g1-l4-e2",
+            "type": "fill_blank",
+            "prompt": "Cain is furious and God gives him advice. Complete it.",
+            "reference": "Genesis 4:7",
+            "sentenceParts": ["sin is crouching at your door; it desires you, but you must ", " it"],
+            "options": ["hide", "master", "forget"],
+            "correctAnswer": "master",
+            "explanation": "God speaks to Cain before he does anything wrong. He tells him that anger does not have to control him: he can still choose."
+          },
+          {
+            "id": "g1-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Put Cain’s story in order, from first to last.",
+            "reference": "Genesis 4:3-16",
+            "events": [
+              {
+                "id": "muerte",
+                "label": "Cain attacks Abel and kills him"
+              },
+              {
+                "id": "lejos",
+                "label": "Cain goes to live far away"
+              },
+              {
+                "id": "ofrendas",
+                "label": "The two brothers bring their offerings"
+              },
+              {
+                "id": "consejo",
+                "label": "God advises Cain to control himself"
+              }
+            ],
+            "correctOrderIds": ["ofrendas", "consejo", "muerte", "lejos"],
+            "explanation": "Cain did not follow the advice. When God asked him about Abel, he answered: “Am I my brother’s keeper?”"
+          },
+          {
+            "id": "g1-l4-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 4:13-16",
+            "statement": "As a punishment, God let anyone kill Cain.",
+            "isTrue": false,
+            "explanation": "Cain had to go far away, but God “placed a mark on Cain, so that no one who found him would kill him.” The story does not say what the mark looked like."
+          }
+        ]
+      },
+      {
         "id": "g1-l3",
         "unitId": "g1",
         "title": "Noah and the ark",
@@ -193,6 +259,89 @@
             ],
             "correctOrderIds": ["ararat", "cuervo", "paloma", "altar"],
             "explanation": "Noah sent out the dove three times. The first time it came back because it found nowhere to land, and the third time it did not return."
+          }
+        ]
+      },
+      {
+        "id": "g1-l5",
+        "unitId": "g1",
+        "title": "The Tower of Babel",
+        "subtitle": "An unfinished city",
+        "verseRef": "Genesis 11:4",
+        "verseText": "“Come,” they said, “let us build for ourselves a city with a tower that reaches to the heavens, that we may make a name for ourselves and not be scattered over the face of all the earth.”",
+        "contextNote": "Time has passed since the flood, and Noah’s family has grown large. Everyone speaks the same language, and they settle on a plain in Mesopotamia, in what is now Iraq. People there built stepped brick towers called ziggurats.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g1-l5-e1",
+            "type": "multiple_choice",
+            "prompt": "Why did they want to build the city and the tower?",
+            "reference": "Genesis 11:4",
+            "options": [
+              "To be safe from another flood",
+              "To store their harvests",
+              "To be famous and stay together"
+            ],
+            "correctIndex": 2,
+            "explanation": "They wanted to “make a name for ourselves” and stay together in one place. But God had told Noah’s family to fill the earth."
+          },
+          {
+            "id": "g1-l5-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 11:3",
+            "statement": "The Tower of Babel was built with blocks of stone.",
+            "isTrue": false,
+            "explanation": "The story says “they used brick instead of stone.” That plain had little stone but plenty of clay for making bricks."
+          },
+          {
+            "id": "g1-l5-e3",
+            "type": "word_order",
+            "prompt": "God decides to stop the work. Complete what he says.",
+            "reference": "Genesis 11:7",
+            "words": ["speech", "they", "understand"],
+            "correctOrder": [
+              "confuse",
+              "their",
+              "language,",
+              "so",
+              "that",
+              "they",
+              "will",
+              "not",
+              "understand",
+              "one",
+              "another’s",
+              "speech"
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 4, 6, 7, 9, 10],
+            "explanation": "Without a common language, they could no longer work together to keep building."
+          },
+          {
+            "id": "g1-l5-e4",
+            "type": "timeline_order",
+            "prompt": "Put the story of Babel in order, from first to last.",
+            "reference": "Genesis 11:2-9",
+            "events": [
+              {
+                "id": "idiomas",
+                "label": "God confuses their language"
+              },
+              {
+                "id": "llanura",
+                "label": "The people settle on a plain"
+              },
+              {
+                "id": "dispersion",
+                "label": "They scatter all over the world"
+              },
+              {
+                "id": "plan",
+                "label": "They decide to build a city and a tower"
+              }
+            ],
+            "correctOrderIds": ["llanura", "plan", "idiomas", "dispersion"],
+            "explanation": "“That is why it is called Babel,” the story explains. In Hebrew, the name sounds like the word for confusing or mixing up."
           }
         ]
       }
@@ -337,6 +486,136 @@
         ]
       },
       {
+        "id": "g2-l4",
+        "unitId": "g2",
+        "title": "Jacob and Esau",
+        "subtitle": "A bowl of stew and a blessing",
+        "verseRef": "Genesis 27:22",
+        "verseText": "So Jacob came close to his father Isaac, who touched him and said, “The voice is the voice of Jacob, but the hands are the hands of Esau.”",
+        "contextNote": "Isaac, Abraham’s son, had twins with his wife Rebekah. Esau was born first, so he had special rights, such as a larger inheritance. Jacob, the younger one, wanted them for himself. In the verse, Isaac is already old and can hardly see.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "Esau comes in from the field starving. What does he give Jacob in exchange for some stew?",
+            "reference": "Genesis 25:29-34",
+            "options": ["His rights as the older son", "His bow and arrows", "An animal he hunted"],
+            "correctIndex": 0,
+            "explanation": "Esau thought only about his hunger: “what good is a birthright to me?” The birthright was the set of special rights of the firstborn son."
+          },
+          {
+            "id": "g2-l4-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 27:5-10",
+            "statement": "Rebekah came up with a plan for Jacob to get Esau’s blessing.",
+            "isTrue": true,
+            "explanation": "Isaac wanted to bless Esau before he died. Rebekah overheard and told Jacob to “do exactly as I tell you.” Jacob pretended to be his brother."
+          },
+          {
+            "id": "g2-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Put the tricking of Isaac in order, from first to last.",
+            "reference": "Genesis 27:14-43",
+            "events": [
+              {
+                "id": "bendicion",
+                "label": "Isaac blesses Jacob"
+              },
+              {
+                "id": "huida",
+                "label": "Rebekah tells Jacob to go far away"
+              },
+              {
+                "id": "comida",
+                "label": "Rebekah cooks Isaac’s favorite food"
+              },
+              {
+                "id": "disfraz",
+                "label": "Jacob puts on Esau’s clothes"
+              }
+            ],
+            "correctOrderIds": ["comida", "disfraz", "bendicion", "huida"],
+            "explanation": "Esau was so angry that he wanted to kill Jacob. That is why Rebekah sent him to the home of her brother Laban."
+          },
+          {
+            "id": "g2-l4-e4",
+            "type": "fill_blank",
+            "prompt": "Esau arrives too late. What does Isaac say Jacob took from him?",
+            "reference": "Genesis 27:33-35",
+            "sentenceParts": ["Your brother came deceitfully and took your ", "."],
+            "options": ["food", "sword", "blessing"],
+            "correctAnswer": "blessing",
+            "explanation": "A father’s blessing was a solemn announcement about his child’s future. Once he had spoken it, Isaac could not take it back."
+          }
+        ]
+      },
+      {
+        "id": "g2-l5",
+        "unitId": "g2",
+        "title": "Jacob’s dream",
+        "subtitle": "A ladder up to heaven",
+        "verseRef": "Genesis 28:12",
+        "verseText": "And Jacob had a dream about a ladder that rested on the earth with its top reaching up to heaven, and God’s angels were going up and down the ladder.",
+        "contextNote": "Jacob tricked his father, and now he is running away from his brother Esau. He is heading for Haran, where his uncle Laban lives. It is a journey of hundreds of miles. One night, far from home, he lies down to sleep on the ground and has a dream.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "g2-l5-e1",
+            "type": "multiple_choice",
+            "prompt": "Jacob sleeps outdoors. What does he put under his head?",
+            "reference": "Genesis 28:11",
+            "options": ["His folded cloak", "A stone", "A sack of grain"],
+            "correctIndex": 1,
+            "explanation": "He took one of the stones there and “put it under his head.” It was not a comfortable place, and Jacob was far from his family."
+          },
+          {
+            "id": "g2-l5-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 28:12-13",
+            "statement": "In the dream, Jacob climbs the ladder up to heaven.",
+            "isTrue": false,
+            "explanation": "Jacob only watches. It is the angels who “were going up and down the ladder.” God is the one who speaks to him."
+          },
+          {
+            "id": "g2-l5-e3",
+            "type": "fill_blank",
+            "prompt": "In the dream, God speaks to Jacob. What does he promise?",
+            "reference": "Genesis 28:15",
+            "sentenceParts": ["I am with you, and I will ", " you wherever you go"],
+            "options": ["punish", "watch over", "forget"],
+            "correctAnswer": "watch over",
+            "explanation": "Jacob had just tricked his father. Even so, God promises to go with him and bring him back to his land."
+          },
+          {
+            "id": "g2-l5-e4",
+            "type": "word_order",
+            "prompt": "Jacob wakes up amazed. Complete what he says.",
+            "reference": "Genesis 28:16-19",
+            "words": ["unaware", "LORD", "place,"],
+            "correctOrder": [
+              "Surely",
+              "the",
+              "LORD",
+              "is",
+              "in",
+              "this",
+              "place,",
+              "and",
+              "I",
+              "was",
+              "unaware",
+              "of",
+              "it"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 8, 9, 11, 12],
+            "explanation": "Jacob set the stone up as a pillar to remember that moment. He called the place Bethel, which means “house of God” in Hebrew."
+          }
+        ]
+      },
+      {
         "id": "g2-l3",
         "unitId": "g2",
         "title": "Joseph sold by his brothers",
@@ -414,6 +693,76 @@
             ],
             "correctOrderIds": ["tunica", "fosa", "venta", "jacob"],
             "explanation": "The brothers stained the robe with goat’s blood. Jacob believed a wild animal had killed Joseph, but he was on his way to Egypt."
+          }
+        ]
+      },
+      {
+        "id": "g2-l6",
+        "unitId": "g2",
+        "title": "Joseph forgives his brothers",
+        "subtitle": "From prison to the palace",
+        "verseRef": "Genesis 45:5",
+        "verseText": "And now, do not be distressed or angry with yourselves that you sold me into this place, because it was to save lives that God sent me before you.",
+        "contextNote": "Sold by his brothers, Joseph was a slave in Egypt and ended up in prison because of a false accusation. There he explained other prisoners’ dreams. Two years later, Pharaoh, the king of Egypt, has a dream no one understands and sends for him.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "g2-l6-e1",
+            "type": "multiple_choice",
+            "prompt": "Pharaoh dreamed of seven fat cows and seven thin ones. What did it mean?",
+            "reference": "Genesis 41:29-41",
+            "options": [
+              "Seven wars and seven victories",
+              "Seven sons and seven daughters",
+              "Seven years of plenty and seven of hunger"
+            ],
+            "correctIndex": 2,
+            "explanation": "Joseph also suggested storing food during the good years. Pharaoh liked the idea and told him: “I hereby place you over all the land of Egypt.”"
+          },
+          {
+            "id": "g2-l6-e2",
+            "type": "timeline_order",
+            "prompt": "Put what happened to Joseph in order, from first to last.",
+            "reference": "Genesis 41:14-57",
+            "events": [
+              {
+                "id": "guarda",
+                "label": "He stores grain during the good years"
+              },
+              {
+                "id": "vende",
+                "label": "He sells grain when the hunger comes"
+              },
+              {
+                "id": "carcel",
+                "label": "He is taken out of prison to see Pharaoh"
+              },
+              {
+                "id": "gobierno",
+                "label": "Pharaoh puts him in charge of Egypt"
+              }
+            ],
+            "correctOrderIds": ["carcel", "gobierno", "guarda", "vende"],
+            "explanation": "Thanks to Joseph’s plan, Egypt had food when it was scarce everywhere else. People came from other countries to buy it, even from Canaan, where his family lived."
+          },
+          {
+            "id": "g2-l6-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Genesis 42:6-8",
+            "statement": "When his brothers came to buy food, they recognized Joseph right away.",
+            "isTrue": false,
+            "explanation": "Joseph recognized them, but “they did not recognize him.” About twenty years had passed. When they bowed down to him, the dream Joseph had as a young man came true."
+          },
+          {
+            "id": "g2-l6-e4",
+            "type": "word_order",
+            "prompt": "Later, Joseph tells them who he is. Complete it.",
+            "reference": "Genesis 45:4-15",
+            "words": ["Egypt", "one", "sold"],
+            "correctOrder": ["the", "one", "you", "sold", "into", "Egypt"],
+            "prefilledIndexes": [0, 2, 4],
+            "explanation": "Joseph could have taken revenge, but he kissed his brothers and wept with them. He also invited the whole family to live in Egypt, where they would have food."
           }
         ]
       }

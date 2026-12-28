@@ -6,7 +6,7 @@ import { pickHeartPractice } from '../src/lib/heartPractice';
 
 for (const [language, { units, dailyVerses }] of Object.entries(CONTENT)) {
   const lessons = units.flatMap((unit) => unit.lessons);
-  const firstLesson = lessons[6];
+  const firstLesson = units[2].lessons[0];
   /** Los ids de todos los ejercicios que salen en 300 prácticas. */
   const pickedWith = (completedLessonIds: string[], completedVerseIds: string[]) => {
     const seen = new Set<string>();

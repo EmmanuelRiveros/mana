@@ -101,7 +101,7 @@ test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => 
   await expect(lessonNode(page, exodusLessons[1])).toBeEnabled();
   await expect(routePicker(page)).toContainText('1 de 9 lecciones');
   await chooseRoute(page, genesis);
-  await expect(routePicker(page)).toContainText('0 de 6 lecciones');
+  await expect(routePicker(page)).toContainText(`0 de ${spanish.lessonsOf(genesis).length} lecciones`);
   await expect(lessonNode(page, lessons[1])).toBeDisabled();
   expect(problems).toEqual([]);
 });
