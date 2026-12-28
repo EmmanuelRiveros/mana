@@ -19,12 +19,13 @@ interface ProfileTabProps {
   now: Date;
   units: Unit[];
   achievements: Achievement[];
+  onOpenGuide: () => void;
   onOpenAbout: () => void;
   /** Se llama después de borrar el progreso. */
   onReset: () => void;
 }
 
-export function ProfileTab({ now, units, achievements, onOpenAbout, onReset }: ProfileTabProps) {
+export function ProfileTab({ now, units, achievements, onOpenGuide, onOpenAbout, onReset }: ProfileTabProps) {
   const t = useMessages();
   const progress = useProgressStore();
   const [openDialog, setOpenDialog] = useState<'edit' | 'report' | 'reset' | null>(null);
@@ -77,6 +78,7 @@ export function ProfileTab({ now, units, achievements, onOpenAbout, onReset }: P
 
         <SettingsSection
           onReport={() => setOpenDialog('report')}
+          onOpenGuide={onOpenGuide}
           onOpenAbout={onOpenAbout}
           onReset={() => setOpenDialog('reset')}
         />

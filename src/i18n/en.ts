@@ -30,11 +30,21 @@ export const en: Messages = {
     again: 'Practice again',
   },
   continueBar: {
+    start: 'Start',
     resume: 'Continue',
     next: 'Next lesson',
     progress: (done, total) => `${done} of ${total} exercises`,
     label: (title, lesson, route, progress) =>
       `${title}: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
+  },
+  guide: {
+    continueTitle: 'Your practice starts here',
+    continueDetail: (button) => `Tap “${button}” to go straight into practice. It only takes a few minutes.`,
+    verseTitle: 'Verse of the day',
+    verseDetail: 'A short reading and practice for each day.',
+    next: 'Next',
+    done: 'Got it',
+    skip: 'Skip',
   },
   map: {
     status: { locked: 'Locked', available: 'Start', completed: 'Completed' },
@@ -66,6 +76,8 @@ export const en: Messages = {
     prompt: 'Listen to the question',
     statement: 'Listen to the statement',
     explanation: 'Listen to the explanation',
+    listen: 'Listen',
+    stopShort: 'Stop',
     stop: 'Stop reading',
   },
   heartPractice: {
@@ -87,7 +99,11 @@ export const en: Messages = {
     wrongOption: 'Incorrect',
     timelineHelp: 'Drag them or tap them in order. Tap again to remove one.',
     correctOrder: 'Correct order:',
-    misplaced: 'out of place',
+    flag: { swap: 'Swap', move_one: 'Move' },
+    flagLabel: {
+      swap: (position, label) => `${position}. ${label}. Out of place. Swap with the other marked card`,
+      move_one: (position, label) => `${position}. ${label}. Out of place. Move to another position`,
+    },
     givenPosition: (position) => `You put it in position ${position}`,
   },
   summary: {
@@ -151,6 +167,7 @@ export const en: Messages = {
     speechRate: 'Reading speed',
     exportProgress: 'Export progress',
     importProgress: 'Import progress',
+    guide: 'See the quick guide',
     about: 'About',
     reset: 'Reset progress',
   },

@@ -33,6 +33,24 @@ export const { dailyVerses, lessons } = spanish;
 /** Las lecciones de «Éxodo y Tierra Prometida», las únicas que había antes de las rutas. */
 export const exodusLessons = spanish.lessonsOf(spanish.routes[1]);
 
+/** Como si la guía rápida ya se hubiera cerrado. Va después de lo que cada prueba guarde en los ajustes. */
+export const skipGuide = (page: Page) =>
+  page.addInitScript(() => {
+    const saved = localStorage.getItem('mana-settings') ?? '{"version":2,"state":{}}';
+    const settings = JSON.parse(saved);
+    settings.state.guideSeen = true;
+    localStorage.setItem('mana-settings', JSON.stringify(settings));
+  });
+
+/** Apaga la lectura automática, para probar las bocinas de una en una. */
+export const turnOffAutoRead = (page: Page) =>
+  page.addInitScript(() => {
+    const saved = localStorage.getItem('mana-settings') ?? '{"version":2,"state":{}}';
+    const settings = JSON.parse(saved);
+    settings.state.autoRead ??= false;
+    localStorage.setItem('mana-settings', JSON.stringify(settings));
+  });
+
 /**
  * Abre la app con el reloj simulado en `time`, o con el de verdad si es `null`. Hace falta el de
  * verdad para recargar y seguir jugando: tras recargar, el simulado no vuelve a cero, pero la línea
@@ -45,6 +63,7 @@ export async function openApp(page: Page, time: string | null = '2026-12-22T18:0
     if (['error', 'warning'].includes(message.type())) problems.push(message.text());
   });
   if (time) await page.clock.install({ time: new Date(time) });
+  await skipGuide(page);
   await page.goto('/');
   return problems;
 }
@@ -53,7 +72,7 @@ export const button = (page: Page, name: string) => page.getByRole('button', { n
 /** El nodo del mapa. Está en una unidad; el botón fijo de abajo, que también lleva el título, no. */
 export const lessonNode = (page: Page, lesson: Lesson) =>
   page.locator('main section').getByRole('button', { name: lesson.title });
-/** El botón fijo de abajo: «Continuar» o «Siguiente lección». */
+/** El botón fijo de abajo: «Empezar», «Continuar» o «Siguiente lección». */
 export const continueButton = (page: Page) => page.locator('[data-continue]');
 /** El título del mapa, que dice qué ruta está abierta y deja cambiarla. */
 export const routePicker = (page: Page, { t } = spanish) =>

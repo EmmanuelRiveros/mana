@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
+import type { AnchorHTMLAttributes, ComponentProps } from 'react';
 
 const TONES = {
   success: 'border-emerald-900 bg-emerald-700 text-white',
@@ -8,7 +8,7 @@ const TONES = {
 
 type Tone = keyof typeof TONES;
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ComponentProps<'button'> {
   tone?: Tone;
 }
 

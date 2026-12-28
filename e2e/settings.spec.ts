@@ -37,7 +37,7 @@ async function openSettings(page: Page, { t, language } = spanish) {
     },
     [
       JSON.stringify({ version: 3, state: PROGRESS }),
-      JSON.stringify({ version: 2, state: { language, soundOn: false, autoRead: true, speechRate: 1.25 } }),
+      JSON.stringify({ version: 2, state: { language, soundOn: false, autoRead: false, speechRate: 1.25 } }),
     ],
   );
   const problems = await openApp(page);
@@ -96,7 +96,7 @@ test('el progreso se exporta, se reinicia y se recupera de la copia sin tocar lo
   await button(page, t.nav.profile).click();
   await expect(page.getByText('Rut', { exact: true })).toBeVisible();
   await expect(page.getByRole('switch', { name: t.settings.sounds })).not.toBeChecked();
-  await expect(page.getByRole('switch', { name: t.settings.autoRead })).toBeChecked();
+  await expect(page.getByRole('switch', { name: t.settings.autoRead })).not.toBeChecked();
   await expect(page.getByRole('radio', { name: '1.25×' })).toBeChecked();
   expect(problems).toEqual([]);
 });

@@ -4,7 +4,17 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname } from 'node:path';
 import { INITIAL_PROGRESS } from '../src/lib/progress';
-import { button, chooseRoute, english, exodusLessons, lessonNode, play, spanish } from './helpers';
+import {
+  button,
+  chooseRoute,
+  english,
+  exodusLessons,
+  lessonNode,
+  play,
+  skipGuide,
+  spanish,
+  turnOffAutoRead,
+} from './helpers';
 
 const DIST = new URL('../dist/', import.meta.url);
 const TYPES: Record<string, string> = {
@@ -25,6 +35,7 @@ for (const [locale, edition] of [
     test.use({ locale });
 
     test('después de la primera visita se juega una lección sin conexión', async ({ page, context }) => {
+      await skipGuide(page);
       await page.goto('/');
       await page.evaluate(() => navigator.serviceWorker.ready);
       await context.setOffline(true);
@@ -47,6 +58,8 @@ test('los audios no se descargan al instalar, y cada uno queda guardado al escuc
   const stop = button(page, t.speech.stop);
   const saved = () =>
     page.evaluate(async () => (await (await caches.open('mana-audio-2')).keys()).map(({ url }) => url));
+  await turnOffAutoRead(page);
+  await skipGuide(page);
   await page.goto('/');
   // También en la primera visita, en cuanto la app termina de instalarse.
   await page.waitForFunction(() => navigator.serviceWorker.controller);
@@ -87,6 +100,7 @@ test('los cuadros no se descargan al instalar, y cada uno queda guardado al verl
   const painting = page.locator(`[data-artwork="${lesson.artworkId}"] img`);
   const isLoaded = () =>
     painting.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0);
+  await skipGuide(page);
   await page.goto('/');
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   expect(await saved()).toEqual([]);
@@ -100,6 +114,7 @@ test('los cuadros no se descargan al instalar, y cada uno queda guardado al verl
 });
 
 test('el manifest y todos los íconos están disponibles sin conexión', async ({ page, context }) => {
+  await skipGuide(page);
   await page.goto('/');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await context.setOffline(true);
@@ -167,6 +182,8 @@ test('una versión nueva se instala sola, pero nunca corta una lección', async 
   try {
     const page = await context.newPage();
     const other = await context.newPage();
+    await skipGuide(page);
+    await skipGuide(other);
     await page.goto(site.url);
     await page.evaluate(() => navigator.serviceWorker.ready);
     // La primera visita se carga de internet; desde la segunda, la app sale de lo guardado.

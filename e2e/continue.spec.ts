@@ -4,6 +4,7 @@ import type { Exercise } from '../src/types/lesson';
 import {
   answer,
   button,
+  chooseRoute,
   continueButton,
   english,
   exodusLessons,
@@ -60,20 +61,29 @@ async function solve(page: Page, exercise: Exercise, correct: boolean) {
   await button(page, t.lesson.continue).click();
 }
 
-test('«Continuar» no aparece hasta empezar una lección, y retoma el ejercicio exacto', async ({ page }) => {
+test('quien no ha empezado ve «Empezar», y después «Continuar» retoma el ejercicio exacto', async ({
+  page,
+}) => {
   const [lesson, next] = lessons;
   const problems = await openApp(page, null);
   const dialog = page.getByRole('dialog');
-  await expect(routePicker(page)).toBeVisible();
-  await expect(continueButton(page)).toHaveCount(0);
+  const start = t.continueBar.label(t.continueBar.start, lesson.title, genesis.title, null);
+  await expect(continueButton(page)).toHaveAccessibleName(start);
+  await expectNoOverflow(page);
 
   // Ver la intro y volver no es empezar.
-  await lessonNode(page, lesson).click();
+  await continueButton(page).click();
+  await expect(dialog.getByText(lesson.verseText)).toBeVisible();
   await button(page, t.exit.open).click();
   await expect(dialog).toHaveCount(0);
-  await expect(continueButton(page)).toHaveCount(0);
+  await expect(continueButton(page)).toHaveAccessibleName(start);
 
-  await lessonNode(page, lesson).click();
+  // Empieza por la ruta que esté abierta.
+  await chooseRoute(page, exodus);
+  await expect(continueButton(page)).toContainText(exodusLessons[0].title);
+  await chooseRoute(page, genesis);
+
+  await continueButton(page).click();
   await button(page, t.lesson.start).click();
   await solve(page, lesson.exercises[0], false);
   await solve(page, lesson.exercises[1], true);

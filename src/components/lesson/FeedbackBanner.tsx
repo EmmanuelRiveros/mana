@@ -36,11 +36,13 @@ interface BannerProps {
   verdict: Verdict;
   className: string;
   ref?: Ref<HTMLDivElement>;
+  /** Un botón en la fila del título. */
+  action?: ReactNode;
   children: ReactNode;
 }
 
 /** Panel que sube desde abajo al comprobar. Su color, su icono y la paloma dependen del resultado. */
-function Banner({ verdict, className, ref, children }: BannerProps) {
+function Banner({ verdict, className, ref, action, children }: BannerProps) {
   const t = useMessages();
   const { Icon, panel, mood } = STYLES[verdict];
   /** Con «reducir movimiento» el panel aparece ya en su sitio. */
@@ -56,7 +58,7 @@ function Banner({ verdict, className, ref, children }: BannerProps) {
       // La sombra prolonga el fondo hacia abajo: tapa el hueco que deja el rebote del spring.
       className={`shadow-[0_64px_0] px-5 outline-hidden ${panel} ${className}`}
     >
-      <p className="flex items-center gap-2 text-xl font-bold">
+      <div className="flex items-center gap-2 text-xl leading-tight font-bold">
         <motion.span
           initial={still ? false : { scale: 0 }}
           animate={{ scale: 1 }}
@@ -64,9 +66,10 @@ function Banner({ verdict, className, ref, children }: BannerProps) {
         >
           <Icon aria-hidden className="size-6" />
         </motion.span>
-        {t.lesson[verdict]}
-        <Mascot mood={mood} className="-my-2 ml-auto size-14 short:hidden" />
-      </p>
+        <p className="mr-auto">{t.lesson[verdict]}</p>
+        {action}
+        <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden" />
+      </div>
       {children}
     </motion.div>
   );
@@ -86,27 +89,26 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
   // El botón «Comprobar» desaparece: el foco pasa al panel, que se lee entero y deja su botón a un paso.
   useEffect(() => ref.current?.focus(), []);
   return (
-    <Banner ref={ref} verdict={verdict} className="flex max-h-[70dvh] shrink-0 flex-col pt-4 pb-safe-6">
+    <Banner
+      ref={ref}
+      verdict={verdict}
+      className="flex max-h-[70dvh] min-h-0 flex-col pt-4 pb-safe-6 short:pt-2"
+      // Arriba, lejos de «Continuar»: pegada a él se tocaba una cosa por la otra.
+      action={<SpeakButton caption narration={narrateExplanation(exercise)} label={t.speech.explanation} />}
+    >
       {/* Si no cabe todo, se desplaza solo esto: «Continuar» queda siempre a la vista. */}
       <div className="-mx-5 mt-2 min-h-0 overflow-y-auto px-5 pb-1.5">
         <p className="leading-snug">{exercise.explanation}</p>
-        <div className="-mr-2 flex items-center justify-between gap-3">
-          <p className="text-sm font-bold">
-            <Citation reference={exercise.reference} />
-          </p>
-          <SpeakButton
-            narration={narrateExplanation(exercise)}
-            label={t.speech.explanation}
-            className="-my-1.5"
-          />
-        </div>
+        <p className="mt-1.5 text-sm font-bold">
+          <Citation reference={exercise.reference} />
+        </p>
         {exercise.artworkPlacement === 'after_answer' && exercise.artworkId && (
           <div className="mt-2">
             <ArtworkPlate artworkId={exercise.artworkId} layout="row" />
           </div>
         )}
       </div>
-      <Button tone={STYLES[verdict].tone} className="mt-0.5 shrink-0" onClick={onContinue}>
+      <Button tone={STYLES[verdict].tone} className="mt-1.5 shrink-0" onClick={onContinue}>
         {t.lesson.continue}
       </Button>
     </Banner>

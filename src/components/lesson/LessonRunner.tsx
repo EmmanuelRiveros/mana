@@ -6,12 +6,18 @@ import { useLanguage, useMessages } from '../../hooks/useLanguage';
 import { speakAll, useStopSpeaking } from '../../hooks/useSpeech';
 import type { LessonPoint } from '../../lib/continueLesson';
 import { REACTION, SLIDE } from '../../lib/motion';
-import { narrateContext, narrateExercise, narratePrompt, narrateVerse } from '../../lib/narration';
+import {
+  narrateContext,
+  narrateExercise,
+  narrateExplanation,
+  narratePrompt,
+  narrateVerse,
+} from '../../lib/narration';
 import { MAX_HEARTS } from '../../lib/progress';
 import { isSameTry, judge, type NearMiss } from '../../lib/nearMiss';
 import type { StudySource } from '../../lib/report';
 import type { SoundName } from '../../lib/sounds';
-import { stopSpeaking } from '../../lib/speech';
+import { getSpeakingKey, speak, stopSpeaking, unlockSpeech } from '../../lib/speech';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import type { Exercise } from '../../types/lesson';
 import { Button } from '../layout/Button';
@@ -26,6 +32,9 @@ import { IntroCard } from './IntroCard';
 import { ProgressBar } from './ProgressBar';
 import { ScreenTitle } from './ScreenTitle';
 import { SummaryCard } from './SummaryCard';
+
+/** Pausa antes de leer la explicación, para que no se encime con el sonido de acierto o de fallo. */
+const EXPLANATION_DELAY_MS = 300;
 
 /** Lo que se gana al terminar. El XP es 0 en un repaso. */
 export type Reward = { type: 'xp'; amount: number } | { type: 'heart' };
@@ -94,7 +103,6 @@ export function LessonRunner({
   const [warned, setWarned] = useState<NearMiss>();
   /** El aviso se ve hasta que cambia el orden. */
   const [warningOpen, setWarningOpen] = useState(false);
-  const flaggedIds = warned && warningOpen ? warned.flaggedIds : [];
   /** El orden sigue siendo el avisado: comprobarlo otra vez solo quitaría una vida. */
   const blocked = isSameTry(nearMiss, warned);
   /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */
@@ -134,6 +142,16 @@ export function LessonRunner({
       );
     // Solo al entrar a cada pantalla: el resto no cambia mientras está abierta.
   }, [step]);
+  useEffect(() => {
+    if (!autoRead || !checked || !turn) return;
+    const { key, text } = narrateExplanation(turn.exercise);
+    const timer = setTimeout(() => {
+      // Si en la pausa se tocó la bocina o se dejó la app, no hay nada que empezar.
+      if (getSpeakingKey() === null && !document.hidden) void speak(key, text, language);
+    }, EXPLANATION_DELAY_MS);
+    // «Continuar» o salir durante la pausa la cancelan. Si ya suena, la detiene `useStopSpeaking`.
+    return () => clearTimeout(timer);
+  }, [checked]);
 
   /**
    * Se avanza al comprobar y no al pulsar «Continuar»: así, cerrar la app no deja contestar otra vez. La última
@@ -151,6 +169,8 @@ export function LessonRunner({
   function check() {
     if (blocked) return;
     stopSpeaking();
+    // La explicación empieza después de la pausa, y el permiso para sonar solo se consigue en el toque.
+    if (autoRead) unlockSpeech();
     const verdict = judge(answer === true, nearMiss, warned);
     onSound(verdict);
     if (verdict === 'almost') {
@@ -282,7 +302,7 @@ export function LessonRunner({
                   <ExerciseView
                     exercise={turn.exercise}
                     checked={checked}
-                    flaggedIds={flaggedIds}
+                    warning={warningOpen ? warned : undefined}
                     onAnswer={(isCorrect, nearMiss) => {
                       setAnswer(isCorrect);
                       setNearMiss(nearMiss);
@@ -319,7 +339,10 @@ export function LessonRunner({
             {/* Siempre está presente: los lectores de pantalla solo anuncian lo que entra en una región que ya existía. */}
             <div aria-live="polite">{warned && warningOpen && <NearMissBanner nearMiss={warned} />}</div>
             {/* Va por encima del aviso, que sube desde detrás. El botón no cambia de sitio. */}
-            <div className={`relative z-10 px-5 pt-2 pb-safe-6 ${warningOpen ? 'bg-amber-100' : ''}`}>
+            {/* En la intro se separa más: al desplazarla, una bocina puede quedar justo encima del botón. */}
+            <div
+              className={`relative z-10 px-5 pb-safe-6 ${step === 0 ? 'pt-5 short:pt-4' : 'pt-2'} ${warningOpen ? 'bg-amber-100' : ''}`}
+            >
               {step === 0 && <Button onClick={goToNext}>{t.lesson.start}</Button>}
               {turn && (
                 // `aria-disabled` y no `disabled`: así el aviso no le quita el foco a quien usa el teclado.

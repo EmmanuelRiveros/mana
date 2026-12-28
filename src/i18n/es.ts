@@ -28,11 +28,22 @@ export const es = {
     again: 'Volver a practicar',
   },
   continueBar: {
+    start: 'Empezar',
     resume: 'Continuar',
     next: 'Siguiente lección',
     progress: (done: number, total: number) => `${done} de ${total} ejercicios`,
     label: (title: string, lesson: string, route: string, progress: string | null) =>
       `${title}: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
+  },
+  guide: {
+    continueTitle: 'Aquí empieza tu práctica',
+    continueDetail: (button: string) =>
+      `Toca «${button}» y entras directo a practicar. Son solo unos minutos.`,
+    verseTitle: 'Versículo del día',
+    verseDetail: 'Una lectura y una práctica cortas para cada día.',
+    next: 'Siguiente',
+    done: 'Entendido',
+    skip: 'Omitir',
   },
   map: {
     status: { locked: 'Bloqueada', available: 'Empezar', completed: 'Completada' },
@@ -64,6 +75,9 @@ export const es = {
     prompt: 'Escuchar el enunciado',
     statement: 'Escuchar la afirmación',
     explanation: 'Escuchar la explicación',
+    /** Junto al icono, donde hay sitio. `explanation` y `stop` empiezan igual. */
+    listen: 'Escuchar',
+    stopShort: 'Detener',
     stop: 'Detener la lectura',
   },
   heartPractice: {
@@ -85,7 +99,13 @@ export const es = {
     wrongOption: 'Incorrecta',
     timelineHelp: 'Arrástralos o tócalos en orden. Toca otra vez para quitar uno.',
     correctOrder: 'Orden correcto:',
-    misplaced: 'fuera de lugar',
+    flag: { swap: 'Intercambiar', move_one: 'Mover' },
+    flagLabel: {
+      swap: (position: number, label: string) =>
+        `${position}. ${label}. Fuera de lugar. Intercambiar con la otra tarjeta marcada`,
+      move_one: (position: number, label: string) =>
+        `${position}. ${label}. Fuera de lugar. Mover a otro puesto`,
+    },
     givenPosition: (position: number) => `Lo pusiste en el puesto ${position}`,
   },
   summary: {
@@ -142,6 +162,7 @@ export const es = {
     speechRate: 'Velocidad de lectura',
     exportProgress: 'Exportar progreso',
     importProgress: 'Importar progreso',
+    guide: 'Ver guía rápida',
     about: 'Acerca de',
     reset: 'Reiniciar progreso',
   },

@@ -177,6 +177,7 @@ mana-app/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch
     │   ├── map/               # DailyVerseCard, ContinueBar, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
+    │   ├── guide/             # QuickGuide, el recorrido breve de Aprender
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
     │   ├── verses/            # VersesTab, VerseCard
@@ -204,7 +205,7 @@ mana-app/
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
     ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, «Continuar», práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
     ├── store/
-    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura y ruta elegida
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura, ruta elegida y si ya se vio la guía
     │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, última lección, nombre y avatar
     ├── types/
     │   ├── lesson.ts
@@ -263,14 +264,24 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 - Arriba, la tarjeta del «Versículo del Día», con el texto entero y un botón suave que dice qué hacer: «Practicar este versículo» o, si ya se completó hoy, «Completado hoy» con «Volver a practicar». Es blanca y de borde fino, para no confundirse con el recuadro ámbar de lectura de la intro. Tocar cualquier parte de la tarjeta también lo abre.
 - El título de cada unidad es una franja plana de lado a lado, sin borde 3D, para que no parezca un botón.
 - El botón principal (`ContinueBar`) queda fijo sobre las pestañas, solo en Aprender. Es el único verde sólido de la pantalla fuera del mapa. Dice «Continuar», con la lección y su avance, si hay una a medias, y «Siguiente lección» si no.
+  - Quien aún no ha empezado ninguna lección ve «Empezar», que abre la primera de la ruta que tenga abierta.
   - Va con las pestañas en un bloque `sticky` que ocupa su propio sitio al final de la página. Así nunca tapa la última lección, mida lo que mida con la letra más grande.
-- A dónde lleva (`src/lib/continueLesson.ts`), en este orden: la lección a medias, en el ejercicio donde se quedó; la siguiente de la última ruta usada; o la primera pendiente de las demás rutas. No aparece si no se ha empezado ninguna lección o si ya están todas.
+- A dónde lleva (`src/lib/continueLesson.ts`), en este orden: la lección a medias, en el ejercicio donde se quedó; la siguiente de la última ruta usada; o la primera pendiente de las demás rutas. No aparece si ya están todas.
   - El avance se guarda al comprobar cada respuesta, así que cerrar la app no permite contestar otra vez. Salir de la lección también lo conserva. Lo fallado sigue pendiente de repaso.
   - Solo hay una lección a medias: empezar otra sin completar la reemplaza. Los repasos de lecciones completadas no se guardan a medias. Desde el mapa, una lección empieza siempre por su intro. _(Supuesto)_
   - Si una actualización cambia cuántos ejercicios tiene la lección, el avance se descarta y se abre desde el inicio.
 - La ruta abierta es el título del mapa, en una sola fila con sus lecciones completadas. Al tocarla sube un panel con todas las rutas y el progreso de cada una; elegir una la abre y cierra el panel. Así la fila mide lo mismo con 2 rutas que con 20 y no compite con el versículo del día.
 - La primera lección de cada ruta está siempre abierta. La app recuerda la ruta elegida; si no se ha elegido ninguna, abre la de la última lección completada o, sin progreso, la primera.
 - Camino vertical de nodos por unidad, solo con las de la ruta elegida. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
+
+### Guía rápida
+
+Un recorrido de 2 pasos por Aprender (`src/components/guide/QuickGuide.tsx`): el botón principal y la tarjeta del versículo del día. Atenúa la pantalla, ilumina lo que explica y pone al lado una tarjeta con «Siguiente» o «Entendido» y «Omitir», que está siempre.
+
+- Sale sola una vez, a quien no ha practicado nada. Con progreso no sale, y se puede abrir cuando se quiera con «Ver guía rápida», en Perfil. Que ya se vio se guarda en `useSettingsStore` (`guideSeen`), así que reiniciar el progreso no la repite.
+- También se cierra con `Escape`. Tocar lo iluminado la cierra y lo abre. _(Supuesto)_
+- La tarjeta va debajo de lo iluminado, encima si no cabe o, en pantallas muy bajas, pegada al borde inferior (`src/lib/guidePlacement.ts`). Nunca se sale de la pantalla.
+- Solo aparece con un fundido, sin desplazarse.
 
 ### Motor de Lección (`LessonRunner`)
 
@@ -281,8 +292,8 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
   - `word_order`: cada ficha se suelta en el hueco que se quiera. Si ya había otra, las dos se cambian el sitio, o la que estaba vuelve al banco. Soltarla fuera de la frase la devuelve al banco.
   - `fill_blank`: la opción se suelta en cualquier parte de la frase.
   - Las tarjetas llevan un asa (`Grip`). Con el dedo se arrastran desde cualquier punto si el ejercicio cabe en la pantalla; si no cabe, solo desde el asa, para que deslizar sobre ellas siga moviendo la pantalla. Cerca del borde, la pantalla se desplaza sola.
-- **Banner de Feedback:** Al comprobar la respuesta, se desliza un panel inferior verde (correcto) o rojo (incorrecto) que muestra `explanation` y el botón «Continuar».
-- **Casi en `timeline_order`** (`src/lib/nearMiss.ts`): si solo queda un error, el primer intento no cuenta como fallo. Hay dos casos, en este orden: `swap`, dos sucesos intercambiados (2 puestos mal); y `move_one`, con 4 sucesos o más, uno solo fuera de lugar que desplazó a otros (la subsecuencia creciente más larga mide uno menos que el total, ej. `[4, 1, 2, 3]`). Un banner ámbar dice cuál de los dos es, sin mostrar el orden correcto ni `explanation`, y se resaltan las tarjetas que hay que mover (`flaggedIds`): las dos intercambiadas, o solo la que está fuera de lugar, no las que desplazó. No bloquea nada ni toma el foco: las tarjetas se pueden mover enseguida, y el primer cambio cierra el aviso y quita el resaltado. «Comprobar» sigue deshabilitado mientras el orden sea el mismo que recibió el aviso, también si se vuelve a él. Si entonces acierta, cuenta como acierto a la primera; si no, es un fallo normal. Hay un aviso por turno, y el repaso es un turno nuevo.
+- **Banner de Feedback:** Al comprobar la respuesta, se desliza un panel inferior verde (correcto) o rojo (incorrecto) que muestra `explanation` y el botón «Continuar». La bocina va arriba, en la fila del título, con el texto «Escuchar», para que no se toque por error al continuar. En pantallas de menos de 360 px queda solo el icono.
+- **Casi en `timeline_order`** (`src/lib/nearMiss.ts`): si solo queda un error, el primer intento no cuenta como fallo. Hay dos casos, en este orden: `swap`, dos sucesos intercambiados (2 puestos mal); y `move_one`, con 4 sucesos o más, uno solo fuera de lugar que desplazó a otros (la subsecuencia creciente más larga mide uno menos que el total, ej. `[4, 1, 2, 3]`). Un banner ámbar dice cuál de los dos es, sin mostrar el orden correcto ni `explanation`, y se resaltan las tarjetas que hay que mover (`flaggedIds`): las dos intercambiadas, o solo la que está fuera de lugar, no las que desplazó. Las marcadas llevan fondo naranja, borde y barra lateral gruesos, y una etiqueta con icono: «Intercambiar» o «Mover». Las demás se quedan blancas y con borde gris mientras dura el aviso, aunque estén elegidas. No bloquea nada ni toma el foco: las tarjetas se pueden mover enseguida, y el primer cambio cierra el aviso y quita el resaltado. «Comprobar» sigue deshabilitado mientras el orden sea el mismo que recibió el aviso, también si se vuelve a él. Si entonces acierta, cuenta como acierto a la primera; si no, es un fallo normal. Hay un aviso por turno, y el repaso es un turno nuevo.
 - **Repaso:** Los ejercicios fallados vuelven una sola vez al final, con la etiqueta «Repaso». Si se fallan otra vez, no quitan otra vida ni se repiten: se muestra la explicación y se continúa.
 - **Pantalla Final:** Resumen de XP ganado, precisión (%) y actualización de racha. La precisión cuenta solo el primer intento. Una lección se completa al terminarla, sea cual sea la precisión. _(Supuesto)_
 - El Versículo del Día usa el mismo motor.
@@ -308,7 +319,7 @@ Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
 - **Estadísticas:** racha actual, mejor racha, XP total y lecciones completadas.
 - **Logros:** 6 medallas definidas en `src/data/achievements.json`. No se guardan: se calculan con el progreso, así que se consiguen solas. Las de racha usan la mejor racha y no se pierden.
 - **Idioma:** español, inglés o portugués. Mientras no se elija, la app usa el primer idioma del dispositivo que tenga, o español si no tiene ninguno. Al elegir, cambia toda la app al momento, se recuerda y no toca el progreso.
-- **Ajustes:** idioma, sonidos, lectura automática (apagada al principio), velocidad de lectura, exportar e importar el progreso, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática, su velocidad y la ruta elegida. _(Supuesto)_
+- **Ajustes:** idioma, sonidos, lectura automática (encendida al principio), velocidad de lectura, exportar e importar el progreso, la guía rápida, «Acerca de» y reiniciar el progreso. Reiniciar pide confirmación, borra todo el progreso y conserva el nombre, el avatar, el idioma, los sonidos, la lectura automática, su velocidad y la ruta elegida. _(Supuesto)_
 - **Copia del progreso** (`src/lib/progressFile.ts`): exportar descarga `mana-progreso-AAAA-MM-DD.json` con `{ app, version, exportedAt, progress }`, que incluye el nombre y el avatar. Importar comprueba el archivo dato por dato, pone al día las versiones anteriores y pide confirmación antes de reemplazar el progreso. Si el archivo no sirve, explica por qué y no cambia nada. Los ajustes del dispositivo no entran en la copia.
 
 La copia lleva también la última lección y la que está a medias. Si faltan o no sirven, quedan vacías y el resto se importa igual.
@@ -377,7 +388,9 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 
 - **Audio** (`src/lib/speech.ts`): busca `/audio/{idioma}/{clave}.mp3` y, si no está, usa la voz del dispositivo. Las claves salen del `id` del contenido (`src/lib/narration.ts`), así que son iguales en todos los idiomas.
 - **Uno a la vez:** se detiene al empezar otro, comprobar la respuesta, cambiar de ejercicio o de pestaña, cerrar la lección o dejar la app en segundo plano.
-- **Lectura automática:** si se enciende en Perfil, lee el versículo y el contexto al entrar a una intro, y el enunciado (con su afirmación) al entrar a un ejercicio.
+- **Lectura automática:** empieza encendida y se apaga en Perfil. Lee el versículo y el contexto al entrar a una intro, el enunciado (con su afirmación) al entrar a un ejercicio, y la explicación 300 ms después de comprobar, para no encimarse con el sonido de acierto o de fallo. «Continuar» o salir también cancelan esa pausa.
+  - Quien ya tenía `autoRead: false` guardado la conserva apagada. Las versiones anteriores guardaban todos los ajustes juntos, así que ese `false` no distingue a quien la apagó de quien nunca la tocó.
+- **Si el navegador bloquea el audio,** no se muestra nada: la bocina sigue ahí y el siguiente toque lo intenta otra vez.
 - **Velocidad:** 0.85×, 1× (al principio) o 1.25×, a elegir en Perfil. Vale para los audios, que conservan el tono, y para la voz del dispositivo.
 
 ---

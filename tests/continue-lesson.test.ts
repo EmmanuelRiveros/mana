@@ -3,8 +3,10 @@ import { test } from 'node:test';
 import { CONTENT } from '../src/data';
 import {
   finishLesson,
+  getContinueKind,
   getContinueTarget,
   getDoneCount,
+  hasStarted,
   INITIAL_LAST_LESSON,
   type InProgressLesson,
   type LastLesson,
@@ -31,8 +33,34 @@ const target = (completedLessonIds: string[], last: Partial<LastLesson> = {}, co
 };
 const fromStart = (route: typeof genesis, lessonId: string) => ({ routeId: route.id, lessonId, point: null });
 
-test('una persona nueva o que ya completó todo no ve «Continuar»', () => {
-  assert.equal(target([]), null);
+test('una persona nueva empieza por la primera lección de la ruta que tiene abierta', () => {
+  const fresh = { ...INITIAL_LAST_LESSON, completedLessonIds: [] };
+  for (const [openRouteId, routeId, lessonId] of [
+    [null, genesis.id, 'g1-l1'],
+    [exodus.id, exodus.id, 'u1-l1'],
+  ] as const) {
+    const found = getContinueTarget(routes, units, fresh, openRouteId)!;
+    assert.deepEqual([found.route.id, found.lesson.id, found.point], [routeId, lessonId, null]);
+    assert.equal(getContinueKind(found), 'start');
+  }
+  // Después, la ruta que se mira no cambia a dónde lleva.
+  const next = getContinueTarget(routes, units, { ...fresh, completedLessonIds: ['g1-l1'] }, exodus.id)!;
+  assert.equal(next.lesson.id, 'g1-l2');
+  assert.equal(getContinueKind(next), 'next');
+  const started = { ...fresh, completedLessonIds: ['u1-l1'], inProgressLesson: halfway };
+  assert.equal(getContinueKind(getContinueTarget(routes, units, started)!), 'resume');
+});
+
+test('la guía rápida solo sale sola a quien no ha hecho nada', () => {
+  const fresh = { ...INITIAL_LAST_LESSON, completedLessonIds: [], lastStudyDate: null };
+  assert.equal(hasStarted(fresh), false);
+  assert.equal(hasStarted({ ...fresh, completedLessonIds: ['u1-l1'] }), true);
+  assert.equal(hasStarted({ ...fresh, lastLessonId: 'g1-l1' }), true);
+  assert.equal(hasStarted({ ...fresh, inProgressLesson: halfway }), true);
+  assert.equal(hasStarted({ ...fresh, lastStudyDate: '2026-12-22' }), true);
+});
+
+test('quien ya completó todo no ve el botón', () => {
   assert.equal(target(allIds, { lastRouteId: acts.id, lastLessonId: 'h2-l3' }), null);
 });
 

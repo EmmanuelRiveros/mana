@@ -30,11 +30,21 @@ export const pt: Messages = {
     again: 'Praticar de novo',
   },
   continueBar: {
+    start: 'Começar',
     resume: 'Continuar',
     next: 'Próxima lição',
     progress: (done, total) => `${done} de ${total} exercícios`,
     label: (title, lesson, route, progress) =>
       `${title}: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
+  },
+  guide: {
+    continueTitle: 'Sua prática começa aqui',
+    continueDetail: (button) => `Toque em “${button}” e vá direto para a prática. São só alguns minutos.`,
+    verseTitle: 'Versículo do dia',
+    verseDetail: 'Uma leitura e uma prática curtas para cada dia.',
+    next: 'Próximo',
+    done: 'Entendi',
+    skip: 'Pular',
   },
   map: {
     status: { locked: 'Bloqueada', available: 'Começar', completed: 'Concluída' },
@@ -66,6 +76,8 @@ export const pt: Messages = {
     prompt: 'Ouvir o enunciado',
     statement: 'Ouvir a afirmação',
     explanation: 'Ouvir a explicação',
+    listen: 'Ouvir',
+    stopShort: 'Parar',
     stop: 'Parar a leitura',
   },
   heartPractice: {
@@ -87,7 +99,11 @@ export const pt: Messages = {
     wrongOption: 'Incorreta',
     timelineHelp: 'Arraste ou toque neles em ordem. Toque de novo para tirar um.',
     correctOrder: 'Ordem correta:',
-    misplaced: 'fora do lugar',
+    flag: { swap: 'Trocar', move_one: 'Mover' },
+    flagLabel: {
+      swap: (position, label) => `${position}. ${label}. Fora do lugar. Trocar com o outro cartão marcado`,
+      move_one: (position, label) => `${position}. ${label}. Fora do lugar. Mover para outra posição`,
+    },
     givenPosition: (position) => `Você colocou na posição ${position}`,
   },
   summary: {
@@ -151,6 +167,7 @@ export const pt: Messages = {
     speechRate: 'Velocidade da leitura',
     exportProgress: 'Exportar progresso',
     importProgress: 'Importar progresso',
+    guide: 'Ver guia rápido',
     about: 'Sobre o app',
     reset: 'Reiniciar progresso',
   },

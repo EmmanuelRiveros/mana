@@ -12,6 +12,8 @@ interface Reading {
   key: string;
   /** Avisa de cómo terminó: true si se leyó entero. */
   finish: (completed: boolean) => void;
+  /** Suelta el audio que se cargó en memoria. */
+  release?: () => void;
   /** Se guarda aquí porque Chrome puede descartarla a medias y no avisar del final. */
   utterance?: SpeechSynthesisUtterance;
 }
@@ -19,6 +21,8 @@ interface Reading {
 let current: Reading | null = null;
 /** Siempre el mismo reproductor: Safari solo deja sonar sin un toque al que ya sonó con uno. */
 let player: HTMLAudioElement | undefined;
+/** Si el navegador ya dejó sonar al reproductor. Hasta entonces se le pide permiso en cada toque. */
+let unlocked = false;
 /** Audios que no están publicados, para no volver a pedirlos. */
 const missing = new Set<string>();
 const listeners = new Set<() => void>();
@@ -40,11 +44,18 @@ export function subscribeToSpeech(listener: () => void) {
 /** Clave de lo que se está leyendo, o null. */
 export const getSpeakingKey = () => current?.key ?? null;
 
-/** Los permisos para sonar se consiguen dentro del toque; el audio llega después de descargarlo. */
-function unlock() {
-  if (player) return;
-  player = new Audio(SILENCE);
-  player.play().catch(() => {});
+/**
+ * Los permisos para sonar se consiguen dentro del toque; el audio llega después de descargarlo, o tras una pausa. Si
+ * el navegador no lo permite, no pasa nada: el siguiente toque lo intenta otra vez.
+ */
+export function unlockSpeech() {
+  if (unlocked) return;
+  player ??= new Audio();
+  player.src = SILENCE;
+  player.play().then(
+    () => (unlocked = true),
+    () => {},
+  );
   window.speechSynthesis?.speak(new SpeechSynthesisUtterance(''));
 }
 
@@ -67,11 +78,15 @@ async function loadAudio(url: string): Promise<Blob | null> {
 async function playBlob(blob: Blob, reading: Reading): Promise<boolean> {
   const audio = player!;
   const url = URL.createObjectURL(blob);
-  const release = () => URL.revokeObjectURL(url);
-  audio.onended = () => {
-    release();
-    reading.finish(true);
+  reading.release = () => {
+    // Primero lo suelta el reproductor: si aún lo estuviera cargando, el navegador anotaría un error en la consola.
+    if (audio.src === url) {
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    URL.revokeObjectURL(url);
   };
+  audio.onended = () => reading.finish(true);
   audio.src = url;
   // Después de `src`: al cargar otro audio, el navegador vuelve a la velocidad normal.
   audio.playbackRate = getRate();
@@ -81,7 +96,6 @@ async function playBlob(blob: Blob, reading: Reading): Promise<boolean> {
     await audio.play();
     return true;
   } catch (error) {
-    release();
     // Al detenerlo también falla, y eso no es un problema del archivo.
     if (current !== reading) return true;
     // El navegador no deja sonar nada sin un toque: la voz del dispositivo tampoco podría.
@@ -89,6 +103,7 @@ async function playBlob(blob: Blob, reading: Reading): Promise<boolean> {
       reading.finish(false);
       return true;
     }
+    reading.release();
     return false;
   }
 }
@@ -110,11 +125,13 @@ function speakWithDevice(text: string, lang: Language, reading: Reading) {
  */
 export function speak(audioKey: string, text: string, lang: Language): Promise<boolean> {
   stopSpeaking();
-  unlock();
+  unlockSpeech();
   return new Promise((resolve) => {
     const reading: Reading = {
       key: audioKey,
       finish: (completed) => {
+        reading.release?.();
+        reading.release = undefined;
         if (current === reading) setCurrent(null);
         resolve(completed);
       },

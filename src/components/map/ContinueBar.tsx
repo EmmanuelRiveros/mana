@@ -1,5 +1,5 @@
 import { useMessages } from '../../hooks/useLanguage';
-import { getDoneCount, type ContinueTarget } from '../../lib/continueLesson';
+import { getContinueKind, getDoneCount, type ContinueTarget } from '../../lib/continueLesson';
 import { Button } from '../layout/Button';
 
 interface ContinueBarProps {
@@ -7,12 +7,13 @@ interface ContinueBarProps {
   onOpen: () => void;
 }
 
-/** Botón principal de Aprender, siempre a la vista: sigue la lección a medias o abre la siguiente. */
-export function ContinueBar({ target: { route, lesson, point }, onOpen }: ContinueBarProps) {
+/** Botón principal de Aprender, siempre a la vista: empieza la primera lección, sigue la que está a medias o abre la siguiente. */
+export function ContinueBar({ target, onOpen }: ContinueBarProps) {
+  const { route, lesson, point } = target;
   const t = useMessages();
   const total = lesson.exercises.length;
   const done = point && getDoneCount(point);
-  const title = done === null ? t.continueBar.next : t.continueBar.resume;
+  const title = t.continueBar[getContinueKind(target)];
   return (
     <div className="px-5 py-2 short:py-1">
       <Button

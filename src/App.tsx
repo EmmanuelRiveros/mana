@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AboutDialog } from './components/about/AboutDialog';
+import { QuickGuide, type GuideStep } from './components/guide/QuickGuide';
 import { BottomNav } from './components/layout/BottomNav';
 import { TopBar } from './components/layout/TopBar';
 import { LessonRunner, type Study } from './components/lesson/LessonRunner';
@@ -17,7 +18,13 @@ import { useContent, useLanguage, useMessages } from './hooks/useLanguage';
 import { useStopSpeaking } from './hooks/useSpeech';
 import { useNow } from './hooks/useNow';
 import { useTabs } from './hooks/useTabs';
-import { getContinueTarget, type LessonPoint } from './lib/continueLesson';
+import {
+  getContinueKind,
+  getContinueTarget,
+  hasStarted,
+  type ContinueTarget,
+  type LessonPoint,
+} from './lib/continueLesson';
 import { getDailyVerse } from './lib/dailyVerse';
 import { toDateKey } from './lib/date';
 import { pickHeartPractice } from './lib/heartPractice';
@@ -47,7 +54,9 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   /** Práctica que espera a que se recupere una vida. */
   const [waiting, setWaiting] = useState<Session | null>(null);
-  const { soundOn, routeId, setRoute } = useSettingsStore();
+  const { soundOn, routeId, guideSeen, setRoute, markGuideSeen } = useSettingsStore();
+  /** Sale sola la primera vez. A quien ya practicó no le hace falta: puede abrirla desde Perfil. */
+  const [guideOpen, setGuideOpen] = useState(() => !guideSeen && !hasStarted(progress));
   const language = useLanguage();
   const { about, achievements, artworks, dailyVerses, routes, units } = useContent();
   const shownXp = useHeld(progress.xp, session !== null);
@@ -59,7 +68,7 @@ export default function App() {
   const routeUnits = getRouteUnits(route, units);
   const routeLessons = routeUnits.flatMap((unit) => unit.lessons);
 
-  const continueTarget = getContinueTarget(routes, units, progress);
+  const continueTarget = getContinueTarget(routes, units, progress, routeId);
 
   // Los lectores de pantalla y el navegador necesitan saber en qué idioma está la página.
   useEffect(() => {
@@ -119,6 +128,29 @@ export default function App() {
     };
     open({ study, onComplete: () => progress.completeDailyVerse(dailyVerse.id, today) }, verseDone);
   }
+
+  function openContinue({ route, lesson, point }: ContinueTarget) {
+    // El mapa queda en la ruta de la lección, para verla al volver.
+    setRoute(route.id);
+    openLesson(route, lesson, point);
+  }
+
+  /** Solo los pasos de lo que está en pantalla: con todo completado, por ejemplo, no hay botón principal. */
+  const guideSteps: GuideStep[] = [];
+  if (continueTarget)
+    guideSteps.push({
+      selector: '[data-continue]',
+      title: t.guide.continueTitle,
+      detail: t.guide.continueDetail(t.continueBar[getContinueKind(continueTarget)]),
+      onOpen: () => openContinue(continueTarget),
+    });
+  if (verse)
+    guideSteps.push({
+      selector: '[data-daily-verse]',
+      title: t.guide.verseTitle,
+      detail: t.guide.verseDetail,
+      onOpen: () => openVerse(verse),
+    });
 
   function openHeartPractice() {
     const study: Study = {
@@ -188,6 +220,10 @@ export default function App() {
           now={now}
           units={units}
           achievements={achievements}
+          onOpenGuide={() => {
+            openTab('learn');
+            setGuideOpen(true);
+          }}
           onOpenAbout={() => setAboutOpen(true)}
           onReset={restart}
         />
@@ -195,19 +231,20 @@ export default function App() {
       {/* `sticky` y no `fixed`: ocupa su propio sitio al final de la página, así que nunca tapa la última lección. */}
       <div className="sticky bottom-0 z-10 mt-auto border-t-2 border-stone-200 bg-cream">
         {tab === 'learn' && continueTarget && (
-          <ContinueBar
-            target={continueTarget}
-            onOpen={() => {
-              const { route, lesson, point } = continueTarget;
-              // El mapa queda en la ruta de la lección, para verla al volver.
-              setRoute(route.id);
-              openLesson(route, lesson, point);
-            }}
-          />
+          <ContinueBar target={continueTarget} onOpen={() => openContinue(continueTarget)} />
         )}
         <BottomNav current={tab} onChange={openTab} />
       </div>
 
+      {tab === 'learn' && guideOpen && guideSteps.length > 0 && (
+        <QuickGuide
+          steps={guideSteps}
+          onClose={() => {
+            markGuideSeen();
+            setGuideOpen(false);
+          }}
+        />
+      )}
       {aboutOpen && <AboutDialog about={about} artworks={artworks} onClose={() => setAboutOpen(false)} />}
       {/* Tras una práctica de recuperación se vuelve aquí, ya con una vida para empezar lo que esperaba. */}
       {waiting && !session && (

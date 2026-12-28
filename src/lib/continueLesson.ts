@@ -39,6 +39,23 @@ export interface ContinueTarget {
   lesson: Lesson;
   /** Dónde seguir, o null para abrirla desde el inicio. */
   point: LessonPoint | null;
+  /** Es la primera lección de alguien que aún no ha empezado ninguna. */
+  isFirst: boolean;
+}
+
+/** Si ya hizo algo: una lección, aunque quedara a medias, o un versículo del día. */
+export const hasStarted = (
+  progress: LastLesson & Pick<Progress, 'completedLessonIds' | 'lastStudyDate'>,
+): boolean =>
+  progress.completedLessonIds.length > 0 ||
+  progress.lastLessonId !== null ||
+  progress.inProgressLesson !== null ||
+  progress.lastStudyDate !== null;
+
+/** Qué dice el botón: seguir lo que está a medias, abrir la siguiente o empezar por primera vez. */
+export function getContinueKind({ point, isFirst }: ContinueTarget): 'start' | 'next' | 'resume' {
+  if (isFirst) return 'start';
+  return point ? 'resume' : 'next';
 }
 
 /** Al completar una lección ya no está a medias. Si la que quedó a medias es otra, se conserva. */
@@ -96,15 +113,17 @@ export function readLastLesson(data: Record<string, unknown>): LastLesson {
 
 /**
  * A dónde lleva «Continuar»: a la lección a medias; si no la hay, a la siguiente de la última ruta; y si esa ruta
- * está completa, a la primera pendiente de las demás. Es null si no se ha empezado ninguna o ya están todas.
+ * está completa, a la primera pendiente de las demás. Quien no ha empezado ninguna va a la primera de la ruta que
+ * tiene abierta (`openRouteId`). Es null si ya están todas.
  */
 export function getContinueTarget(
   routes: Route[],
   units: Unit[],
   progress: LastLesson & Pick<Progress, 'completedLessonIds'>,
+  openRouteId: string | null = null,
 ): ContinueTarget | null {
   const { completedLessonIds, lastRouteId, lastLessonId, inProgressLesson } = progress;
-  if (!lastLessonId && !inProgressLesson && completedLessonIds.length === 0) return null;
+  const isFirst = !lastLessonId && !inProgressLesson && completedLessonIds.length === 0;
 
   const findAvailable = (route: Route, lessonId?: string) => {
     const lessons = getRouteUnits(route, units).flatMap((unit) => unit.lessons);
@@ -123,15 +142,15 @@ export function getContinueTarget(
       const { exerciseCount, exerciseIndex, failedIndexes } = inProgressLesson;
       const isCurrent =
         lesson.exercises.length === exerciseCount && isPointIn(inProgressLesson, exerciseCount);
-      return { route, lesson, point: isCurrent ? { exerciseIndex, failedIndexes } : null };
+      return { route, lesson, point: isCurrent ? { exerciseIndex, failedIndexes } : null, isFirst };
     }
   }
 
   // Un progreso anterior no tiene `lastRouteId`: vale la ruta de la última lección completada.
-  const lastRoute = getCurrentRoute(routes, units, lastRouteId, completedLessonIds);
+  const lastRoute = getCurrentRoute(routes, units, isFirst ? openRouteId : lastRouteId, completedLessonIds);
   for (const route of [lastRoute, ...routes.filter((other) => other !== lastRoute)]) {
     const lesson = findAvailable(route);
-    if (lesson) return { route, lesson, point: null };
+    if (lesson) return { route, lesson, point: null, isFirst };
   }
   return null;
 }

@@ -16,6 +16,7 @@ import {
   play,
   portuguese,
   routePicker,
+  skipGuide,
   spanish,
   stat,
   tapEvents,
@@ -177,6 +178,32 @@ test('ordenar sucesos: al fallar se distingue la solución del error', async ({ 
   await expect(dialog.getByText(/^Lo pusiste en el puesto \d$/)).toHaveCount(4);
 });
 
+/** Contraste entre el texto y el fondo de un elemento, según las WCAG. */
+function contrast(element: Element): number {
+  const luminance = (color: string) => {
+    const context = document.createElement('canvas').getContext('2d')!;
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((value) => {
+      const channel = value / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const { color, backgroundColor } = getComputedStyle(element);
+  const [dark, light] = [luminance(color), luminance(backgroundColor)].sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/** Cuánto color tiene, de 0 (gris) a 1. */
+function saturation(color: string): number {
+  const context = document.createElement('canvas').getContext('2d')!;
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+  return (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+}
+
 for (const edition of [spanish, english, portuguese]) {
   const { t } = edition;
   const lesson = edition.lessons[0];
@@ -206,12 +233,35 @@ for (const edition of [spanish, english, portuguese]) {
   const banner = (page: Page) => page.locator('[data-verdict="almost"]');
   const flagged = (page: Page) => page.locator('[data-flagged]');
   const labelOf = (id: string) => exercise.events.find((event) => event.id === id)!.label;
-  /** Solo están resaltadas las tarjetas de `ids`, y la primera se ve sin desplazar nada a mano. */
-  async function expectFlagged(page: Page, ids: string[]) {
-    await expect(flagged(page)).toHaveText(
-      ids.map((id) => new RegExp(`${labelOf(id)} \\(${t.exercise.misplaced}\\)$`)),
-    );
+  const cards = (page: Page) => page.getByRole('dialog').getByRole('listitem').getByRole('button');
+  /** Solo destacan las tarjetas de `ids`, con su etiqueta, y la primera se ve sin desplazar nada a mano. */
+  async function expectFlagged(page: Page, kind: 'swap' | 'move_one', ids: string[], order: string[]) {
+    await expect(flagged(page)).toHaveCount(ids.length);
+    for (const [index, id] of ids.entries()) {
+      const card = flagged(page).nth(index);
+      await expect(card).toHaveAttribute('data-flagged', kind);
+      await expect(card).toHaveAccessibleName(t.exercise.flagLabel[kind](order.indexOf(id) + 1, labelOf(id)));
+      const tag = card.locator('[data-flag-tag]');
+      await expect(tag).toHaveText(t.exercise.flag[kind]);
+      await expect(tag.locator('svg')).toBeVisible();
+      expect(await tag.evaluate(contrast)).toBeGreaterThanOrEqual(4.5);
+      expect(await card.evaluate(contrast)).toBeGreaterThanOrEqual(4.5);
+      await expect(card).toHaveCSS('border-left-width', '8px');
+    }
     await expect(flagged(page).first()).toBeInViewport({ ratio: 0.99 });
+
+    // Las demás quedan blancas y con borde gris, aunque estén elegidas: nada en ellas tiene color.
+    const others = cards(page).and(page.locator(':not([data-flagged])'));
+    await expect(others).toHaveCount(4 - ids.length);
+    for (const card of await others.all()) {
+      await expect(card).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(card.locator('[data-flag-tag]')).toHaveCount(0);
+      const colors = await card.evaluate((element) => {
+        const number = element.querySelector('span')!;
+        return [getComputedStyle(element).borderColor, getComputedStyle(number).backgroundColor];
+      });
+      for (const color of colors) expect(await page.evaluate(saturation, color)).toBeLessThan(0.1);
+    }
   }
   /** Con el aviso abierto, la última tarjeta se puede ver entera y nada la cubre. */
   async function expectLastCardReachable(page: Page) {
@@ -246,7 +296,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(dialog.getByText(t.exercise.correctOrder)).toHaveCount(0);
     await hearts(page, MAX_HEARTS);
     await expectGoodLayout(page, t.lesson.check);
-    await expectFlagged(page, [fourth, third]);
+    await expectFlagged(page, 'swap', [fourth, third], [first, second, fourth, third]);
     await expectLastCardReachable(page);
 
     // Se conserva el orden, y no se puede comprobar otra vez sin cambiarlo.
@@ -287,7 +337,7 @@ for (const edition of [spanish, english, portuguese]) {
     await expect(dialog.getByText(exercise.explanation)).toHaveCount(0);
     await hearts(page, MAX_HEARTS);
     await expectGoodLayout(page, t.lesson.check);
-    await expectFlagged(page, [fourth]);
+    await expectFlagged(page, 'move_one', [fourth], [fourth, first, second, third]);
     await expectLastCardReachable(page);
     await expect(dialog.locator('li [aria-pressed="true"]')).toHaveCount(4);
     await expect(button(page, t.lesson.check)).toBeDisabled();
@@ -419,6 +469,7 @@ test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenc
   });
   const notes = () => page.evaluate(() => (window as unknown as { notes: number }).notes);
   // Sin el reloj simulado: al recargar, retrasaría las animaciones.
+  await skipGuide(page);
   await page.goto('/');
   await lessonNode(page, lessons[0]).click();
   // 3 aciertos, 1 fallo y su repaso, a 2 notas cada uno, y 4 notas de la fanfarria.
@@ -770,6 +821,7 @@ test('la app sigue el idioma del dispositivo hasta que se elige otro', async ({ 
   const open = async (locale: string) => {
     const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
+    await skipGuide(page);
     await page.goto('/');
     return page;
   };

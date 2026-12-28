@@ -1,11 +1,12 @@
 import { motion, Reorder } from 'framer-motion';
+import { ArrowLeftRight, ArrowUpDown } from 'lucide-react';
 import { useState, type ReactNode, type Ref } from 'react';
 import { useFits } from '../../hooks/useFits';
 import { useGrab } from '../../hooks/useGrab';
 import { useMessages } from '../../hooks/useLanguage';
 import { useRevealWhen } from '../../hooks/useRevealWhen';
 import { DRAGGED, MOVE_SPRING, SNAP_BACK } from '../../lib/motion';
-import { findNearMiss } from '../../lib/nearMiss';
+import { findNearMiss, type NearMissKind } from '../../lib/nearMiss';
 import type { TimelineOrderExercise } from '../../types/lesson';
 import { Grip } from './Grip';
 import type { ExerciseProps } from './types';
@@ -17,11 +18,12 @@ const NUMBER = 'grid size-8 shrink-0 place-items-center rounded-full font-bold';
 export function TimelineOrder({
   exercise,
   checked,
-  flaggedIds,
+  warning,
   onAnswer,
 }: ExerciseProps<TimelineOrderExercise>) {
   const { events, correctOrderIds } = exercise;
   const t = useMessages();
+  const flaggedIds = warning?.flaggedIds ?? [];
   /** Ids de los sucesos ya puestos, en su orden. Al arrastrar uno se ponen todos, tal como quedan en la lista. */
   const [order, setOrder] = useState<string[]>([]);
   /** Todos los ids tal como se ven mientras se arrastra. Hasta soltar, la respuesta no cambia. */
@@ -96,7 +98,8 @@ export function TimelineOrder({
                 <EventButton
                   label={label}
                   position={given}
-                  flagged={flaggedIds.includes(id)}
+                  warned={warning !== undefined}
+                  flag={flaggedIds.includes(id) ? warning?.kind : undefined}
                   onToggle={() => toggle(id)}
                 />
               )}
@@ -149,35 +152,60 @@ function EventItem({ id, ref, enabled, wholeCard, raised, onGrab, onDrop, childr
   );
 }
 
+/** Qué hacer con una tarjeta marcada. El icono y el texto lo dicen también a quien no distingue los colores. */
+const FLAG_ICONS = { swap: ArrowLeftRight, move_one: ArrowUpDown } satisfies Record<NearMissKind, unknown>;
+
+const EVENT_STYLES = {
+  pending: { card: 'border-stone-300 bg-white', number: 'border-dashed border-stone-300' },
+  chosen: { card: 'border-amber-500 bg-amber-100', number: 'border-amber-700 bg-amber-700 text-white' },
+  /** Elegida, pero sin color: durante el aviso solo destacan las marcadas. */
+  neutral: { card: 'border-stone-300 bg-white', number: 'border-stone-600 bg-stone-600 text-white' },
+  /** La barra de la izquierda es borde: el relleno baja lo mismo, para que el texto no se mueva. */
+  flagged: {
+    card: 'border-orange-700 border-l-8 bg-orange-100 pl-1.5 ring-4 ring-orange-400 motion-safe:animate-flag',
+    number: 'border-orange-800 bg-orange-800 text-white',
+  },
+};
+
 interface EventButtonProps {
   label: string;
   /** Puesto elegido, desde 0, o -1 si aún no se ha tocado. */
   position: number;
-  flagged: boolean;
+  /** Está a la vista el aviso «¡Casi lo tienes!». */
+  warned: boolean;
+  /** Presente si el aviso pide mover esta tarjeta. */
+  flag?: NearMissKind;
   onToggle: () => void;
 }
 
-function EventButton({ label, position, flagged, onToggle }: EventButtonProps) {
+function EventButton({ label, position, warned, flag, onToggle }: EventButtonProps) {
   const chosen = position >= 0;
   const t = useMessages();
+  const FlagIcon = flag && FLAG_ICONS[flag];
+  const style = EVENT_STYLES[flag ? 'flagged' : !chosen ? 'pending' : warned ? 'neutral' : 'chosen'];
   return (
     <motion.button
       type="button"
       animate={{ scale: chosen ? [1, 1.07, 1] : 1 }}
       transition={{ duration: 0.4 }}
       aria-pressed={chosen}
-      data-flagged={flagged || undefined}
+      aria-label={flag && t.exercise.flagLabel[flag](position + 1, label)}
+      data-flagged={flag}
       onClick={onToggle}
-      className={`${CARD} border-b-4 active:mb-0.5 active:translate-y-0.5 active:border-b-2 ${chosen ? 'border-amber-500 bg-amber-100' : 'border-stone-300 bg-white'} ${flagged ? 'ring-4 ring-amber-600 motion-safe:animate-flag' : ''}`}
+      className={`${CARD} border-b-4 active:mb-0.5 active:translate-y-0.5 active:border-b-2 ${style.card}`}
     >
-      <span
-        className={`${NUMBER} border-2 ${chosen ? 'border-amber-700 bg-amber-700 text-white' : 'border-dashed border-stone-300'}`}
-      >
-        {chosen && position + 1}
-      </span>
+      <span className={`${NUMBER} border-2 ${style.number}`}>{chosen && position + 1}</span>
       <span>
         {label}
-        {flagged && <span className="sr-only"> ({t.exercise.misplaced})</span>}
+        {flag && FlagIcon && (
+          <span
+            data-flag-tag
+            className="mt-1.5 flex w-fit items-center gap-1.5 rounded-full bg-orange-800 px-2.5 py-1 text-sm leading-none font-bold text-white"
+          >
+            <FlagIcon aria-hidden className="size-4 shrink-0" strokeWidth={2.5} />
+            {t.exercise.flag[flag]}
+          </span>
+        )}
       </span>
       <Grip />
     </motion.button>
