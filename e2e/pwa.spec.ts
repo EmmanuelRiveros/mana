@@ -174,37 +174,51 @@ async function serveWithUpdates() {
   };
 }
 
+/** Chrome a veces tarda varios segundos en pedir la versión nueva, aunque la app se la pida al momento. */
+const UPDATE_MS = 30_000;
+
 /** Lo mismo que ocurre al volver a la app desde otra. */
 const comeBack = (page: Page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 
-test('una versión nueva se instala sola, pero nunca corta una lección', async ({ context }) => {
-  const site = await serveWithUpdates();
-  try {
-    const page = await context.newPage();
-    const other = await context.newPage();
-    await skipGuide(page);
-    await skipGuide(other);
-    await page.goto(site.url);
-    await page.evaluate(() => navigator.serviceWorker.ready);
-    // La primera visita se carga de internet; desde la segunda, la app sale de lo guardado.
-    await page.reload();
-    await other.goto(site.url);
-    await lessonNode(page, spanish.lessons[0]).click();
-    await button(page, spanish.t.lesson.start).click();
+for (const [title, isLate] of [
+  ['', false],
+  [', aunque otra pestaña la active antes', true],
+] as const)
+  test(`una versión nueva se instala sola, pero nunca corta una lección${title}`, async ({ context }) => {
+    const site = await serveWithUpdates();
+    try {
+      const page = await context.newPage();
+      const other = await context.newPage();
+      // workbox-window tarda 200 ms en avisar de una versión en espera: aquí la otra pestaña la activa antes.
+      if (isLate)
+        await page.addInitScript(() => {
+          const original = window.setTimeout;
+          window.setTimeout = ((action: TimerHandler, delay?: number, ...rest: unknown[]) =>
+            original(action, delay === 200 ? 60_000 : delay, ...rest)) as typeof window.setTimeout;
+        });
+      await skipGuide(page);
+      await skipGuide(other);
+      await page.goto(site.url);
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      // La primera visita se carga de internet; desde la segunda, la app sale de lo guardado.
+      await page.reload();
+      await other.goto(site.url);
+      await lessonNode(page, spanish.lessons[0]).click();
+      await button(page, spanish.t.lesson.start).click();
 
-    site.publish();
-    await comeBack(other);
-    await expect(other).toHaveTitle('Versión nueva');
+      site.publish();
+      await comeBack(other);
+      await expect(other).toHaveTitle('Versión nueva', { timeout: UPDATE_MS });
 
-    // Varias veces lo que tarda en volver a intentarlo.
-    await page.waitForTimeout(3000);
-    await expect(page).toHaveTitle('Maná');
-    await expect(page.getByRole('heading', { name: spanish.lessons[0].exercises[0].prompt })).toBeVisible();
+      // Varias veces lo que tarda en volver a intentarlo.
+      await page.waitForTimeout(3000);
+      await expect(page).toHaveTitle('Maná');
+      await expect(page.getByRole('heading', { name: spanish.lessons[0].exercises[0].prompt })).toBeVisible();
 
-    await page.keyboard.press('Escape');
-    await button(page, spanish.t.exit.confirm).last().click();
-    await expect(page).toHaveTitle('Versión nueva');
-  } finally {
-    site.close();
-  }
-});
+      await page.keyboard.press('Escape');
+      await button(page, spanish.t.exit.confirm).last().click();
+      await expect(page).toHaveTitle('Versión nueva', { timeout: UPDATE_MS });
+    } finally {
+      site.close();
+    }
+  });
