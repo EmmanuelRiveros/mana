@@ -8,6 +8,20 @@
     "shortDef": "Cidade muito antiga, um oásis perto do rio Jordão. Foi a primeira que Israel encontrou ao entrar em Canaã.",
     "etymology": "Não há acordo sobre a origem. Costuma ser ligada à raiz hebraica reaẖ, “aroma”, ou a Yareaẖ, “lua”.",
     "locationNote": "Fica no vale do Jordão, uns 250 metros abaixo do nível do mar. De lá até Jerusalém são uns 27 quilômetros de caminho, quase todo de subida: mais ou menos 1.000 metros de desnível.",
+    "coords": {
+      "lat": 31.8711,
+      "lon": 35.4439
+    },
+    "mapRegion": "holy_land",
+    "routeRef": {
+      "placeId": "jerusalen",
+      "distanceKm": 27,
+      "note": "É a distância aproximada pelo caminho antigo, quase todo de subida.",
+      "elevation": {
+        "from": -250,
+        "to": 750
+      }
+    },
     "keyMoments": [
       {
         "reference": "Deuteronômio 34:3",
@@ -46,6 +60,11 @@
     "shortDef": "A cidade do templo, coração da vida de Israel. Aqui Jesus celebrou a Última Ceia e aqui nasceu a primeira igreja.",
     "etymology": "Costuma ser explicado como “fundação de Shalem”, um antigo nome próprio. Como shalem se parece com shalom, “paz”, ela também é chamada de “cidade da paz”.",
     "locationNote": "Fica nas montanhas da Judeia, a uns 750 metros de altitude. Por isso a Bíblia fala em “subir” a Jerusalém.",
+    "coords": {
+      "lat": 31.778,
+      "lon": 35.2353
+    },
+    "mapRegion": "holy_land",
     "keyMoments": [
       {
         "reference": "2 Samuel 5:6-9",
@@ -74,6 +93,17 @@
     "shortDef": "A aldeia para onde iam dois discípulos quando Jesus ressuscitado se juntou a eles no caminho.",
     "etymology": "Costuma ser ligado a uma palavra semítica para “fonte de água quente”, embora não seja certo.",
     "locationNote": "Lucas a situa a 60 estádios de Jerusalém, uns 11 quilômetros: duas ou três horas a pé.",
+    "coords": {
+      "lat": 31.84,
+      "lon": 35.1369
+    },
+    "mapRegion": "holy_land",
+    "coordsNote": "O ponto marca El-Qubeibeh, um dos lugares propostos, porque fica à distância que Lucas dá.",
+    "routeRef": {
+      "placeId": "jerusalen",
+      "distanceKm": 11,
+      "note": "É a distância que Lucas 24:13 dá, 60 estádios."
+    },
     "keyMoments": [
       {
         "reference": "Lucas 24:13",
@@ -103,6 +133,12 @@
     "shortDef": "O grande país do Nilo. Na Bíblia é refúgio em tempos de fome e também o lugar da escravidão de Israel.",
     "etymology": "O nome vem do grego Aigyptos, a partir de um nome egípcio da cidade de Mênfis. Em hebraico se chama Mitsráyim.",
     "locationNote": "No nordeste da África, ao longo do rio Nilo. Entre o Egito e Canaã fica a península do Sinai.",
+    "coords": {
+      "lat": 29.849,
+      "lon": 31.255
+    },
+    "mapRegion": "near_east",
+    "coordsNote": "O Egito é um país inteiro. O ponto marca Mênfis, uma de suas antigas capitais.",
     "keyMoments": [
       {
         "reference": "Gênesis 12:10",
@@ -132,6 +168,12 @@
     "shortDef": "A montanha onde Deus chamou Moisés e onde fez seu pacto com Israel. A Bíblia também a chama de Horebe.",
     "etymology": "A origem de “Sinai” não é clara. “Horebe” costuma ser ligado a uma raiz hebraica que significa “seco”.",
     "locationNote": "A tradição a situa em Jebel Musa, “monte de Moisés”, de 2.285 metros, no sul da península do Sinai.",
+    "coords": {
+      "lat": 28.5391,
+      "lon": 33.975
+    },
+    "mapRegion": "near_east",
+    "coordsNote": "O ponto marca Jebel Musa, o lugar que a tradição aponta.",
     "keyMoments": [
       {
         "reference": "Êxodo 3:1",
@@ -161,6 +203,12 @@
     "shortDef": "A região montanhosa onde a arca de Noé pousou quando as águas baixaram.",
     "etymology": "Corresponde a Urartu, o nome que os assírios davam a um antigo reino daquela região.",
     "locationNote": "Terras altas entre o leste da atual Turquia e a Armênia. O monte que hoje se chama Ararate, na Turquia, passa dos 5.100 metros.",
+    "coords": {
+      "lat": 39.7019,
+      "lon": 44.2983
+    },
+    "mapRegion": "near_east",
+    "coordsNote": "O ponto marca o monte que hoje se chama Ararate. A Bíblia fala de uma região de montanhas.",
     "keyMoments": [
       {
         "reference": "Gênesis 8:4",

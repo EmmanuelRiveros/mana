@@ -6,6 +6,7 @@ import {
   checkArtworks,
   checkContent,
   checkGlossary,
+  checkMap,
   checkRoutes,
   checkTranslation,
 } from './content-rules';
@@ -32,6 +33,8 @@ async function readContent(language: Language) {
 
 const artworks = await readJson('../src/data/artworks.json');
 const artworkFiles = await readdir(new URL('../public/art', import.meta.url));
+const map = await readJson('../src/data/map.json');
+const mapWaters = await readJson('../src/data/mapWaters.json');
 const spanish = await readContent('es');
 const errors: string[] = [];
 for (const language of LANGUAGES) {
@@ -45,6 +48,7 @@ for (const language of LANGUAGES) {
       ...checkAchievements(achievements, units, dailyVerses),
       ...checkArtworks(artworks, artworkTexts, units, dailyVerses, artworkFiles),
       ...checkGlossary(glossary, units, bible, language),
+      ...checkMap(glossary, map, mapWaters),
       ...checkTranslation(spanish, content),
     ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
   );
@@ -57,5 +61,5 @@ const checked = LANGUAGES.map(
   (language) => `${LANGUAGE_NAMES[language]} (${EDITIONS[language].bible.toUpperCase()})`,
 );
 console.log(
-  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, citas y paridad en ${checked.join(', ')}.`,
+  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, mapa, citas y paridad en ${checked.join(', ')}.`,
 );

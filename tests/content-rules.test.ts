@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { checkArtworks, checkContent, checkGlossary, checkTranslation } from '../scripts/content-rules';
+import {
+  checkArtworks,
+  checkContent,
+  checkGlossary,
+  checkMap,
+  checkTranslation,
+} from '../scripts/content-rules';
 import type { Language } from '../src/i18n';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -41,6 +47,41 @@ test('el contenido actual no tiene errores en ningún idioma', () => {
 });
 
 const artFiles = readdirSync(new URL('../public/art', import.meta.url));
+
+const map = read('../src/data/map.json');
+const waters = read('../src/data/mapWaters.json');
+
+test('el mapa es correcto en los 3 idiomas', () => {
+  for (const folder of ['../src/data', '../src/data/en', '../src/data/pt'])
+    assert.deepEqual(checkMap(read(`${folder}/glossary.json`), map, waters), []);
+});
+
+test('detecta un lugar o una ruta que no encajan en el mapa', () => {
+  const errorsWith = (change: (glossary: any, waters: any) => void) => {
+    const data = structuredClone({ glossary: spanish.glossary, waters });
+    change(data.glossary, data.waters);
+    return checkMap(data.glossary, map, data.waters).join('\n');
+  };
+  // g[0] es Jericó, g[1] Jerusalén, g[3] Egipto y g[6] maná, que no es un lugar.
+  const cases: [(glossary: any, waters: any) => void, RegExp][] = [
+    [(g) => delete g[0].coords, /jerico: «coords» debe tener/],
+    [(g) => (g[0].coords.lat = 131), /jerico: «coords» debe tener/],
+    [(g) => (g[0].coords.lon = '35'), /jerico: «coords» debe tener/],
+    [(g) => (g[0].coords = { lat: 35.4, lon: 31.9 }), /jerico: sus coordenadas quedan fuera/],
+    [(g) => (g[0].mapRegion = 'otro'), /jerico: no existe el mapa «otro»/],
+    [(g) => (g[6].coords = g[0].coords), /mana: solo los lugares/],
+    [(g) => (g[0].routeRef.placeId = 'jope'), /jerico: «routeRef» no lleva a otro lugar/],
+    [(g) => (g[0].routeRef.placeId = 'jerico'), /jerico: «routeRef» no lleva a otro lugar/],
+    [(g) => (g[0].routeRef.placeId = 'mana'), /jerico: «routeRef» no lleva a otro lugar/],
+    [(g) => (g[0].routeRef.placeId = 'egipto'), /jerico: «egipto» está en otro mapa/],
+    [(g) => (g[0].routeRef.distanceKm = 5), /jerico: 5 km no encaja/],
+    [(g) => (g[0].routeRef.note = ''), /jerico: falta la nota/],
+    [(g) => (g[0].routeRef.elevation.to = -250), /jerico: las alturas/],
+    [(_, w) => delete w[0].names.pt, /mapWaters mediterranean: falta su nombre en «pt»/],
+    [(_, w) => (w[0].coords.lat = 50), /mapWaters mediterranean: queda fuera/],
+  ];
+  for (const [change, expected] of cases) assert.match(errorsWith(change), expected);
+});
 
 test('los cuadros están completos en los 3 idiomas', () => {
   const artworks = read('../src/data/artworks.json');
@@ -152,6 +193,13 @@ test('detecta una traducción que no encaja con el español', () => {
     errorsWith((en) => en.glossary[0].relatedLessons.pop()),
     /jerico: no coincide/,
   );
+  for (const change of [
+    (en: any) => (en.glossary[0].coords.lat += 0.1),
+    (en: any) => (en.glossary[0].mapRegion = 'near_east'),
+    (en: any) => (en.glossary[0].routeRef.distanceKm = 17),
+    (en: any) => (en.glossary[0].routeRef.elevation.from = -820),
+  ])
+    assert.match(errorsWith(change), /jerico: no coincide/);
 });
 
 test('detecta una entrada del glosario incompleta o que no encaja', () => {

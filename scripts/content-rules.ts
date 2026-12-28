@@ -1,10 +1,12 @@
-import type { Language } from '../src/i18n';
+import { LANGUAGES, type Language } from '../src/i18n';
+import { getDistanceKm } from '../src/lib/bibleMap';
 import { annotateText } from '../src/lib/glossary';
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
 import type { ArtworkLicense, ArtworkRecord, ArtworkText } from '../src/types/artwork';
 import type { GlossaryCategory, GlossaryEntry } from '../src/types/glossary';
 import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
+import type { Coords, MapBounds, MapData, MapWater } from '../src/types/map';
 
 type Bible = Record<string, string>;
 
@@ -358,6 +360,10 @@ const GLOSSARY_FIELDS: Record<keyof GlossaryEntry, true> = {
   shortDef: true,
   etymology: true,
   locationNote: true,
+  coords: true,
+  mapRegion: true,
+  coordsNote: true,
+  routeRef: true,
   keyMoments: true,
   relatedLessons: true,
   disclaimer: true,
@@ -409,7 +415,7 @@ export function checkGlossary(
     for (const field of ['title', 'shortDef'] as const) {
       expect(isText(entry[field]), id, `falta el texto de «${field}»`);
     }
-    for (const field of ['nickname', 'etymology', 'locationNote', 'disclaimer'] as const) {
+    for (const field of ['nickname', 'etymology', 'locationNote', 'coordsNote', 'disclaimer'] as const) {
       expect(!(field in entry) || isText(entry[field]), id, `el texto de «${field}» está vacío`);
     }
     expect(terms.length > 0, id, 'hace falta al menos una forma en «terms»');
@@ -438,6 +444,72 @@ export function checkGlossary(
       const appears = annotateText(readLesson(lesson), glossary).some(({ entryId }) => entryId === id);
       expect(appears, id, `no aparece en la lección «${lessonId}»`);
     }
+  }
+  return errors;
+}
+
+const isInside = ({ lat, lon }: Coords, { west, east, south, north }: MapBounds) =>
+  lat >= south && lat <= north && lon >= west && lon <= east;
+const isCoords = (coords: Coords | undefined): coords is Coords =>
+  Number.isFinite(coords?.lat) &&
+  Number.isFinite(coords?.lon) &&
+  Math.abs(coords!.lat) <= 90 &&
+  Math.abs(coords!.lon) <= 180;
+/** Alturas posibles en tierra firme, de la orilla del Mar Muerto al Everest. */
+const isElevation = (metres: number) => Number.isInteger(metres) && metres >= -450 && metres <= 8850;
+
+/** Revisa lo que sale en el mapa: que cada lugar caiga dentro del suyo y que las rutas unan lugares que existen. */
+export function checkMap(glossary: GlossaryEntry[], map: MapData, waters: MapWater[]): string[] {
+  const errors: string[] = [];
+  const expect = (condition: boolean, id: string, message: string) => {
+    if (!condition) errors.push(`${id}: ${message}`);
+  };
+
+  for (const entry of glossary) {
+    const { id, category, coords, mapRegion, coordsNote, routeRef } = entry;
+    if (category !== 'place') {
+      const extra = [coords, mapRegion, coordsNote, routeRef].some((value) => value !== undefined);
+      expect(!extra, id, 'solo los lugares van en el mapa');
+      continue;
+    }
+    expect(isCoords(coords), id, '«coords» debe tener lat (de -90 a 90) y lon (de -180 a 180)');
+    const hasRegion = mapRegion !== undefined && Object.hasOwn(map, mapRegion);
+    expect(hasRegion, id, `no existe el mapa «${mapRegion}»`);
+    if (!isCoords(coords) || !hasRegion) continue;
+    expect(
+      isInside(coords, map[mapRegion].bounds),
+      id,
+      `sus coordenadas quedan fuera del mapa «${mapRegion}»`,
+    );
+    if (!routeRef) continue;
+
+    const { placeId, distanceKm, note, elevation } = routeRef;
+    expect(typeof note === 'string' && note.trim() !== '', id, 'falta la nota de «routeRef»');
+    const target = glossary.find((other) => other.id === placeId);
+    if (target?.category !== 'place' || target === entry) {
+      errors.push(`${id}: «routeRef» no lleva a otro lugar del glosario («${placeId}»)`);
+      continue;
+    }
+    expect(target.mapRegion === mapRegion, id, `«${placeId}» está en otro mapa`);
+    expect(Number.isFinite(distanceKm) && distanceKm > 0, id, '«distanceKm» debe ser un número positivo');
+    if (isCoords(target.coords)) {
+      // Un camino nunca es más corto que la línea recta. Se deja un 10 % porque las distancias son aproximadas.
+      const straight = getDistanceKm(coords, target.coords);
+      const isPossible = distanceKm >= straight * 0.9 && distanceKm <= straight * 3;
+      expect(isPossible, id, `${distanceKm} km no encaja con los ${straight.toFixed(1)} km en línea recta`);
+    }
+    if (elevation) {
+      const { from, to } = elevation;
+      expect(isElevation(from) && isElevation(to) && from !== to, id, 'las alturas de «routeRef» no valen');
+    }
+  }
+
+  for (const { id, region, coords, names } of waters) {
+    const key = `mapWaters ${id}`;
+    if (!Object.hasOwn(map, region)) errors.push(`${key}: no existe el mapa «${region}»`);
+    else expect(isCoords(coords) && isInside(coords, map[region].bounds), key, 'queda fuera de su mapa');
+    for (const language of LANGUAGES)
+      expect(!!names[language]?.trim(), key, `falta su nombre en «${language}»`);
   }
   return errors;
 }
@@ -497,9 +569,16 @@ function getSharedData(content: Translatable): [string, unknown][] {
       [
         entry.category,
         // Las formas y las excepciones dependen de cada idioma. El resto de campos opcionales va a la par.
-        ['nickname', 'etymology', 'locationNote', 'disclaimer'].map((field) => field in entry),
+        ['nickname', 'etymology', 'locationNote', 'coordsNote', 'disclaimer'].map((field) => field in entry),
         entry.keyMoments?.map(({ reference }) => passage(reference)),
         entry.relatedLessons,
+        entry.coords && [entry.coords.lat, entry.coords.lon],
+        entry.mapRegion,
+        entry.routeRef && [
+          entry.routeRef.placeId,
+          entry.routeRef.distanceKm,
+          entry.routeRef.elevation && [entry.routeRef.elevation.from, entry.routeRef.elevation.to],
+        ],
       ],
     ]),
   ];

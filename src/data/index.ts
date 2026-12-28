@@ -5,6 +5,7 @@ import type { Achievement } from '../types/achievement';
 import type { Artwork, ArtworkRecord } from '../types/artwork';
 import type { GlossaryEntry } from '../types/glossary';
 import type { DailyVerse, Route, Unit } from '../types/lesson';
+import type { MapData, MapWater } from '../types/map';
 import aboutEs from './about.json';
 import achievementsEs from './achievements.json';
 import artworks from './artworks.json';
@@ -25,8 +26,14 @@ import dailyVersesPt from './pt/dailyVerses.json';
 import glossaryPt from './pt/glossary.json';
 import routesPt from './pt/routes.json';
 import unitsPt from './pt/units.json';
+import map from './map.json';
+import mapWaters from './mapWaters.json';
 import routesEs from './routes.json';
 import unitsEs from './units.json';
+
+/** Los contornos del mapa y los nombres de sus aguas. Son los mismos para todos los idiomas. */
+export const MAP: MapData = map;
+export const MAP_WATERS = mapWaters as MapWater[];
 
 export interface Content {
   routes: Route[];

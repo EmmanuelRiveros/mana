@@ -55,6 +55,15 @@ export function AboutDialog({ about, artworks, onClose }: AboutDialogProps) {
           ))}
         </ul>
       </Section>
+
+      <Section title={t.about.maps}>
+        <p>{about.map.note}</p>
+        <p>
+          <ExternalLink href={about.map.sourceUrl}>
+            {about.map.sourceName}, {about.map.licenseName}
+          </ExternalLink>
+        </p>
+      </Section>
     </Modal>
   );
 }

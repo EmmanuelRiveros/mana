@@ -16,5 +16,11 @@
     "sourceUrl": "https://ebible.org/details.php?id=porbr2018",
     "noEndorsementNote": "Este app não é a Bíblia Livre. Os autores da tradução não o revisaram nem o endossam."
   },
-  "artworksNote": "Algumas lições mostram um quadro clássico da cena. São obras em domínio público, reduzidas de tamanho para o app. Cada pintor imaginou a cena à sua maneira."
+  "artworksNote": "Algumas lições mostram um quadro clássico da cena. São obras em domínio público, reduzidas de tamanho para o app. Cada pintor imaginou a cena à sua maneira.",
+  "map": {
+    "note": "Os mapas usam contornos reais de costas, lagos e rios, recortados e simplificados para o app. São os de hoje: nos tempos bíblicos o Mar Morto era maior, e algumas costas e leitos de rios mudaram.",
+    "sourceName": "Natural Earth 1:10m, versão 5.1.2",
+    "licenseName": "domínio público",
+    "sourceUrl": "https://www.naturalearthdata.com/"
+  }
 }

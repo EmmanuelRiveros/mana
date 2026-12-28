@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react';
 import { useContent, useMessages } from '../../hooks/useLanguage';
+import { isPlace } from '../../lib/glossary';
 import type { GlossaryEntry } from '../../types/glossary';
+import { PlaceLocation } from '../atlas/PlaceLocation';
 import { Modal } from '../layout/Modal';
 import { CategoryLabel } from './CategoryLabel';
 
 interface GlossarySheetProps {
   entry: GlossaryEntry;
   onClose: () => void;
+  /** Lleva al mapa de «Explorar». Dentro de una lección no está, porque habría que salir de ella. */
+  onShowOnMap?: () => void;
 }
 
-/** La ficha completa de una entrada. Solo informa: no lleva a ningún sitio, así que se puede abrir en una lección. */
-export function GlossarySheet({ entry, onClose }: GlossarySheetProps) {
+/** La ficha completa de una entrada. Solo informa, así que se puede abrir en una lección. */
+export function GlossarySheet({ entry, onClose, onShowOnMap }: GlossarySheetProps) {
   const t = useMessages();
   const { units } = useContent();
   const { category, title, nickname, shortDef, etymology, locationNote, disclaimer } = entry;
@@ -33,9 +37,10 @@ export function GlossarySheet({ entry, onClose }: GlossarySheetProps) {
           <p className="leading-relaxed">{etymology}</p>
         </Section>
       )}
-      {locationNote && (
+      {(locationNote || isPlace(entry)) && (
         <Section title={t.glossary.location}>
-          <p className="leading-relaxed">{locationNote}</p>
+          {isPlace(entry) && <PlaceLocation place={entry} onShowOnMap={onShowOnMap} />}
+          {locationNote && <p className="leading-relaxed">{locationNote}</p>}
         </Section>
       )}
       {keyMoments.length > 0 && (
@@ -73,7 +78,7 @@ export function GlossarySheet({ entry, onClose }: GlossarySheetProps) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-1">
+    <section className="space-y-1.5">
       <h3 className="font-bold">{title}</h3>
       {children}
     </section>

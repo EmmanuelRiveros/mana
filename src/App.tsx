@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AboutDialog } from './components/about/AboutDialog';
-import { ExploreTab, NO_FILTER } from './components/glossary/ExploreTab';
+import { ExploreTab, INITIAL_EXPLORE } from './components/glossary/ExploreTab';
 import { QuickGuide, type GuideStep } from './components/guide/QuickGuide';
 import { BottomNav } from './components/layout/BottomNav';
 import { TopBar } from './components/layout/TopBar';
@@ -55,7 +55,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   /** Práctica que espera a que se recupere una vida. */
   const [waiting, setWaiting] = useState<Session | null>(null);
-  const [glossaryFilter, setGlossaryFilter] = useState(NO_FILTER);
+  const [explore, setExplore] = useState(INITIAL_EXPLORE);
   const { soundOn, routeId, guideSeen, setRoute, markGuideSeen } = useSettingsStore();
   /** Sale sola la primera vez. A quien ya practicó no le hace falta: puede abrirla desde Perfil. */
   const [guideOpen, setGuideOpen] = useState(() => !guideSeen && !hasStarted(progress));
@@ -217,9 +217,7 @@ export default function App() {
           onGoToLearn={() => openTab('learn')}
         />
       )}
-      {tab === 'explore' && (
-        <ExploreTab glossary={glossary} filter={glossaryFilter} onFilter={setGlossaryFilter} />
-      )}
+      {tab === 'explore' && <ExploreTab glossary={glossary} explore={explore} onChange={setExplore} />}
       {tab === 'profile' && (
         <ProfileTab
           now={now}

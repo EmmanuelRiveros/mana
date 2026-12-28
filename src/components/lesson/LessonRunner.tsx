@@ -328,7 +328,7 @@ export function LessonRunner({
         {turn && checked ? (
           <FeedbackBanner exercise={turn.exercise} isCorrect={answer === true} onContinue={goToNext} />
         ) : (
-          <footer className="relative shrink-0">
+          <footer data-lesson-footer className="relative shrink-0">
             {/* Difumina el texto que sigue por debajo, para que no quede cortado contra el botón. */}
             {!warningOpen && (
               <div

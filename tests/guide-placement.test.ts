@@ -15,3 +15,12 @@ test('la tarjeta de la guía nunca se sale de la pantalla', () => {
         assert.ok(place >= GUIDE_GAP && place + 170 <= screen - GUIDE_GAP, `${screen} ${top} ${height}`);
       }
 });
+
+test('con un botón que no conviene tapar, la tarjeta pasa encima antes que cubrirlo', () => {
+  const word = { top: 600, bottom: 620 };
+  assert.equal(placeGuideCard(word, 170, 844, 740), 600 - GUIDE_GAP - 170);
+  // Entre la palabra y el botón cabe: se queda debajo.
+  assert.equal(placeGuideCard({ top: 400, bottom: 420 }, 170, 844, 740), 420 + GUIDE_GAP);
+  // Si encima no hay sitio, se ve entera aunque lo tape.
+  assert.equal(placeGuideCard({ top: 100, bottom: 120 }, 170, 320, 240), 120 + GUIDE_GAP);
+});

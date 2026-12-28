@@ -17,5 +17,11 @@
     "sourceUrl": "https://ebible.org/details.php?id=spavbl",
     "noEndorsementNote": "Los autores de la VBL no han revisado ni respaldan esta app."
   },
-  "artworksNote": "Algunas lecciones muestran un cuadro clásico de la escena. Son obras de dominio público, reducidas de tamaño para la app. Cada pintor imaginó la escena a su manera."
+  "artworksNote": "Algunas lecciones muestran un cuadro clásico de la escena. Son obras de dominio público, reducidas de tamaño para la app. Cada pintor imaginó la escena a su manera.",
+  "map": {
+    "note": "Los mapas usan contornos reales de costas, lagos y ríos, recortados y simplificados para la app. Son los de hoy: en tiempos bíblicos el Mar Muerto era más grande, y algunas costas y cauces han cambiado.",
+    "sourceName": "Natural Earth 1:10m, versión 5.1.2",
+    "licenseName": "dominio público",
+    "sourceUrl": "https://www.naturalearthdata.com/"
+  }
 }

@@ -152,7 +152,8 @@ export interface DailyVerse {
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
 - **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo y una nota opcional. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
 - **Glosario.** `glossary.json`, uno por idioma, sigue los tipos de `src/types/glossary.ts`. `terms` son las formas que se subrayan, escritas tal como salen en los textos, y `exceptions`, las frases que las contienen pero hablan de otra cosa (en portugués, «arca do tesouro» no es el arca de Noé). Las dos cambian con el idioma; `id`, categoría, pasajes, lecciones relacionadas y qué campos opcionales hay van a la par. `relatedLessons` solo admite lecciones donde la palabra aparece de verdad. Lo que se discute se dice en `disclaimer`. Los textos son redacción propia.
-- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+- **Mapa.** Cada lugar del glosario lleva `coords`, `mapRegion` (`holy_land` o `near_east`) y, si su sitio se discute, `coordsNote`, que dice qué marca el punto. `routeRef` une dos lugares del mismo mapa con la distancia por el camino, una nota y, solo si está documentado, el desnivel (`elevation`). Entre idiomas solo cambian las notas. `map.json` (contornos) y `mapWaters.json` (nombres de las aguas, en los 3 idiomas) son uno para todos.
+- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, el mapa, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
 
@@ -176,13 +177,14 @@ mana-app/
 └── src/
     ├── components/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
-    │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch
+    │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch, SegmentedControl
     │   ├── map/               # DailyVerseCard, ContinueBar, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── guide/             # QuickGuide, el recorrido breve de Aprender
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── glossary/          # AnnotatedText (palabras subrayadas), GlossaryPeek (globo), GlossarySheet (ficha), ExploreTab, CategoryLabel
+    │   ├── atlas/             # BibleMap (el dibujo), MapExplorer (mapa de «Explorar»), MiniMap, PlaceLocation y ElevationProfile (desnivel)
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
     │   ├── report/            # ReportDialog (enviar una sugerencia o avisar de un error)
@@ -196,8 +198,10 @@ mana-app/
     │   ├── artworks.json      # Los cuadros: imagen, autor, año, fuente y licencia. Uno para todos los idiomas
     │   ├── artworkTexts.json  # Título, texto alternativo y nota de cada cuadro
     │   ├── glossary.json      # Lugares, palabras clave y notas históricas
-    │   ├── en/                # Los mismos archivos en inglés, menos artworks.json
-    │   ├── pt/                # Los mismos archivos en portugués brasileño, menos artworks.json
+    │   ├── map.json           # Contornos del mapa, generados con scripts/import-map.ts
+    │   ├── mapWaters.json     # Nombres de mares, lagos y ríos en cada idioma
+    │   ├── en/                # Los mismos archivos en inglés, menos artworks.json y los del mapa
+    │   ├── pt/                # Los mismos archivos en portugués brasileño, menos artworks.json y los del mapa
     │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
     ├── i18n/                  # Textos de la interfaz: es.ts, en.ts, pt.ts y la lista de idiomas
     ├── hooks/
@@ -214,6 +218,7 @@ mana-app/
     │   ├── lesson.ts
     │   ├── achievement.ts
     │   ├── glossary.ts
+    │   ├── map.ts
     │   ├── profile.ts
     │   └── about.ts
     └── App.tsx
@@ -322,9 +327,19 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 - **En la lección** (`AnnotatedText`): la primera aparición de cada entrada en un texto va con un subrayado punteado (`src/lib/glossary.ts`). Solo en el versículo y el contexto de la intro, y en la explicación tras responder. Nunca en enunciados, fichas, huecos ni opciones, para no dar pistas ni causar toques por error.
 - Se buscan palabras enteras, con sus acentos y mayúsculas. Si dos formas coinciden, gana la más larga: «Arca del Pacto» no es «arca».
 - **Globo** (`GlossaryPeek`): al tocar una palabra sale a su lado, con el tipo, el título, la definición breve y «Leer más». Se cierra con `×`, tocando fuera o con `Escape`.
-- **Ficha** (`GlossarySheet`): origen del nombre, dónde está, momentos clave con su pasaje, lo que se discute y las lecciones donde aparece, que solo se nombran. Al cerrarla, el foco vuelve a la palabra.
+- **Ficha** (`GlossarySheet`): origen del nombre, dónde está (con su mini-mapa, si es un lugar), momentos clave con su pasaje, lo que se discute y las lecciones donde aparece, que solo se nombran. Al cerrarla, el foco vuelve a la palabra.
 - Nada de esto cambia la lección ni detiene la lectura en voz alta.
 - **Pestaña «Explorar»:** todas las entradas, con un buscador que no distingue acentos ni mayúsculas (título, apodo, formas y definición breve) y filtros por tipo. Se conservan al cambiar de pestaña, hasta cerrar la app.
+
+### Mapa bíblico
+
+Un SVG dibujado en el dispositivo con coordenadas reales, sin conexión ni servicios externos. No muestra fronteras, carreteras, canales ni embalses modernos.
+
+- **Dos escalas:** «Tierra Santa», de cerca, y «Mapa amplio», del Egeo a Mesopotamia. Cada lugar sale en una.
+- **En «Explorar»,** «Lista | Mapa» cambia entre las dos vistas. Tocar un lugar muestra debajo su resumen y «Leer más». Lo que se toca mide 44 px o más, y `placePins` (`src/lib/bibleMap.ts`) coloca los nombres para que nunca se pisen, en ningún idioma ni ancho.
+- **En la ficha de un lugar,** un mini-mapa centrado en él y, si tiene `routeRef`, una línea de puntos hasta el otro lugar, la distancia y, con `elevation`, el dibujo de la subida o bajada (`ElevationProfile`).
+- Tocar el mini-mapa o «Ver en el mapa» lleva al mapa completo, con el lugar elegido. Dentro de una lección no se ofrece, porque habría que salir de ella. _(Supuesto)_
+- **Contornos:** Natural Earth 1:10m, versión 5.1.2, en dominio público (https://www.naturalearthdata.com). `scripts/import-map.ts` descarga una copia fija, comprueba su huella, y la recorta y simplifica. Son los contornos de hoy, y «Acerca de» lo aclara.
 
 ### Perfil
 

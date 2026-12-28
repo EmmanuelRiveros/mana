@@ -15,5 +15,11 @@
     "sourceUrl": "https://berean.bible",
     "noEndorsementNote": "The BSB’s translators have not reviewed or endorsed this app."
   },
-  "artworksNote": "Some lessons show a classic painting of the scene. These works are in the public domain and have been resized for the app. Each painter imagined the scene in their own way."
+  "artworksNote": "Some lessons show a classic painting of the scene. These works are in the public domain and have been resized for the app. Each painter imagined the scene in their own way.",
+  "map": {
+    "note": "The maps use real outlines of coasts, lakes, and rivers, cropped and simplified for the app. They show them as they are today: in Bible times the Dead Sea was larger, and some coastlines and riverbeds have changed.",
+    "sourceName": "Natural Earth 1:10m, version 5.1.2",
+    "licenseName": "public domain",
+    "sourceUrl": "https://www.naturalearthdata.com/"
+  }
 }

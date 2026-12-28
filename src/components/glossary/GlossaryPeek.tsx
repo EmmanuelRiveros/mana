@@ -37,12 +37,19 @@ export function GlossaryPeek({ entry, anchorRef, onReadMore, onClose }: Glossary
     const anchor = anchorRef.current;
     const card = cardRef.current;
     if (!anchor || !card) return;
+    /** El botón principal de la lección. El globo sale encima de la palabra antes que taparlo. */
+    const footer = anchor.closest('dialog')?.querySelector('[data-lesson-footer]');
     const measure = () => {
       const { top, bottom, left, width } = anchor.getBoundingClientRect();
       const centered = left + width / 2 - card.offsetWidth / 2;
       const rightmost = document.documentElement.clientWidth - GUIDE_GAP - card.offsetWidth;
       setPlace({
-        top: placeGuideCard({ top, bottom }, card.offsetHeight, window.innerHeight),
+        top: placeGuideCard(
+          { top, bottom },
+          card.offsetHeight,
+          window.innerHeight,
+          footer?.getBoundingClientRect().top,
+        ),
         left: Math.max(GUIDE_GAP, Math.min(centered, rightmost)),
       });
     };

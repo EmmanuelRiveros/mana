@@ -19,4 +19,6 @@ export interface About {
   };
   /** Presenta la lista de cuadros, que sale de `artworks.json`. */
   artworksNote: string;
+  /** De dónde salen los contornos del mapa de «Explorar». */
+  map: { note: string; sourceName: string; sourceUrl: string; licenseName: string };
 }

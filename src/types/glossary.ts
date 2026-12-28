@@ -1,3 +1,5 @@
+import type { Coords, MapRegion } from './map';
+
 export type GlossaryCategory =
   | 'place' // Lugar
   | 'term' // Palabra clave
@@ -9,6 +11,18 @@ export interface KeyMoment {
   reference: string;
   /** Resumen propio, no una cita. */
   text: string;
+}
+
+/** El camino hasta otro lugar del mismo mapa. */
+export interface RouteRef {
+  /** `id` de la entrada del otro lugar. */
+  placeId: string;
+  /** Distancia aproximada a pie, no en línea recta. */
+  distanceKm: number;
+  /** De dónde sale la distancia o cómo es el camino. */
+  note: string;
+  /** Altura aproximada de cada extremo, en metros sobre el nivel del mar. Solo si el desnivel está documentado. */
+  elevation?: { from: number; to: number };
 }
 
 /** Una entrada del glosario. Sus textos son redacción propia: no copian ninguna obra. */
@@ -30,6 +44,13 @@ export interface GlossaryEntry {
   etymology?: string;
   /** Dónde está, con rutas o distancias aproximadas. */
   locationNote?: string;
+  /** Punto en el mapa. Solo los lugares, y siempre junto a `mapRegion`. */
+  coords?: Coords;
+  /** El mapa donde se ve bien: de cerca o de lejos. */
+  mapRegion?: MapRegion;
+  /** Qué marca el punto, si el sitio exacto se discute o es más grande que un punto. */
+  coordsNote?: string;
+  routeRef?: RouteRef;
   keyMoments?: KeyMoment[];
   /** `id` de lecciones donde aparece alguna de sus formas. */
   relatedLessons?: string[];

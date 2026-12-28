@@ -59,3 +59,15 @@ export function searchGlossary(
     return words.every((word) => searchable.includes(word));
   });
 }
+
+/** Una entrada que se puede poner en el mapa. */
+export type Place = GlossaryEntry & Required<Pick<GlossaryEntry, 'coords' | 'mapRegion'>>;
+
+export const isPlace = (entry: GlossaryEntry): entry is Place =>
+  entry.coords !== undefined && entry.mapRegion !== undefined;
+
+/** El otro extremo de la ruta de un lugar, si tiene. */
+export function getRouteTarget(entry: GlossaryEntry, glossary: GlossaryEntry[]): Place | undefined {
+  const { routeRef } = entry;
+  return routeRef && glossary.filter(isPlace).find(({ id }) => id === routeRef.placeId);
+}

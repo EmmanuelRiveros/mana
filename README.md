@@ -18,35 +18,38 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 
 ## Dónde está cada cosa
 
-| Archivo                      | Qué contiene                                                                    |
-| ---------------------------- | ------------------------------------------------------------------------------- |
-| `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios                        |
-| `src/data/routes.json`       | Las 4 rutas y las unidades de cada una                                          |
-| `src/data/units.json`        | 10 unidades, con 3 lecciones cada una                                           |
-| `src/data/dailyVerses.json`  | 30 versículos diarios                                                           |
-| `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                             |
-| `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                    |
-| `src/data/artworks.json`     | Los cuadros: imagen, autor, año, fuente y licencia                              |
-| `src/data/artworkTexts.json` | Título, texto alternativo y nota de cada cuadro                                 |
-| `src/data/glossary.json`     | El glosario: lugares, palabras clave y notas históricas                         |
-| `src/data/en/`               | Los mismos archivos en inglés, menos `artworks.json`                            |
-| `src/data/pt/`               | Los mismos archivos en portugués brasileño, menos `artworks.json`               |
-| `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                              |
-| `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                                         |
-| `src/lib/continueLesson.ts`  | A qué lección lleva el botón fijo de Aprender y qué se guarda de una a medias   |
-| `src/lib/guidePlacement.ts`  | Dónde se coloca la tarjeta de la guía rápida                                    |
-| `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida                     |
-| `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                                       |
-| `src/lib/glossary.ts`        | Qué palabras se subrayan en las lecciones y cómo se busca en «Explorar»         |
-| `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                                    |
-| `src/lib/motion.ts`          | Duración y forma de las animaciones                                             |
-| `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                             |
-| `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo               |
-| `src/lib/progressFile.ts`    | La copia del progreso: qué lleva el archivo y cómo se comprueba al importarlo   |
-| `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                             |
-| `src/lib/report.ts`          | El mensaje de «Enviar sugerencia o reportar un error»                           |
-| `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                                        |
-| `sources/`                   | La VBL, la BSB y la BLIVRE completas, para comprobar citas. No entran en la app |
+| Archivo                      | Qué contiene                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios                         |
+| `src/data/routes.json`       | Las 4 rutas y las unidades de cada una                                           |
+| `src/data/units.json`        | 10 unidades, con 3 lecciones cada una                                            |
+| `src/data/dailyVerses.json`  | 30 versículos diarios                                                            |
+| `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                              |
+| `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                     |
+| `src/data/artworks.json`     | Los cuadros: imagen, autor, año, fuente y licencia                               |
+| `src/data/artworkTexts.json` | Título, texto alternativo y nota de cada cuadro                                  |
+| `src/data/glossary.json`     | El glosario: lugares, palabras clave y notas históricas                          |
+| `src/data/en/`               | Los mismos archivos en inglés, menos `artworks.json` y los del mapa              |
+| `src/data/pt/`               | Los mismos archivos en portugués brasileño, menos `artworks.json` y los del mapa |
+| `src/data/map.json`          | Los contornos del mapa, de Natural Earth 1:10m. Lo genera `npm run import:map`   |
+| `src/data/mapWaters.json`    | Los nombres de mares, lagos y ríos en cada idioma                                |
+| `src/lib/bibleMap.ts`        | La proyección del mapa y dónde va el nombre de cada lugar                        |
+| `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                               |
+| `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                                          |
+| `src/lib/continueLesson.ts`  | A qué lección lleva el botón fijo de Aprender y qué se guarda de una a medias    |
+| `src/lib/guidePlacement.ts`  | Dónde se coloca la tarjeta de la guía rápida                                     |
+| `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida                      |
+| `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                                        |
+| `src/lib/glossary.ts`        | Qué palabras se subrayan en las lecciones y cómo se busca en «Explorar»          |
+| `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                                     |
+| `src/lib/motion.ts`          | Duración y forma de las animaciones                                              |
+| `src/lib/sounds.ts`          | Los 3 sonidos, generados al momento                                              |
+| `src/lib/speech.ts`          | La lectura en voz alta: el audio grabado o la voz del dispositivo                |
+| `src/lib/progressFile.ts`    | La copia del progreso: qué lleva el archivo y cómo se comprueba al importarlo    |
+| `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                              |
+| `src/lib/report.ts`          | El mensaje de «Enviar sugerencia o reportar un error»                            |
+| `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                                         |
+| `sources/`                   | La VBL, la BSB y la BLIVRE completas, para comprobar citas. No entran en la app  |
 
 ## Ponerla en internet
 
@@ -81,6 +84,8 @@ Todo lo que añadas en español hay que añadirlo también en `src/data/en/` y `
 ## Añadir una entrada al glosario
 
 Añádela en `src/data/glossary.json`, `src/data/en/glossary.json` y `src/data/pt/glossary.json`, con el mismo `id`. En `terms` van todas las formas que se deben subrayar, tal como se escriben: plurales, mayúsculas y acentos. Si una de ellas sale en alguna frase con otro sentido, pon esa frase en `exceptions`. `npm run check:data` avisa si falta algo, si un pasaje no existe o si una lección de `relatedLessons` no nombra la palabra.
+
+Un lugar lleva además `coords` (latitud y longitud, comprobadas en una fuente) y `mapRegion`: `"holy_land"` o `"near_east"`. Si su sitio exacto se discute, `coordsNote` dice qué marca el punto. `routeRef` es opcional y une dos lugares del mismo mapa, con la distancia por el camino y, si está documentado, el desnivel.
 
 ## Añadir un cuadro
 

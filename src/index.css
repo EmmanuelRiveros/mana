@@ -2,6 +2,10 @@
 
 @theme {
   --color-cream: #faf9f6;
+  --color-map-land: #f5ead1;
+  --color-map-coast: #cdb98f;
+  --color-map-water: #d5e8ee;
+  --color-map-river: #93c1d1;
   --animate-halo: halo 1.8s ease-in-out infinite;
   --animate-flag: flag 0.8s ease-in-out 3;
 
