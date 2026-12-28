@@ -9,7 +9,14 @@ import {
   checkRoutes,
   checkTranslation,
 } from './content-rules';
-import { checkHighlights, checkPassageParity, checkPassages, collectReferences } from './passages';
+import {
+  checkHighlights,
+  checkPassageParity,
+  checkPassages,
+  collectReferences,
+  correctBible,
+  CORRECTIONS,
+} from './passages';
 
 /** La carpeta de cada idioma y la Biblia de donde salen sus citas. */
 const EDITIONS: Record<Language, { folder: string; bible: string }> = {
@@ -42,6 +49,7 @@ for (const language of LANGUAGES) {
   const { routes, units, dailyVerses, achievements, artworkTexts, glossary } = content;
   const bible = await readJson(`../sources/${EDITIONS[language].bible}.json`);
   const passages = await readPassages(language);
+  const corrected = correctBible(bible, CORRECTIONS[language]);
   errors.push(
     ...[
       ...checkContent(units, dailyVerses, bible, language),
@@ -50,8 +58,8 @@ for (const language of LANGUAGES) {
       ...checkArtworks(artworks, artworkTexts, units, dailyVerses, artworkFiles),
       ...checkGlossary(glossary, units, bible, language),
       ...checkTranslation(spanish, content),
-      ...checkPassages(passages, collectReferences(units, dailyVerses), bible, language),
-      ...checkPassageParity(spanishPassages, passages, language),
+      ...checkPassages(passages, collectReferences(units, dailyVerses), corrected, language),
+      ...checkPassageParity(spanishPassages, passages),
     ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
   );
 }

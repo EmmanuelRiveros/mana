@@ -6,7 +6,8 @@ import {
   checkPassageParity,
   checkPassages,
   collectReferences,
-  EXCLUDED,
+  correctBible,
+  CORRECTIONS,
   extractPassages,
 } from '../scripts/passages';
 import { LANGUAGES } from '../src/i18n';
@@ -67,14 +68,14 @@ test('los archivos publicados son los que salen de las Biblias, sin errores y a 
   const spanish = passagesOf('es');
   assert.deepEqual(checkHighlights(HIGHLIGHTS, spanish), []);
   for (const language of LANGUAGES) {
-    const { bible } = EDITIONS[language];
+    const bible = correctBible(EDITIONS[language].bible, CORRECTIONS[language]);
     const references = referencesOf(language);
     const { passages, missing } = extractPassages(references, bible, HIGHLIGHTS, language);
     assert.deepEqual(missing, []);
     assert.deepEqual(passagesOf(language), passages);
-    assert.equal(passages.length, references.length - Object.keys(EXCLUDED[language]).length);
+    assert.equal(passages.length, references.length);
     assert.deepEqual(checkPassages(passages, references, bible, language), []);
-    assert.deepEqual(checkPassageParity(spanish, passages, language), []);
+    assert.deepEqual(checkPassageParity(spanish, passages), []);
   }
 });
 
@@ -95,7 +96,9 @@ test('detecta un pasaje vacío, cambiado, incompleto, que falta o con destacados
       passages,
       passages.find(({ id }) => id === 'LUK 23:33-53')!,
     );
-    return checkPassages(passages, references, EDITIONS.es.bible, 'es').join('\n');
+    return checkPassages(passages, references, correctBible(EDITIONS.es.bible, CORRECTIONS.es), 'es').join(
+      '\n',
+    );
   };
   assert.match(
     errorsAfter((_, luke) => (luke.verses[0].text = ' ')),
@@ -130,8 +133,32 @@ test('detecta un pasaje vacío, cambiado, incompleto, que falta o con destacados
 test('detecta que un idioma no va a la par o que un destacado no se aplicó', () => {
   const spanish = passagesOf('es');
   const english = passagesOf('en');
-  assert.match(checkPassageParity(spanish, english.slice(1), 'en').join(), /GEN 1:1: falta/);
-  assert.match(checkPassageParity(spanish.slice(1), english, 'en').join(), /GEN 1:1: en español no está/);
+  assert.match(checkPassageParity(spanish, english.slice(1)).join(), /GEN 1:1: falta/);
+  assert.match(checkPassageParity(spanish.slice(1), english).join(), /GEN 1:1: en español no está/);
   assert.match(checkHighlights({}, spanish).join(), /LUK 23:33-53: sus destacados no están al día/);
   assert.match(checkHighlights({ ...HIGHLIGHTS, 'LUK 1:1': [1] }, spanish).join(), /ninguna lección cita/);
+});
+
+test('las correcciones de la VBL solo añaden espacios, y la portuguesa solo quita la nota al pie', () => {
+  const withoutSpaces = (text: string) => text.replaceAll(' ', '');
+  for (const { verse, wrong, right } of CORRECTIONS.es) {
+    assert.notEqual(wrong, right, verse);
+    assert.equal(withoutSpaces(right), withoutSpaces(wrong), verse);
+  }
+  assert.deepEqual(CORRECTIONS.en, []);
+  const matthew = passagesOf('pt').find(({ id }) => id === 'MAT 5:43-44')!;
+  const { text } = matthew.verses[1];
+  assert.ok(text.endsWith('e orai pelos que vos maltratam e vos perseguem,'));
+  assert.ok(EDITIONS.pt.bible['MAT 5:44'].startsWith(text));
+});
+
+test('una corrección que ya no encaja con la fuente detiene la extracción', () => {
+  const correction = { verse: 'LUK 1:1', wrong: 'ab', right: 'a b' };
+  const bible = { 'LUK 1:1': 'ab c' };
+  assert.deepEqual(correctBible(bible, [correction]), { 'LUK 1:1': 'a b c' });
+  assert.deepEqual(bible, { 'LUK 1:1': 'ab c' });
+  for (const text of ['a b c', 'ab ab']) {
+    assert.throws(() => correctBible({ 'LUK 1:1': text }, [correction]), /LUK 1:1 no dice «ab»/);
+  }
+  assert.throws(() => correctBible({}, [correction]), /LUK 1:1/);
 });

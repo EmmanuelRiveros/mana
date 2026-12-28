@@ -13,17 +13,56 @@ export type Highlights = Record<string, number[]>;
 /** El nombre de cada Biblia en la cabecera del panel. */
 export const TRANSLATIONS: Record<Language, string> = { es: 'VBL', en: 'BSB', pt: 'Bíblia Livre' };
 
+/** Un arreglo de formato en un versículo: `wrong` es lo que dice la fuente y `right`, lo que se lee en el panel. */
+export interface Correction {
+  verse: string;
+  wrong: string;
+  right: string;
+}
+
 /**
- * Pasajes que se dejan fuera porque su texto no es de fiar en `sources/`. Su cita se ve igual, pero no se puede tocar.
- * Cada uno con su motivo.
+ * Lo único que cambia respecto de `sources/`, que no se toca. Solo formato: espacios que faltan o notas al pie que se
+ * colaron, nunca una palabra. Los cambios del texto de la VBL se dicen en `changesNote` de src/data/about.json.
  */
-export const EXCLUDED: Record<Language, Record<string, string>> = {
-  es: {},
-  en: {},
-  pt: {
-    'MAT 5:43-44': 'Al final del versículo 44 hay un trozo de una nota al pie: «Comparar com Lucas 6:27,28».',
-  },
+export const CORRECTIONS: Record<Language, Correction[]> = {
+  es: [
+    { verse: 'GEN 1:8', wrong: '”.Entonces', right: '”. Entonces' },
+    { verse: 'GEN 1:9', wrong: '”.Y así', right: '”. Y así' },
+    { verse: 'GEN 1:10', wrong: '”.Y Dios', right: '”. Y Dios' },
+    { verse: 'GEN 1:11', wrong: '”.Y así', right: '”. Y así' },
+    { verse: 'GEN 1:15', wrong: '”.Y así', right: '”. Y así' },
+    { verse: 'GEN 1:24', wrong: '”.Y sucedió', right: '”. Y sucedió' },
+    { verse: 'GEN 1:26', wrong: 'muevensobre', right: 'mueven sobre' },
+    { verse: 'GEN 18:8', wrong: 'yleche', right: 'y leche' },
+    { verse: 'GEN 18:10', wrong: '”.Y Sara', right: '”. Y Sara' },
+    { verse: 'EXO 12:11', wrong: 'vestidosy', right: 'vestidos y' },
+    { verse: 'EXO 12:13', wrong: 'ustedesni', right: 'ustedes ni' },
+    { verse: 'EXO 12:23', wrong: 'porencima', right: 'por encima' },
+    { verse: 'EXO 14:20', wrong: 'oscurapor', right: 'oscura por' },
+    { verse: 'EXO 32:29', wrong: 'hanactuado', right: 'han actuado' },
+    { verse: 'JOS 2:8', wrong: 'Rahabsubió', right: 'Rahab subió' },
+    { verse: 'JOS 2:22', wrong: 'elcamino', right: 'el camino' },
+    { verse: 'JOS 6:22', wrong: 'lehabía', right: 'le había' },
+  ],
+  en: [],
+  pt: [
+    // El final de una nota al pie: repite «perseguem», cierra unas comillas que no se abren y remite a Lucas. El versículo
+    // termina en coma porque la frase sigue en el 45: «para que sejais filhos…».
+    { verse: 'MAT 5:44', wrong: ' perseguem”. Comparar com Lucas 6:27,28', right: '' },
+  ],
 };
+
+/** Una copia de la Biblia con sus `CORRECTIONS`. Si la fuente ya no dice lo que se esperaba, avisa en vez de seguir. */
+export function correctBible(bible: Bible, corrections: Correction[]): Bible {
+  const corrected = { ...bible };
+  for (const { verse, wrong, right } of corrections) {
+    const parts = corrected[verse]?.split(wrong) ?? [];
+    if (parts.length !== 2)
+      throw new Error(`${verse} no dice «${wrong}» una sola vez. Revisa esa corrección.`);
+    corrected[verse] = parts.join(right);
+  }
+  return corrected;
+}
 
 /** Los versículos de una cita, en orden. Devuelve undefined si la cita no es válida o falta alguno. */
 export function readVerses(
@@ -65,7 +104,6 @@ export function extractPassages(
   const missing: string[] = [];
   for (const refLabel of references) {
     const id = getPassageId(refLabel, language);
-    if (id && Object.hasOwn(EXCLUDED[language], id)) continue;
     const verses = readVerses(refLabel, bible, language);
     if (!id || !verses) {
       missing.push(refLabel);
@@ -107,9 +145,8 @@ export function checkPassages(
   const ids = passages.map(({ id }) => id);
   expect(new Set(ids).size === ids.length, 'passages', 'hay ids repetidos');
   for (const reference of references) {
-    const isExcluded = Object.hasOwn(EXCLUDED[language], getPassageId(reference, language) ?? '');
     expect(
-      isExcluded || labels.includes(reference),
+      labels.includes(reference),
       'passages',
       `falta el pasaje «${reference}». Ejecuta npm run extract:passages`,
     );
@@ -151,21 +188,18 @@ export function checkPassages(
   return errors;
 }
 
-/** Revisa que un idioma tenga los mismos pasajes que el español, con los mismos versículos, salvo los de `EXCLUDED`. */
-export function checkPassageParity(original: Passage[], translated: Passage[], language: Language): string[] {
+/** Revisa que un idioma tenga los mismos pasajes que el español, con los mismos versículos. */
+export function checkPassageParity(original: Passage[], translated: Passage[]): string[] {
   const shape = ({ id, verses, highlightVerses }: Passage) =>
     JSON.stringify([id, verses.map(({ verse }) => verse), highlightVerses]);
   const errors: string[] = [];
   for (const passage of original) {
     const other = translated.find(({ id }) => id === passage.id);
-    if (Object.hasOwn(EXCLUDED[language], passage.id)) {
-      if (other) errors.push(`${passage.id}: está en la lista de excluidos`);
-    } else if (!other) errors.push(`${passage.id}: falta, y en español está`);
+    if (!other) errors.push(`${passage.id}: falta, y en español está`);
     else if (shape(other) !== shape(passage)) errors.push(`${passage.id}: no coincide con el español`);
   }
   for (const { id } of translated) {
-    const isShared = original.some((passage) => passage.id === id) || Object.hasOwn(EXCLUDED.es, id);
-    if (!isShared) errors.push(`${id}: en español no está`);
+    if (!original.some((passage) => passage.id === id)) errors.push(`${id}: en español no está`);
   }
   return errors;
 }

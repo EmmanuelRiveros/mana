@@ -281,13 +281,20 @@ test('si no se puede descargar el pasaje lo explica, y «Reintentar» lo abre', 
 });
 
 test('una cita sin pasaje se ve como texto normal y la lección sigue', async ({ page }) => {
-  const { exercise, passage, problems } = await openFeedback(page, inPortuguese, 'e1-l3', 2);
-  expect(passage).toBeUndefined();
+  await page.context().route('**/passages/*.json', (route) => route.fulfill({ json: [] }));
+  const { exercise, problems } = await openFeedback(page, edition, 'e1-l3', 2);
   await expect(link(page)).toHaveCount(0);
-  await expect(page.getByText(`${exercise.reference} (BLIVRE)`)).toBeVisible();
-  await button(page, inPortuguese.t.lesson.continue).click();
+  await expect(page.getByText(`${exercise.reference} (VBL)`)).toBeVisible();
+  await button(page, t.lesson.continue).click();
   await expect(page.getByRole('heading', { name: exercise.prompt })).toHaveCount(0);
   expect(problems).toEqual([]);
+});
+
+test('Mateus 5:43-44 se lee en portugués sin la nota al pie', async ({ page }) => {
+  const { passage } = await openFeedback(page, inPortuguese, 'e1-l3', 2);
+  await link(page).click();
+  await expectPassage(page, passage, inPortuguese);
+  await expect(sheet(page, passage)).not.toContainText('Comparar');
 });
 
 test('con «reducir movimiento» el panel aparece quieto', async ({ page }) => {
