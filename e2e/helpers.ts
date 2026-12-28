@@ -50,10 +50,11 @@ export async function openApp(page: Page, time: string | null = '2026-12-22T18:0
 }
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
-/** El nodo del mapa. Está en una unidad; la tarjeta «Continuar», que también lleva el título, no. */
+/** El nodo del mapa. Está en una unidad; el botón fijo de abajo, que también lleva el título, no. */
 export const lessonNode = (page: Page, lesson: Lesson) =>
   page.locator('main section').getByRole('button', { name: lesson.title });
-export const continueCard = (page: Page) => page.locator('[data-continue]');
+/** El botón fijo de abajo: «Continuar» o «Siguiente lección». */
+export const continueButton = (page: Page) => page.locator('[data-continue]');
 /** El título del mapa, que dice qué ruta está abierta y deja cambiarla. */
 export const routePicker = (page: Page, { t } = spanish) =>
   page.getByRole('button', { name: `${t.map.changeRoute}:` });
@@ -63,7 +64,7 @@ export async function chooseRoute(page: Page, route: Route, language = spanish) 
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(routePicker(page, language)).toContainText(route.title);
 }
-export const verseCard = (page: Page) => page.locator('main > button').first();
+export const verseCard = (page: Page) => page.locator('[data-daily-verse]');
 export const stat = (page: Page, text: string | RegExp) =>
   expect(page.locator('header').first().getByText(text)).toBeAttached();
 
@@ -105,9 +106,10 @@ export async function answer(page: Page, exercise: Exercise, correct: boolean, {
 export async function expectNoOverflow(page: Page) {
   const hasOverflow = () =>
     page.evaluate(() =>
-      [document.documentElement, ...document.querySelectorAll('dialog, dialog div, main button')].some(
-        (element) => element.scrollWidth > element.clientWidth + 1,
-      ),
+      [
+        document.documentElement,
+        ...document.querySelectorAll('dialog, dialog div, main button, [data-continue]'),
+      ].some((element) => element.scrollWidth > element.clientWidth + 1),
     );
   // Se reintenta porque, durante una animación, el contenido sí puede estar desplazado un instante.
   await expect.poll(hasOverflow, { message: 'hay contenido que se sale por los lados' }).toBe(false);

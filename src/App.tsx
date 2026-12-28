@@ -5,7 +5,7 @@ import { BottomNav } from './components/layout/BottomNav';
 import { TopBar } from './components/layout/TopBar';
 import { LessonRunner, type Study } from './components/lesson/LessonRunner';
 import { NoHeartsDialog } from './components/lesson/NoHeartsDialog';
-import { ContinueCard } from './components/map/ContinueCard';
+import { ContinueBar } from './components/map/ContinueBar';
 import { DailyVerseCard } from './components/map/DailyVerseCard';
 import { RoutePicker } from './components/map/RoutePicker';
 import { StreakGreeting } from './components/map/StreakGreeting';
@@ -131,7 +131,7 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md">
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col">
       <h1 className="sr-only">{about.appName}</h1>
       {tab === 'learn' && (
         <>
@@ -142,20 +142,9 @@ export default function App() {
             onOpenAbout={() => setAboutOpen(true)}
             onPracticeHearts={openHeartPractice}
           />
-          <main className="space-y-8 px-5 pt-5 pb-safe-28">
+          <main className="space-y-8 px-5 pt-5 pb-8">
             {shownStreak === 0 && <StreakGreeting isNew={progress.lastStudyDate === null} />}
             {verse && <DailyVerseCard verse={verse} done={verseDone} onOpen={() => openVerse(verse)} />}
-            {continueTarget && (
-              <ContinueCard
-                target={continueTarget}
-                onOpen={() => {
-                  const { route, lesson, point } = continueTarget;
-                  // El mapa queda en la ruta de la lección, para verla al volver.
-                  setRoute(route.id);
-                  openLesson(route, lesson, point);
-                }}
-              />
-            )}
             <RoutePicker
               routes={routes}
               units={units}
@@ -203,7 +192,21 @@ export default function App() {
           onReset={restart}
         />
       )}
-      <BottomNav current={tab} onChange={openTab} />
+      {/* `sticky` y no `fixed`: ocupa su propio sitio al final de la página, así que nunca tapa la última lección. */}
+      <div className="sticky bottom-0 z-10 mt-auto border-t-2 border-stone-200 bg-cream">
+        {tab === 'learn' && continueTarget && (
+          <ContinueBar
+            target={continueTarget}
+            onOpen={() => {
+              const { route, lesson, point } = continueTarget;
+              // El mapa queda en la ruta de la lección, para verla al volver.
+              setRoute(route.id);
+              openLesson(route, lesson, point);
+            }}
+          />
+        )}
+        <BottomNav current={tab} onChange={openTab} />
+      </div>
 
       {aboutOpen && <AboutDialog about={about} artworks={artworks} onClose={() => setAboutOpen(false)} />}
       {/* Tras una práctica de recuperación se vuelve aquí, ya con una vida para empezar lo que esperaba. */}

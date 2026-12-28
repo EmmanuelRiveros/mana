@@ -176,7 +176,7 @@ mana-app/
     ├── components/
     │   ├── Mascot.tsx         # La paloma y sus 4 estados
     │   ├── layout/            # TopBar (racha, vidas, XP, botón «Acerca de»), HeartStat, BottomNav, PageHeader, Citation, Bump, Button, Modal, SpeakButton, SettingSwitch
-    │   ├── map/               # DailyVerseCard, ContinueCard, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
+    │   ├── map/               # DailyVerseCard, ContinueBar, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
     │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
     │   ├── verses/            # VersesTab, VerseCard
@@ -260,8 +260,11 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 ### Vista Principal (Mapa de Ruta)
 
 - Sin racha, un saludo breve con la mascota. Desaparece al practicar.
-- Tarjeta destacada arriba para el «Versículo del Día» (muestra estado pendiente o completado).
-- Debajo, «Continuar» (`src/lib/continueLesson.ts`) abre con un toque, en este orden: la lección a medias, en el ejercicio donde se quedó; la siguiente de la última ruta usada; o la primera pendiente de las demás rutas. No aparece si no se ha empezado ninguna lección o si ya están todas.
+- Arriba, la tarjeta del «Versículo del Día», con el texto entero y un botón suave que dice qué hacer: «Practicar este versículo» o, si ya se completó hoy, «Completado hoy» con «Volver a practicar». Es blanca y de borde fino, para no confundirse con el recuadro ámbar de lectura de la intro. Tocar cualquier parte de la tarjeta también lo abre.
+- El título de cada unidad es una franja plana de lado a lado, sin borde 3D, para que no parezca un botón.
+- El botón principal (`ContinueBar`) queda fijo sobre las pestañas, solo en Aprender. Es el único verde sólido de la pantalla fuera del mapa. Dice «Continuar», con la lección y su avance, si hay una a medias, y «Siguiente lección» si no.
+  - Va con las pestañas en un bloque `sticky` que ocupa su propio sitio al final de la página. Así nunca tapa la última lección, mida lo que mida con la letra más grande.
+- A dónde lleva (`src/lib/continueLesson.ts`), en este orden: la lección a medias, en el ejercicio donde se quedó; la siguiente de la última ruta usada; o la primera pendiente de las demás rutas. No aparece si no se ha empezado ninguna lección o si ya están todas.
   - El avance se guarda al comprobar cada respuesta, así que cerrar la app no permite contestar otra vez. Salir de la lección también lo conserva. Lo fallado sigue pendiente de repaso.
   - Solo hay una lección a medias: empezar otra sin completar la reemplaza. Los repasos de lecciones completadas no se guardan a medias. Desde el mapa, una lección empieza siempre por su intro. _(Supuesto)_
   - Si una actualización cambia cuántos ejercicios tiene la lección, el avance se descarta y se abre desde el inicio.

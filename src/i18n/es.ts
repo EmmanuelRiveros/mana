@@ -20,12 +20,19 @@ export const es = {
     paused: 'Tu racha está descansando',
     pausedDetail: 'Practica hoy unos minutos y empieza una nueva.',
   },
-  dailyVerse: { title: 'Versículo del día', done: 'Completado', pending: 'Pendiente' },
-  continueCard: {
-    title: 'Continuar',
+  dailyVerse: {
+    title: 'Versículo del día',
+    cardTitle: 'Versículo y práctica de hoy',
+    practice: 'Practicar este versículo',
+    done: 'Completado hoy',
+    again: 'Volver a practicar',
+  },
+  continueBar: {
+    resume: 'Continuar',
+    next: 'Siguiente lección',
     progress: (done: number, total: number) => `${done} de ${total} ejercicios`,
-    label: (lesson: string, route: string, progress: string | null) =>
-      `Continuar: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
+    label: (title: string, lesson: string, route: string, progress: string | null) =>
+      `${title}: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
   },
   map: {
     status: { locked: 'Bloqueada', available: 'Empezar', completed: 'Completada' },

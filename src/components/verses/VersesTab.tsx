@@ -31,7 +31,7 @@ export function VersesTab({ units, dailyVerses, progress, onGoToLearn }: VersesT
   return (
     <>
       <PageHeader title={t.nav.verses} detail={t.countOf(unlocked, total)} />
-      <main className="space-y-8 px-5 pt-5 pb-safe-28">
+      <main className="space-y-8 px-5 pt-5 pb-8">
         {unlocked === 0 && (
           <div className="space-y-4 pt-10 text-center">
             <Mascot mood="neutral" className="mx-auto size-24" />

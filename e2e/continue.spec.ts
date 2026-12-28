@@ -4,7 +4,7 @@ import type { Exercise } from '../src/types/lesson';
 import {
   answer,
   button,
-  continueCard,
+  continueButton,
   english,
   exodusLessons,
   expectGoodLayout,
@@ -17,6 +17,7 @@ import {
   routePicker,
   spanish,
   stat,
+  verseCard,
 } from './helpers';
 
 const { t } = spanish;
@@ -64,13 +65,13 @@ test('«Continuar» no aparece hasta empezar una lección, y retoma el ejercicio
   const problems = await openApp(page, null);
   const dialog = page.getByRole('dialog');
   await expect(routePicker(page)).toBeVisible();
-  await expect(continueCard(page)).toHaveCount(0);
+  await expect(continueButton(page)).toHaveCount(0);
 
   // Ver la intro y volver no es empezar.
   await lessonNode(page, lesson).click();
   await button(page, t.exit.open).click();
   await expect(dialog).toHaveCount(0);
-  await expect(continueCard(page)).toHaveCount(0);
+  await expect(continueButton(page)).toHaveCount(0);
 
   await lessonNode(page, lesson).click();
   await button(page, t.lesson.start).click();
@@ -79,15 +80,15 @@ test('«Continuar» no aparece hasta empezar una lección, y retoma el ejercicio
   await button(page, t.exit.open).click();
   await expect(dialog.getByText(t.exit.savedDetail)).toBeVisible();
   await button(page, t.exit.confirm).last().click();
-  await expect(continueCard(page)).toContainText('1/4');
+  await expect(continueButton(page)).toContainText('1/4');
 
   // Sigue ahí al volver a abrir la app, con lo fallado pendiente de repaso.
   await page.reload();
-  await expect(continueCard(page)).toHaveAccessibleName(
-    t.continueCard.label(lesson.title, genesis.title, t.continueCard.progress(1, 4)),
+  await expect(continueButton(page)).toHaveAccessibleName(
+    t.continueBar.label(t.continueBar.resume, lesson.title, genesis.title, t.continueBar.progress(1, 4)),
   );
   await expectNoOverflow(page);
-  await continueCard(page).click();
+  await continueButton(page).click();
   await expect(dialog.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
   await solve(page, lesson.exercises[2], true);
   await solve(page, lesson.exercises[3], true);
@@ -100,10 +101,10 @@ test('«Continuar» no aparece hasta empezar una lección, y retoma el ejercicio
   await stat(page, /^Vidas: 9 de 10/);
 
   // Terminada, toca la siguiente, desde su intro.
-  await expect(continueCard(page)).toHaveAccessibleName(
-    t.continueCard.label(next.title, genesis.title, null),
+  await expect(continueButton(page)).toHaveAccessibleName(
+    t.continueBar.label(t.continueBar.next, next.title, genesis.title, null),
   );
-  await continueCard(page).click();
+  await continueButton(page).click();
   await expect(dialog.getByText(next.verseText)).toBeVisible();
   await expectGoodLayout(page, t.lesson.start);
   expect(problems).toEqual([]);
@@ -118,7 +119,7 @@ test('cerrar la app tras fallar no deja contestar otra vez ese ejercicio', async
   await button(page, t.lesson.check).click();
   await expect(page.getByRole('dialog').getByText(t.lesson.wrong)).toBeVisible();
   await page.reload();
-  await continueCard(page).click();
+  await continueButton(page).click();
   await expect(
     page.getByRole('dialog').getByRole('heading', { name: lesson.exercises[1].prompt }),
   ).toBeVisible();
@@ -128,14 +129,14 @@ test('con la ruta completa, «Continuar» lleva a otra ruta y el mapa la sigue',
   // Un progreso guardado antes de que existiera «Continuar».
   const problems = await openWith(page, { completedLessonIds: idsOf(exodusLessons) });
   await expect(routePicker(page)).toContainText(exodus.title);
-  await expect(continueCard(page)).toHaveAccessibleName(
-    t.continueCard.label(lessons[0].title, genesis.title, null),
+  await expect(continueButton(page)).toHaveAccessibleName(
+    t.continueBar.label(t.continueBar.next, lessons[0].title, genesis.title, null),
   );
-  await continueCard(page).click();
+  await continueButton(page).click();
   await play(page, lessons[0].exercises, [true, true, true, true]);
   await button(page, t.lesson.backToMap).click();
   await expect(routePicker(page)).toContainText(genesis.title);
-  await expect(continueCard(page)).toContainText(lessons[1].title);
+  await expect(continueButton(page)).toContainText(lessons[1].title);
   expect(problems).toEqual([]);
 });
 
@@ -152,10 +153,10 @@ test('si la lección a medias cambió, se abre desde el inicio', async ({ page }
     completedLessonIds: [exodusLessons[0].id],
     inProgressLesson: { ...halfway, exerciseCount: 6 },
   });
-  await expect(continueCard(page)).toHaveAccessibleName(
-    t.continueCard.label(exodusLessons[1].title, exodus.title, null),
+  await expect(continueButton(page)).toHaveAccessibleName(
+    t.continueBar.label(t.continueBar.next, exodusLessons[1].title, exodus.title, null),
   );
-  await continueCard(page).click();
+  await continueButton(page).click();
   await play(page, exodusLessons[1].exercises, [true, true, true, true]);
   expect(problems).toEqual([]);
 });
@@ -163,20 +164,20 @@ test('si la lección a medias cambió, se abre desde el inicio', async ({ page }
 test('sin vidas se sigue una lección a medias, pero no se empieza otra', async ({ page }) => {
   const lastLesson = { completedLessonIds: [exodusLessons[0].id], inProgressLesson: halfway };
   await openWith(page, { ...lastLesson, hearts: 0 });
-  await continueCard(page).click();
+  await continueButton(page).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(t.lesson.practiceMode)).toBeVisible();
   await solve(page, exodusLessons[1].exercises[2], true);
   await solve(page, exodusLessons[1].exercises[3], true);
   await button(page, t.lesson.backToMap).click();
-  await continueCard(page).click();
+  await continueButton(page).click();
   await expect(dialog.getByRole('heading', { name: t.noHearts.title })).toBeVisible();
 });
 
 test('con todo completado no hay «Continuar», ni siquiera al dejar un repaso', async ({ page }) => {
   await openWith(page, { completedLessonIds: idsOf(lessons) });
   await expect(routePicker(page)).toBeVisible();
-  await expect(continueCard(page)).toHaveCount(0);
+  await expect(continueButton(page)).toHaveCount(0);
   const last = spanish.lessonsOf(spanish.routes.at(-1)!)[0];
   await lessonNode(page, last).click();
   await button(page, t.lesson.start).click();
@@ -184,11 +185,19 @@ test('con todo completado no hay «Continuar», ni siquiera al dejar un repaso',
   await expect(page.getByRole('dialog').getByText(t.exit.detail)).toBeVisible();
   await button(page, t.exit.confirm).last().click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(continueCard(page)).toHaveCount(0);
+  await expect(continueButton(page)).toHaveCount(0);
 });
 
+/** Lo que mide el botón y dónde quedan la cabecera y la barra de pestañas. */
+async function measure(page: Page) {
+  const main = (await continueButton(page).boundingBox())!;
+  const nav = (await page.getByRole('navigation').boundingBox())!;
+  const header = (await page.locator('header').first().boundingBox())!;
+  return { main, nav, headerEnd: header.y + header.height };
+}
+
 for (const edition of [spanish, english, portuguese]) {
-  test(`«Continuar» va entre el versículo y la ruta, y se ve entero (${edition.language})`, async ({
+  test(`el botón principal queda fijo sobre las pestañas y no tapa ninguna lección (${edition.language})`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -197,27 +206,87 @@ for (const edition of [spanish, english, portuguese]) {
       { completedLessonIds: [exodusLessons[0].id], inProgressLesson: halfway },
       edition.language,
     );
-    const card = continueCard(page);
+    const main = continueButton(page);
     const lesson = edition.lessons.find(({ id }) => id === halfway.lessonId)!;
-    const { title, label, progress } = edition.t.continueCard;
-    await expect(card).toContainText(title);
-    await expect(card).toHaveAccessibleName(label(lesson.title, edition.routes[1].title, progress(2, 4)));
-    await expectNoOverflow(page);
-    const order = await page
-      .locator('main > button')
-      .evaluateAll((all) => all.map((element) => element.hasAttribute('data-continue')));
-    expect(order).toEqual([false, true, false]);
-    // Con el teclado queda a la vista, sin que lo tapen la cabecera ni la barra de abajo.
-    await card.focus();
-    const box = (await card.boundingBox())!;
-    const header = (await page.locator('header').first().boundingBox())!;
-    const nav = (await page.getByRole('navigation').boundingBox())!;
-    expect(box.y).toBeGreaterThanOrEqual(header.y + header.height);
-    expect(box.y + box.height).toBeLessThanOrEqual(nav.y);
+    const { resume, label, progress } = edition.t.continueBar;
+    await expect(main).toHaveAccessibleName(
+      label(resume, lesson.title, edition.routes[1].title, progress(2, 4)),
+    );
+    const lastNode = lessonNode(page, edition.lessonsOf(edition.routes[1]).at(-1)!);
+
+    // También con la letra más grande en el teléfono.
+    for (const fontSize of ['16px', '20px']) {
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(main).toContainText(resume);
+      await expect(main).toContainText(`${lesson.title} · 2/4`);
+      await expect(main).toBeInViewport({ ratio: 0.99 });
+      await expectNoOverflow(page);
+      const isClipped = await main.evaluate((element) => element.scrollHeight > element.clientHeight);
+      expect(isClipped).toBe(false);
+      const top = await measure(page);
+      expect(top.main.height).toBeGreaterThanOrEqual(52);
+      expect(top.main.y + top.main.height).toBeLessThanOrEqual(top.nav.y);
+
+      // Al final de la página, el botón no se ha movido y la última lección se ve entera por encima.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      const end = await measure(page);
+      // El navegador redondea a medio píxel al desplazarse.
+      expect(Math.abs(end.main.y - top.main.y)).toBeLessThanOrEqual(1);
+      const node = (await lastNode.boundingBox())!;
+      expect(node.y + node.height).toBeLessThanOrEqual(end.main.y);
+    }
+
+    await main.focus();
     await page.keyboard.press('Enter');
     await expect(
       page.getByRole('dialog').getByRole('heading', { name: lesson.exercises[2].prompt }),
     ).toBeVisible();
     expect(problems).toEqual([]);
   });
+
+  test(`la tarjeta del versículo dice qué hacer y cambia al completarlo (${edition.language})`, async ({
+    page,
+  }) => {
+    const problems = await openWith(page, { completedLessonIds: [exodusLessons[0].id] }, edition.language);
+    const { cardTitle, practice, done, again } = edition.t.dailyVerse;
+    const card = verseCard(page);
+    const text = await card.innerText();
+    const verse = edition.dailyVerses.find((candidate) => text.includes(candidate.text))!;
+    await expect(card.getByRole('heading', { name: cardTitle })).toBeVisible();
+    await expect(card).not.toContainText(done);
+    const action = card.getByRole('button', { name: practice, exact: true });
+    expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expectNoOverflow(page);
+
+    // Tocar el texto también lo abre.
+    await card.click({ position: { x: 40, y: 70 } });
+    await play(page, verse.exercises, [true, true], true, edition);
+    await button(page, edition.t.lesson.backToMap).click();
+    await expect(card).toContainText(done);
+    await expect(card).toContainText(verse.text);
+    await expect(action).toHaveCount(0);
+    const reopen = card.getByRole('button', { name: again, exact: true });
+    expect((await reopen.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expectNoOverflow(page);
+    await reopen.click();
+    await expect(page.getByRole('dialog').getByText(verse.text)).toBeVisible();
+    expect(problems).toEqual([]);
+  });
 }
+
+test('el botón principal solo está en Aprender, y con el teclado no tapa las lecciones', async ({ page }) => {
+  await openWith(page, { completedLessonIds: idsOf(exodusLessons) });
+  await expect(continueButton(page)).toContainText(t.continueBar.next);
+  for (const lesson of exodusLessons) {
+    await lessonNode(page, lesson).focus();
+    const { main, headerEnd } = await measure(page);
+    const node = (await lessonNode(page, lesson).boundingBox())!;
+    expect(node.y + node.height).toBeLessThanOrEqual(main.y);
+    expect(node.y).toBeGreaterThanOrEqual(headerEnd);
+  }
+  for (const id of ['verses', 'profile'] as const) {
+    await button(page, t.nav[id]).click();
+    await expect(continueButton(page)).toHaveCount(0);
+  }
+});

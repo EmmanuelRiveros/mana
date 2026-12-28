@@ -383,10 +383,10 @@ for (const [index, day] of ['2026-12-22', '2026-12-23', '2026-12-24'].entries())
     await expect(page.getByRole('dialog').getByText('+5')).toBeVisible();
     await expect(page.getByRole('dialog').getByText('50 %')).toBeVisible();
     await button(page, 'Volver al mapa').click();
-    await expect(verseCard(page)).toContainText('Completado');
+    await expect(verseCard(page)).toContainText('Completado hoy');
     await expectNoOverflow(page);
     await page.clock.runFor(24 * 60 * 60 * 1000);
-    await expect(verseCard(page)).toContainText('Pendiente');
+    await expect(verseCard(page)).toContainText('Practicar este versículo');
     await expect(verseCard(page)).not.toContainText(verse.text);
     expect(problems).toEqual([]);
   });
@@ -404,7 +404,7 @@ test('a medianoche cambia el versículo, aunque haya una práctica abierta', asy
   await page.clock.runFor(30_000);
   await stat(page, 'Experiencia: 5 XP');
   await expect(verseCard(page)).not.toContainText(verse.text);
-  await expect(verseCard(page)).toContainText('Pendiente');
+  await expect(verseCard(page)).toContainText('Practicar este versículo');
 });
 
 test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenciar', async ({ page }) => {
@@ -633,7 +633,7 @@ test('cambiar de idioma conserva el progreso y el versículo del día', async ({
   await page.locator('label', { hasText: 'Español' }).click();
   await button(page, 'Aprender').click();
   await stat(page, 'Experiencia: 30 XP');
-  await expect(verseCard(page)).toContainText('Completado');
+  await expect(verseCard(page)).toContainText('Completado hoy');
   await button(page, 'Versículos').click();
   await expect(page.getByText(dailyVerses[index].text)).toBeVisible();
 });

@@ -34,6 +34,16 @@
     scroll-padding-block: 5rem calc(6rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* En Aprender, además, está el botón «Continuar» o «Siguiente lección». */
+  html:has([data-continue]) {
+    scroll-padding-bottom: calc(11rem + env(safe-area-inset-bottom, 0px));
+
+    /* En horizontal queda poco alto: solo lo justo, para que la lección quepa entera. */
+    @variant short {
+      scroll-padding-block: 4rem calc(8.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
   body {
     @apply bg-cream text-stone-800 antialiased;
   }

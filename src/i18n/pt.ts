@@ -22,11 +22,19 @@ export const pt: Messages = {
     paused: 'Sua sequência está descansando',
     pausedDetail: 'Pratique alguns minutos hoje e comece uma nova.',
   },
-  dailyVerse: { title: 'Versículo do dia', done: 'Concluído', pending: 'Pendente' },
-  continueCard: {
-    title: 'Continuar',
+  dailyVerse: {
+    title: 'Versículo do dia',
+    cardTitle: 'Versículo e prática de hoje',
+    practice: 'Praticar este versículo',
+    done: 'Concluído hoje',
+    again: 'Praticar de novo',
+  },
+  continueBar: {
+    resume: 'Continuar',
+    next: 'Próxima lição',
     progress: (done, total) => `${done} de ${total} exercícios`,
-    label: (lesson, route, progress) => `Continuar: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
+    label: (title, lesson, route, progress) =>
+      `${title}: ${lesson}. ${route}${progress ? `. ${progress}` : ''}`,
   },
   map: {
     status: { locked: 'Bloqueada', available: 'Começar', completed: 'Concluída' },

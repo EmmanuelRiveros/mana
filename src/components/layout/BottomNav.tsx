@@ -17,10 +17,7 @@ interface BottomNavProps {
 export function BottomNav({ current, onChange }: BottomNavProps) {
   const t = useMessages();
   return (
-    <nav
-      aria-label={t.nav.label}
-      className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-md border-t-2 border-stone-200 bg-cream"
-    >
+    <nav aria-label={t.nav.label} className="border-t border-stone-200">
       <ul className="flex gap-1 px-1.5 pt-1.5 pb-safe-1.5">
         {TABS.map(({ id, icon: Icon }) => {
           const active = id === current;

@@ -32,7 +32,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/data/pt/`               | Los mismos archivos en portugués brasileño, menos `artworks.json`               |
 | `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                              |
 | `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                                         |
-| `src/lib/continueLesson.ts`  | A qué lección lleva «Continuar» y qué se guarda de una a medias                 |
+| `src/lib/continueLesson.ts`  | A qué lección lleva el botón fijo de Aprender y qué se guarda de una a medias   |
 | `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida                     |
 | `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                                       |
 | `src/lib/unitThemes.ts`      | Colores de cada `colorTheme`                                                    |

@@ -1,4 +1,4 @@
-import { Sun } from 'lucide-react';
+import { ArrowRight, Check, Sun } from 'lucide-react';
 import { useMessages } from '../../hooks/useLanguage';
 import type { DailyVerse } from '../../types/lesson';
 import { Citation } from '../layout/Citation';
@@ -9,33 +9,44 @@ interface DailyVerseCardProps {
   onOpen: () => void;
 }
 
+/**
+ * El versículo de hoy con su botón para practicarlo. Tocar cualquier parte de la tarjeta también lo abre: el
+ * `::after` del botón la cubre entera. Por eso el botón no lleva `relative` ni se mueve al pulsarlo.
+ */
 export function DailyVerseCard({ verse, done, onOpen }: DailyVerseCardProps) {
   const t = useMessages();
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="block w-full rounded-2xl border-2 border-b-4 border-amber-300 bg-amber-50 p-4 text-left active:mb-0.5 active:translate-y-0.5 active:border-b-2"
-    >
-      <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <span className="flex items-center gap-2 font-bold whitespace-nowrap text-amber-900">
-          <Sun aria-hidden className="size-5" />
-          {t.dailyVerse.title}
-        </span>
-        {done ? (
-          <span className="rounded-full bg-emerald-700 px-3 py-1 text-sm font-bold text-white">
-            {t.dailyVerse.done}
-          </span>
-        ) : (
-          <span className="rounded-full bg-white px-3 py-1 text-sm font-bold text-amber-900">
-            {t.dailyVerse.pending}
-          </span>
-        )}
-      </span>
-      <span className="mt-3 block font-serif text-lg leading-snug">{verse.text}</span>
-      <span className="mt-2 block text-sm text-stone-600">
+    <article data-daily-verse className="relative rounded-2xl border border-stone-300 bg-white p-4">
+      <h2 className="flex items-center gap-2 font-bold">
+        <Sun aria-hidden className="size-5 shrink-0 text-amber-700" />
+        {t.dailyVerse.cardTitle}
+      </h2>
+      <p className="mt-3 font-serif text-lg leading-snug">{verse.text}</p>
+      <p className="mt-2 text-sm text-stone-600">
         <Citation reference={verse.reference} />
-      </span>
-    </button>
+      </p>
+      <div
+        className={`mt-3 flex flex-wrap items-center justify-between gap-x-3 ${done ? '-mb-2 border-t border-stone-200 pt-1' : ''}`}
+      >
+        {done && (
+          <p className="flex items-center gap-1.5 font-bold text-emerald-800">
+            {t.dailyVerse.done}
+            <Check aria-hidden className="size-5 shrink-0" strokeWidth={3} />
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={onOpen}
+          className={`flex items-center justify-center gap-2 font-bold after:absolute after:inset-0 after:rounded-2xl ${
+            done
+              ? 'min-h-11 text-stone-600 underline underline-offset-4 active:text-stone-900'
+              : 'min-h-12 w-full bg-amber-100 px-4 py-2 text-amber-900 hover:bg-amber-200 active:bg-amber-200'
+          }`}
+        >
+          {done ? t.dailyVerse.again : t.dailyVerse.practice}
+          {!done && <ArrowRight aria-hidden className="size-5 shrink-0" />}
+        </button>
+      </div>
+    </article>
   );
 }

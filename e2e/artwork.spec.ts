@@ -6,7 +6,7 @@ import {
   answer,
   button,
   chooseRoute,
-  continueCard,
+  continueButton,
   english,
   expectGoodLayout,
   expectNoOverflow,
@@ -105,7 +105,7 @@ for (const edition of EDITIONS) {
         const problems = await openWith(page, edition, lesson.id, index);
         const requests: string[] = [];
         page.on('request', (request) => requests.push(request.url()));
-        await continueCard(page).click();
+        await continueButton(page).click();
         const dialog = page.getByRole('dialog');
         await expect(dialog.getByRole('heading', { name: exercise.prompt })).toBeVisible();
         await answer(page, exercise, true, edition);
@@ -169,7 +169,7 @@ test('si el cuadro no carga, no queda ningún hueco y la lección sigue', async 
   page.on('pageerror', (error) => crashes.push(error));
   await page.route('**/art/**', (route) => route.abort());
   await openWith(page, edition, withArtwork.id, artworkIndex);
-  await continueCard(page).click();
+  await continueButton(page).click();
   const failed = page.waitForEvent('requestfailed', (request) => request.url().includes('/art/'));
   await answer(page, withArtwork.exercises[artworkIndex], true);
   await button(page, edition.t.lesson.check).click();
