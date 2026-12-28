@@ -33,12 +33,12 @@ export default defineConfig({
   base: './',
   build: {
     rolldownOptions: {
-      // Las librerías y los contornos del mapa van en su propio archivo: cambian poco y el de la app no crece con ellos.
+      // Las librerías y el contenido van en su propio archivo: así el de la app no crece con ellos.
       output: {
         codeSplitting: {
           groups: [
             { name: 'vendor', test: /node_modules/ },
-            { name: 'map', test: /data[\\/]map\.json/ },
+            { name: 'content', test: /src[\\/]data[\\/].+\.json/ },
           ],
         },
       },
