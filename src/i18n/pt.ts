@@ -78,6 +78,14 @@ export const pt: Messages = {
     explanation: 'Ouvir a explicação',
     stop: 'Parar a leitura',
   },
+  passage: {
+    open: (citation) => `Ler ${citation}`,
+    smaller: 'Diminuir a letra',
+    larger: 'Aumentar a letra',
+    loading: 'Abrindo a passagem…',
+    failed: 'Não conseguimos abrir esta passagem. Verifique sua conexão e tente de novo.',
+    retry: 'Tentar de novo',
+  },
   heartPractice: {
     label: 'Prática de recuperação',
     title: 'Recupere uma vida',

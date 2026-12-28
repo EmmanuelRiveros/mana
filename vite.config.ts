@@ -49,8 +49,8 @@ export default defineConfig({
       // El resto de public/ que hace falta sin conexión. Los íconos del manifest ya se incluyen solos.
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
-        // Los audios y los cuadros pesan mucho para descargarlos al instalar: cada uno se guarda al usarlo.
-        globIgnores: ['**/node_modules/**/*', 'audio/**', 'art/**'],
+        // Los audios y los cuadros pesan mucho para descargarlos al instalar: cada uno se guarda al usarlo. Los pasajes, igual.
+        globIgnores: ['**/node_modules/**/*', 'audio/**', 'art/**', 'passages/**'],
         // Sin esto, los que se usan en la primera visita no se guardarían.
         clientsClaim: true,
         runtimeCaching: [
@@ -73,6 +73,25 @@ export default defineConfig({
               cacheName: 'mana-art-1',
               expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
               cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'image/webp' } },
+            },
+          },
+          {
+            urlPattern: /\/passages\/\w+\.json$/,
+            handler: 'CacheFirst',
+            options: {
+              // Al cambiar los pasajes ya publicados hay que subir el número, igual que con los audios.
+              cacheName: 'mana-passages-1',
+              expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
+              // Como con los audios, pero el tipo puede llevar detrás el juego de caracteres.
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) =>
+                    response.status === 200 &&
+                    response.headers.get('Content-Type')?.startsWith('application/json')
+                      ? response
+                      : null,
+                },
+              ],
             },
           },
         ],

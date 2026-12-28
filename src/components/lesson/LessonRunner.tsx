@@ -115,6 +115,8 @@ export function LessonRunner({
   const { hearts } = useHearts();
   const language = useLanguage();
   const autoRead = useSettingsStore((settings) => settings.autoRead);
+  /** La explicación que está a punto de leerse sola. */
+  const explanationTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const turn: Turn | undefined = turns[step - 1];
   const finished = step > turns.length;
@@ -145,12 +147,12 @@ export function LessonRunner({
   useEffect(() => {
     if (!autoRead || !checked || !turn) return;
     const { key, text } = narrateExplanation(turn.exercise);
-    const timer = setTimeout(() => {
+    explanationTimer.current = setTimeout(() => {
       // Si en la pausa se tocó la bocina o se dejó la app, no hay nada que empezar.
       if (getSpeakingKey() === null && !document.hidden) void speak(key, text, language);
     }, EXPLANATION_DELAY_MS);
-    // «Continuar» o salir durante la pausa la cancelan. Si ya suena, la detiene `useStopSpeaking`.
-    return () => clearTimeout(timer);
+    // «Continuar», salir o abrir la cita durante la pausa la cancelan. Si ya suena, la detiene `useStopSpeaking`.
+    return () => clearTimeout(explanationTimer.current);
   }, [checked]);
 
   /**
@@ -326,7 +328,12 @@ export function LessonRunner({
         </AnimatePresence>
 
         {turn && checked ? (
-          <FeedbackBanner exercise={turn.exercise} isCorrect={answer === true} onContinue={goToNext} />
+          <FeedbackBanner
+            exercise={turn.exercise}
+            isCorrect={answer === true}
+            onReadPassage={() => clearTimeout(explanationTimer.current)}
+            onContinue={goToNext}
+          />
         ) : (
           <footer className="relative shrink-0">
             {/* Difumina el texto que sigue por debajo, para que no quede cortado contra el botón. */}

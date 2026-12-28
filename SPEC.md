@@ -24,7 +24,7 @@ Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprend
 - **Animaciones:** `framer-motion`, con transiciones nativas de Tailwind donde basten
 - **Sonidos:** Web Audio API, sin archivos de audio
 - **Lectura en voz alta:** archivos `.mp3` generados con Qwen3-TTS 1.7B Base y, donde falten, la voz del dispositivo (`speechSynthesis`)
-- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura y los cuadros, que se guardan uno a uno al usarlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
+- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura, los cuadros y los pasajes, que se guardan al usarlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
 - **Alojamiento:** Vercel (`vercel.json`)
 
 ---
@@ -152,7 +152,8 @@ export interface DailyVerse {
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
 - **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo y una nota opcional. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
 - **Glosario.** `glossary.json`, uno por idioma, sigue los tipos de `src/types/glossary.ts`. `terms` son las formas que se subrayan, escritas tal como salen en los textos, y `exceptions`, las frases que las contienen pero hablan de otra cosa (en portugués, «arca do tesouro» no es el arca de Noé). Las dos cambian con el idioma; `id`, categoría, pasajes, lecciones relacionadas y qué campos opcionales hay van a la par. `relatedLessons` solo admite lecciones donde la palabra aparece de verdad. Lo que se discute se dice en `disclaimer`. Los textos son redacción propia.
-- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+- **Pasajes.** `public/passages/{idioma}.json` tiene el texto de cada pasaje que citan las intros y los ejercicios, y solo de esos. No se escribe a mano: `npm run extract:passages` lo copia letra por letra de `sources/`. Cada uno sigue el tipo de `src/types/passage.ts`, y su `id` (ej. `LUK 23:33-53`) es el mismo en todos los idiomas. `src/data/passageHighlights.json` dice qué versículos se destacan en un rango largo, para todos los idiomas a la vez. Una cita cuyo texto no sea de fiar en `sources/` va en `EXCLUDED` (`scripts/passages.ts`) con su motivo, y en la app se ve como texto normal. Hoy solo hay una: Mateus 5:43-44 en portugués, porque el versículo 44 de `sources/blivre.json` termina con un trozo de una nota al pie.
+- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, las citas, los pasajes y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
 
@@ -168,6 +169,7 @@ mana-app/
 │   ├── bsb.json               # Lo mismo con la BSB, para el inglés
 │   └── blivre.json            # Lo mismo con la BLIVRE, para el portugués
 ├── public/audio/{idioma}/     # Audios de la lectura en voz alta
+├── public/passages/           # Los pasajes citados, uno por idioma. Los genera scripts/extract-passages.ts
 ├── public/art/                # Los cuadros, en WebP. Los mismos para todos los idiomas
 ├── scripts/                   # Comprobación de datos, importación de las Biblias, y generación de audios
 │   └── voice/                 # La voz de referencia y su texto
@@ -183,6 +185,7 @@ mana-app/
     │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── glossary/          # AnnotatedText (palabras subrayadas), GlossaryPeek (globo), GlossarySheet (ficha), ExploreTab, CategoryLabel
+    │   ├── passage/           # PassageLink (la cita que se toca), PassageSheet (panel de lectura), ReadingSizeButtons
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
     │   ├── report/            # ReportDialog (enviar una sugerencia o avisar de un error)
@@ -196,6 +199,7 @@ mana-app/
     │   ├── artworks.json      # Los cuadros: imagen, autor, año, fuente y licencia. Uno para todos los idiomas
     │   ├── artworkTexts.json  # Título, texto alternativo y nota de cada cuadro
     │   ├── glossary.json      # Lugares, palabras clave y notas históricas
+    │   ├── passageHighlights.json # Versículos que se destacan en los pasajes largos. Uno para todos los idiomas
     │   ├── en/                # Los mismos archivos en inglés, menos artworks.json
     │   ├── pt/                # Los mismos archivos en portugués brasileño, menos artworks.json
     │   └── index.ts           # Reúne el contenido de cada idioma y le da sus tipos
@@ -208,7 +212,7 @@ mana-app/
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
     ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, «Continuar», práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
     ├── store/
-    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura, ruta elegida y si ya se vio la guía
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura, tamaño de letra de los pasajes, ruta elegida y si ya se vio la guía
     │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, última lección, nombre y avatar
     ├── types/
     │   ├── lesson.ts
@@ -326,6 +330,17 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 - Nada de esto cambia la lección ni detiene la lectura en voz alta.
 - **Pestaña «Explorar»:** todas las entradas, con un buscador que no distingue acentos ni mayúsculas (título, apodo, formas y definición breve) y filtros por tipo. Se conservan al cambiar de pestaña, hasta cerrar la app.
 
+### Leer el pasaje de una cita
+
+La cita de la intro y la de la explicación, tras responder, se tocan para leer el pasaje encima de la lección. Nunca hay una en enunciados, fichas ni opciones.
+
+- **La cita** (`PassageLink`): un libro abierto y un subrayado punteado, con 44 px de alto para el dedo. Abrirla detiene la lectura en voz alta y cancela la explicación que estuviera a punto de leerse sola. Al cerrar no vuelve a empezar.
+- **El panel** (`PassageSheet`): la referencia, la traducción, un versículo por párrafo con su número y, al pie, la atribución y la licencia, que salen de `about.json`. En los rangos con destacados, esos versículos llevan una franja y un fondo ámbar suave.
+- **Letra:** empieza en 18 px con interlineado 1.65. «A−» y «A+» la cambian entre 4 tamaños, y se recuerda en `useSettingsStore` (`readingSize`).
+- Se cierra con `×`, tocando fuera o con `Escape`, y el foco vuelve a la cita. Soltar fuera un texto seleccionado no lo cierra. Aparece sin moverse.
+- **Sin conexión:** el archivo del idioma se descarga al abrir la primera lección y queda guardado. Si aún no está y no hay conexión, el panel lo explica y ofrece «Reintentar».
+- No es una Biblia completa: no se puede pasar a otros capítulos. Las palabras del glosario no se subrayan aquí.
+
 ### Perfil
 
 Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
@@ -439,7 +454,7 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 - **Archivo usado:** https://raw.githubusercontent.com/seven1m/open-bibles/master/spa-vbl.usfx.xml
 - **Licencia:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Permite compartir y adaptar el texto, también con fines comerciales, si se cumplen estas reglas:
   1. Dar crédito, enlazar la licencia e indicar los cambios, sin dar a entender que los autores respaldan la app. Lo cumple la pantalla «Acerca de».
-  2. Publicar con la misma licencia lo que se adapte del texto. Por eso los archivos con texto de la VBL (`units.json`, `dailyVerses.json` y `sources/vbl.json`) llevan CC BY-SA 4.0.
+  2. Publicar con la misma licencia lo que se adapte del texto. Por eso los archivos con texto de la VBL (`units.json`, `dailyVerses.json`, `public/passages/es.json` y `sources/vbl.json`) llevan CC BY-SA 4.0.
 - **Contradicción en la fuente:** la portada del archivo permite derivados con la licencia anterior, pero más abajo dice que «el texto no debe ser cambiado». Por prudencia, cada versículo se muestra completo y sin cambios, y los ejercicios solo ocultan o desordenan palabras para practicar. Antes de publicar la app conviene confirmarlo en info@freebibleministry.org.
 
 ### Inglés

@@ -9,6 +9,7 @@ import {
   checkRoutes,
   checkTranslation,
 } from './content-rules';
+import { checkHighlights, checkPassageParity, checkPassages, collectReferences } from './passages';
 
 /** La carpeta de cada idioma y la Biblia de donde salen sus citas. */
 const EDITIONS: Record<Language, { folder: string; bible: string }> = {
@@ -33,11 +34,14 @@ async function readContent(language: Language) {
 const artworks = await readJson('../src/data/artworks.json');
 const artworkFiles = await readdir(new URL('../public/art', import.meta.url));
 const spanish = await readContent('es');
-const errors: string[] = [];
+const readPassages = (language: Language) => readJson(`../public/passages/${language}.json`);
+const spanishPassages = await readPassages('es');
+const errors = checkHighlights(await readJson('../src/data/passageHighlights.json'), spanishPassages);
 for (const language of LANGUAGES) {
   const content = await readContent(language);
   const { routes, units, dailyVerses, achievements, artworkTexts, glossary } = content;
   const bible = await readJson(`../sources/${EDITIONS[language].bible}.json`);
+  const passages = await readPassages(language);
   errors.push(
     ...[
       ...checkContent(units, dailyVerses, bible, language),
@@ -46,6 +50,8 @@ for (const language of LANGUAGES) {
       ...checkArtworks(artworks, artworkTexts, units, dailyVerses, artworkFiles),
       ...checkGlossary(glossary, units, bible, language),
       ...checkTranslation(spanish, content),
+      ...checkPassages(passages, collectReferences(units, dailyVerses), bible, language),
+      ...checkPassageParity(spanishPassages, passages, language),
     ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
   );
 }
@@ -57,5 +63,5 @@ const checked = LANGUAGES.map(
   (language) => `${LANGUAGE_NAMES[language]} (${EDITIONS[language].bible.toUpperCase()})`,
 );
 console.log(
-  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, citas y paridad en ${checked.join(', ')}.`,
+  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, citas, pasajes y paridad en ${checked.join(', ')}.`,
 );
