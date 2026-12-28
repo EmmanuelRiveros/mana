@@ -29,7 +29,9 @@ export function AboutDialog({ about, artworks, onClose }: AboutDialogProps) {
 
       <Section title={t.about.credits}>
         {bible.credits.map((line) => (
-          <p key={line}>{line}</p>
+          <p key={line} className="wrap-anywhere">
+            {line}
+          </p>
         ))}
         <p>
           {t.about.license} <ExternalLink href={bible.licenseUrl}>{bible.licenseName}</ExternalLink>
