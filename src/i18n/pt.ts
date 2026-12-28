@@ -76,8 +76,6 @@ export const pt: Messages = {
     prompt: 'Ouvir o enunciado',
     statement: 'Ouvir a afirmação',
     explanation: 'Ouvir a explicação',
-    listen: 'Ouvir',
-    stopShort: 'Parar',
     stop: 'Parar a leitura',
   },
   heartPractice: {

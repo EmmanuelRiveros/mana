@@ -76,8 +76,6 @@ export const en: Messages = {
     prompt: 'Listen to the question',
     statement: 'Listen to the statement',
     explanation: 'Listen to the explanation',
-    listen: 'Listen',
-    stopShort: 'Stop',
     stop: 'Stop reading',
   },
   heartPractice: {

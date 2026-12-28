@@ -75,9 +75,6 @@ export const es = {
     prompt: 'Escuchar el enunciado',
     statement: 'Escuchar la afirmación',
     explanation: 'Escuchar la explicación',
-    /** Junto al icono, donde hay sitio. `explanation` y `stop` empiezan igual. */
-    listen: 'Escuchar',
-    stopShort: 'Detener',
     stop: 'Detener la lectura',
   },
   heartPractice: {

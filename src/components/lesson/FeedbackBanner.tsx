@@ -67,8 +67,8 @@ function Banner({ verdict, className, ref, action, children }: BannerProps) {
           <Icon aria-hidden className="size-6" />
         </motion.span>
         <p className="mr-auto">{t.lesson[verdict]}</p>
-        {action}
         <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden" />
+        {action}
       </div>
       {children}
     </motion.div>
@@ -94,7 +94,7 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
       verdict={verdict}
       className="flex max-h-[70dvh] min-h-0 flex-col pt-4 pb-safe-6 short:pt-2"
       // Arriba, lejos de «Continuar»: pegada a él se tocaba una cosa por la otra.
-      action={<SpeakButton caption narration={narrateExplanation(exercise)} label={t.speech.explanation} />}
+      action={<SpeakButton narration={narrateExplanation(exercise)} label={t.speech.explanation} />}
     >
       {/* Si no cabe todo, se desplaza solo esto: «Continuar» queda siempre a la vista. */}
       <div className="-mx-5 mt-2 min-h-0 overflow-y-auto px-5 pb-1.5">
