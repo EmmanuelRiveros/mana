@@ -24,7 +24,7 @@ Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprend
 - **Animaciones:** `framer-motion`, con transiciones nativas de Tailwind donde basten
 - **Sonidos:** Web Audio API, sin archivos de audio
 - **Lectura en voz alta:** archivos `.mp3` generados con Qwen3-TTS 1.7B Base y, donde falten, la voz del dispositivo (`speechSynthesis`)
-- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura y los cuadros, que se guardan uno a uno al usarlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
+- **PWA:** `vite-plugin-pwa`. Toda la app se guarda para usarla sin conexión, menos los audios de lectura, los cuadros y los pasajes, que se guardan al usarlos. Una versión nueva se instala sola, pero nunca con una lección u otro panel abierto (`src/lib/appUpdate.ts`)
 - **Alojamiento:** Vercel (`vercel.json`)
 
 ---
@@ -153,7 +153,8 @@ export interface DailyVerse {
 - **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo y una nota opcional. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
 - **Glosario.** `glossary.json`, uno por idioma, sigue los tipos de `src/types/glossary.ts`. `terms` son las formas que se subrayan, escritas tal como salen en los textos, y `exceptions`, las frases que las contienen pero hablan de otra cosa (en portugués, «arca do tesouro» no es el arca de Noé). Las dos cambian con el idioma; `id`, categoría, pasajes, lecciones relacionadas y qué campos opcionales hay van a la par. `relatedLessons` solo admite lecciones donde la palabra aparece de verdad. Lo que se discute se dice en `disclaimer`. Los textos son redacción propia.
 - **Mapa.** Cada lugar del glosario lleva `coords`, `mapRegion` (`holy_land` o `near_east`) y, si su sitio se discute, `coordsNote`, que dice qué marca el punto. `routeRef` une dos lugares del mismo mapa con la distancia por el camino, una nota y, solo si está documentado, el desnivel (`elevation`). Entre idiomas solo cambian las notas. `map.json` (contornos) y `mapWaters.json` (nombres de las aguas, en los 3 idiomas) son uno para todos.
-- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, el mapa, las citas y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
+- **Pasajes.** `public/passages/{idioma}.json` tiene el texto de cada pasaje que citan las intros y los ejercicios, y solo de esos. No se escribe a mano: `npm run extract:passages` lo copia de `sources/`. Cada uno sigue el tipo de `src/types/passage.ts`, y su `id` (ej. `LUK 23:33-53`) es el mismo en todos los idiomas. `src/data/passageHighlights.json` dice qué versículos se destacan en un rango largo, para todos los idiomas a la vez. Las únicas diferencias con `sources/` están en `CORRECTIONS` (`scripts/passages.ts`), una lista cerrada y solo de formato: espacios que faltan en 17 versículos de la VBL y el final de una nota al pie que se coló en Mateus 5:44, en portugués. Una cita sin pasaje se vería como texto normal, sin poder tocarse.
+- **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, el mapa, las citas, los pasajes y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
 
@@ -169,6 +170,7 @@ mana-app/
 │   ├── bsb.json               # Lo mismo con la BSB, para el inglés
 │   └── blivre.json            # Lo mismo con la BLIVRE, para el portugués
 ├── public/audio/{idioma}/     # Audios de la lectura en voz alta
+├── public/passages/           # Los pasajes citados, uno por idioma. Los genera scripts/extract-passages.ts
 ├── public/art/                # Los cuadros, en WebP. Los mismos para todos los idiomas
 ├── scripts/                   # Comprobación de datos, importación de las Biblias, y generación de audios
 │   └── voice/                 # La voz de referencia y su texto
@@ -185,6 +187,7 @@ mana-app/
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── glossary/          # AnnotatedText (palabras subrayadas), GlossaryPeek (globo), GlossarySheet (ficha), ExploreTab, CategoryLabel
     │   ├── atlas/             # BibleMap (el dibujo), MapExplorer (mapa de «Explorar»), MiniMap, PlaceLocation y ElevationProfile (desnivel)
+    │   ├── passage/           # PassageLink (la cita que se toca), PassageSheet (panel de lectura), ReadingSizeButtons
     │   ├── profile/           # ProfileTab, StatsGrid, AchievementMedal, SettingsSection, LanguagePicker, AutoReadSwitch, Avatar y sus paneles
     │   ├── exercises/         # Un componente modular por cada ExerciseType
     │   ├── report/            # ReportDialog (enviar una sugerencia o avisar de un error)
@@ -198,6 +201,7 @@ mana-app/
     │   ├── artworks.json      # Los cuadros: imagen, autor, año, fuente y licencia. Uno para todos los idiomas
     │   ├── artworkTexts.json  # Título, texto alternativo y nota de cada cuadro
     │   ├── glossary.json      # Lugares, palabras clave y notas históricas
+    │   ├── passageHighlights.json # Versículos que se destacan en los pasajes largos. Uno para todos los idiomas
     │   ├── map.json           # Contornos del mapa, generados con scripts/import-map.ts
     │   ├── mapWaters.json     # Nombres de mares, lagos y ríos en cada idioma
     │   ├── en/                # Los mismos archivos en inglés, menos artworks.json y los del mapa
@@ -212,7 +216,7 @@ mana-app/
     │   └── useHeld.ts         # Retiene el XP y la racha hasta volver al mapa, para que se vea el salto
     ├── lib/                   # Reglas sin interfaz: fechas, versículo del día, progreso, rutas, «Continuar», práctica de recuperación, logros, colores, animaciones, sonidos y lectura en voz alta
     ├── store/
-    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura, ruta elegida y si ya se vio la guía
+    │   ├── useSettingsStore.ts # Ajustes del dispositivo: idioma, sonidos, lectura automática, velocidad de lectura, tamaño de letra de los pasajes, ruta elegida y si ya se vio la guía
     │   └── useProgressStore.ts # Racha, XP, vidas, lecciones y versículos completados, última lección, nombre y avatar
     ├── types/
     │   ├── lesson.ts
@@ -341,6 +345,17 @@ Un SVG dibujado en el dispositivo con coordenadas reales, sin conexión ni servi
 - Tocar el mini-mapa o «Ver en el mapa» lleva al mapa completo, con el lugar elegido. Dentro de una lección no se ofrece, porque habría que salir de ella. _(Supuesto)_
 - **Contornos:** Natural Earth 1:10m, versión 5.1.2, en dominio público (https://www.naturalearthdata.com). `scripts/import-map.ts` descarga una copia fija, comprueba su huella, y la recorta y simplifica. Son los contornos de hoy, y «Acerca de» lo aclara.
 
+### Leer el pasaje de una cita
+
+La cita de la intro y la de la explicación, tras responder, se tocan para leer el pasaje encima de la lección. Nunca hay una en enunciados, fichas ni opciones.
+
+- **La cita** (`PassageLink`): un libro abierto y un subrayado punteado, con 44 px de alto para el dedo. Abrirla detiene la lectura en voz alta y cancela la explicación que estuviera a punto de leerse sola. Al cerrar no vuelve a empezar.
+- **El panel** (`PassageSheet`): la referencia, la traducción, un versículo por párrafo con su número y, al pie, la atribución y la licencia, que salen de `about.json`. En los rangos con destacados, esos versículos llevan una franja y un fondo ámbar suave.
+- **Letra:** empieza en 18 px con interlineado 1.65. «A−» y «A+» la cambian entre 4 tamaños, y se recuerda en `useSettingsStore` (`readingSize`).
+- Se cierra con `×`, tocando fuera o con `Escape`, y el foco vuelve a la cita. Soltar fuera un texto seleccionado no lo cierra. Aparece sin moverse.
+- **Sin conexión:** el archivo del idioma se descarga al abrir la primera lección y queda guardado. Si aún no está y no hay conexión, el panel lo explica y ofrece «Reintentar».
+- No es una Biblia completa: no se puede pasar a otros capítulos. Las palabras del glosario no se subrayan aquí.
+
 ### Perfil
 
 Se guarda solo en el dispositivo, en `useProgressStore`. No hay cuentas.
@@ -454,8 +469,8 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 - **Archivo usado:** https://raw.githubusercontent.com/seven1m/open-bibles/master/spa-vbl.usfx.xml
 - **Licencia:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Permite compartir y adaptar el texto, también con fines comerciales, si se cumplen estas reglas:
   1. Dar crédito, enlazar la licencia e indicar los cambios, sin dar a entender que los autores respaldan la app. Lo cumple la pantalla «Acerca de».
-  2. Publicar con la misma licencia lo que se adapte del texto. Por eso los archivos con texto de la VBL (`units.json`, `dailyVerses.json` y `sources/vbl.json`) llevan CC BY-SA 4.0.
-- **Contradicción en la fuente:** la portada del archivo permite derivados con la licencia anterior, pero más abajo dice que «el texto no debe ser cambiado». Por prudencia, cada versículo se muestra completo y sin cambios, y los ejercicios solo ocultan o desordenan palabras para practicar. Antes de publicar la app conviene confirmarlo en info@freebibleministry.org.
+  2. Publicar con la misma licencia lo que se adapte del texto. Por eso los archivos con texto de la VBL (`units.json`, `dailyVerses.json`, `public/passages/es.json` y `sources/vbl.json`) llevan CC BY-SA 4.0.
+- **Contradicción en la fuente:** la portada del archivo permite derivados con la licencia anterior, pero más abajo dice que «el texto no debe ser cambiado». Por prudencia, cada versículo se muestra completo y con sus mismas palabras (el panel de lectura solo separa algunas que la fuente trae pegadas, y «Acerca de» lo dice), y los ejercicios solo ocultan o desordenan palabras para practicar. Antes de publicar la app conviene confirmarlo en info@freebibleministry.org.
 
 ### Inglés
 

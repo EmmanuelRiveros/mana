@@ -14,6 +14,7 @@
     "import:bsb": "tsx scripts/import-bsb.ts",
     "import:blivre": "tsx scripts/import-blivre.ts",
     "import:map": "tsx scripts/import-map.ts",
+    "extract:passages": "tsx scripts/extract-passages.ts",
     "make:audio": "tsx scripts/make-audio.ts",
     "make:icons": "tsx scripts/make-icons.tsx",
     "format": "prettier --write ."

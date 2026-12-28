@@ -1,53 +1,14 @@
 import { LANGUAGES, type Language } from '../src/i18n';
 import { getDistanceKm } from '../src/lib/bibleMap';
 import { annotateText } from '../src/lib/glossary';
+import { parseReference } from '../src/lib/reference';
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
 import type { ArtworkLicense, ArtworkRecord, ArtworkText } from '../src/types/artwork';
 import type { GlossaryCategory, GlossaryEntry } from '../src/types/glossary';
 import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
 import type { Coords, MapBounds, MapData, MapWater } from '../src/types/map';
-
-type Bible = Record<string, string>;
-
-/** Libros que se pueden citar, por su nombre en cada idioma. Para usar uno nuevo, añade aquí su código. */
-const BOOK_NAMES: Record<string, Record<Language, string>> = {
-  GEN: { es: 'Génesis', en: 'Genesis', pt: 'Gênesis' },
-  EXO: { es: 'Éxodo', en: 'Exodus', pt: 'Êxodo' },
-  NUM: { es: 'Números', en: 'Numbers', pt: 'Números' },
-  DEU: { es: 'Deuteronomio', en: 'Deuteronomy', pt: 'Deuteronômio' },
-  JOS: { es: 'Josué', en: 'Joshua', pt: 'Josué' },
-  '1SA': { es: '1 Samuel', en: '1 Samuel', pt: '1 Samuel' },
-  '2SA': { es: '2 Samuel', en: '2 Samuel', pt: '2 Samuel' },
-  '1KI': { es: '1 Reyes', en: '1 Kings', pt: '1 Reis' },
-  '2KI': { es: '2 Reyes', en: '2 Kings', pt: '2 Reis' },
-  PSA: { es: 'Salmo', en: 'Psalm', pt: 'Salmo' },
-  PRO: { es: 'Proverbios', en: 'Proverbs', pt: 'Provérbios' },
-  ISA: { es: 'Isaías', en: 'Isaiah', pt: 'Isaías' },
-  JER: { es: 'Jeremías', en: 'Jeremiah', pt: 'Jeremias' },
-  LAM: { es: 'Lamentaciones', en: 'Lamentations', pt: 'Lamentações' },
-  MIC: { es: 'Miqueas', en: 'Micah', pt: 'Miqueias' },
-  HAB: { es: 'Habacuc', en: 'Habakkuk', pt: 'Habacuque' },
-  MAT: { es: 'Mateo', en: 'Matthew', pt: 'Mateus' },
-  MRK: { es: 'Marcos', en: 'Mark', pt: 'Marcos' },
-  LUK: { es: 'Lucas', en: 'Luke', pt: 'Lucas' },
-  JHN: { es: 'Juan', en: 'John', pt: 'João' },
-  ACT: { es: 'Hechos', en: 'Acts', pt: 'Atos' },
-  ROM: { es: 'Romanos', en: 'Romans', pt: 'Romanos' },
-  '1CO': { es: '1 Corintios', en: '1 Corinthians', pt: '1 Coríntios' },
-  GAL: { es: 'Gálatas', en: 'Galatians', pt: 'Gálatas' },
-  EPH: { es: 'Efesios', en: 'Ephesians', pt: 'Efésios' },
-  PHP: { es: 'Filipenses', en: 'Philippians', pt: 'Filipenses' },
-  '2TI': { es: '2 Timoteo', en: '2 Timothy', pt: '2 Timóteo' },
-  JAS: { es: 'Santiago', en: 'James', pt: 'Tiago' },
-};
-
-/** Convierte "Éxodo 14:13-14" en su libro ("EXO") y sus números ("14:13-14"). El nombre debe ser el de ese idioma. */
-function parseReference(reference: string, language: Language) {
-  const [, name, numbers] = /^(.+) (\S+)$/.exec(reference) ?? [];
-  const code = Object.keys(BOOK_NAMES).find((key) => BOOK_NAMES[key][language] === name);
-  return code ? { code, numbers } : undefined;
-}
+import { readVerses, type Bible } from './passages';
 
 const EXERCISE_FIELDS: Record<ExerciseType, { required: string[]; optional?: string[] }> = {
   fill_blank: { required: ['sentenceParts', 'options', 'correctAnswer'] },
@@ -66,20 +27,10 @@ const sameOrder = (a: unknown[], b: unknown[]) => JSON.stringify(a) === JSON.str
 const hasDuplicates = (list: unknown[]) => new Set(list).size !== list.length;
 
 /** Devuelve el texto de una referencia como "Éxodo 14:13-14", o undefined si no existe. */
-function readPassage(reference: string, bible: Bible, language: Language): string | undefined {
-  const parsed = parseReference(reference, language);
-  const match = parsed && /^(\d+):(\d+)(?:-(\d+))?$/.exec(parsed.numbers);
-  if (!match) return undefined;
-  const first = Number(match[2]);
-  const last = Number(match[3] ?? first);
-  const verses: string[] = [];
-  for (let verse = first; verse <= last; verse++) {
-    const text = bible[`${parsed.code} ${match[1]}:${verse}`];
-    if (!text) return undefined;
-    verses.push(text);
-  }
-  return verses.length > 0 ? verses.join(' ') : undefined;
-}
+const readPassage = (reference: string, bible: Bible, language: Language) =>
+  readVerses(reference, bible, language)
+    ?.map(({ text }) => text)
+    .join(' ');
 
 /** Una cita puede llevar dentro el punto o la coma final de nuestra frase, como es costumbre en inglés. */
 const isQuoted = (quote: string, passage: string) =>

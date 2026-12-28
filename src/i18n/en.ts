@@ -78,6 +78,14 @@ export const en: Messages = {
     explanation: 'Listen to the explanation',
     stop: 'Stop reading',
   },
+  passage: {
+    open: (citation) => `Read ${citation}`,
+    smaller: 'Smaller text',
+    larger: 'Larger text',
+    loading: 'Opening the passage…',
+    failed: 'We couldn’t open this passage. Check your connection and try again.',
+    retry: 'Try again',
+  },
   heartPractice: {
     label: 'Heart practice',
     title: 'Get a life back',

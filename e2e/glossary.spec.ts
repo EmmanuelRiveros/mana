@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { INITIAL_PROGRESS } from '../src/lib/progress';
 import type { GlossaryEntry } from '../src/types/glossary';
 import {
   answer,
@@ -11,7 +10,7 @@ import {
   expectGoodLayout,
   expectNoOverflow,
   lessonNode,
-  openApp,
+  openWith,
   portuguese,
   spanish,
 } from './helpers';
@@ -32,43 +31,6 @@ const entryOf = ({ glossary }: Edition, id: string) => glossary.find((entry) => 
 const lessonOf = ({ lessons }: Edition, id: string) => lessons.find((lesson) => lesson.id === id)!;
 const sheet = (page: Page, { title }: GlossaryEntry) =>
   page.getByRole('dialog', { name: title, exact: true });
-
-/** Abre la app con todas las lecciones completadas o, si se da `inProgress`, con esa a medias en un ejercicio. */
-async function openWith(
-  page: Page,
-  { language, lessons, routes }: Edition,
-  { autoRead = false, inProgress }: { autoRead?: boolean; inProgress?: [string, number] } = {},
-) {
-  const [lessonId, exerciseIndex] = inProgress ?? [];
-  const lesson = lessons.find(({ id }) => id === lessonId);
-  const route = lesson && routes.find(({ unitIds }) => unitIds.includes(lesson.unitId))!;
-  const state = {
-    ...INITIAL_PROGRESS,
-    completedLessonIds: lessons.map(({ id }) => id).filter((id) => id !== lessonId),
-    ...(route && {
-      lastRouteId: route.id,
-      lastLessonId: lessonId,
-      inProgressLesson: {
-        routeId: route.id,
-        lessonId,
-        exerciseIndex,
-        exerciseCount: lesson.exercises.length,
-        failedIndexes: [],
-      },
-    }),
-  };
-  await page.addInitScript(
-    ([progress, settings]) => {
-      localStorage.setItem('mana-progress', progress);
-      localStorage.setItem('mana-settings', settings);
-    },
-    [
-      JSON.stringify({ version: 3, state }),
-      JSON.stringify({ version: 2, state: { language, soundOn: false, autoRead } }),
-    ],
-  );
-  return openApp(page);
-}
 
 /** La intro del buen samaritano, que nombra Jerusalén y Jericó. */
 async function openSamaritan(page: Page, language: Edition) {

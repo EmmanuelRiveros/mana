@@ -9,9 +9,9 @@ import type { Exercise } from '../../types/lesson';
 import { ArtworkPlate } from '../art/ArtworkPlate';
 import { AnnotatedText } from '../glossary/AnnotatedText';
 import { Button } from '../layout/Button';
-import { Citation } from '../layout/Citation';
 import { SpeakButton } from '../layout/SpeakButton';
 import { Mascot } from '../Mascot';
+import { PassageLink } from '../passage/PassageLink';
 
 const STYLES = {
   correct: {
@@ -79,11 +79,13 @@ function Banner({ verdict, className, ref, action, children }: BannerProps) {
 interface FeedbackBannerProps {
   exercise: Exercise;
   isCorrect: boolean;
+  /** Al tocar la cita para leer el pasaje. */
+  onReadPassage: () => void;
   onContinue: () => void;
 }
 
 /** Resultado final de un ejercicio, con su explicación y, si lo tiene, su cuadro. */
-export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBannerProps) {
+export function FeedbackBanner({ exercise, isCorrect, onReadPassage, onContinue }: FeedbackBannerProps) {
   const t = useMessages();
   const ref = useRef<HTMLDivElement>(null);
   const verdict = isCorrect ? 'correct' : 'wrong';
@@ -102,16 +104,16 @@ export function FeedbackBanner({ exercise, isCorrect, onContinue }: FeedbackBann
         <p className="leading-snug">
           <AnnotatedText>{exercise.explanation}</AnnotatedText>
         </p>
-        <p className="mt-1.5 text-sm font-bold">
-          <Citation reference={exercise.reference} />
-        </p>
+        <div className="mt-1 text-sm font-bold">
+          <PassageLink reference={exercise.reference} onOpen={onReadPassage} />
+        </div>
         {exercise.artworkPlacement === 'after_answer' && exercise.artworkId && (
           <div className="mt-2">
             <ArtworkPlate artworkId={exercise.artworkId} layout="row" />
           </div>
         )}
       </div>
-      <Button tone={STYLES[verdict].tone} className="mt-1.5 shrink-0" onClick={onContinue}>
+      <Button tone={STYLES[verdict].tone} className="mt-2 shrink-0" onClick={onContinue}>
         {t.lesson.continue}
       </Button>
     </Banner>

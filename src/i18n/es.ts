@@ -83,6 +83,14 @@ export const es = {
     explanation: 'Escuchar la explicación',
     stop: 'Detener la lectura',
   },
+  passage: {
+    open: (citation: string) => `Leer ${citation}`,
+    smaller: 'Letra más pequeña',
+    larger: 'Letra más grande',
+    loading: 'Abriendo el pasaje…',
+    failed: 'No pudimos abrir este pasaje. Revisa tu conexión e inténtalo de nuevo.',
+    retry: 'Reintentar',
+  },
   heartPractice: {
     label: 'Práctica de recuperación',
     title: 'Recupera una vida',

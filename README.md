@@ -48,6 +48,8 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/lib/progressFile.ts`    | La copia del progreso: qué lleva el archivo y cómo se comprueba al importarlo    |
 | `src/lib/appUpdate.ts`       | Cuándo se instala una versión nueva                                              |
 | `src/lib/report.ts`          | El mensaje de «Enviar sugerencia o reportar un error»                            |
+| `src/lib/reference.ts`       | Cómo se entiende una cita y los nombres de los libros en cada idioma             |
+| `scripts/passages.ts`        | Qué pasajes se extraen de las Biblias y qué deben cumplir                        |
 | `scripts/content-rules.ts`   | Las reglas que debe cumplir el contenido                                         |
 | `sources/`                   | La VBL, la BSB y la BLIVRE completas, para comprobar citas. No entran en la app  |
 
@@ -77,7 +79,7 @@ Para probarlas en tu equipo, copia `.env.example` como `.env.local`. Quien use l
 
 ## Añadir contenido
 
-Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL, la BSB o la BLIVRE, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `scripts/content-rules.ts`.
+Edita los JSON y ejecuta `npm run check:data`. Si una cita no coincide con la VBL, la BSB o la BLIVRE, falta una respuesta o un campo está mal escrito, dice en qué ejercicio está el error. Una unidad nueva también tiene que ir en una ruta, en `src/data/routes.json`. Para citar un libro nuevo, añádelo a `BOOK_NAMES` en `src/lib/reference.ts`. Si cambias una cita, ejecuta antes `npm run extract:passages`.
 
 Todo lo que añadas en español hay que añadirlo también en `src/data/en/` y `src/data/pt/`, con los mismos `id` y en el mismo orden. Si falta algo, `npm run check:data` lo dice.
 
@@ -86,6 +88,16 @@ Todo lo que añadas en español hay que añadirlo también en `src/data/en/` y `
 Añádela en `src/data/glossary.json`, `src/data/en/glossary.json` y `src/data/pt/glossary.json`, con el mismo `id`. En `terms` van todas las formas que se deben subrayar, tal como se escriben: plurales, mayúsculas y acentos. Si una de ellas sale en alguna frase con otro sentido, pon esa frase en `exceptions`. `npm run check:data` avisa si falta algo, si un pasaje no existe o si una lección de `relatedLessons` no nombra la palabra.
 
 Un lugar lleva además `coords` (latitud y longitud, comprobadas en una fuente) y `mapRegion`: `"holy_land"` o `"near_east"`. Si su sitio exacto se discute, `coordsNote` dice qué marca el punto. `routeRef` es opcional y une dos lugares del mismo mapa, con la distancia por el camino y, si está documentado, el desnivel.
+
+## Pasajes que se leen al tocar una cita
+
+Están en `public/passages/`, y salen de `sources/`. No los edites a mano. Si cambias la cita de una lección o de un ejercicio:
+
+```bash
+npm run extract:passages
+```
+
+Para destacar versículos en un pasaje largo, añádelos a `src/data/passageHighlights.json` y ejecuta lo mismo. Vale para los 3 idiomas. Si los pasajes ya estaban publicados, sube el número de su caché (`mana-passages-1`) en `vite.config.ts`.
 
 ## Añadir un cuadro
 
@@ -118,7 +130,7 @@ Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`
 1. Añade su código y su nombre en `src/i18n/index.ts`, y sus textos en un archivo como `src/i18n/en.ts`.
 2. Crea su carpeta en `src/data/` con los mismos 6 archivos que `src/data/en/` y añádela en `src/data/index.ts`.
 3. Pon una voz de referencia y su texto en `scripts/voice/`, y su nombre en `TTS_LANGUAGES` (`scripts/make-audio.ts`).
-4. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y pon su carpeta y su Biblia en `EDITIONS` (`scripts/check-data.ts`).
+4. Guarda una Biblia de uso libre en `sources/`, añade los nombres de los libros a `BOOK_NAMES` y pon su carpeta y su Biblia en `EDITIONS` (`scripts/check-data.ts`), en `SOURCES` (`scripts/extract-passages.ts`) y en `TRANSLATIONS` (`scripts/passages.ts`).
 
 ## Añadir un tipo de ejercicio
 
@@ -129,4 +141,4 @@ Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`
 
 ## Texto bíblico
 
-Versión Biblia Libre (VBL) 1.1 beta, © 2022 Jonathan Gallagher, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Fuente: [eBible.org](https://ebible.org/details.php?id=spavbl). `units.json`, `dailyVerses.json` y `sources/vbl.json` contienen texto de la VBL y se comparten con esa misma licencia. En inglés, Berean Standard Bible (BSB), de [dominio público](https://berean.bible/licensing.htm). En portugués, Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio y Marco Teles, febrero de 2018, con licencia [CC BY 3.0 BR](https://creativecommons.org/licenses/by/3.0/br/). Fuente: [eBible.org](https://ebible.org/details.php?id=porbr2018). Los cambios respecto del original y los demás créditos están en la sección 9 del SPEC.
+Versión Biblia Libre (VBL) 1.1 beta, © 2022 Jonathan Gallagher, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Fuente: [eBible.org](https://ebible.org/details.php?id=spavbl). `units.json`, `dailyVerses.json`, `public/passages/es.json` y `sources/vbl.json` contienen texto de la VBL y se comparten con esa misma licencia. En inglés, Berean Standard Bible (BSB), de [dominio público](https://berean.bible/licensing.htm). En portugués, Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio y Marco Teles, febrero de 2018, con licencia [CC BY 3.0 BR](https://creativecommons.org/licenses/by/3.0/br/). Fuente: [eBible.org](https://ebible.org/details.php?id=porbr2018). Los cambios respecto del original y los demás créditos están en la sección 9 del SPEC.

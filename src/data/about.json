@@ -5,7 +5,7 @@
     "name": "Versión Biblia Libre",
     "abbreviation": "VBL",
     "description": "Usamos esta versión porque está escrita en español actual y se entiende bien aunque sea la primera vez que lees la Biblia.",
-    "changesNote": "Mostramos los versículos con su texto original, sin las notas al pie. En los ejercicios usamos fragmentos, ocultamos palabras o las desordenamos para practicar. Las preguntas, los contextos y las explicaciones son nuestros y no forman parte de la VBL.",
+    "changesNote": "Mostramos los versículos con su texto original, sin las notas al pie. En el panel de lectura solo corregimos algunos espacios que faltaban en la fuente digital, sin cambiar ninguna palabra. En los ejercicios usamos fragmentos, ocultamos palabras o las desordenamos para practicar. Las preguntas, los contextos y las explicaciones son nuestros y no forman parte de la VBL.",
     "credits": [
       "© 2022 Jonathan Gallagher",
       "Traducción: Jonathan Gallagher y Shelly Barrios de Avila",

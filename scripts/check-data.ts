@@ -10,6 +10,14 @@ import {
   checkRoutes,
   checkTranslation,
 } from './content-rules';
+import {
+  checkHighlights,
+  checkPassageParity,
+  checkPassages,
+  collectReferences,
+  correctBible,
+  CORRECTIONS,
+} from './passages';
 
 /** La carpeta de cada idioma y la Biblia de donde salen sus citas. */
 const EDITIONS: Record<Language, { folder: string; bible: string }> = {
@@ -36,11 +44,15 @@ const artworkFiles = await readdir(new URL('../public/art', import.meta.url));
 const map = await readJson('../src/data/map.json');
 const mapWaters = await readJson('../src/data/mapWaters.json');
 const spanish = await readContent('es');
-const errors: string[] = [];
+const readPassages = (language: Language) => readJson(`../public/passages/${language}.json`);
+const spanishPassages = await readPassages('es');
+const errors = checkHighlights(await readJson('../src/data/passageHighlights.json'), spanishPassages);
 for (const language of LANGUAGES) {
   const content = await readContent(language);
   const { routes, units, dailyVerses, achievements, artworkTexts, glossary } = content;
   const bible = await readJson(`../sources/${EDITIONS[language].bible}.json`);
+  const passages = await readPassages(language);
+  const corrected = correctBible(bible, CORRECTIONS[language]);
   errors.push(
     ...[
       ...checkContent(units, dailyVerses, bible, language),
@@ -50,6 +62,8 @@ for (const language of LANGUAGES) {
       ...checkGlossary(glossary, units, bible, language),
       ...checkMap(glossary, map, mapWaters),
       ...checkTranslation(spanish, content),
+      ...checkPassages(passages, collectReferences(units, dailyVerses), corrected, language),
+      ...checkPassageParity(spanishPassages, passages),
     ].map((error) => `${LANGUAGE_NAMES[language]}. ${error}`),
   );
 }
@@ -61,5 +75,5 @@ const checked = LANGUAGES.map(
   (language) => `${LANGUAGE_NAMES[language]} (${EDITIONS[language].bible.toUpperCase()})`,
 );
 console.log(
-  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, mapa, citas y paridad en ${checked.join(', ')}.`,
+  `Datos correctos: esquema, respuestas, rutas, logros, cuadros, glosario, mapa, citas, pasajes y paridad en ${checked.join(', ')}.`,
 );

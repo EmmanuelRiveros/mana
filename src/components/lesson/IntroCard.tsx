@@ -2,9 +2,9 @@ import { useMessages } from '../../hooks/useLanguage';
 import { narrateContext, narrateVerse } from '../../lib/narration';
 import { ArtworkPlate } from '../art/ArtworkPlate';
 import { AnnotatedText } from '../glossary/AnnotatedText';
-import { Citation } from '../layout/Citation';
 import { SpeakButton } from '../layout/SpeakButton';
 import { Mascot } from '../Mascot';
+import { PassageLink } from '../passage/PassageLink';
 import type { Study } from './LessonRunner';
 import { ScreenTitle } from './ScreenTitle';
 
@@ -24,7 +24,7 @@ export function IntroCard({ study }: { study: Study }) {
               <AnnotatedText>{passage.text}</AnnotatedText>
             </blockquote>
             <figcaption className="mt-1 -mr-2 -mb-2 flex items-center justify-between gap-3 font-bold text-amber-900">
-              <Citation reference={passage.reference} />
+              <PassageLink reference={passage.reference} />
               <SpeakButton
                 narration={narrateVerse(passage.id, passage.text)}
                 label={t.speech.verse(passage.reference)}

@@ -113,6 +113,29 @@ test('los cuadros no se descargan al instalar, y cada uno queda guardado al verl
   await expect.poll(isLoaded).toBe(true);
 });
 
+test('los pasajes no se descargan al instalar, y quedan guardados al abrir una lección', async ({
+  page,
+  context,
+}) => {
+  expect(await readFile(new URL('sw.js', DIST), 'utf8')).not.toMatch(/url:"passages\//);
+  const [lesson] = spanish.lessons;
+  const saved = () =>
+    page.evaluate(async () => (await (await caches.open('mana-passages-1')).keys()).map(({ url }) => url));
+  await turnOffAutoRead(page);
+  await skipGuide(page);
+  await page.goto('/');
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  expect(await saved()).toEqual([]);
+  await lessonNode(page, lesson).click();
+  await expect.poll(saved).toEqual([expect.stringContaining('/passages/es.json')]);
+
+  await context.setOffline(true);
+  await page.reload();
+  await lessonNode(page, lesson).click();
+  await page.locator('[data-passage-link]').click();
+  await expect(page.locator('[data-verse="1"]')).toContainText(lesson.verseText);
+});
+
 test('el manifest y todos los íconos están disponibles sin conexión', async ({ page, context }) => {
   await skipGuide(page);
   await page.goto('/');

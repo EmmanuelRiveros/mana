@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { LANGUAGE_NAMES, MESSAGES, type Language } from '../src/i18n';
+import { INITIAL_PROGRESS } from '../src/lib/progress';
 import type { DailyVerse, Exercise, Lesson, Route, TimelineOrderExercise, Unit } from '../src/types/lesson';
 
 const read = (file: string) =>
@@ -66,6 +67,43 @@ export async function openApp(page: Page, time: string | null = '2026-12-22T18:0
   await skipGuide(page);
   await page.goto('/');
   return problems;
+}
+
+/** Abre la app con todas las lecciones completadas o, si se da `inProgress`, con esa a medias en un ejercicio. */
+export async function openWith(
+  page: Page,
+  { language, lessons, routes }: Pick<typeof spanish, 'language' | 'lessons' | 'routes'>,
+  { autoRead = false, inProgress }: { autoRead?: boolean; inProgress?: [string, number] } = {},
+) {
+  const [lessonId, exerciseIndex] = inProgress ?? [];
+  const lesson = lessons.find(({ id }) => id === lessonId);
+  const route = lesson && routes.find(({ unitIds }) => unitIds.includes(lesson.unitId))!;
+  const state = {
+    ...INITIAL_PROGRESS,
+    completedLessonIds: lessons.map(({ id }) => id).filter((id) => id !== lessonId),
+    ...(route && {
+      lastRouteId: route.id,
+      lastLessonId: lessonId,
+      inProgressLesson: {
+        routeId: route.id,
+        lessonId,
+        exerciseIndex,
+        exerciseCount: lesson.exercises.length,
+        failedIndexes: [],
+      },
+    }),
+  };
+  await page.addInitScript(
+    ([progress, settings]) => {
+      localStorage.setItem('mana-progress', progress);
+      localStorage.setItem('mana-settings', settings);
+    },
+    [
+      JSON.stringify({ version: 3, state }),
+      JSON.stringify({ version: 2, state: { language, soundOn: false, autoRead } }),
+    ],
+  );
+  return openApp(page);
 }
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
