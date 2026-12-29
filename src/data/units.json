@@ -1283,6 +1283,8 @@
           {
             "id": "u3-l2-e2",
             "type": "multiple_choice",
+            "artworkId": "jordan",
+            "artworkPlacement": "after_answer",
             "prompt": "¿En qué momento dejó de fluir el río?",
             "reference": "Josué 3:15-16",
             "options": [
@@ -1365,6 +1367,8 @@
           {
             "id": "u3-l3-e3",
             "type": "timeline_order",
+            "artworkId": "jerico",
+            "artworkPlacement": "after_answer",
             "prompt": "Ordena la historia, de lo primero a lo último.",
             "reference": "Josué 6:14-20",
             "events": [
@@ -2117,6 +2121,8 @@
           {
             "id": "h1-l1-e3",
             "type": "timeline_order",
+            "artworkId": "pentecostes",
+            "artworkPlacement": "after_answer",
             "prompt": "Ordena lo que pasó ese día, de lo primero a lo último.",
             "reference": "Hechos 2:2-41",
             "events": [
@@ -2178,6 +2184,8 @@
           {
             "id": "h1-l2-e1",
             "type": "true_false",
+            "artworkId": "cojo",
+            "artworkPlacement": "after_answer",
             "prompt": "¿Mito o realidad?",
             "reference": "Hechos 3:3-6",
             "statement": "El hombre les pidió a Pedro y a Juan que lo sanaran.",
@@ -2281,6 +2289,8 @@
           {
             "id": "h1-l3-e3",
             "type": "timeline_order",
+            "artworkId": "esteban",
+            "artworkPlacement": "after_answer",
             "prompt": "Ordena los últimos momentos de Esteban, de lo primero a lo último.",
             "reference": "Hechos 7:2-60",
             "events": [
@@ -2336,6 +2346,8 @@
           {
             "id": "h2-l1-e1",
             "type": "fill_blank",
+            "artworkId": "saulo",
+            "artworkPlacement": "after_answer",
             "prompt": "Saulo está por llegar a Damasco. ¿Qué lo rodea de repente?",
             "reference": "Hechos 9:3-5",
             "sentenceParts": ["de repente fue rodeado por una ", " brillante que descendía del cielo."],

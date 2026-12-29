@@ -491,7 +491,7 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 
 ### Cuadros
 
-Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Commons indica que la imagen está en el dominio público: con la plantilla PD-Art, o PD-old en el caso de Van Gogh. Las imágenes solo se redujeron y se pasaron a WebP. Los créditos no son obligatorios, pero la pantalla «Acerca de» los muestra.
+Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Commons indica que la imagen está en el dominio público: con la plantilla PD-Art, o PD-old en el caso de Van Gogh. La de _San Pedro y san Juan curan al hombre cojo_ la donó el Museo Metropolitano de Nueva York como CC0. Las imágenes solo se redujeron y se pasaron a WebP. Los créditos no son obligatorios, pero la pantalla «Acerca de» los muestra.
 
 - _El regreso de la paloma al arca_, John Everett Millais, 1851: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Millais_-_Die_R%C3%BCckkehr_der_Taube_zur_Arche_Noah.jpg)
 - _La túnica de José_, Diego Velázquez, 1630: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_065.jpg)
@@ -499,3 +499,9 @@ Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Com
 - _Moisés rompiendo las tablas de la Ley_, Rembrandt, 1659: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg)
 - _El buen samaritano_, Vincent van Gogh, 1890: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg)
 - _La cena de Emaús_, Caravaggio, 1601: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_%281601%29.jpg)
+- _Josué cruza el río Jordán con el arca del pacto_, Benjamin West, 1800: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Benjamin_West_-_Joshua_passing_the_River_Jordan_with_the_Ark_of_the_Covenant_-_Google_Art_Project.jpg)
+- _La toma de Jericó_, Jean Fouquet, c. 1470–1475: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean_Fouquet_001.jpg). Commons da otra fecha; esta es la de [Val de Loire Patrimonio Mundial](https://loirevalley-worldheritage.org/Know/Explore/Le-Val-de-Loire-au-naturel/Le-climat-du-Val-de-Loire/Antiquites-judaiques-la-Prise-de-Jericho-1470-1475-Jean-FOUQUET).
+- _Pentecostés_, El Greco, c. 1600: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_%28El_Greco,_c._1600%29_Prado.jpg)
+- _San Pedro y san Juan curan al hombre cojo_, Nicolas Poussin, 1655: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saints_Peter_and_John_Healing_the_Lame_Man_MET_DP340180.jpg)
+- _La lapidación de san Esteban_, Rembrandt, 1625: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rembrandt-Lapidation-Saint-%C3%89tienne-MBA-Lyon.jpg)
+- _La conversión de san Pablo en el camino a Damasco_, Caravaggio, c. 1600–1601: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Conversion_on_the_Way_to_Damascus-Caravaggio_%28c.1600-1%29.jpg)

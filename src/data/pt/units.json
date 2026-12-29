@@ -1279,6 +1279,8 @@
           {
             "id": "u3-l2-e2",
             "type": "multiple_choice",
+            "artworkId": "jordan",
+            "artworkPlacement": "after_answer",
             "prompt": "Em que momento o rio parou de correr?",
             "reference": "Josué 3:15-16",
             "options": [
@@ -1361,6 +1363,8 @@
           {
             "id": "u3-l3-e3",
             "type": "timeline_order",
+            "artworkId": "jerico",
+            "artworkPlacement": "after_answer",
             "prompt": "Coloque a história em ordem, do primeiro ao último.",
             "reference": "Josué 6:14-20",
             "events": [
@@ -2070,6 +2074,8 @@
           {
             "id": "h1-l1-e3",
             "type": "timeline_order",
+            "artworkId": "pentecostes",
+            "artworkPlacement": "after_answer",
             "prompt": "Ordene o que aconteceu nesse dia, do primeiro ao último.",
             "reference": "Atos 2:2-41",
             "events": [
@@ -2131,6 +2137,8 @@
           {
             "id": "h1-l2-e1",
             "type": "true_false",
+            "artworkId": "cojo",
+            "artworkPlacement": "after_answer",
             "prompt": "Mito ou verdade?",
             "reference": "Atos 3:3-6",
             "statement": "O homem pediu a Pedro e a João que o curassem.",
@@ -2233,6 +2241,8 @@
           {
             "id": "h1-l3-e3",
             "type": "timeline_order",
+            "artworkId": "esteban",
+            "artworkPlacement": "after_answer",
             "prompt": "Ordene os últimos momentos de Estêvão, do primeiro ao último.",
             "reference": "Atos 7:2-60",
             "events": [
@@ -2288,6 +2298,8 @@
           {
             "id": "h2-l1-e1",
             "type": "fill_blank",
+            "artworkId": "saulo",
+            "artworkPlacement": "after_answer",
             "prompt": "Saulo está quase chegando a Damasco. O que brilha de repente ao redor dele?",
             "reference": "Atos 9:3-5",
             "sentenceParts": ["subitamente uma ", " do céu brilhou ao redor dele."],

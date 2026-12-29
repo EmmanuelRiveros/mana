@@ -30,5 +30,39 @@
     "id": "emaus",
     "title": "A ceia em Emaús",
     "alt": "Jesus, sentado à mesa, abençoa o pão com a mão estendida. Um discípulo abre os braços, admirado, e o outro está prestes a se levantar da cadeira. Um homem os observa em pé."
+  },
+  {
+    "id": "jordan",
+    "title": "Josué atravessa o rio Jordão com a arca da aliança",
+    "alt": "Sacerdotes vestidos de branco levam a arca dourada sobre os ombros pelo rio. À esquerda, Josué levanta o braço montado em um cavalo branco. Do céu desce uma coluna de luz.",
+    "note": "O cavalo de Josué e a coluna de luz foram imaginados pelo pintor."
+  },
+  {
+    "id": "jerico",
+    "title": "A tomada de Jericó",
+    "alt": "Os sacerdotes levam a arca dourada enquanto outros tocam longas trombetas. Atrás, os muros da cidade estão em ruínas e uma multidão de soldados avança em direção às casas.",
+    "note": "É uma ilustração de um livro antigo. O artista pintou Jericó como uma cidade francesa de sua época."
+  },
+  {
+    "id": "pentecostes",
+    "title": "Pentecostes",
+    "alt": "Maria e os discípulos olham para cima, admirados. Sobre as cabeças ardem pequenas chamas e, no alto, uma pomba branca brilha cercada de luz.",
+    "note": "A pomba foi acrescentada pelo pintor para representar o Espírito Santo."
+  },
+  {
+    "id": "cojo",
+    "title": "São Pedro e São João curam o homem coxo",
+    "alt": "No alto de uma escadaria, junto a grandes colunas, Pedro e João se inclinam para um homem sentado no chão, que estende o braço para eles. Várias pessoas passam ou param para olhar."
+  },
+  {
+    "id": "esteban",
+    "title": "O apedrejamento de Santo Estêvão",
+    "alt": "Estêvão, de joelhos e com uma túnica vermelha, olha para o céu de braços abertos. Ao seu redor, vários homens levantam pedras contra ele. À esquerda, um cavaleiro observa da sombra."
+  },
+  {
+    "id": "saulo",
+    "title": "A conversão de São Paulo no caminho de Damasco",
+    "alt": "Saulo está caído de costas no chão, de olhos fechados e braços erguidos, banhado pela luz. Acima dele há um grande cavalo, que um homem mais velho segura.",
+    "note": "O cavalo foi imaginado pelo pintor: a Bíblia não o menciona."
   }
 ]

@@ -1300,6 +1300,8 @@
           {
             "id": "u3-l2-e2",
             "type": "multiple_choice",
+            "artworkId": "jordan",
+            "artworkPlacement": "after_answer",
             "prompt": "At what point did the river stop flowing?",
             "reference": "Joshua 3:15-16",
             "options": [
@@ -1378,6 +1380,8 @@
           {
             "id": "u3-l3-e3",
             "type": "timeline_order",
+            "artworkId": "jerico",
+            "artworkPlacement": "after_answer",
             "prompt": "Put the story in order, from first to last.",
             "reference": "Joshua 6:14-20",
             "events": [
@@ -2110,6 +2114,8 @@
           {
             "id": "h1-l1-e3",
             "type": "timeline_order",
+            "artworkId": "pentecostes",
+            "artworkPlacement": "after_answer",
             "prompt": "Put the events of that day in order, from first to last.",
             "reference": "Acts 2:2-41",
             "events": [
@@ -2169,6 +2175,8 @@
           {
             "id": "h1-l2-e1",
             "type": "true_false",
+            "artworkId": "cojo",
+            "artworkPlacement": "after_answer",
             "prompt": "Myth or fact?",
             "reference": "Acts 3:3-6",
             "statement": "The man asked Peter and John to heal him.",
@@ -2274,6 +2282,8 @@
           {
             "id": "h1-l3-e3",
             "type": "timeline_order",
+            "artworkId": "esteban",
+            "artworkPlacement": "after_answer",
             "prompt": "Put Stephen’s last moments in order, from first to last.",
             "reference": "Acts 7:2-60",
             "events": [
@@ -2329,6 +2339,8 @@
           {
             "id": "h2-l1-e1",
             "type": "fill_blank",
+            "artworkId": "saulo",
+            "artworkPlacement": "after_answer",
             "prompt": "Saul is about to reach Damascus. What suddenly flashes around him?",
             "reference": "Acts 9:3-5",
             "sentenceParts": ["suddenly a ", " from heaven flashed around him."],

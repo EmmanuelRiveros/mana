@@ -30,5 +30,39 @@
     "id": "emaus",
     "title": "La cena de Emaús",
     "alt": "Jesús, sentado a la mesa, bendice el pan con la mano extendida. Un discípulo abre los brazos, asombrado, y el otro está a punto de levantarse de la silla. Un hombre los mira de pie."
+  },
+  {
+    "id": "jordan",
+    "title": "Josué cruza el río Jordán con el arca del pacto",
+    "alt": "Sacerdotes vestidos de blanco llevan el arca dorada sobre los hombros por el río. A la izquierda, Josué levanta el brazo desde un caballo blanco. Del cielo baja una columna de luz.",
+    "note": "El caballo de Josué y la columna de luz los imaginó el pintor."
+  },
+  {
+    "id": "jerico",
+    "title": "La toma de Jericó",
+    "alt": "Los sacerdotes llevan el arca dorada mientras otros tocan largas trompetas. Detrás, las murallas de la ciudad están en ruinas y una multitud de soldados avanza hacia las casas.",
+    "note": "Es una ilustración de un libro antiguo. El artista pintó Jericó como una ciudad francesa de su época."
+  },
+  {
+    "id": "pentecostes",
+    "title": "Pentecostés",
+    "alt": "María y los discípulos miran hacia arriba, asombrados. Sobre las cabezas arden pequeñas llamas y, en lo alto, una paloma blanca brilla rodeada de luz.",
+    "note": "La paloma la añadió el pintor para representar al Espíritu Santo."
+  },
+  {
+    "id": "cojo",
+    "title": "San Pedro y san Juan curan al hombre cojo",
+    "alt": "En lo alto de unas escaleras, junto a grandes columnas, Pedro y Juan se inclinan hacia un hombre sentado en el suelo, que extiende el brazo hacia ellos. Varias personas pasan o se detienen a mirar."
+  },
+  {
+    "id": "esteban",
+    "title": "La lapidación de san Esteban",
+    "alt": "Esteban, de rodillas y con una túnica roja, mira al cielo con los brazos abiertos. A su alrededor, varios hombres levantan piedras contra él. A la izquierda, un jinete observa desde la sombra."
+  },
+  {
+    "id": "saulo",
+    "title": "La conversión de san Pablo en el camino a Damasco",
+    "alt": "Saulo está caído de espaldas en el suelo, con los ojos cerrados y los brazos en alto, bañado por la luz. Sobre él se ve un gran caballo, que un hombre mayor sujeta.",
+    "note": "El caballo lo imaginó el pintor: la Biblia no lo menciona."
   }
 ]
