@@ -340,7 +340,7 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 Un SVG dibujado en el dispositivo con coordenadas reales, sin conexión ni servicios externos. No muestra fronteras, carreteras, canales ni embalses modernos.
 
 - **Dos escalas:** «Tierra Santa», de cerca, y «Mapa amplio», del Egeo a Mesopotamia. Cada lugar sale en una.
-- **En «Explorar»,** «Lista | Mapa» cambia entre las dos vistas. Tocar un lugar muestra debajo su resumen y «Leer más». Lo que se toca mide 44 px o más, y `placePins` (`src/lib/bibleMap.ts`) coloca los nombres para que nunca se pisen, en ningún idioma ni ancho.
+- **En «Explorar»,** «Lista | Mapa» cambia entre las dos vistas. Tocar un lugar muestra debajo su resumen y «Leer más». Lo que se toca mide 44 px o más, y `placePins` (`src/lib/bibleMap.ts`) coloca los nombres para que no se pisen. Si con la letra grande no caben todos, los de mares y ríos se apartan un poco o se ocultan (`settleWaters`).
 - **En la ficha de un lugar,** un mini-mapa centrado en él y, si tiene `routeRef`, una línea de puntos hasta el otro lugar, la distancia y, con `elevation`, el dibujo de la subida o bajada (`ElevationProfile`).
 - Tocar el mini-mapa o «Ver en el mapa» lleva al mapa completo, con el lugar elegido. Dentro de una lección no se ofrece, porque habría que salir de ella. _(Supuesto)_
 - **Contornos:** Natural Earth 1:10m, versión 5.1.2, en dominio público (https://www.naturalearthdata.com). `scripts/import-map.ts` descarga una copia fija, comprueba su huella, y la recorta y simplifica. Son los contornos de hoy, y «Acerca de» lo aclara.

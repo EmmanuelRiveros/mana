@@ -8,6 +8,7 @@ import {
   getMapHeight,
   getViewAround,
   placePins,
+  settleWaters,
   toPath,
   type Box,
 } from '../src/lib/bibleMap';
@@ -102,7 +103,12 @@ test('ningún nombre tapa a otro ni se sale, en ningún idioma ni ancho de panta
         const pins = CONTENT[language].glossary
           .filter(isPlace)
           .filter(({ mapRegion }) => mapRegion === region)
-          .map(({ id, title, coords }) => ({ id, ...project(coords), labelWidth: title.length * 9 }));
+          .map(({ id, title, coords }) => ({
+            id,
+            ...project(coords),
+            labelWidth: title.length * 9,
+            labelHeight: 20,
+          }));
         const placed = placePins(pins, { width, height }, 44);
         assert.equal(placed.length, pins.length);
         placed.forEach(({ box }, index) => {
@@ -118,11 +124,23 @@ test('ningún nombre tapa a otro ni se sale, en ningún idioma ni ancho de panta
 });
 
 test('si no hay sitio para todos los nombres, ningún lugar desaparece', () => {
-  const pins = ['a', 'b', 'c'].map((id) => ({ id, x: 25, y: 25, labelWidth: 40 }));
+  const pins = ['a', 'b', 'c'].map((id) => ({ id, x: 25, y: 25, labelWidth: 40, labelHeight: 20 }));
   assert.deepEqual(
     placePins(pins, { width: 50, height: 50 }, 44).map(({ id }) => id),
     ['a', 'b', 'c'],
   );
+});
+
+test('el nombre de un agua se aparta de lo que tapa y, si no cabe, no sale', () => {
+  const map = { width: 200, height: 200 };
+  const water = { x: 100, y: 100, width: 40, height: 20 };
+  assert.deepEqual(settleWaters([water], [], map), [0]);
+  assert.deepEqual(settleWaters([water], [{ x: 90, y: 90, width: 40, height: 14 }], map), [5]);
+  assert.deepEqual(settleWaters([water], [{ x: 90, y: 116, width: 40, height: 14 }], map), [-5]);
+  assert.deepEqual(settleWaters([water], [{ x: 0, y: 0, width: 200, height: 200 }], map), [undefined]);
+  // Tampoco se pisan entre sí ni se salen por un lado.
+  assert.deepEqual(settleWaters([water, water], [], map), [0, 20]);
+  assert.deepEqual(settleWaters([{ ...water, x: 170 }], [], map), [undefined]);
 });
 
 test('la ruta de un lugar lleva a otro del glosario', () => {

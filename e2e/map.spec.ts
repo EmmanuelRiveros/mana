@@ -216,12 +216,17 @@ test('los filtros van en una sola fila que se desliza, y el elegido se ve entero
 
 test('el mapa cabe y se lee con la letra más grande', async ({ page }) => {
   await openExplore(page, edition);
-  await page.addStyleTag({ content: 'html { font-size: 125% }' });
   await button(page, t.explore.view.map).click();
-  await expectClearPins(page, 3);
-  await button(page, t.explore.region.near_east).click();
-  await expectClearPins(page, 3);
-  await expectNoOverflow(page);
+  // Con 150 % no caben todos los nombres en un teléfono chico: los de las aguas se apartan.
+  for (const size of [125, 150]) {
+    await page.addStyleTag({ content: `html { font-size: ${size}% }` });
+    for (const region of ['near_east', 'holy_land'] as const) {
+      await button(page, t.explore.region[region]).click();
+      await expect(map(page, region)).toBeVisible();
+      await expectClearPins(page, 3);
+    }
+    await expectNoOverflow(page);
+  }
 });
 
 test('el mapa funciona sin conexión y sin pedir nada a otros sitios', async ({ page, context, baseURL }) => {

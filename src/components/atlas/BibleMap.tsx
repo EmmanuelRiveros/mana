@@ -6,6 +6,7 @@ import {
   getMapHeight,
   LABEL_GAP,
   placePins,
+  settleWaters,
   toPath,
   type Box,
   type PlacedPin,
@@ -66,24 +67,33 @@ export function BibleMap({ region, view, width, places, selectedId, onSelect }: 
     const box: Box = { x: left, y: y - waterSize, width: textWidth, height: waterSize * 2.4 };
     return { id, x, y, align, lines, box };
   });
-  /** Un nombre cortado por el borde confunde más que ayuda. */
-  const shownWaters = waters.filter(
-    ({ box }) =>
-      box.x >= 2 && box.y >= 2 && box.x + box.width <= width - 2 && box.y + box.height <= height - 2,
-  );
-
   const pins = places.map(({ id, title, coords }) => ({
     id,
     title,
     ...project(coords),
     labelWidth: measureText(title, `700 ${labelSize}px ${fontFamily}`),
+    labelHeight: labelSize * 1.4,
   }));
   const placed = placePins(
     pins,
     { width, height },
     onSelect ? TOUCH_SIZE : 0,
-    shownWaters.map(({ box }) => box),
+    waters.map(({ box }) => box),
   );
+  /** Los puntos cuentan con su halo, que crece al elegirlos. */
+  const taken = [
+    ...placed.map(({ label }) => label),
+    ...pins.map(({ x, y }) => ({ x: x - 11, y: y - 11, width: 22, height: 22 })),
+  ];
+  const shifts = settleWaters(
+    waters.map(({ box }) => box),
+    taken,
+    { width, height },
+  );
+  const shownWaters = waters.flatMap((water, index) => {
+    const shift = shifts[index];
+    return shift === undefined ? [] : [{ ...water, y: water.y + shift }];
+  });
   const selected = places.find(({ id }) => id === selectedId);
   const target = selected && places.find(({ id }) => id === selected.routeRef?.placeId);
   const route = selected && target && [project(selected.coords), project(target.coords)];

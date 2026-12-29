@@ -74,10 +74,11 @@ export function getDistanceKm(a: Coords, b: Coords): number {
   return 2 * 6371 * Math.asin(Math.sqrt(chord));
 }
 
-/** Un punto del mapa y lo que mide su nombre escrito. */
+/** Un punto del mapa y lo que mide su nombre escrito. El alto incluye el aire que lo separa de los demás. */
 export interface Pin extends Point {
   id: string;
   labelWidth: number;
+  labelHeight: number;
 }
 export interface PlacedPin {
   id: string;
@@ -93,18 +94,16 @@ export interface PlacedPin {
 const PIN_MARGIN = 6;
 /** Del centro del punto al nombre. */
 export const LABEL_GAP = 13;
-/** Alto del nombre más el aire que lo separa de los demás. */
-const LINE_HEIGHT = 20;
 
 const overlaps = (a: Box, b: Box) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
 /** Los sitios posibles del nombre de un punto, del más natural al más forzado. */
-function getPlacements({ id, x, y, labelWidth }: Pin, minSize: number): PlacedPin[] {
+function getPlacements({ id, x, y, labelWidth, labelHeight }: Pin, minSize: number): PlacedPin[] {
   const width = Math.max(minSize, PIN_MARGIN + LABEL_GAP + labelWidth + 4);
-  const height = Math.max(minSize, LINE_HEIGHT);
+  const height = Math.max(minSize, labelHeight);
   const wide = Math.max(minSize, labelWidth + 8);
-  const tall = Math.max(minSize, PIN_MARGIN + LABEL_GAP + LINE_HEIGHT);
+  const tall = Math.max(minSize, PIN_MARGIN + LABEL_GAP + labelHeight);
   const slack = (size: number) => [0.5, 0.35, 0.65].map((part) => size * part);
   const beside = slack(height)
     .concat(PIN_MARGIN, height - PIN_MARGIN)
@@ -113,7 +112,7 @@ function getPlacements({ id, x, y, labelWidth }: Pin, minSize: number): PlacedPi
         id,
         side: 'right',
         box: { x: x - PIN_MARGIN, y: y - above, width, height },
-        label: { x: x + LABEL_GAP, y: y - LINE_HEIGHT / 2, width: labelWidth, height: LINE_HEIGHT },
+        label: { x: x + LABEL_GAP, y: y - labelHeight / 2, width: labelWidth, height: labelHeight },
       },
       {
         id,
@@ -121,9 +120,9 @@ function getPlacements({ id, x, y, labelWidth }: Pin, minSize: number): PlacedPi
         box: { x: x + PIN_MARGIN - width, y: y - above, width, height },
         label: {
           x: x - LABEL_GAP - labelWidth,
-          y: y - LINE_HEIGHT / 2,
+          y: y - labelHeight / 2,
           width: labelWidth,
-          height: LINE_HEIGHT,
+          height: labelHeight,
         },
       },
     ]);
@@ -138,7 +137,7 @@ function getPlacements({ id, x, y, labelWidth }: Pin, minSize: number): PlacedPi
           x: x - before + (wide - labelWidth) / 2,
           y: y + LABEL_GAP - 4,
           width: labelWidth,
-          height: LINE_HEIGHT,
+          height: labelHeight,
         },
       },
       {
@@ -147,9 +146,9 @@ function getPlacements({ id, x, y, labelWidth }: Pin, minSize: number): PlacedPi
         box: { x: x - before, y: y + PIN_MARGIN - tall, width: wide, height: tall },
         label: {
           x: x - before + (wide - labelWidth) / 2,
-          y: y - LABEL_GAP + 4 - LINE_HEIGHT,
+          y: y - LABEL_GAP + 4 - labelHeight,
           width: labelWidth,
-          height: LINE_HEIGHT,
+          height: labelHeight,
         },
       },
     ]);
@@ -159,7 +158,7 @@ function getPlacements({ id, x, y, labelWidth }: Pin, minSize: number): PlacedPi
 /**
  * Reparte los nombres para que ninguno tape a otro, ni a los puntos vecinos, ni se salga del mapa. Prueba los sitios
  * en orden y vuelve atrás si un punto se queda sin el suyo. `obstacles` son los nombres de las aguas: se respetan si se
- * puede. `minSize` es el lado mínimo de lo que se toca.
+ * puede y, si no, son ellos los que se apartan (`settleWaters`). `minSize` es el lado mínimo de lo que se toca.
  */
 export function placePins(
   pins: Pin[],
@@ -192,6 +191,37 @@ export function placePins(
   const result = place(0, []);
   if (result) return result;
   if (obstacles.length > 0) return placePins(pins, map, minSize);
+  // Con la letra muy grande en una pantalla chica: antes que tapar un nombre, se toca un área menor.
+  if (minSize > 0) return placePins(pins, map, 0);
   // Sin sitio para todos: mejor encimados que ausentes.
   return pins.map((pin) => getPlacements(pin, minSize)[0]);
+}
+
+/** Cuánto se puede apartar el nombre de un agua, en partes de su alto. Más lejos ya no se sabría de cuál es. */
+const WATER_SHIFTS = [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1];
+
+/**
+ * Aparta hacia abajo o hacia arriba los nombres de las aguas que choquen con lo ya colocado (`taken`), entre sí o con el
+ * borde. Devuelve cuánto se mueve cada uno, en píxeles, o `undefined` si no cabe: mejor sin nombre que ilegible.
+ */
+export function settleWaters(
+  waters: Box[],
+  taken: Box[],
+  map: { width: number; height: number },
+): (number | undefined)[] {
+  const occupied = [...taken];
+  return waters.map((water) => {
+    for (const part of WATER_SHIFTS) {
+      const shift = part * water.height;
+      const box = { ...water, y: water.y + shift };
+      const isInside =
+        box.x >= 2 &&
+        box.y >= 2 &&
+        box.x + box.width <= map.width - 2 &&
+        box.y + box.height <= map.height - 2;
+      if (!isInside || occupied.some((other) => overlaps(box, other))) continue;
+      occupied.push(box);
+      return shift;
+    }
+  });
 }
