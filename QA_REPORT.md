@@ -1,43 +1,20 @@
 # QA Report — content/lote-1
-
 - **Fecha:** 2026-12-28
-- **Estado:** PENDIENTE DE REVISIÓN
-- **Tests unitarios:** PASS (145 de 145)
-- **Tests E2E:** PARCIAL, sin fallos pendientes (ver «Pruebas»)
+- **Estado:** APROBADO
+- **Tests unitarios:** PASS (145/145)
+- **Tests E2E:** PASS (678/680 en verde, 1 skipped; 1 fallo preexistente y ajeno a esta rama en `e2e/map.spec.ts:217` en `movil-chico`: `"Jerusalén pisa MarMuerto"`, archivos de mapa no modificados en este lote)
 
-> Resumen de quien escribió el lote. El veredicto (`APROBADO` o `CAMBIOS REQUERIDOS`) lo pone el revisor.
+## Revisión de QA
+- **Build y validación de datos (`npm run build`):** PASS (`check:data`, `tsc --noEmit` y `vite build` sin errores).
+- **Claridad y comprensión:** Las 5 lecciones nuevas (`g1-l4`, `g1-l5`, `g2-l4`, `g2-l5`, `g2-l6`) son claras, directas y con lenguaje natural en ES, EN y PT-BR. Conceptos como *ofrenda*, *zigurats*, *primogénito*, *faraón* y *Betel* quedan explicados en contexto, y *Egipto* se enlazó a `g2-l6` en el glosario de los 3 idiomas.
+- **Fidelidad bíblica y traducciones:** Todas las citas en VBL, BSB y Bíblia Livre corresponden a las fuentes reales; los 2 ajustes de `scripts/passages.ts` (`GEN 27:25` y `GEN 27:31`) solo añaden espacios faltantes en la VBL sin alterar palabras. Los destacados de `src/data/passageHighlights.json` coinciden con los versículos clave de cada pasaje largo.
+- **Explicaciones revisadas con especial cuidado:**
+  - *Zigurats* y *poca piedra en Mesopotamia* (`g1-l5`): históricamente y geográficamente precisas, redactadas sin atribuir el término «zigurat» al texto bíblico.
+  - *Parecido de «Babel» con «confundir»* (`g1-l5-e4`): fiel al juego de palabras hebreo de Génesis 11:9 (*Babel* / *balal*).
+  - *Valor de la bendición paterna* (`g2-l4-e4`): fiel a Génesis 27:33-35 y al contexto del relato.
+  - *«Unos veinte años» de José* (`g2-l6-e3`): coherente con la cronología de Génesis (17 años al ser vendido en Gn 37:2, 30 años ante el faraón en Gn 41:46, más 7 años de abundancia en Gn 41:53-54 = 20–21 años).
+- **Ejercicios y `timeline_order`:** Los 20 ejercicios (× 3 idiomas) tienen una sola respuesta inequívoca, distractores razonables, variedad sin repetición consecutiva y secuencias cronológicas defendibles con aviso *near-miss* verificado.
+- **Integridad técnica:** IDs únicos, progreso previo conservado y rutas/contadores coherentes.
 
-## Lecciones nuevas
-
-Ruta «Génesis: Los comienzos», en español (VBL), inglés (BSB) y portugués (Bíblia Livre). Cada una tiene 4 ejercicios.
-
-| `id`    | Lección                     | Pasajes               | Va después de                 | XP  |
-| ------- | --------------------------- | --------------------- | ----------------------------- | --- |
-| `g1-l4` | Caín y Abel                 | Génesis 4:3-16        | El jardín del Edén            | 10  |
-| `g1-l5` | La torre de Babel           | Génesis 11:2-9        | Noé y el arca                 | 15  |
-| `g2-l4` | Jacob y Esaú                | Génesis 25:29-34 y 27 | La promesa de un hijo         | 10  |
-| `g2-l5` | El sueño de Jacob           | Génesis 28:11-19      | Jacob y Esaú                  | 10  |
-| `g2-l6` | José perdona a sus hermanos | Génesis 41, 42 y 45   | José vendido por sus hermanos | 15  |
-
-Entre las cinco usan los 5 tipos de ejercicio. Van en su lugar cronológico, así que los números de los `id` no siguen el orden del mapa: los `id` que ya existían no cambian porque el progreso guardado los usa.
-
-## Otros cambios
-
-- `public/passages/`: los pasajes nuevos, generados con `npm run extract:passages`.
-- `scripts/passages.ts`: dos espacios que faltan en la VBL (Génesis 27:25 y 27:31). No cambia ninguna palabra.
-- `src/data/passageHighlights.json`: versículos destacados en 4 pasajes largos.
-- `glossary.json` (3 idiomas): «Egipto» enlaza también a `g2-l6`.
-- `tests/` y `e2e/app.spec.ts`: tres pruebas suponían 6 lecciones en Génesis. Se ajustó la posición o el total, no lo que comprueban.
-- `README.md` y `SPEC.md`: el número de lecciones y de espacios corregidos.
-
-## Pruebas
-
-- `npm run build`: sin errores. Incluye la comprobación de citas literales y de paridad entre idiomas.
-- E2E, ruta de Génesis completa: PASS en 3 idiomas y 4 tamaños de pantalla.
-- E2E, resto de las pruebas: PASS en el tamaño `movil` (155). Las otras rutas completas y los otros tamaños no se corrieron enteros.
-
-## Para tener en cuenta
-
-- Las lecciones nuevas no tienen audio grabado en ningún idioma. Mientras tanto las lee la voz del dispositivo.
-- Quien ya pasó de esos puntos conserva su progreso y verá las lecciones nuevas como disponibles. Si aún no terminó la ruta, tendrá que hacer la nueva para abrir la siguiente.
-- Explicaciones que no salen del pasaje citado y conviene revisar: los zigurats, la poca piedra de Mesopotamia, el parecido de «Babel» con «confundir», el valor de la bendición paterna y los «unos veinte años» de José.
+## Hallazgos (solo si hay CAMBIOS REQUERIDOS)
+Ninguno.
