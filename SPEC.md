@@ -320,6 +320,17 @@ Algunas lecciones acompañan la escena con una pintura en dominio público, con 
 - Al tocarlo se ve entero a pantalla completa. Se cierra con el botón o con `Escape`, sin salir de la lección, y aparece con un fundido, sin desplazarse.
 - Si la imagen no carga, no se muestra nada en su lugar y la lección sigue.
 
+**Regla para lecciones nuevas.** Al crear o revisar una lección, evaluar siempre si le corresponde un cuadro:
+
+1. **Que encaje literalmente.** Tiene que ser una pintura clásica famosa que muestre la escena del pasaje. Si no la hay, la lección va sin cuadro: nunca se fuerza la coincidencia.
+2. **Que sea libre.** Solo sirve si la página oficial del archivo confirma dominio público, CC0 o PD-Art. Nunca se inventan direcciones ni licencias.
+3. **Que no dé pistas.** Por defecto, `"after_answer"`. `"intro"` queda para cuando sirve de lámina de la lección y no revela ninguna respuesta.
+4. **Una sola imagen para todos los idiomas,** en `public/art/{id}.webp`: de 800 a 1000 px de ancho, WebP con calidad 75 a 80, fuera del precache y con `CacheFirst`.
+5. **Ficha completa.** Fuente, licencia y `matchNote` en `artworks.json`; `title` y `alt` en el `artworkTexts.json` de cada idioma, a la par; y el crédito en la sección 9. «Acerca de» saca la lista de `artworks.json`: `about.json` solo se cambia, en los 3 idiomas, si su párrafo sobre los cuadros deja de ser cierto.
+6. **Validar** con `npm run check:data`, que aplica `scripts/content-rules.ts`.
+
+Si el entorno no puede descargar o comprobar el archivo, se propone el cuadro con su enlace oficial para bajarlo a mano. Nunca se usa una imagen sin verificar.
+
 ### Versículos
 
 Lista de los versículos ya desbloqueados: los de las lecciones completadas, agrupados por unidad, y los versículos del día completados. Si no hay ninguno, lo explica y lleva a Aprender.
