@@ -145,6 +145,38 @@ test('arrastrar: se ordenan los sucesos sin tocar ninguno', async ({ page }) => 
   expect(problems).toEqual([]);
 });
 
+test('tocar: seguido y sin esperar, cada toque marca la tarjeta que se veía ahí', async ({ page }) => {
+  await openExercise(page, 'timeline_order');
+  const cards = dialog(page).getByRole('listitem').getByRole('button');
+  await cards.last().scrollIntoViewIfNeeded();
+  await center(cards.last());
+  // Las que se ven, de abajo arriba y con el sitio que tienen antes de empezar: así apunta quien toca rápido.
+  const seen = await cards.evaluateAll((elements) =>
+    elements
+      .map((card) => {
+        const { left, top, width, height } = card.getBoundingClientRect();
+        const [x, y] = [left + width / 3, top + height / 2];
+        return { x, y, text: card.textContent, visible: card.contains(document.elementFromPoint(x, y)) };
+      })
+      .filter(({ visible }) => visible)
+      .reverse(),
+  );
+  expect(seen.length).toBeGreaterThanOrEqual(2);
+  const client = await page.context().newCDPSession(page);
+  for (const { x, y } of seen) {
+    if (isTouch()) {
+      await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      await page.waitForTimeout(60);
+      await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else await page.mouse.click(x, y, { delay: 60 });
+    await page.waitForTimeout(90);
+  }
+  const chosen = dialog(page).locator('li [aria-pressed="true"]');
+  await expect(chosen).toHaveCount(seen.length);
+  const numbered = await chosen.allTextContents();
+  expect(numbered.sort()).toEqual(seen.map(({ text }, index) => `${index + 1}${text}`));
+});
+
 test('arrastrar: corrige «¡Casi lo tienes!», y soltar en el mismo sitio no cambia nada', async ({ page }) => {
   const { exercise } = await openExercise(page, 'timeline_order');
   const [first, second, third, fourth] = exercise.correctOrderIds;

@@ -26,6 +26,11 @@ export function TimelineOrder({
   const flaggedIds = warning?.flaggedIds ?? [];
   /** Ids de los sucesos ya puestos, en su orden. Al arrastrar uno se ponen todos, tal como quedan en la lista. */
   const [order, setOrder] = useState<string[]>([]);
+  /**
+   * Todos los ids en el orden en que se ven. Al tocar una tarjeta solo cambia su número: si se movieran, el toque
+   * siguiente caería en otra. Se recolocan cuando ya están todas puestas.
+   */
+  const [layout, setLayout] = useState(() => events.map((event) => event.id));
   /** Todos los ids tal como se ven mientras se arrastra. Hasta soltar, la respuesta no cambia. */
   const [preview, setPreview] = useState<string[]>();
   /** Lo último que se movió pasa por encima de las demás tarjetas. */
@@ -38,9 +43,8 @@ export function TimelineOrder({
   /** Va después: si no caben todas, lo primero es ver la tarjeta resaltada. */
   const flaggedRef = useRevealWhen<HTMLLIElement>(flaggedIds.length > 0);
 
-  /** Los elegidos suben en su orden. Al comprobar, todos se recolocan en el orden correcto. */
-  const pendingIds = events.map((event) => event.id).filter((id) => !order.includes(id));
-  const visibleIds = checked ? correctOrderIds : (preview ?? [...order, ...pendingIds]);
+  /** Al comprobar, todos se recolocan en el orden correcto. */
+  const visibleIds = checked ? correctOrderIds : (preview ?? layout);
   const shownOrder = preview ?? order;
 
   function toggle(id: string) {
@@ -51,13 +55,15 @@ export function TimelineOrder({
   function drop() {
     setPreview(undefined);
     // Si vuelve a su sitio, no ha cambiado nada.
-    if (preview?.some((id, index) => id !== [...order, ...pendingIds][index])) update(preview);
+    if (preview?.some((id, index) => id !== layout[index])) update(preview);
   }
 
   function update(next: string[]) {
+    const complete = next.length === events.length;
     setOrder(next);
+    if (complete) setLayout(next);
     onAnswer(
-      next.length === events.length ? next.every((other, index) => other === correctOrderIds[index]) : null,
+      complete ? next.every((other, index) => other === correctOrderIds[index]) : null,
       findNearMiss(next, correctOrderIds),
     );
   }

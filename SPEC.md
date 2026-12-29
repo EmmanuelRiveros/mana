@@ -301,7 +301,7 @@ Un recorrido de 2 pasos por Aprender (`src/components/guide/QuickGuide.tsx`): el
 - **Pantalla 0 (Intro):** Muestra el versículo, la referencia con su versión (VBL, BSB o BLIVRE) y la nota de contexto histórico. Si la lección tiene un cuadro, va entre el versículo y el contexto. Botón «Comenzar práctica».
 - **Ejercicios:** Barra de progreso superior. Renderizado dinámico según `exercise.type` mediante un diccionario o switch modular.
 - **Tocar o arrastrar:** todo lo que se coloca se puede arrastrar, y tocarlo sigue funcionando igual (también con el teclado). Moverse menos de 6 px cuenta como toque.
-  - `timeline_order`: las demás tarjetas se apartan mientras se arrastra una. Al soltarla en otro puesto quedan numeradas todas, tal como se ven. Si vuelve a su puesto, no cambia nada.
+  - `timeline_order`: al tocar una tarjeta solo aparece su número, sin moverse de sitio, para que el toque siguiente no caiga en otra. Cuando todas tienen número se recolocan en ese orden. Las demás tarjetas se apartan mientras se arrastra una. Al soltarla en otro puesto quedan numeradas todas, tal como se ven. Si vuelve a su puesto, no cambia nada.
   - `word_order`: cada ficha se suelta en el hueco que se quiera. Si ya había otra, las dos se cambian el sitio, o la que estaba vuelve al banco. Soltarla fuera de la frase la devuelve al banco.
   - `fill_blank`: la opción se suelta en cualquier parte de la frase.
   - Las tarjetas llevan un asa (`Grip`). Con el dedo se arrastran desde cualquier punto si el ejercicio cabe en la pantalla; si no cabe, solo desde el asa, para que deslizar sobre ellas siga moviendo la pantalla. Cerca del borde, la pantalla se desplaza sola.
@@ -422,7 +422,7 @@ Los movimientos se tienen que notar: usan springs que llegan a su sitio en 300 o
 
 - **Entre ejercicios:** el actual sale hacia la izquierda y el siguiente entra por la derecha.
 - **Al comprobar:** el banner sube, se pasa un poco y se asienta. El ejercicio da un pop si se acierta y una sacudida si se falla.
-- **Fichas y sucesos:** las palabras se levantan, vuelan a su hueco y rebotan al llegar. Los sucesos crecen un momento al tocarlos y suben por encima de los demás. Al comprobar, se recolocan en el orden correcto.
+- **Fichas y sucesos:** las palabras se levantan, vuelan a su hueco y rebotan al llegar. Los sucesos crecen un momento al tocarlos y, con el último, se recolocan todos en el orden elegido. Al comprobar, se recolocan en el orden correcto.
 - **HUD:** la barra de progreso se llena con suavidad y los iconos saltan cuando cambia su número.
 - **Mapa y resumen:** la lección disponible late con suavidad y los datos de «¡Completado!» entran uno tras otro, con una lluvia ligera de confeti (`src/components/lesson/Confetti.tsx`) desde la paloma.
 - **Sonidos** (`src/lib/sounds.ts`): un «ding» al acertar, dos notas suaves que suben en «¡Casi lo tienes!», un tono grave al fallar y una fanfarria corta al terminar. Se silencian en Perfil y el ajuste se recuerda.

@@ -3,6 +3,8 @@ import { useRef, type MouseEvent, type PointerEvent } from 'react';
 
 /** Píxeles que hay que moverse para que sea un arrastre. Por debajo, un dedo que tiembla sigue siendo un toque. */
 const DRAG_DISTANCE = 6;
+/** Queda lejos de cualquier clic. */
+const NOT_PRESSED = { x: Infinity, y: Infinity };
 
 /**
  * Deja arrastrar un elemento `motion` que por dentro es un botón: tocarlo sigue funcionando igual. `wholeCard` dice
@@ -10,7 +12,7 @@ const DRAG_DISTANCE = 6;
  */
 export function useGrab(wholeCard = true) {
   const dragControls = useDragControls();
-  const pressedAt = useRef({ x: 0, y: 0 });
+  const pressedAt = useRef(NOT_PRESSED);
   const dragged = useRef(false);
 
   return {
@@ -32,6 +34,8 @@ export function useGrab(wholeCard = true) {
     /** Al soltar tras arrastrar, el navegador también manda un clic. El del teclado llega con `detail` 0. */
     onClickCapture: (event: MouseEvent) => {
       const { x, y } = pressedAt.current;
+      // Con el dedo, si la tarjeta pisada se aparta, el clic le llega a la que ocupa su sitio: no es suyo.
+      pressedAt.current = NOT_PRESSED;
       const moved = Math.hypot(event.clientX - x, event.clientY - y) >= DRAG_DISTANCE;
       if (event.detail > 0 && (dragged.current || moved)) {
         event.preventDefault();
