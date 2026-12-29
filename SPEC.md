@@ -41,7 +41,8 @@ export type ExerciseType =
   | 'word_order' // Ordenar palabras para formar la frase (con parte ya colocada)
   | 'multiple_choice' // Pregunta de historia o contexto bíblico
   | 'true_false' // Mito o realidad bíblica
-  | 'timeline_order'; // Ordenar 3 o 4 sucesos cronológicamente
+  | 'timeline_order' // Ordenar 3 o 4 sucesos cronológicamente
+  | 'match_pairs'; // Emparejar 3 o 4 parejas
 
 export interface BaseExercise {
   id: string;
@@ -91,8 +92,19 @@ export interface TimelineOrderExercise extends BaseExercise {
   correctOrderIds: string[];
 }
 
+export interface MatchPairsExercise extends BaseExercise {
+  type: 'match_pairs';
+  /** 3 o 4 parejas de textos cortos. La app desordena la segunda columna. */
+  pairs: { id: string; left: string; right: string }[];
+}
+
 export type Exercise =
-  FillBlankExercise | WordOrderExercise | MultipleChoiceExercise | TrueFalseExercise | TimelineOrderExercise;
+  | FillBlankExercise
+  | WordOrderExercise
+  | MultipleChoiceExercise
+  | TrueFalseExercise
+  | TimelineOrderExercise
+  | MatchPairsExercise;
 
 export interface Lesson {
   id: string;
@@ -142,6 +154,11 @@ export interface DailyVerse {
 
 ### Reglas de los datos
 
+- **`match_pairs` lleva 3 o 4 parejas sin ambigüedad.** Sirve para _Personaje ↔ Hecho_, _Lugar ↔ Acontecimiento_ o _Término ↔ Significado_. `check:data` comprueba los `id` únicos, los textos (ninguno vacío ni de más de 40 letras), que dos fichas no digan lo mismo aunque cambien las mayúsculas, los acentos o los signos, y que las parejas tengan los mismos `id`, en el mismo orden, en los 3 idiomas. El orden del JSON es el de la primera columna; la segunda la desordena la app. Lo que no puede comprobar una máquina se audita a mano:
+  - Cada ficha tiene **una sola pareja posible**. Se prueba cada texto de una columna con todos los de la otra: si alguna otra combinación también se puede defender, hay que cambiarla. Ej. «Moisés ↔ Cruzó el mar» y «Aarón ↔ Hizo el becerro» no valen juntas, porque Aarón también cruzó.
+  - Las 3 o 4 parejas son del mismo tipo. No se mezclan personajes con lugares, que darían la respuesta por descarte.
+  - Cada pareja se comprueba leyendo el texto de la VBL, la BSB y la Bíblia Livre, y `reference` las respalda todas. Los nombres se escriben como en la Biblia de cada idioma. Lo que vaya entre “ ” en una ficha es cita literal, y `check:data` lo comprueba.
+  - Es opcional: una unidad puede no tener ninguno. Los otros 5 tipos sí tienen que salir en cada unidad.
 - **`word_order` siempre deja parte de la frase colocada.** `prefilledIndexes` indica qué posiciones de `correctOrder` ya salen puestas, y `words` contiene solo las fichas que faltan. Reconstruir una frase entera resultó demasiado difícil.
 - **`reference` es obligatorio en todos los ejercicios.** Indica el pasaje que respalda la respuesta.
 - **Las citas son literales.** `verseText`, `text`, las frases de `fill_blank` y `word_order`, y todo lo que vaya entre “ ” en una `explanation` deben coincidir letra por letra con la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. En inglés, el punto o la coma final de nuestra frase puede ir dentro de las comillas.
@@ -304,7 +321,14 @@ Un recorrido de 2 pasos por Aprender (`src/components/guide/QuickGuide.tsx`): el
   - `timeline_order`: al tocar una tarjeta solo aparece su número, sin moverse de sitio, para que el toque siguiente no caiga en otra. Cuando todas tienen número se recolocan en ese orden. Las demás tarjetas se apartan mientras se arrastra una. Al soltarla en otro puesto quedan numeradas todas, tal como se ven. Si vuelve a su puesto, no cambia nada.
   - `word_order`: cada ficha se suelta en el hueco que se quiera. Si ya había otra, las dos se cambian el sitio, o la que estaba vuelve al banco. Soltarla fuera de la frase la devuelve al banco.
   - `fill_blank`: la opción se suelta en cualquier parte de la frase.
+  - `match_pairs` es la excepción: solo se toca, no se arrastra nada.
   - Las tarjetas llevan un asa (`Grip`). Con el dedo se arrastran desde cualquier punto si el ejercicio cabe en la pantalla; si no cabe, solo desde el asa, para que deslizar sobre ellas siga moviendo la pantalla. Cerca del borde, la pantalla se desplaza sola.
+- **Parejas** (`match_pairs`, `src/lib/matchPairs.ts`): dos columnas de fichas, de 56 px de alto o más. Se toca una, que queda con borde ámbar, y después su pareja. No hay botón «Comprobar»: cada pareja se comprueba al momento.
+  - **Acierto:** las dos quedan en verde, con `✓`, y ya no responden. Con la última, la segunda columna se ordena frente a la primera y sale el banner. Si hubo fallos dice «¡Parejas completas!» en vez de «¡Correcto!».
+  - **Error:** suena el tono de fallo, las dos llevan borde discontinuo y una `✗`, se sacuden un momento y se sueltan al segundo. No hay que esperar para tocar otra ficha.
+  - **Vidas:** como en los demás, cada ejercicio quita como mucho una, con el primer error, y vuelve en el repaso. El avance se guarda en ese momento, así que salir y volver no quita otra. Un doble toque no cuenta: tocar la ficha elegida, una ya emparejada o la que se acaba de fallar no hace nada. Tocar otra de la misma columna cambia la elección. _(Supuesto)_
+  - Las fichas no cambian de sitio hasta el final. El mensaje de arriba tiene su hueco reservado, y el aviso de que se acabaron las vidas espera a que termine el ejercicio.
+  - Un lector de pantalla oye qué ficha está elegida, cuál falló y con cuál se emparejó cada una. Solo se escuchan el enunciado y la explicación: las fichas no llevan audio.
 - **Banner de Feedback:** Al comprobar la respuesta, se desliza un panel inferior verde (correcto) o rojo (incorrecto) que muestra `explanation` y el botón «Continuar». La bocina va arriba, en la fila del título y a la izquierda de la paloma, con el mismo aspecto que la del ejercicio, para que no se toque por error al continuar.
 - **Casi en `timeline_order`** (`src/lib/nearMiss.ts`): si solo queda un error, el primer intento no cuenta como fallo. Hay dos casos, en este orden: `swap`, dos sucesos intercambiados (2 puestos mal); y `move_one`, con 4 sucesos o más, uno solo fuera de lugar que desplazó a otros (la subsecuencia creciente más larga mide uno menos que el total, ej. `[4, 1, 2, 3]`). Un banner ámbar dice cuál de los dos es, sin mostrar el orden correcto ni `explanation`, y se resaltan las tarjetas que hay que mover (`flaggedIds`): las dos intercambiadas, o solo la que está fuera de lugar, no las que desplazó. Las marcadas llevan fondo naranja, borde y barra lateral gruesos, y una etiqueta con icono: «Intercambiar» o «Mover». Las demás se quedan blancas y con borde gris mientras dura el aviso, aunque estén elegidas. No bloquea nada ni toma el foco: las tarjetas se pueden mover enseguida, y el primer cambio cierra el aviso y quita el resaltado. «Comprobar» sigue deshabilitado mientras el orden sea el mismo que recibió el aviso, también si se vuelve a él. Si entonces acierta, cuenta como acierto a la primera; si no, es un fallo normal. Hay un aviso por turno, y el repaso es un turno nuevo.
 - **Repaso:** Los ejercicios fallados vuelven una sola vez al final, con la etiqueta «Repaso». Si se fallan otra vez, no quitan otra vida ni se repiten: se muestra la explicación y se continúa.
@@ -388,7 +412,7 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. _(Supuesto)_
+Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` está listo, pero aún no lo usa ninguna lección. _(Supuesto)_
 
 - Ruta «Génesis: Los comienzos»
   - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, y Noé y el arca.
@@ -463,6 +487,7 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 ## 8. Reglas para el Agente
 
 - Ejecutar `npm run test:e2e` después de cambiar pantallas o ejercicios.
+- Lo que aún no use ninguna lección se prueba con un ejercicio de `e2e/fixtures/`, que Playwright mete en una compilación aparte. Nunca se añade a `src/data/` solo para probar.
 - Verificar que `npm run build` compile sin errores ni warnings de TypeScript al final de cada fase.
 - Detenerse al final de cada fase para que se revise.
 - Mantener los componentes pequeños y enfocados en una sola responsabilidad.

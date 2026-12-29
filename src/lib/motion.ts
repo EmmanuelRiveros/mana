@@ -41,6 +41,12 @@ export const REACTION: Variants = {
   wrong: { x: [0, -14, 14, -10, 10, -4, 0], transition: { duration: 0.45 } },
 };
 
+/** Sacudida breve y suave de una ficha que no va con la otra. Con «reducir movimiento» no se mueve. */
+export const NUDGE: Variants = {
+  still: { x: 0 },
+  wrong: { x: [0, -6, 6, -4, 4, 0], transition: { duration: 0.35 } },
+};
+
 /** Entrada escalonada del resumen. */
 export const STAGGER: Variants = {
   visible: { transition: { delayChildren: 0.15, staggerChildren: 0.12 } },

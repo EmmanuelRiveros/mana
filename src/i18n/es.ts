@@ -66,6 +66,7 @@ export const es = {
     continue: 'Continuar',
     backToMap: 'Volver al mapa',
     correct: '¡Correcto!',
+    solved: '¡Parejas completas!',
     almost: '¡Casi lo tienes!',
     almostSwap: (correctCount: number, total: number) =>
       `${correctCount} de ${total} ${correctCount === 1 ? 'está' : 'están'} en su lugar; solo te falta intercambiar dos.`,
@@ -118,6 +119,18 @@ export const es = {
         `${position}. ${label}. Fuera de lugar. Mover a otro puesto`,
     },
     givenPosition: (position: number) => `Lo pusiste en el puesto ${position}`,
+    match: {
+      help: 'Toca una ficha y luego su pareja, en la otra columna.',
+      nowItsPair: 'Ahora toca su pareja, en la otra columna.',
+      wrong: 'Esas dos no van juntas. Prueba otra vez.',
+      progress: (count: number, total: number) => `¡Bien! ${count} de ${total} parejas.`,
+      columns: { left: 'Primera columna', right: 'Segunda columna' },
+      label: {
+        selected: (text: string) => `${text}. Seleccionada`,
+        matched: (text: string, pair: string) => `${text}. Emparejada con ${pair}`,
+        wrong: (text: string) => `${text}. No es su pareja`,
+      },
+    },
   },
   summary: {
     title: '¡Completado!',

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Exercise, ExerciseType } from '../../types/lesson';
 import { FillBlank } from '../exercises/FillBlank';
+import { MatchPairs } from '../exercises/MatchPairs';
 import { MultipleChoice } from '../exercises/MultipleChoice';
 import { TimelineOrder } from '../exercises/TimelineOrder';
 import { TrueFalse } from '../exercises/TrueFalse';
@@ -14,6 +15,7 @@ const COMPONENTS: { [T in ExerciseType]: ComponentType<ExerciseProps<Extract<Exe
   multiple_choice: MultipleChoice,
   true_false: TrueFalse,
   timeline_order: TimelineOrder,
+  match_pairs: MatchPairs,
 };
 
 export function ExerciseView(props: ExerciseProps) {

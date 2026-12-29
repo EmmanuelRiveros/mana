@@ -5,6 +5,7 @@ import { useHearts } from '../../hooks/useHearts';
 import { useLanguage, useMessages } from '../../hooks/useLanguage';
 import { speakAll, useStopSpeaking } from '../../hooks/useSpeech';
 import type { LessonPoint } from '../../lib/continueLesson';
+import { isSelfChecking } from '../../lib/matchPairs';
 import { REACTION, SLIDE } from '../../lib/motion';
 import {
   narrateContext,
@@ -105,6 +106,8 @@ export function LessonRunner({
   const [warningOpen, setWarningOpen] = useState(false);
   /** El orden sigue siendo el avisado: comprobarlo otra vez solo quitaría una vida. */
   const blocked = isSameTry(nearMiss, warned);
+  /** Ya hubo un fallo en este turno, en un ejercicio que se comprueba solo. Los siguientes no quitan otra vida. */
+  const [missed, setMissed] = useState(false);
   /** Aciertos al primer intento: son los únicos que cuentan para la precisión. */
   const [correctCount, setCorrectCount] = useState(() =>
     startAt ? Math.min(startAt.exerciseIndex, exercises.length) - startAt.failedIndexes.length : 0,
@@ -113,6 +116,8 @@ export function LessonRunner({
   const [reporting, setReporting] = useState(false);
   const [heartGained, setHeartGained] = useState(false);
   const { hearts } = useHearts();
+  /** El turno empezó sin vidas. Si se acaban a mitad, el aviso espera al final: movería las fichas bajo el dedo. */
+  const [startedEmpty, setStartedEmpty] = useState(hearts === 0);
   const language = useLanguage();
   const autoRead = useSettingsStore((settings) => settings.autoRead);
   /** La explicación que está a punto de leerse sola. */
@@ -181,17 +186,40 @@ export function LessonRunner({
       return;
     }
     setChecked(true);
+    if (answer) recordSuccess();
+    else recordMistake();
+  }
+
+  /** Resuelto sin fallos: a la primera suma para la precisión. */
+  function recordSuccess() {
+    saveAdvance(turns, step);
+    if (!turn?.isRetry) setCorrectCount(correctCount + 1);
+  }
+
+  /** El primer fallo de un turno: quita una vida y deja el ejercicio para el repaso, salvo que ya sea el repaso. */
+  function recordMistake() {
     if (!turn) return;
-    const failed = !answer && !turn.isRetry;
-    const nextTurns = failed ? [...turns, { exercise: turn.exercise, isRetry: true }] : turns;
+    const nextTurns = turn.isRetry ? turns : [...turns, { exercise: turn.exercise, isRetry: true }];
     saveAdvance(nextTurns, step);
     if (turn.isRetry) return;
-    if (answer) {
-      setCorrectCount(correctCount + 1);
-    } else {
-      setTurns(nextTurns);
-      if (!isHeartPractice) onMistake();
+    setTurns(nextTurns);
+    if (!isHeartPractice) onMistake();
+  }
+
+  /** Un intento en un ejercicio que se comprueba solo. Falle lo que falle, cada turno cuenta un solo fallo. */
+  function attempt(isCorrect: boolean, isComplete: boolean) {
+    if (checked) return;
+    stopSpeaking();
+    onSound(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      if (!missed) recordMistake();
+      setMissed(true);
     }
+    if (!isComplete) return;
+    if (autoRead) unlockSpeech();
+    setAnswer(true);
+    setChecked(true);
+    if (!missed) recordSuccess();
   }
 
   function goToNext() {
@@ -208,6 +236,8 @@ export function LessonRunner({
     setAnswer(null);
     setNearMiss(undefined);
     setWarned(undefined);
+    setMissed(false);
+    setStartedEmpty(hearts === 0);
     setChecked(false);
   }
 
@@ -276,7 +306,7 @@ export function LessonRunner({
             {step === 0 && <IntroCard study={study} />}
             {turn && (
               <>
-                {hearts === 0 && !isHeartPractice && (
+                {hearts === 0 && (startedEmpty || checked) && !isHeartPractice && (
                   <p className="mb-4 rounded-xl bg-stone-100 p-3 text-sm">
                     <strong>{t.lesson.practiceMode}</strong> {t.lesson.practiceModeDetail}
                   </p>
@@ -310,6 +340,7 @@ export function LessonRunner({
                       setNearMiss(nearMiss);
                       setWarningOpen(false);
                     }}
+                    onAttempt={attempt}
                   />
                 </motion.div>
               </>
@@ -331,6 +362,7 @@ export function LessonRunner({
           <FeedbackBanner
             exercise={turn.exercise}
             isCorrect={answer === true}
+            afterMistakes={missed}
             onReadPassage={() => clearTimeout(explanationTimer.current)}
             onContinue={goToNext}
           />
@@ -351,7 +383,7 @@ export function LessonRunner({
               className={`relative z-10 px-5 pb-safe-6 ${step === 0 ? 'pt-5 short:pt-4' : 'pt-2'} ${warningOpen ? 'bg-amber-100' : ''}`}
             >
               {step === 0 && <Button onClick={goToNext}>{t.lesson.start}</Button>}
-              {turn && (
+              {turn && !isSelfChecking(turn.exercise) && (
                 // `aria-disabled` y no `disabled`: así el aviso no le quita el foco a quien usa el teclado.
                 <Button disabled={answer === null} aria-disabled={blocked || undefined} onClick={check}>
                   {t.lesson.check}

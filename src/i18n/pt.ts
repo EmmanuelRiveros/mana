@@ -61,6 +61,7 @@ export const pt: Messages = {
     continue: 'Continuar',
     backToMap: 'Voltar ao mapa',
     correct: 'Correto!',
+    solved: 'Pares completos!',
     almost: 'Quase lá!',
     almostSwap: (correctCount, total) =>
       `${correctCount} de ${total} ${correctCount === 1 ? 'está' : 'estão'} no lugar certo; só falta trocar dois.`,
@@ -111,6 +112,18 @@ export const pt: Messages = {
       move_one: (position, label) => `${position}. ${label}. Fora do lugar. Mover para outra posição`,
     },
     givenPosition: (position) => `Você colocou na posição ${position}`,
+    match: {
+      help: 'Toque em um cartão e depois no seu par, na outra coluna.',
+      nowItsPair: 'Agora toque no seu par, na outra coluna.',
+      wrong: 'Esses dois não combinam. Tente de novo.',
+      progress: (count, total) => `Muito bem! ${count} de ${total} pares.`,
+      columns: { left: 'Primeira coluna', right: 'Segunda coluna' },
+      label: {
+        selected: (text) => `${text}. Selecionado`,
+        matched: (text, pair) => `${text}. Combinado com ${pair}`,
+        wrong: (text) => `${text}. Não é o par`,
+      },
+    },
   },
   summary: {
     title: 'Concluído!',

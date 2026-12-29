@@ -16,7 +16,13 @@ const EXERCISE_FIELDS: Record<ExerciseType, { required: string[]; optional?: str
   multiple_choice: { required: ['options', 'correctIndex'] },
   true_false: { required: ['statement', 'isTrue'] },
   timeline_order: { required: ['events', 'correctOrderIds'] },
+  match_pairs: { required: ['pairs'] },
 };
+/** Los que puede no tener una unidad: las publicadas son anteriores a este tipo. */
+const OPTIONAL_TYPES: ExerciseType[] = ['match_pairs'];
+const PAIR_FIELDS = ['id', 'left', 'right'];
+/** Para que la ficha se lea de un vistazo y quepa en media pantalla de 320 px. */
+const MAX_PAIR_TEXT = 40;
 const BASE_FIELDS = ['id', 'type', 'prompt', 'reference', 'explanation'];
 /** Los del cuadro, que son opcionales. Los revisa `checkArtworks`. */
 const ARTWORK_FIELDS = ['artworkId', 'artworkPlacement'];
@@ -24,6 +30,14 @@ const ARTWORK_FIELDS = ['artworkId', 'artworkPlacement'];
 const sameItems = (a: unknown[], b: unknown[]) =>
   JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
 const sameOrder = (a: unknown[], b: unknown[]) => JSON.stringify(a) === JSON.stringify(b);
+/** Dos textos que solo cambian en mayúsculas, acentos, signos o espacios se leen como el mismo. */
+const simplify = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .toLowerCase();
 const hasDuplicates = (list: unknown[]) => new Set(list).size !== list.length;
 
 /** Devuelve el texto de una referencia como "Éxodo 14:13-14", o undefined si no existe. */
@@ -142,6 +156,29 @@ export function checkContent(
         expect(!sameOrder(eventIds, correctOrderIds), id, 'los sucesos ya salen ordenados');
         break;
       }
+      case 'match_pairs': {
+        const { pairs } = exercise;
+        if (!Array.isArray(pairs)) return void errors.push(`${id}: «pairs» debe ser una lista`);
+        expect(pairs.length >= 3 && pairs.length <= 4, id, 'debe tener 3 o 4 parejas');
+        expect(!hasDuplicates(pairs.map((pair) => pair.id)), id, 'hay parejas con el mismo id');
+        for (const pair of pairs) {
+          checkTexts(id, pair, PAIR_FIELDS);
+          const extra = Object.keys(pair).filter((field) => !PAIR_FIELDS.includes(field));
+          expect(extra.length === 0, id, `sobran campos en una pareja: ${extra.join(', ')}`);
+        }
+        const texts = pairs
+          .flatMap(({ left, right }) => [left, right])
+          .filter((text) => typeof text === 'string');
+        // También entre columnas: un texto repetido tendría dos parejas posibles.
+        expect(!hasDuplicates(texts.map(simplify)), id, 'dos fichas dicen lo mismo');
+        for (const text of texts) {
+          expect(text.length <= MAX_PAIR_TEXT, id, `«${text}» pasa de ${MAX_PAIR_TEXT} letras`);
+          for (const [, quote] of text.matchAll(/“([^”]+)”/g)) {
+            expect(isQuoted(quote, passage), id, `la cita “${quote}” no está en ${reference}`);
+          }
+        }
+        break;
+      }
     }
   }
 
@@ -167,7 +204,11 @@ export function checkContent(
     unit.lessons.forEach((lesson) => checkLesson(lesson, unit));
     const used = new Set(unit.lessons.flatMap((lesson) => lesson.exercises.map((exercise) => exercise.type)));
     for (const type of Object.keys(EXERCISE_FIELDS) as ExerciseType[]) {
-      expect(used.has(type), unit.id, `la unidad no usa ningún ejercicio «${type}»`);
+      expect(
+        used.has(type) || OPTIONAL_TYPES.includes(type),
+        unit.id,
+        `la unidad no usa ningún ejercicio «${type}»`,
+      );
     }
   }
 
@@ -332,6 +373,7 @@ const readLesson = ({ title, subtitle, verseText, contextNote, exercises }: Less
       exercise.explanation,
       ...(exercise.type === 'true_false' ? [exercise.statement] : []),
       ...(exercise.type === 'timeline_order' ? exercise.events.map((event) => event.label) : []),
+      ...(exercise.type === 'match_pairs' ? exercise.pairs.flatMap(({ left, right }) => [left, right]) : []),
     ]),
   ].join('\n');
 
@@ -480,7 +522,7 @@ function getSharedData(content: Translatable): [string, unknown][] {
   const { language, routes, units, dailyVerses, achievements, artworkTexts, glossary } = content;
   const artwork = ({ artworkId, artworkPlacement }: Lesson | Exercise) => [artworkId, artworkPlacement];
   const passage = (reference: string) => parseReference(reference, language) ?? reference;
-  /** La respuesta, sin sus palabras: qué opción es, si es verdad o en qué orden van los sucesos. */
+  /** La respuesta, sin sus palabras: qué opción es, si es verdad, en qué orden van los sucesos o qué parejas hay. */
   function answer(exercise: Exercise): unknown {
     switch (exercise.type) {
       case 'fill_blank':
@@ -493,6 +535,8 @@ function getSharedData(content: Translatable): [string, unknown][] {
         return exercise.isTrue;
       case 'timeline_order':
         return [exercise.events.map((event) => event.id), exercise.correctOrderIds];
+      case 'match_pairs':
+        return exercise.pairs.map((pair) => pair.id);
     }
   }
   const exercises = (list: Exercise[]): [string, unknown][] =>

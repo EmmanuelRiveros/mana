@@ -1,16 +1,8 @@
 import type { DailyVerse, Exercise, Lesson, Unit } from '../types/lesson';
 import type { Progress } from './progress';
+import { shuffle } from './shuffle';
 
 export const HEART_PRACTICE_SIZE = 3;
-
-function shuffle<T>(list: T[], random: () => number): T[] {
-  const result = [...list];
-  for (let index = result.length - 1; index > 0; index--) {
-    const other = Math.floor(random() * (index + 1));
-    [result[index], result[other]] = [result[other], result[index]];
-  }
-  return result;
-}
 
 /**
  * Ejercicios al azar de lo que ya se completó, sin repetir. Si no alcanzan, porque no hay nada completado o solo un

@@ -13,4 +13,9 @@ export interface ExerciseProps<T extends Exercise = Exercise> {
    * fallo no cuenta y se puede corregir.
    */
   onAnswer: (isCorrect: boolean | null, nearMiss?: NearMiss) => void;
+  /**
+   * Para los que se comprueban solos (`isSelfChecking`), en vez de `onAnswer`: avisa de cada intento. Con `isComplete`
+   * ya está resuelto y sale la explicación.
+   */
+  onAttempt: (isCorrect: boolean, isComplete: boolean) => void;
 }

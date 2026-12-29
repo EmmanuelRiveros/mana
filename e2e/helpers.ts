@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { LANGUAGE_NAMES, MESSAGES, type Language } from '../src/i18n';
+import { isSelfChecking, type Side } from '../src/lib/matchPairs';
 import { INITIAL_PROGRESS } from '../src/lib/progress';
 import type { DailyVerse, Exercise, Lesson, Route, TimelineOrderExercise, Unit } from '../src/types/lesson';
 
@@ -133,7 +134,21 @@ export async function tapEvents(page: Page, { events }: TimelineOrderExercise, i
   }
 }
 
-/** Contesta un ejercicio de cualquier tipo, bien o mal, sin comprobarlo todavía. */
+/** Una ficha de «Emparejar parejas», por su columna y su texto. */
+export const pairTile = (page: Page, side: Side, text: string) =>
+  page
+    .getByRole('dialog')
+    .getByRole('group')
+    .nth(side === 'left' ? 0 : 1)
+    .getByRole('button')
+    .filter({
+      has: page.getByText(text, { exact: true }),
+    });
+
+/**
+ * Contesta un ejercicio de cualquier tipo, bien o mal, sin comprobarlo todavía. Las parejas se comprueban solas: aquí
+ * se terminan siempre, y con `correct` en false se falla antes una vez.
+ */
 export async function answer(page: Page, exercise: Exercise, correct: boolean, { t } = spanish) {
   const dialog = page.getByRole('dialog');
   const choose = (name: string) => dialog.getByRole('button', { name, exact: true }).click();
@@ -156,6 +171,18 @@ export async function answer(page: Page, exercise: Exercise, correct: boolean, {
     case 'timeline_order': {
       const ids = correct ? exercise.correctOrderIds : [...exercise.correctOrderIds].reverse();
       return tapEvents(page, exercise, ids);
+    }
+    case 'match_pairs': {
+      const { pairs } = exercise;
+      if (!correct) {
+        await pairTile(page, 'left', pairs[0].left).click();
+        await pairTile(page, 'right', pairs[1].right).click();
+        await expect(page.locator('[data-tile="wrong"]')).toHaveCount(0);
+      }
+      for (const { left, right } of pairs) {
+        await pairTile(page, 'left', left).click();
+        await pairTile(page, 'right', right).click();
+      }
     }
   }
 }
@@ -205,10 +232,12 @@ export async function play(
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('heading', { name: exercise.prompt })).toBeVisible();
     await expect(dialog.getByText(t.lesson.retry, { exact: true })).toHaveCount(isRetry ? 1 : 0);
-    await expect(button(page, t.lesson.check)).toBeDisabled();
+    const selfChecking = isSelfChecking(exercise);
+    if (!selfChecking) await expect(button(page, t.lesson.check)).toBeDisabled();
     await answer(page, exercise, correct, edition);
-    await button(page, t.lesson.check).click();
-    await expect(dialog.getByText(correct ? t.lesson.correct : t.lesson.wrong)).toBeVisible();
+    if (!selfChecking) await button(page, t.lesson.check).click();
+    const failed = selfChecking ? t.lesson.solved : t.lesson.wrong;
+    await expect(dialog.getByText(correct ? t.lesson.correct : failed)).toBeVisible();
     await expect(dialog.getByText(exercise.explanation)).toBeVisible();
     await expect(dialog.getByText(`${exercise.reference} (${bible})`)).toBeVisible();
     if (correct || isRetry) done++;

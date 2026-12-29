@@ -2,7 +2,7 @@
 
 App en español, inglés y portugués brasileño para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
-**Estado: MVP completo (Fase 4).** Se pueden jugar 4 rutas, con 10 unidades y 35 lecciones, y el Versículo del Día, con los 5 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
+**Estado: MVP completo (Fase 4).** Se pueden jugar 4 rutas, con 10 unidades y 35 lecciones, y el Versículo del Día, con 5 tipos de ejercicio. Hay un sexto, `match_pairs` (emparejar parejas), listo para las próximas lecciones. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
 
 ## Usarlo
 
@@ -37,6 +37,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/i18n/`                  | Textos de menús, botones y mensajes en cada idioma                               |
 | `src/lib/progress.ts`        | Reglas de racha, vidas, XP y desbloqueo                                          |
 | `src/lib/continueLesson.ts`  | A qué lección lleva el botón fijo de Aprender y qué se guarda de una a medias    |
+| `src/lib/matchPairs.ts`      | Qué pasa al tocar cada ficha en «Emparejar parejas»                              |
 | `src/lib/guidePlacement.ts`  | Dónde se coloca la tarjeta de la guía rápida                                     |
 | `src/lib/heartPractice.ts`   | Qué ejercicios salen en la práctica para recuperar una vida                      |
 | `src/components/Mascot.tsx`  | La paloma y sus 4 estados                                                        |
@@ -137,7 +138,8 @@ Hace falta `ffmpeg` y, en `audio-test/` (o en la carpeta que diga `MANA_TTS_DIR`
 1. Define su tipo en `src/types/lesson.ts`.
 2. Crea su componente en `src/components/exercises/`. Recibe `exercise`, `checked` y `onAnswer`.
 3. Regístralo en `src/components/lesson/ExerciseView.tsx`.
-4. Añade sus campos y su regla en `scripts/content-rules.ts`.
+4. Añade sus campos y su regla en `scripts/content-rules.ts`, y la respuesta que debe coincidir entre idiomas en `getSharedData`.
+5. Si aún no lo usa ninguna lección, pruébalo con un ejercicio en `e2e/fixtures/`, como `match_pairs`.
 
 ## Texto bíblico
 

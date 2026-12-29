@@ -61,6 +61,7 @@ export const en: Messages = {
     continue: 'Continue',
     backToMap: 'Back to the map',
     correct: 'Correct!',
+    solved: 'All pairs matched!',
     almost: 'Almost there!',
     almostSwap: (correctCount, total) =>
       `${correctCount} of ${total} ${correctCount === 1 ? 'is' : 'are'} in the right place. You just need to swap two.`,
@@ -111,6 +112,18 @@ export const en: Messages = {
       move_one: (position, label) => `${position}. ${label}. Out of place. Move to another position`,
     },
     givenPosition: (position) => `You put it in position ${position}`,
+    match: {
+      help: 'Tap a card, then its match in the other column.',
+      nowItsPair: 'Now tap its match in the other column.',
+      wrong: 'Those two don’t go together. Try again.',
+      progress: (count, total) => `Good! ${count} of ${total} pairs.`,
+      columns: { left: 'First column', right: 'Second column' },
+      label: {
+        selected: (text) => `${text}. Selected`,
+        matched: (text, pair) => `${text}. Matched with ${pair}`,
+        wrong: (text) => `${text}. Not a match`,
+      },
+    },
   },
   summary: {
     title: 'Completed!',

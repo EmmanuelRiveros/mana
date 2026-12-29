@@ -35,6 +35,8 @@ const STYLES = {
 
 interface BannerProps {
   verdict: Verdict;
+  /** Sin él, el de su resultado. */
+  title?: string;
   className: string;
   ref?: Ref<HTMLDivElement>;
   /** Un botón en la fila del título. */
@@ -43,7 +45,7 @@ interface BannerProps {
 }
 
 /** Panel que sube desde abajo al comprobar. Su color, su icono y la paloma dependen del resultado. */
-function Banner({ verdict, className, ref, action, children }: BannerProps) {
+function Banner({ verdict, title, className, ref, action, children }: BannerProps) {
   const t = useMessages();
   const { Icon, panel, mood } = STYLES[verdict];
   /** Con «reducir movimiento» el panel aparece ya en su sitio. */
@@ -67,7 +69,7 @@ function Banner({ verdict, className, ref, action, children }: BannerProps) {
         >
           <Icon aria-hidden className="size-6" />
         </motion.span>
-        <p className="mr-auto">{t.lesson[verdict]}</p>
+        <p className="mr-auto">{title ?? t.lesson[verdict]}</p>
         {action}
         <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden" />
       </div>
@@ -79,13 +81,21 @@ function Banner({ verdict, className, ref, action, children }: BannerProps) {
 interface FeedbackBannerProps {
   exercise: Exercise;
   isCorrect: boolean;
+  /** Se resolvió después de algún fallo. */
+  afterMistakes: boolean;
   /** Al tocar la cita para leer el pasaje. */
   onReadPassage: () => void;
   onContinue: () => void;
 }
 
 /** Resultado final de un ejercicio, con su explicación y, si lo tiene, su cuadro. */
-export function FeedbackBanner({ exercise, isCorrect, onReadPassage, onContinue }: FeedbackBannerProps) {
+export function FeedbackBanner({
+  exercise,
+  isCorrect,
+  afterMistakes,
+  onReadPassage,
+  onContinue,
+}: FeedbackBannerProps) {
   const t = useMessages();
   const ref = useRef<HTMLDivElement>(null);
   const verdict = isCorrect ? 'correct' : 'wrong';
@@ -95,6 +105,7 @@ export function FeedbackBanner({ exercise, isCorrect, onReadPassage, onContinue 
     <Banner
       ref={ref}
       verdict={verdict}
+      title={isCorrect && afterMistakes ? t.lesson.solved : undefined}
       className="flex max-h-[70dvh] min-h-0 flex-col pt-4 pb-safe-6 short:pt-2"
       // Arriba, lejos de «Continuar»: pegada a él se tocaba una cosa por la otra.
       action={<SpeakButton narration={narrateExplanation(exercise)} label={t.speech.explanation} />}

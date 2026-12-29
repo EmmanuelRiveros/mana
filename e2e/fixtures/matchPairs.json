@@ -1,0 +1,41 @@
+{
+  "es": {
+    "id": "prueba-parejas",
+    "type": "match_pairs",
+    "prompt": "¿Qué creó Dios cada día? Une las parejas.",
+    "reference": "Génesis 1:3-27",
+    "pairs": [
+      { "id": "luz", "left": "Primer día", "right": "La luz" },
+      { "id": "plantas", "left": "Tercer día", "right": "Las plantas" },
+      { "id": "astros", "left": "Cuarto día", "right": "El sol, la luna y las estrellas" },
+      { "id": "personas", "left": "Sexto día", "right": "Los seres humanos" }
+    ],
+    "explanation": "La creación va por días: primero la luz, y al final las personas, “como varón y hembra”."
+  },
+  "en": {
+    "id": "prueba-parejas",
+    "type": "match_pairs",
+    "prompt": "What did God create each day? Match the pairs.",
+    "reference": "Genesis 1:3-27",
+    "pairs": [
+      { "id": "luz", "left": "First day", "right": "Light" },
+      { "id": "plantas", "left": "Third day", "right": "Plants" },
+      { "id": "astros", "left": "Fourth day", "right": "The sun, the moon and the stars" },
+      { "id": "personas", "left": "Sixth day", "right": "Human beings" }
+    ],
+    "explanation": "Creation goes day by day: light comes first, and people come last, “male and female.”"
+  },
+  "pt": {
+    "id": "prueba-parejas",
+    "type": "match_pairs",
+    "prompt": "O que Deus criou em cada dia? Forme os pares.",
+    "reference": "Gênesis 1:3-27",
+    "pairs": [
+      { "id": "luz", "left": "Primeiro dia", "right": "A luz" },
+      { "id": "plantas", "left": "Terceiro dia", "right": "As plantas" },
+      { "id": "astros", "left": "Quarto dia", "right": "O sol, a lua e as estrelas" },
+      { "id": "personas", "left": "Sexto dia", "right": "Os seres humanos" }
+    ],
+    "explanation": "A criação segue por dias: primeiro a luz e, por último, as pessoas, “macho e fêmea”."
+  }
+}

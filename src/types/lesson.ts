@@ -3,7 +3,8 @@ export type ExerciseType =
   | 'word_order' // Ordenar palabras para formar la frase (con parte ya colocada)
   | 'multiple_choice' // Pregunta de historia o contexto bíblico
   | 'true_false' // Mito o realidad bíblica
-  | 'timeline_order'; // Ordenar 3 o 4 sucesos cronológicamente
+  | 'timeline_order' // Ordenar 3 o 4 sucesos cronológicamente
+  | 'match_pairs'; // Emparejar 3 o 4 parejas
 
 export interface BaseExercise {
   id: string;
@@ -57,8 +58,19 @@ export interface TimelineOrderExercise extends BaseExercise {
   correctOrderIds: string[];
 }
 
+export interface MatchPairsExercise extends BaseExercise {
+  type: 'match_pairs';
+  /** 3 o 4 parejas de textos cortos. La app desordena la segunda columna. */
+  pairs: { id: string; left: string; right: string }[];
+}
+
 export type Exercise =
-  FillBlankExercise | WordOrderExercise | MultipleChoiceExercise | TrueFalseExercise | TimelineOrderExercise;
+  | FillBlankExercise
+  | WordOrderExercise
+  | MultipleChoiceExercise
+  | TrueFalseExercise
+  | TimelineOrderExercise
+  | MatchPairsExercise;
 
 export interface Lesson {
   id: string;
