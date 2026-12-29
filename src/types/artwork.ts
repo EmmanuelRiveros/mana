@@ -26,6 +26,8 @@ export interface ArtworkText {
   title: string;
   /** Qué se ve en el cuadro, para quien no puede verlo. */
   alt: string;
+  /** Qué pasaje muestra, en una frase. Sale al ampliarlo. Es la versión para el público de `matchNote`. */
+  scene: string;
   /** Aclaración muy corta que sale al ampliarlo. */
   note?: string;
 }

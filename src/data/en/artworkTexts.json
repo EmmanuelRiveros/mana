@@ -3,66 +3,78 @@
     "id": "paloma",
     "title": "The Return of the Dove to the Ark",
     "alt": "Two young women embrace on the straw of the ark. One holds the white dove, and the other, who is kissing it, has a green olive sprig in her hand.",
+    "scene": "Genesis 8:11: the dove comes back to the ark with a green olive sprig.",
     "note": "The painter imagined two young women from Noah’s family welcoming the dove."
   },
   {
     "id": "tunica",
     "title": "Joseph’s Tunic",
-    "alt": "Several of Joseph’s brothers show their father a pale robe stained with blood. Jacob, seated on the right, throws up his arms in horror while a small dog barks."
+    "alt": "Several of Joseph’s brothers show their father a pale robe stained with blood. Jacob, seated on the right, throws up his arms in horror while a small dog barks.",
+    "scene": "Genesis 37:31-33: Joseph’s brothers show Jacob the bloodstained robe."
   },
   {
     "id": "mana",
     "title": "The Israelites Gathering Manna in the Desert",
-    "alt": "A crowd in a rocky landscape. Some gather manna from the ground, others share it and, in the background, several raise their hands around Moses."
+    "alt": "A crowd in a rocky landscape. Some gather manna from the ground, others share it and, in the background, several raise their hands around Moses.",
+    "scene": "Exodus 16: the people gather manna in the desert."
   },
   {
     "id": "tablas",
     "title": "Moses Breaking the Tablets of the Law",
-    "alt": "Moses, bearded and solemn, lifts two dark stone tablets written in Hebrew above his head, about to throw them down."
+    "alt": "Moses, bearded and solemn, lifts two dark stone tablets written in Hebrew above his head, about to throw them down.",
+    "scene": "Exodus 32:19: Moses raises the tablets, about to break them."
   },
   {
     "id": "samaritano",
     "title": "The Good Samaritan",
     "alt": "A man in a turban strains to lift a wounded man with a bandaged head onto his animal. Behind them are an open chest and a road between blue mountains.",
+    "scene": "Luke 10:34: the Samaritan lifts the wounded man onto his own animal.",
     "note": "Van Gogh painted it after a picture by Eugène Delacroix."
   },
   {
     "id": "emaus",
     "title": "The Supper at Emmaus",
-    "alt": "Jesus, seated at the table, blesses the bread with his hand held out. One disciple spreads his arms in amazement and the other is about to rise from his chair. A man stands watching them."
+    "alt": "Jesus, seated at the table, blesses the bread with his hand held out. One disciple spreads his arms in amazement and the other is about to rise from his chair. A man stands watching them.",
+    "scene": "Luke 24:30-35: at the table in Emmaus, the two disciples recognize Jesus."
   },
   {
     "id": "jordan",
     "title": "Joshua Passing the River Jordan with the Ark of the Covenant",
     "alt": "Priests dressed in white carry the golden ark on their shoulders through the river. On the left, Joshua raises his arm from a white horse. A column of light comes down from the sky.",
+    "scene": "Joshua 3:15-16: the priests step into the Jordan River with the ark.",
     "note": "The painter imagined Joshua’s horse and the column of light."
   },
   {
     "id": "jerico",
     "title": "The Taking of Jericho",
     "alt": "Priests carry the golden ark while others blow long trumpets. Behind them, the city walls lie in ruins and a crowd of soldiers moves toward the houses.",
+    "scene": "Joshua 6:20: the trumpets sound and the walls of Jericho have already fallen.",
     "note": "This is an illustration from an old book. The artist painted Jericho like a French town of his own time."
   },
   {
     "id": "pentecostes",
     "title": "Pentecost",
     "alt": "Mary and the disciples look up in amazement. Small flames burn above their heads and, high above, a white dove shines surrounded by light.",
+    "scene": "Acts 2:2-4: the tongues of fire above the gathered disciples.",
     "note": "The painter added the dove to represent the Holy Spirit."
   },
   {
     "id": "cojo",
     "title": "Saints Peter and John Healing the Lame Man",
-    "alt": "At the top of a flight of steps, beside great columns, Peter and John lean toward a man sitting on the ground, who stretches out his arm to them. Several people walk by or stop to look."
+    "alt": "At the top of a flight of steps, beside great columns, Peter and John lean toward a man sitting on the ground, who stretches out his arm to them. Several people walk by or stop to look.",
+    "scene": "Acts 3:3-6: Peter and John with the man who could not walk, at the entrance to the temple."
   },
   {
     "id": "esteban",
     "title": "The Stoning of Saint Stephen",
-    "alt": "Stephen, kneeling in a red robe, looks up to heaven with his arms open. Around him, several men raise stones against him. On the left, a horseman watches from the shadows."
+    "alt": "Stephen, kneeling in a red robe, looks up to heaven with his arms open. Around him, several men raise stones against him. On the left, a horseman watches from the shadows.",
+    "scene": "Acts 7:58-60: Stephen on his knees, outside the city, as he is stoned."
   },
   {
     "id": "saulo",
     "title": "The Conversion of Saint Paul on the Way to Damascus",
     "alt": "Saul lies on his back on the ground, eyes closed and arms raised, bathed in light. Above him stands a large horse, held by an older man.",
+    "scene": "Acts 9:3-5: Saul on the ground, bathed in light.",
     "note": "The painter imagined the horse: the Bible does not mention it."
   }
 ]

@@ -280,9 +280,10 @@ export function checkArtworks(
     'artworkTexts',
     'los ids no son los de artworks.json, o no van en el mismo orden',
   );
-  for (const { id, title, alt, note } of texts) {
+  for (const { id, title, alt, scene, note } of texts) {
     expect(isText(title), id, 'falta el texto de «title»');
     expect(isText(alt), id, 'falta el texto de «alt»');
+    expect(isText(scene), id, 'falta el texto de «scene»');
     expect(note === undefined || isText(note), id, 'la nota está vacía');
   }
 

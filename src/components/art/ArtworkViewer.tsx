@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type SyntheticEvent } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
 import { getArtworkUrl } from '../../lib/artwork';
 import type { Artwork } from '../../types/artwork';
@@ -10,10 +10,17 @@ interface ArtworkViewerProps {
   onClose: () => void;
 }
 
-/** El cuadro entero, a pantalla completa. Se cierra con el botón o con Escape. */
+/** Si se tocó el espacio libre, y no el cuadro, su texto o un botón. */
+const isOutside = ({ target }: SyntheticEvent) =>
+  target instanceof Element && !target.closest('img, figcaption, button');
+
+/** El cuadro entero, a pantalla completa, con su ficha. Se cierra con el botón, tocando fuera o con Escape. */
 export function ArtworkViewer({ artwork, onClose }: ArtworkViewerProps) {
   const t = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
+  /** Si el toque empezó y terminó fuera. Seleccionar texto, hacia fuera o desde fuera, no debe cerrarlo. */
+  const pressedOutside = useRef(false);
+  const releasedOutside = useRef(false);
 
   // Como en `Modal`: se cierra antes de salir de la página para que el foco vuelva al cuadro.
   useLayoutEffect(() => {
@@ -33,6 +40,15 @@ export function ArtworkViewer({ artwork, onClose }: ArtworkViewerProps) {
       }}
       // El navegador puede cerrarlo sin preguntar si se pulsa Escape varias veces seguidas.
       onClose={(event) => !event.currentTarget.open && onClose()}
+      onPointerDown={(event) => {
+        pressedOutside.current = isOutside(event);
+      }}
+      onPointerUp={(event) => {
+        releasedOutside.current = isOutside(event);
+      }}
+      onClick={(event) => {
+        if (pressedOutside.current && releasedOutside.current && isOutside(event)) onClose();
+      }}
       className="h-dvh max-h-none w-full max-w-none bg-cream text-stone-800 backdrop:bg-cream"
     >
       <motion.figure
@@ -50,17 +66,35 @@ export function ArtworkViewer({ artwork, onClose }: ArtworkViewerProps) {
         >
           <X aria-hidden className="size-6" />
         </button>
-        <img
-          src={getArtworkUrl(artwork)}
-          alt={artwork.alt}
-          width={artwork.width}
-          height={artwork.height}
-          className="min-h-0 w-full flex-1 object-contain"
-        />
-        <figcaption className="max-w-md shrink-0 text-center text-sm leading-snug">
-          <cite className="font-bold">{artwork.title}</cite> · {artwork.artist} · {artwork.year}
-          {artwork.note && <span className="mt-1 block text-stone-600">{artwork.note}</span>}
-        </figcaption>
+        {/* En horizontal, el cuadro y su ficha van lado a lado: apilados, el cuadro quedaría diminuto. */}
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-2 short:flex-row short:gap-4">
+          <div className="flex min-h-0 w-full flex-1 items-center justify-center short:h-full short:w-auto">
+            <img
+              src={getArtworkUrl(artwork)}
+              alt={artwork.alt}
+              width={artwork.width}
+              height={artwork.height}
+              className="h-auto max-h-full w-auto max-w-full object-contain"
+            />
+          </div>
+          <figcaption className="max-h-1/2 max-w-md shrink-0 space-y-1 overflow-y-auto text-center text-sm leading-snug text-stone-600 short:max-h-full short:w-2/5">
+            <p className="text-stone-800">
+              <cite className="font-bold">{artwork.title}</cite> · {artwork.artist} · {artwork.year}
+            </p>
+            <p>{artwork.scene}</p>
+            {artwork.note && <p>{artwork.note}</p>}
+            <p>
+              <a
+                href={artwork.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center text-amber-800 underline underline-offset-2"
+              >
+                {artwork.sourceName}, {t.artwork.licenses[artwork.license]}
+              </a>
+            </p>
+          </figcaption>
+        </div>
       </motion.figure>
     </dialog>
   );

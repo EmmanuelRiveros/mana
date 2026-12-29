@@ -1,16 +1,18 @@
 import { ChevronRight, Search } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type Ref } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
+import type { GalleryItem } from '../../lib/artworkGallery';
 import { isPlace, searchGlossary, type Place } from '../../lib/glossary';
 import type { GlossaryCategory, GlossaryEntry } from '../../types/glossary';
 import type { MapRegion } from '../../types/map';
+import { ArtworkGallery } from '../art/ArtworkGallery';
 import { MapExplorer } from '../atlas/MapExplorer';
 import { PageHeader } from '../layout/PageHeader';
 import { SegmentedControl } from '../layout/SegmentedControl';
 import { CategoryLabel } from './CategoryLabel';
 import { GlossarySheet } from './GlossarySheet';
 
-const VIEWS = ['list', 'map'] as const;
+const VIEWS = ['list', 'map', 'gallery'] as const;
 
 /** Lo que se está viendo en «Explorar». */
 export interface ExploreState {
@@ -33,13 +35,16 @@ const CATEGORIES = [null, 'place', 'term', 'note'] as const;
 
 interface ExploreTabProps {
   glossary: GlossaryEntry[];
+  gallery: GalleryItem[];
+  /** Para llevar el foco a los cuadros al llegar desde una lección. */
+  galleryRef: Ref<HTMLElement>;
   /** Vive fuera para que siga igual al volver a la pestaña. */
   explore: ExploreState;
   onChange: (explore: ExploreState) => void;
 }
 
-/** El glosario entero: una lista con buscador y filtros por tipo, o un mapa con sus lugares. */
-export function ExploreTab({ glossary, explore, onChange }: ExploreTabProps) {
+/** El glosario, en una lista con buscador y filtros o en un mapa con sus lugares, y la galería de cuadros. */
+export function ExploreTab({ glossary, gallery, galleryRef, explore, onChange }: ExploreTabProps) {
   const t = useMessages();
   const [openId, setOpenId] = useState<string>();
   const openEntry = glossary.find(({ id }) => id === openId);
@@ -66,12 +71,14 @@ export function ExploreTab({ glossary, explore, onChange }: ExploreTabProps) {
       <PageHeader title={t.nav.explore} />
       <main className="space-y-4 px-5 pt-5 pb-8">
         <SegmentedControl
+          size="large"
           label={t.explore.viewAs}
           options={VIEWS.map((id) => ({ id, label: t.explore.view[id] }))}
           value={explore.view}
           onChange={(view) => onChange({ ...explore, view })}
         />
-        {explore.view === 'map' ? (
+        {explore.view === 'gallery' && <ArtworkGallery ref={galleryRef} items={gallery} />}
+        {explore.view === 'map' && (
           <MapExplorer
             places={glossary.filter(isPlace)}
             region={explore.region}
@@ -81,7 +88,8 @@ export function ExploreTab({ glossary, explore, onChange }: ExploreTabProps) {
             onSelect={(placeId) => onChange({ ...explore, placeId })}
             onReadMore={({ id }) => setOpenId(id)}
           />
-        ) : (
+        )}
+        {explore.view === 'list' && (
           <>
             <search className="space-y-3">
               <div className="relative">
