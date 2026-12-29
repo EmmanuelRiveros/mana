@@ -70,5 +70,77 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Supper_at_Emmaus-Caravaggio_(1601).jpg",
     "license": "public_domain",
     "matchNote": "Lucas 24:30-35: en la mesa de Emaús, los dos discípulos reconocen a Jesús."
+  },
+  {
+    "id": "jordan",
+    "src": "/art/jordan.webp",
+    "width": 1000,
+    "height": 682,
+    "artist": "Benjamin West",
+    "year": "1800",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benjamin_West_-_Joshua_passing_the_River_Jordan_with_the_Ark_of_the_Covenant_-_Google_Art_Project.jpg",
+    "license": "public_domain",
+    "matchNote": "Josué 3:15-16: los sacerdotes entran en el río con el arca, la respuesta del ejercicio, por eso solo sale después de responder. El caballo de Josué y la columna de luz son añadidos del pintor."
+  },
+  {
+    "id": "jerico",
+    "src": "/art/jerico.webp",
+    "width": 900,
+    "height": 1052,
+    "artist": "Jean Fouquet",
+    "year": "c. 1470–1475",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Fouquet_001.jpg",
+    "license": "public_domain",
+    "matchNote": "Josué 6:20: suenan las trompetas junto al arca y las murallas ya están en el suelo. Es el último suceso del ejercicio, por eso solo sale después de responder."
+  },
+  {
+    "id": "pentecostes",
+    "src": "/art/pentecostes.webp",
+    "width": 800,
+    "height": 1737,
+    "artist": "El Greco",
+    "year": "c. 1600",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 2:2-4: las lenguas de fuego sobre los discípulos reunidos, el comienzo del día que ordena el ejercicio. La paloma es un añadido del pintor: no está en Hechos 2."
+  },
+  {
+    "id": "cojo",
+    "src": "/art/cojo.webp",
+    "width": 1000,
+    "height": 756,
+    "artist": "Nicolas Poussin",
+    "year": "1655",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_John_Healing_the_Lame_Man_MET_DP340180.jpg",
+    "license": "cc0",
+    "matchNote": "Hechos 3:3-6: Pedro y Juan ante el hombre que no podía caminar, a la entrada del templo."
+  },
+  {
+    "id": "esteban",
+    "src": "/art/esteban.webp",
+    "width": 1000,
+    "height": 719,
+    "artist": "Rembrandt",
+    "year": "1625",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt-Lapidation-Saint-%C3%89tienne-MBA-Lyon.jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 7:58-60: Esteban de rodillas, fuera de la ciudad, mientras lo apedrean. Es el último suceso del ejercicio, por eso solo sale después de responder."
+  },
+  {
+    "id": "saulo",
+    "src": "/art/saulo.webp",
+    "width": 800,
+    "height": 1051,
+    "artist": "Caravaggio",
+    "year": "c. 1600–1601",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 9:3-5: Saulo en el suelo, bañado por la luz, la respuesta del ejercicio. El caballo es un añadido del pintor: Hechos no lo menciona."
   }
 ]
