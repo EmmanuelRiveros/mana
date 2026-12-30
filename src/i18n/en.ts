@@ -177,7 +177,7 @@ export const en: Messages = {
   },
   explore: {
     viewAs: 'View as',
-    view: { list: 'List', map: 'Map' },
+    view: { list: 'List', map: 'Map', gallery: 'Paintings' },
     chooseRegion: 'Choose a map',
     region: { holy_land: 'Holy Land', near_east: 'Wider map' },
     mapHint: 'Tap a dot to learn more about that place.',
@@ -291,6 +291,19 @@ export const en: Messages = {
   artwork: {
     enlarge: 'Enlarge painting:',
     licenses: { public_domain: 'public domain', cc0: 'CC0 (public domain)' },
+  },
+  gallery: {
+    discovered: (count, total) => `${count} of ${total} paintings discovered`,
+    locked: 'Yet to discover',
+    foundIn: (lesson, route) => `Found in: ${lesson}\u00a0· ${route}`,
+    failed: 'We couldn’t load the image. Check your connection.',
+    newTitle: (count) =>
+      count === 1 ? 'You discovered a classic painting!' : `You discovered ${count} classic paintings!`,
+    newDetail: (count) =>
+      count === 1
+        ? 'You can see it again in Explore → Paintings.'
+        : 'You can see them again in Explore → Paintings.',
+    open: 'See my paintings',
   },
   about: {
     title: (appName) => `About ${appName}`,

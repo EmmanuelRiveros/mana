@@ -177,7 +177,7 @@ export const pt: Messages = {
   },
   explore: {
     viewAs: 'Ver como',
-    view: { list: 'Lista', map: 'Mapa' },
+    view: { list: 'Lista', map: 'Mapa', gallery: 'Quadros' },
     chooseRegion: 'Escolher mapa',
     region: { holy_land: 'Terra Santa', near_east: 'Mapa amplo' },
     mapHint: 'Toque em um ponto para saber mais sobre esse lugar.',
@@ -291,6 +291,19 @@ export const pt: Messages = {
   artwork: {
     enlarge: 'Ampliar quadro:',
     licenses: { public_domain: 'domínio público', cc0: 'CC0 (domínio público)' },
+  },
+  gallery: {
+    discovered: (count, total) => `${count} de ${total} quadros descobertos`,
+    locked: 'A descobrir',
+    foundIn: (lesson, route) => `Descubra em: ${lesson}\u00a0· ${route}`,
+    failed: 'Não conseguimos carregar a imagem. Verifique sua conexão.',
+    newTitle: (count) =>
+      count === 1 ? 'Você descobriu um quadro clássico!' : `Você descobriu ${count} quadros clássicos!`,
+    newDetail: (count) =>
+      count === 1
+        ? 'Você pode vê-lo de novo em Explorar → Quadros.'
+        : 'Você pode vê-los de novo em Explorar → Quadros.',
+    open: 'Ver meus quadros',
   },
   about: {
     title: (appName) => `Sobre o ${appName}`,

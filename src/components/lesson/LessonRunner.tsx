@@ -49,6 +49,8 @@ export interface Study {
   passage: { id: string; reference: string; text: string; context: string } | null;
   /** Cuadro de la intro. */
   artworkId?: string;
+  /** Cuadros que entran en la galería al terminar. */
+  newArtworkCount?: number;
   exercises: Exercise[];
   reward: Reward;
 }
@@ -72,6 +74,8 @@ interface LessonRunnerProps {
   onAdvance?: (point: LessonPoint) => void;
   onComplete: () => void;
   onExit: () => void;
+  /** Salir directo a la galería de cuadros, desde el resumen. */
+  onOpenGallery: () => void;
 }
 
 /** Motor de lección a pantalla completa: intro, ejercicios con feedback y resumen. */
@@ -85,6 +89,7 @@ export function LessonRunner({
   onAdvance,
   onComplete,
   onExit,
+  onOpenGallery,
 }: LessonRunnerProps) {
   const { exercises, reward } = study;
   const isHeartPractice = reward.type === 'heart';
@@ -353,6 +358,8 @@ export function LessonRunner({
                 correctCount={correctCount}
                 total={exercises.length}
                 streak={streak}
+                newArtworkCount={study.newArtworkCount ?? 0}
+                onOpenGallery={onOpenGallery}
               />
             )}
           </motion.div>

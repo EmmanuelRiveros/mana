@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AboutDialog } from './components/about/AboutDialog';
 import { ExploreTab, INITIAL_EXPLORE } from './components/glossary/ExploreTab';
@@ -19,6 +19,7 @@ import { useContent, useLanguage, useMessages } from './hooks/useLanguage';
 import { useStopSpeaking } from './hooks/useSpeech';
 import { useNow } from './hooks/useNow';
 import { useTabs } from './hooks/useTabs';
+import { countNewArtworks, getGallery } from './lib/artworkGallery';
 import {
   getContinueKind,
   getContinueTarget,
@@ -79,6 +80,23 @@ export default function App() {
 
   useStopSpeaking(tab);
 
+  const galleryRef = useRef<HTMLElement>(null);
+  /** Cuenta las veces que una lección lleva a la galería. */
+  const [galleryVisits, setGalleryVisits] = useState(0);
+  // Después de cerrarse la lección, que devuelve el foco a donde estaba.
+  useEffect(() => {
+    if (galleryVisits === 0) return;
+    window.scrollTo(0, 0);
+    galleryRef.current?.focus({ preventScroll: true });
+  }, [galleryVisits]);
+
+  function openGallery() {
+    setSession(null);
+    setExplore({ ...explore, view: 'gallery' });
+    openTab('explore');
+    setGalleryVisits(galleryVisits + 1);
+  }
+
   /** Sin vidas no se empieza nada nuevo, pero sí se puede repasar o seguir lo que quedó a medias. */
   function open(next: Session, isReview: boolean) {
     if (!isReview && !next.startAt && getHearts(progress, new Date()) === 0) setWaiting(next);
@@ -97,6 +115,7 @@ export default function App() {
         context: lesson.contextNote,
       },
       artworkId: lesson.artworkPlacement === 'intro' ? lesson.artworkId : undefined,
+      newArtworkCount: countNewArtworks(units, lesson, progress.completedLessonIds),
       exercises: lesson.exercises,
       reward: { type: 'xp', amount: isReview ? 0 : lesson.xpReward },
     };
@@ -217,7 +236,15 @@ export default function App() {
           onGoToLearn={() => openTab('learn')}
         />
       )}
-      {tab === 'explore' && <ExploreTab glossary={glossary} explore={explore} onChange={setExplore} />}
+      {tab === 'explore' && (
+        <ExploreTab
+          glossary={glossary}
+          gallery={getGallery(artworks, routes, units, progress.completedLessonIds)}
+          galleryRef={galleryRef}
+          explore={explore}
+          onChange={setExplore}
+        />
+      )}
       {tab === 'profile' && (
         <ProfileTab
           now={now}
@@ -271,6 +298,7 @@ export default function App() {
           onAdvance={session.onAdvance}
           onComplete={session.onComplete}
           onExit={() => setSession(null)}
+          onOpenGallery={openGallery}
         />
       )}
     </div>

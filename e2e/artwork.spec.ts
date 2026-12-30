@@ -77,10 +77,15 @@ async function expectPlate(page: Page, id: string, { texts }: Edition) {
     .toEqual([width, height]);
 }
 
-/** Se abre al tocar el cuadro, se ve entero y se cierra con Escape o con el botón, sin salir de la lección. */
+/** Se abre al tocar el cuadro, se ve entero y se cierra con Escape, con el botón o tocando fuera, sin salir de la lección. */
 async function expectViewerWorks(page: Page, { t }: Edition) {
   const open = plate(page).getByRole('button', { name: t.artwork.enlarge });
-  for (const close of [() => page.keyboard.press('Escape'), () => button(page, t.close).click()]) {
+  const closings = [
+    () => page.keyboard.press('Escape'),
+    () => button(page, t.close).click(),
+    () => page.mouse.click(4, 4),
+  ];
+  for (const close of closings) {
     await open.click();
     await expect(viewer(page)).toBeVisible();
     await expect(viewer(page).locator('img')).toBeInViewport({ ratio: 0.99 });

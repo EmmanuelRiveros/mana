@@ -3,66 +3,78 @@
     "id": "paloma",
     "title": "El regreso de la paloma al arca",
     "alt": "Dos jóvenes abrazadas sobre la paja del arca. Una sostiene la paloma blanca y la otra, que la besa, lleva en la mano una ramita verde de olivo.",
+    "scene": "Génesis 8:11: la paloma vuelve al arca con una ramita verde de olivo.",
     "note": "El pintor imaginó a dos jóvenes de la familia de Noé recibiendo a la paloma."
   },
   {
     "id": "tunica",
     "title": "La túnica de José",
-    "alt": "Varios hermanos de José enseñan a su padre una túnica clara manchada de sangre. Jacob, sentado a la derecha, abre los brazos horrorizado mientras un perrito ladra."
+    "alt": "Varios hermanos de José enseñan a su padre una túnica clara manchada de sangre. Jacob, sentado a la derecha, abre los brazos horrorizado mientras un perrito ladra.",
+    "scene": "Génesis 37:31-33: los hermanos de José enseñan a Jacob la túnica manchada de sangre."
   },
   {
     "id": "mana",
     "title": "Los israelitas recogiendo el maná en el desierto",
-    "alt": "Una multitud en un paisaje rocoso. Unos recogen el maná del suelo, otros lo comparten y, al fondo, varios levantan las manos alrededor de Moisés."
+    "alt": "Una multitud en un paisaje rocoso. Unos recogen el maná del suelo, otros lo comparten y, al fondo, varios levantan las manos alrededor de Moisés.",
+    "scene": "Éxodo 16: el pueblo recoge el maná en el desierto."
   },
   {
     "id": "tablas",
     "title": "Moisés rompiendo las tablas de la Ley",
-    "alt": "Moisés, con barba y rostro serio, levanta sobre su cabeza dos tablas de piedra oscura escritas en hebreo, a punto de arrojarlas."
+    "alt": "Moisés, con barba y rostro serio, levanta sobre su cabeza dos tablas de piedra oscura escritas en hebreo, a punto de arrojarlas.",
+    "scene": "Éxodo 32:19: Moisés alza las tablas, a punto de romperlas."
   },
   {
     "id": "samaritano",
     "title": "El buen samaritano",
     "alt": "Un hombre con turbante levanta con esfuerzo a un herido con la cabeza vendada para subirlo a su animal. Detrás hay un cofre abierto y un camino entre montañas azules.",
+    "scene": "Lucas 10:34: el samaritano sube al herido a su propio animal.",
     "note": "Van Gogh lo pintó a partir de un cuadro de Eugène Delacroix."
   },
   {
     "id": "emaus",
     "title": "La cena de Emaús",
-    "alt": "Jesús, sentado a la mesa, bendice el pan con la mano extendida. Un discípulo abre los brazos, asombrado, y el otro está a punto de levantarse de la silla. Un hombre los mira de pie."
+    "alt": "Jesús, sentado a la mesa, bendice el pan con la mano extendida. Un discípulo abre los brazos, asombrado, y el otro está a punto de levantarse de la silla. Un hombre los mira de pie.",
+    "scene": "Lucas 24:30-35: en la mesa de Emaús, los dos discípulos reconocen a Jesús."
   },
   {
     "id": "jordan",
     "title": "Josué cruza el río Jordán con el arca del pacto",
     "alt": "Sacerdotes vestidos de blanco llevan el arca dorada sobre los hombros por el río. A la izquierda, Josué levanta el brazo desde un caballo blanco. Del cielo baja una columna de luz.",
+    "scene": "Josué 3:15-16: los sacerdotes entran en el río Jordán con el arca.",
     "note": "El caballo de Josué y la columna de luz los imaginó el pintor."
   },
   {
     "id": "jerico",
     "title": "La toma de Jericó",
     "alt": "Los sacerdotes llevan el arca dorada mientras otros tocan largas trompetas. Detrás, las murallas de la ciudad están en ruinas y una multitud de soldados avanza hacia las casas.",
+    "scene": "Josué 6:20: suenan las trompetas y las murallas de Jericó ya están en el suelo.",
     "note": "Es una ilustración de un libro antiguo. El artista pintó Jericó como una ciudad francesa de su época."
   },
   {
     "id": "pentecostes",
     "title": "Pentecostés",
     "alt": "María y los discípulos miran hacia arriba, asombrados. Sobre las cabezas arden pequeñas llamas y, en lo alto, una paloma blanca brilla rodeada de luz.",
+    "scene": "Hechos 2:2-4: las lenguas de fuego sobre los discípulos reunidos.",
     "note": "La paloma la añadió el pintor para representar al Espíritu Santo."
   },
   {
     "id": "cojo",
     "title": "San Pedro y san Juan curan al hombre cojo",
-    "alt": "En lo alto de unas escaleras, junto a grandes columnas, Pedro y Juan se inclinan hacia un hombre sentado en el suelo, que extiende el brazo hacia ellos. Varias personas pasan o se detienen a mirar."
+    "alt": "En lo alto de unas escaleras, junto a grandes columnas, Pedro y Juan se inclinan hacia un hombre sentado en el suelo, que extiende el brazo hacia ellos. Varias personas pasan o se detienen a mirar.",
+    "scene": "Hechos 3:3-6: Pedro y Juan ante el hombre que no podía caminar, a la entrada del templo."
   },
   {
     "id": "esteban",
     "title": "La lapidación de san Esteban",
-    "alt": "Esteban, de rodillas y con una túnica roja, mira al cielo con los brazos abiertos. A su alrededor, varios hombres levantan piedras contra él. A la izquierda, un jinete observa desde la sombra."
+    "alt": "Esteban, de rodillas y con una túnica roja, mira al cielo con los brazos abiertos. A su alrededor, varios hombres levantan piedras contra él. A la izquierda, un jinete observa desde la sombra.",
+    "scene": "Hechos 7:58-60: Esteban de rodillas, fuera de la ciudad, mientras lo apedrean."
   },
   {
     "id": "saulo",
     "title": "La conversión de san Pablo en el camino a Damasco",
     "alt": "Saulo está caído de espaldas en el suelo, con los ojos cerrados y los brazos en alto, bañado por la luz. Sobre él se ve un gran caballo, que un hombre mayor sujeta.",
+    "scene": "Hechos 9:3-5: Saulo en el suelo, bañado por la luz.",
     "note": "El caballo lo imaginó el pintor: la Biblia no lo menciona."
   }
 ]

@@ -3,6 +3,7 @@ import { Flame, Heart, Star, Target, type LucideIcon } from 'lucide-react';
 import { useMessages } from '../../hooks/useLanguage';
 import { STAGGER, STAGGER_ITEM } from '../../lib/motion';
 import { MAX_HEARTS } from '../../lib/progress';
+import { NewArtworkNote } from '../art/NewArtworkNote';
 import { Mascot } from '../Mascot';
 import type { Reward } from './LessonRunner';
 import { ScreenTitle } from './ScreenTitle';
@@ -16,9 +17,21 @@ interface SummaryCardProps {
   correctCount: number;
   total: number;
   streak: number;
+  /** Cuadros que se descubren al terminar. */
+  newArtworkCount: number;
+  onOpenGallery: () => void;
 }
 
-export function SummaryCard({ reward, hearts, heartGained, correctCount, total, streak }: SummaryCardProps) {
+export function SummaryCard({
+  reward,
+  hearts,
+  heartGained,
+  correctCount,
+  total,
+  streak,
+  newArtworkCount,
+  onOpenGallery,
+}: SummaryCardProps) {
   const t = useMessages();
   return (
     <motion.div variants={STAGGER} initial="hidden" animate="visible" className="space-y-6 pt-2">
@@ -29,6 +42,11 @@ export function SummaryCard({ reward, hearts, heartGained, correctCount, total, 
           <p className="mt-2 text-stone-600">{t.summary.alreadyDone}</p>
         )}
       </motion.div>
+      {newArtworkCount > 0 && (
+        <motion.div variants={STAGGER_ITEM}>
+          <NewArtworkNote count={newArtworkCount} onOpen={onOpenGallery} />
+        </motion.div>
+      )}
       <ul className="space-y-3">
         {reward.type === 'xp' ? (
           <Result

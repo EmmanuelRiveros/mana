@@ -118,6 +118,7 @@ test('detecta un cuadro que falta, sin textos, sin licencia o mal colocado', () 
     [(d) => (d.artworks[0].width = 0), /paloma: width y height/],
     [(d) => d.artworks.push(d.artworks[0]), /artworks: hay ids repetidos/],
     [(d) => delete d.texts[0].alt, /paloma: falta el texto de «alt»/],
+    [(d) => (d.texts[0].scene = ' '), /paloma: falta el texto de «scene»/],
     [(d) => d.texts.pop(), /artworkTexts: los ids no son/],
   ];
   for (const [change, expected] of cases) assert.match(errorsWith(change), expected);

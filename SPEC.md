@@ -167,7 +167,7 @@ export interface DailyVerse {
 - **Rutas.** `src/data/routes.json` reparte las unidades: cada una va en una sola ruta, y el orden es el mismo que en `units.json`. Los `id` de unidades y lecciones no cambian nunca, porque el progreso guardado los usa.
 - **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
-- **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo y una nota opcional. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
+- **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo, qué pasaje muestra (`scene`) y una nota opcional. `scene` es la versión para el público de `matchNote`, que es solo para quien edita. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
 - **Glosario.** `glossary.json`, uno por idioma, sigue los tipos de `src/types/glossary.ts`. `terms` son las formas que se subrayan, escritas tal como salen en los textos, y `exceptions`, las frases que las contienen pero hablan de otra cosa (en portugués, «arca do tesouro» no es el arca de Noé). Las dos cambian con el idioma; `id`, categoría, pasajes, lecciones relacionadas y qué campos opcionales hay van a la par. `relatedLessons` solo admite lecciones donde la palabra aparece de verdad. Lo que se discute se dice en `disclaimer`. Los textos son redacción propia.
 - **Mapa.** Cada lugar del glosario lleva `coords`, `mapRegion` (`holy_land` o `near_east`) y, si su sitio se discute, `coordsNote`, que dice qué marca el punto. `routeRef` une dos lugares del mismo mapa con la distancia por el camino, una nota y, solo si está documentado, el desnivel (`elevation`). Entre idiomas solo cambian las notas. `map.json` (contornos) y `mapWaters.json` (nombres de las aguas, en los 3 idiomas) son uno para todos.
 - **Pasajes.** `public/passages/{idioma}.json` tiene el texto de cada pasaje que citan las intros y los ejercicios, y solo de esos. No se escribe a mano: `npm run extract:passages` lo copia de `sources/`. Cada uno sigue el tipo de `src/types/passage.ts`, y su `id` (ej. `LUK 23:33-53`) es el mismo en todos los idiomas. `src/data/passageHighlights.json` dice qué versículos se destacan en un rango largo, para todos los idiomas a la vez. Las únicas diferencias con `sources/` están en `CORRECTIONS` (`scripts/passages.ts`), una lista cerrada y solo de formato: espacios que faltan en 21 versículos de la VBL y el final de una nota al pie que se coló en Mateus 5:44, en portugués. Una cita sin pasaje se vería como texto normal, sin poder tocarse.
@@ -200,7 +200,7 @@ mana-app/
     │   ├── map/               # DailyVerseCard, ContinueBar, StreakGreeting, RoutePicker, RouteSheet, UnitPath, UnitHeader, LessonNode, PathConnector (camino en zigzag)
     │   ├── guide/             # QuickGuide, el recorrido breve de Aprender
     │   ├── lesson/            # LessonRunner, ExerciseView (dispatcher), IntroCard, ProgressBar, FeedbackBanner, SummaryCard, Confetti, NoHeartsDialog
-    │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie) y ArtworkViewer (a pantalla completa)
+    │   ├── art/               # ArtworkPlate (el cuadro con su marco y su pie), ArtworkViewer (a pantalla completa), ArtworkGallery y NewArtworkNote (aviso del resumen)
     │   ├── verses/            # VersesTab, VerseCard
     │   ├── glossary/          # AnnotatedText (palabras subrayadas), GlossaryPeek (globo), GlossarySheet (ficha), ExploreTab, CategoryLabel
     │   ├── atlas/             # BibleMap (el dibujo), MapExplorer (mapa de «Explorar»), MiniMap, PlaceLocation y ElevationProfile (desnivel)
@@ -216,7 +216,7 @@ mana-app/
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
     │   ├── artworks.json      # Los cuadros: imagen, autor, año, fuente y licencia. Uno para todos los idiomas
-    │   ├── artworkTexts.json  # Título, texto alternativo y nota de cada cuadro
+    │   ├── artworkTexts.json  # Título, texto alternativo, pasaje y nota de cada cuadro
     │   ├── glossary.json      # Lugares, palabras clave y notas históricas
     │   ├── passageHighlights.json # Versículos que se destacan en los pasajes largos. Uno para todos los idiomas
     │   ├── map.json           # Contornos del mapa, generados con scripts/import-map.ts
@@ -341,8 +341,16 @@ Algunas lecciones acompañan la escena con una pintura en dominio público, con 
 
 - **En la intro** va a lo ancho, bajo el versículo. **En un ejercicio** sale en el banner, después de responder y nunca antes.
 - Si el banner no cabe entero, se desplaza su texto: «Continuar» queda siempre a la vista. Deslizar el dedo o la rueda sobre el banner desplaza el ejercicio de detrás (`useScrollBehind`), para poder repasarlo en pantallas pequeñas. En pantallas bajas el cuadro se hace más pequeño.
-- Al tocarlo se ve entero a pantalla completa. Se cierra con el botón o con `Escape`, sin salir de la lección, y aparece con un fundido, sin desplazarse.
+- Al tocarlo se ve entero a pantalla completa, con el pasaje que muestra (`scene`), su nota, y la fuente y la licencia enlazadas. Se cierra con `×`, tocando fuera o con `Escape`, sin salir de la lección, y el foco vuelve al cuadro. Seleccionar su texto y soltar fuera no lo cierra. Aparece con un fundido, sin desplazarse.
 - Si la imagen no carga, no se muestra nada en su lugar y la lección sigue.
+
+**Galería** (`ArtworkGallery`), en Explorar → Cuadros: todos los cuadros de las lecciones, en el orden de las rutas, y cuántos se han descubierto.
+
+- **No se guarda nada nuevo** (`src/lib/artworkGallery.ts`): un cuadro está descubierto si se completó alguna lección que lo tenga, en la intro o en un ejercicio. Vale también para lo completado antes de que hubiera galería y para las copias importadas.
+- **Descubierto:** miniatura, título, autor, año, y su lección y ruta. Al tocarlo se amplía. La imagen se pide al acercarse a ella y queda en el mismo caché que en las lecciones. Si no carga, la tarjeta lo dice.
+- **Por descubrir:** un marco vacío y en qué lección está. Ni su título ni su imagen, que tampoco se descarga.
+- Al completar por primera vez una lección con cuadro, el resumen lo avisa y ofrece abrir la galería. En los repasos no sale.
+- Los cuadros que solo estén en un versículo del día no entran. Hoy no hay ninguno. _(Supuesto)_
 
 **Regla para lecciones nuevas.** Al crear o revisar una lección, evaluar siempre si le corresponde un cuadro:
 
@@ -350,7 +358,7 @@ Algunas lecciones acompañan la escena con una pintura en dominio público, con 
 2. **Que sea libre.** Solo sirve si la página oficial del archivo confirma dominio público, CC0 o PD-Art. Nunca se inventan direcciones ni licencias.
 3. **Que no dé pistas.** Por defecto, `"after_answer"`. `"intro"` queda para cuando sirve de lámina de la lección y no revela ninguna respuesta.
 4. **Una sola imagen para todos los idiomas,** en `public/art/{id}.webp`: de 800 a 1000 px de ancho, WebP con calidad 75 a 80, fuera del precache y con `CacheFirst`.
-5. **Ficha completa.** Fuente, licencia y `matchNote` en `artworks.json`; `title` y `alt` en el `artworkTexts.json` de cada idioma, a la par; y el crédito en la sección 9. «Acerca de» saca la lista de `artworks.json`: `about.json` solo se cambia, en los 3 idiomas, si su párrafo sobre los cuadros deja de ser cierto.
+5. **Ficha completa.** Fuente, licencia y `matchNote` en `artworks.json`; `title`, `alt` y `scene` en el `artworkTexts.json` de cada idioma, a la par; y el crédito en la sección 9. «Acerca de» saca la lista de `artworks.json`: `about.json` solo se cambia, en los 3 idiomas, si su párrafo sobre los cuadros deja de ser cierto.
 6. **Validar** con `npm run check:data`, que aplica `scripts/content-rules.ts`.
 
 Si el entorno no puede descargar o comprobar el archivo, se propone el cuadro con su enlace oficial para bajarlo a mano. Nunca se usa una imagen sin verificar.
@@ -375,7 +383,7 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 Un SVG dibujado en el dispositivo con coordenadas reales, sin conexión ni servicios externos. No muestra fronteras, carreteras, canales ni embalses modernos.
 
 - **Dos escalas:** «Tierra Santa», de cerca, y «Mapa amplio», del Egeo a Mesopotamia. Cada lugar sale en una.
-- **En «Explorar»,** «Lista | Mapa» cambia entre las dos vistas. Tocar un lugar muestra debajo su resumen y «Leer más». Lo que se toca mide 44 px o más, y `placePins` (`src/lib/bibleMap.ts`) coloca los nombres para que no se pisen. Si con la letra grande no caben todos, los de mares y ríos se apartan un poco o se ocultan (`settleWaters`).
+- **En «Explorar»,** «Lista | Mapa | Cuadros» cambia de vista. Tocar un lugar muestra debajo su resumen y «Leer más». Lo que se toca mide 44 px o más, y `placePins` (`src/lib/bibleMap.ts`) coloca los nombres para que no se pisen. Si con la letra grande no caben todos, los de mares y ríos se apartan un poco o se ocultan (`settleWaters`).
 - **En la ficha de un lugar,** un mini-mapa centrado en él y, si tiene `routeRef`, una línea de puntos hasta el otro lugar, la distancia y, con `elevation`, el dibujo de la subida o bajada (`ElevationProfile`).
 - Tocar el mini-mapa o «Ver en el mapa» lleva al mapa completo, con el lugar elegido. Dentro de una lección no se ofrece, porque habría que salir de ella. _(Supuesto)_
 - **Contornos:** Natural Earth 1:10m, versión 5.1.2, en dominio público (https://www.naturalearthdata.com). `scripts/import-map.ts` descarga una copia fija, comprueba su huella, y la recorta y simplifica. Son los contornos de hoy, y «Acerca de» lo aclara.

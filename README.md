@@ -27,7 +27,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                              |
 | `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                     |
 | `src/data/artworks.json`     | Los cuadros: imagen, autor, año, fuente y licencia                               |
-| `src/data/artworkTexts.json` | Título, texto alternativo y nota de cada cuadro                                  |
+| `src/data/artworkTexts.json` | Título, texto alternativo, pasaje y nota de cada cuadro                          |
 | `src/data/glossary.json`     | El glosario: lugares, palabras clave y notas históricas                          |
 | `src/data/en/`               | Los mismos archivos en inglés, menos `artworks.json` y los del mapa              |
 | `src/data/pt/`               | Los mismos archivos en portugués brasileño, menos `artworks.json` y los del mapa |
@@ -104,8 +104,8 @@ Para destacar versículos en un pasaje largo, añádelos a `src/data/passageHigh
 
 1. Busca una pintura que muestre la escena del pasaje y comprueba en su página oficial que está en el dominio público o es CC0.
 2. Guárdala en `public/art/{id}.webp`, a unos 800 o 1000 px de ancho y con calidad 75 a 80.
-3. Añade su ficha a `src/data/artworks.json` y sus textos al `artworkTexts.json` de cada idioma.
-4. Pon `artworkId` y `artworkPlacement` en los 3 `units.json`: `"intro"` en una lección o `"after_answer"` en un ejercicio.
+3. Añade su ficha a `src/data/artworks.json` y sus textos al `artworkTexts.json` de cada idioma. `scene` dice qué pasaje muestra y se ve al ampliarlo; `matchNote` es solo para quien edita.
+4. Pon `artworkId` y `artworkPlacement` en los 3 `units.json`: `"intro"` en una lección o `"after_answer"` en un ejercicio. Con eso ya sale en Explorar → Cuadros.
 
 Si falta algo, `npm run check:data` lo dice. Si cambias una imagen ya publicada, sube el número de su caché (`mana-art-1`) en `vite.config.ts`.
 

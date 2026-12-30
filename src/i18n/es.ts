@@ -185,7 +185,7 @@ export const es = {
   },
   explore: {
     viewAs: 'Ver como',
-    view: { list: 'Lista', map: 'Mapa' },
+    view: { list: 'Lista', map: 'Mapa', gallery: 'Cuadros' },
     chooseRegion: 'Elegir mapa',
     region: { holy_land: 'Tierra Santa', near_east: 'Mapa amplio' },
     mapHint: 'Toca un punto para saber más de ese lugar.',
@@ -293,6 +293,19 @@ export const es = {
   artwork: {
     enlarge: 'Ampliar cuadro:',
     licenses: { public_domain: 'dominio público', cc0: 'CC0 (dominio público)' },
+  },
+  gallery: {
+    discovered: (count: number, total: number) => `${count} de ${total} cuadros descubiertos`,
+    locked: 'Por descubrir',
+    foundIn: (lesson: string, route: string) => `Se descubre en: ${lesson}\u00a0· ${route}`,
+    failed: 'No pudimos cargar la imagen. Revisa tu conexión.',
+    newTitle: (count: number) =>
+      count === 1 ? '¡Descubriste un cuadro clásico!' : `¡Descubriste ${count} cuadros clásicos!`,
+    newDetail: (count: number): string =>
+      count === 1
+        ? 'Puedes volver a verlo en Explorar → Cuadros.'
+        : 'Puedes volver a verlos en Explorar → Cuadros.',
+    open: 'Ver mis cuadros',
   },
   about: {
     title: (appName: string) => `Acerca de ${appName}`,
