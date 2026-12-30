@@ -181,7 +181,7 @@ export interface DailyVerse {
 - **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo, qué pasaje muestra (`scene`) y una nota opcional. `scene` es la versión para el público de `matchNote`, que es solo para quien edita. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
 - **Glosario.** `glossary.json`, uno por idioma, sigue los tipos de `src/types/glossary.ts`. `terms` son las formas que se subrayan, escritas tal como salen en los textos, y `exceptions`, las frases que las contienen pero hablan de otra cosa (en portugués, «arca do tesouro» no es el arca de Noé). Las dos cambian con el idioma; `id`, categoría, pasajes, lecciones relacionadas y qué campos opcionales hay van a la par. `relatedLessons` solo admite lecciones donde la palabra aparece de verdad. Lo que se discute se dice en `disclaimer`. Los textos son redacción propia.
 - **Mapa.** Cada lugar del glosario lleva `coords`, `mapRegion` (`holy_land` o `near_east`) y, si su sitio se discute, `coordsNote`, que dice qué marca el punto. `routeRef` une dos lugares del mismo mapa con la distancia por el camino, una nota y, solo si está documentado, el desnivel (`elevation`). Entre idiomas solo cambian las notas. `map.json` (contornos) y `mapWaters.json` (nombres de las aguas, en los 3 idiomas) son uno para todos.
-- **Pasajes.** `public/passages/{idioma}.json` tiene el texto de cada pasaje que citan las intros y los ejercicios, y solo de esos. No se escribe a mano: `npm run extract:passages` lo copia de `sources/`. Cada uno sigue el tipo de `src/types/passage.ts`, y su `id` (ej. `LUK 23:33-53`) es el mismo en todos los idiomas. `src/data/passageHighlights.json` dice qué versículos se destacan en un rango largo, para todos los idiomas a la vez. Las únicas diferencias con `sources/` están en `CORRECTIONS` (`scripts/passages.ts`), una lista cerrada y solo de formato: espacios que faltan en 21 versículos de la VBL y el final de una nota al pie que se coló en Mateus 5:44, en portugués. Una cita sin pasaje se vería como texto normal, sin poder tocarse.
+- **Pasajes.** `public/passages/{idioma}.json` tiene el texto de cada pasaje que citan las intros y los ejercicios, y solo de esos. No se escribe a mano: `npm run extract:passages` lo copia de `sources/`. Cada uno sigue el tipo de `src/types/passage.ts`, y su `id` (ej. `LUK 23:33-53`) es el mismo en todos los idiomas. `src/data/passageHighlights.json` dice qué versículos se destacan en un rango largo, para todos los idiomas a la vez. Las únicas diferencias con `sources/` están en `CORRECTIONS` (`scripts/passages.ts`), una lista cerrada y solo de formato: espacios que faltan en 24 versículos de la VBL y el final de una nota al pie que se coló en Mateus 5:44, en portugués. Una cita sin pasaje se vería como texto normal, sin poder tocarse.
 - **`npm run check:data`** comprueba el esquema, las respuestas, los cuadros, el glosario, el mapa, las citas, los pasajes y que todos los idiomas vayan a la par. Se ejecuta en cada `npm run build`.
 
 ---
@@ -381,7 +381,7 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 
 ### Glosario y «Explorar»
 
-20 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
+23 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
 
 - **En la lección** (`AnnotatedText`): la primera aparición de cada entrada en un texto va con un subrayado punteado (`src/lib/glossary.ts`). Solo en el versículo y el contexto de la intro, y en la explicación tras responder. Nunca en enunciados, fichas, huecos ni opciones, para no dar pistas ni causar toques por error.
 - Se buscan palabras enteras, con sus acentos y mayúsculas. Si dos formas coinciden, gana la más larga: «Arca del Pacto» no es «arca».
@@ -432,14 +432,14 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` solo se usa donde encaja muy bien: por ahora, en «Pedro sale de la cárcel». _(Supuesto)_
+Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` solo se usa donde encaja muy bien: por ahora, en «Las plagas» y «Pedro sale de la cárcel». _(Supuesto)_
 
 - Génesis
   - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, Caín y Abel, Noé y el arca, y la torre de Babel.
   - `g2`, «Abraham y las promesas»: el llamado de Abraham, la promesa de un hijo, Jacob y Esaú, el sueño de Jacob, José vendido por sus hermanos, y José los perdona.
 - Éxodo
-  - `u1`, «El Éxodo y la Libertad»: la zarza, la Pascua y el cruce del mar.
-  - `u2`, «El desierto y el Sinaí»: el maná, el pacto en el Sinaí y el becerro de oro.
+  - `u1`, «El Éxodo y la Libertad»: Moisés en el río, la zarza, las plagas, la Pascua y el cruce del mar.
+  - `u2`, «El desierto y el Sinaí»: el maná, el agua de la roca, el pacto en el Sinaí y el becerro de oro.
 - Josué
   - `u3`, «Josué y la tierra prometida»: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
 - Mateo

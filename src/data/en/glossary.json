@@ -157,7 +157,7 @@
         "text": "Joseph, Mary, and Jesus take refuge there from Herod."
       }
     ],
-    "relatedLessons": ["g2-l3", "g2-l6", "u1-l1", "u1-l2", "u1-l3"]
+    "relatedLessons": ["g2-l3", "g2-l6", "u1-l4", "u1-l1", "u1-l5", "u1-l2", "u1-l3", "u2-l4"]
   },
   {
     "id": "sinai",
@@ -192,7 +192,7 @@
         "text": "Elijah walks to the mountain at a time of discouragement."
       }
     ],
-    "relatedLessons": ["u1-l1", "u2-l2"],
+    "relatedLessons": ["u1-l1", "u2-l4", "u2-l2"],
     "disclaimer": "No one knows for certain which mountain it was. Several have been proposed, inside and outside the peninsula."
   },
   {
@@ -299,7 +299,7 @@
         "text": "Jesus recalls the manna and presents Himself as the bread of life."
       }
     ],
-    "relatedLessons": ["u2-l1", "u3-l2"]
+    "relatedLessons": ["u2-l1", "u2-l4", "u3-l2"]
   },
   {
     "id": "pacto",
@@ -358,7 +358,7 @@
         "text": "The dove returns with an olive leaf."
       }
     ],
-    "relatedLessons": ["g1-l3"],
+    "relatedLessons": ["g1-l3", "u1-l4"],
     "disclaimer": "Believers read the flood in different ways: that it covered the whole earth, that it was regional, or that the account is mainly symbolic."
   },
   {
@@ -388,6 +388,34 @@
     ],
     "relatedLessons": ["u3-l2"],
     "disclaimer": "No one knows what became of it. There are many traditions about where it is, and none has been confirmed."
+  },
+  {
+    "id": "plagas",
+    "category": "term",
+    "title": "Plagues of Egypt",
+    "terms": ["plague", "plagues"],
+    "shortDef": "The ten disasters that struck Egypt, according to Exodus, until Pharaoh let Israel go.",
+    "etymology": "From the Latin plaga, meaning “blow” or “wound.”",
+    "keyMoments": [
+      {
+        "reference": "Exodus 7:20",
+        "text": "The water of the Nile turns to blood: it is the first."
+      },
+      {
+        "reference": "Exodus 10:13-15",
+        "text": "Locusts eat everything green."
+      },
+      {
+        "reference": "Exodus 12:29",
+        "text": "The firstborn of Egypt die: it is the tenth."
+      },
+      {
+        "reference": "Psalm 105:28-36",
+        "text": "A psalm recalls them, in a different order."
+      }
+    ],
+    "relatedLessons": ["u1-l5", "u1-l2", "u2-l4"],
+    "disclaimer": "Some researchers suggest natural causes, such as algae that turned the river red. The story presents them as acts of God."
   },
   {
     "id": "pascua",
@@ -528,6 +556,30 @@
     "disclaimer": "Most Bibles translate “cross.” Some Christian traditions prefer “stake” or “tree.”"
   },
   {
+    "id": "nilo",
+    "category": "note",
+    "title": "Nile River",
+    "terms": ["Nile"],
+    "shortDef": "The great river of Egypt. Its flood watered the fields every year, and almost all life in the country depended on it.",
+    "etymology": "From the Greek Neîlos, of uncertain origin. In Hebrew it is usually called ye’or, “the river.”",
+    "locationNote": "It crosses Egypt from south to north and spreads into a delta before reaching the Mediterranean Sea.",
+    "keyMoments": [
+      {
+        "reference": "Genesis 41:1-3",
+        "text": "Pharaoh dreams of seven cows that come up out of the river."
+      },
+      {
+        "reference": "Exodus 2:3-5",
+        "text": "A basket among the reeds saves Moses."
+      },
+      {
+        "reference": "Exodus 7:20-21",
+        "text": "The water turns to blood and the fish die."
+      }
+    ],
+    "relatedLessons": ["u1-l4", "u1-l5"]
+  },
+  {
     "id": "mar-rojo",
     "category": "note",
     "title": "Red Sea",
@@ -556,6 +608,32 @@
     ],
     "relatedLessons": ["u1-l3", "u3-l1", "u3-l2"],
     "disclaimer": "There is no agreement on how to translate the name or on exactly where the crossing took place."
+  },
+  {
+    "id": "meriba",
+    "category": "note",
+    "title": "Meribah",
+    "nickname": "Massah",
+    "terms": ["Meribah", "Massah"],
+    "shortDef": "The place where thirsty Israel quarreled with Moses and God brought water out of a rock.",
+    "etymology": "In Hebrew, Meribah comes from “to quarrel” and Massah from “to test.”",
+    "locationNote": "By Rephidim, the last stop before Sinai. An old tradition places it in Wadi Feiran, a valley with an oasis in the south of the Sinai Peninsula.",
+    "keyMoments": [
+      {
+        "reference": "Exodus 17:6-7",
+        "text": "Moses strikes the rock and water comes out."
+      },
+      {
+        "reference": "Numbers 20:10-13",
+        "text": "In another story, Moses strikes a rock twice."
+      },
+      {
+        "reference": "Psalm 95:8",
+        "text": "A psalm asks people not to repeat what happened there."
+      }
+    ],
+    "relatedLessons": ["u2-l4"],
+    "disclaimer": "No one knows for certain where Rephidim was. Some see Numbers 20 as a different event, near Kadesh, and others as a second version of this one."
   },
   {
     "id": "etiopia",

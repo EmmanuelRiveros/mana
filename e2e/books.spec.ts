@@ -100,7 +100,7 @@ test('al cambiar de libro, el botón fijo lleva a la lección activa de ese libr
   };
   const problems = await openSaved(
     page,
-    { completedLessonIds: ['g1-l1', 'e1-l1', 'u1-l1'], lastRouteId: 'exodus', inProgressLesson },
+    { completedLessonIds: ['g1-l1', 'e1-l1', 'u1-l4', 'u1-l1', 'u1-l5'], lastRouteId: 'exodus', inProgressLesson },
     { language: 'es' },
   );
   const { label, next, resume, progress } = t.continueBar;

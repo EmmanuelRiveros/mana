@@ -768,6 +768,72 @@
     "colorTheme": "amber",
     "lessons": [
       {
+        "id": "u1-l4",
+        "unitId": "u1",
+        "title": "Moisés en el río",
+        "subtitle": "Un bebé a salvo entre los juncos",
+        "verseRef": "Éxodo 2:10",
+        "verseText": "Cuando el niño creció, se lo llevó a la hija del Faraón, quien lo adoptó como su hijo. Ella lo llamó Moisés, porque dijo: “Yo lo saqué del agua”.",
+        "contextNote": "El pueblo de Israel ha crecido mucho en Egipto, y un nuevo Faraón le tiene miedo. Primero lo obliga a hacer trabajos forzados. Después da una orden cruel: arrojar al Nilo a cada niño varón hebreo que nazca. En esos días nace Moisés.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Con qué cubrió la madre la cesta para proteger al bebé del agua?",
+            "reference": "Éxodo 2:3",
+            "options": ["Con barro", "Con cera", "Con alquitrán"],
+            "correctIndex": 2,
+            "explanation": "Con la cesta así cubierta, el agua no entraba. La dejó “entre los juncos”, en la orilla. En hebreo, «cesta» es la misma palabra que se usa para el arca de Noé."
+          },
+          {
+            "id": "u1-l4-e2",
+            "type": "fill_blank",
+            "prompt": "¿Quién vigilaba la cesta a cierta distancia?",
+            "reference": "Éxodo 2:4",
+            "sentenceParts": ["Y la ", " del niño esperaba a cierta distancia, vigilándolo."],
+            "options": ["abuela", "hermana", "tía"],
+            "correctAnswer": "hermana",
+            "explanation": "Este pasaje no dice cómo se llamaba. Suele pensarse que era Miriam, la hermana de Moisés y Aarón que aparece más adelante."
+          },
+          {
+            "id": "u1-l4-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 2:6",
+            "statement": "La hija del Faraón creyó que el bebé era egipcio.",
+            "isTrue": false,
+            "explanation": "Lo entendió enseguida: “Este debe ser uno de los niños hebreos”. Aun así, lo vio llorar, se compadeció de él y no cumplió la orden del Faraón."
+          },
+          {
+            "id": "u1-l4-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Éxodo 2:3-10",
+            "events": [
+              {
+                "id": "cuidado",
+                "label": "Le pagan a la madre por cuidar a su propio hijo"
+              },
+              {
+                "id": "cesta",
+                "label": "La madre deja la cesta entre los juncos"
+              },
+              {
+                "id": "adopcion",
+                "label": "La hija del Faraón lo adopta y lo llama Moisés"
+              },
+              {
+                "id": "hallazgo",
+                "label": "La hija del Faraón encuentra al bebé"
+              }
+            ],
+            "correctOrderIds": ["cesta", "hallazgo", "cuidado", "adopcion"],
+            "explanation": "La hermana ofreció buscar a una mujer que lo cuidara y llamó a su propia madre. La hija del Faraón le prometió: “Yo misma te pagaré”. El nombre Moisés se parece al verbo hebreo que significa «sacar»."
+          }
+        ]
+      },
+      {
         "id": "u1-l1",
         "unitId": "u1",
         "title": "La zarza que no se quemaba",
@@ -819,6 +885,70 @@
             "correctOrder": ["esta", "será", "la", "señal", "de", "que", "soy", "yo", "quien", "te", "envía"],
             "prefilledIndexes": [0, 1, 2, 4, 5, 6, 7, 9],
             "explanation": "Dios no le dice a Moisés que sea más capaz. Le promete su compañía: “Yo estaré contigo”."
+          }
+        ]
+      },
+      {
+        "id": "u1-l5",
+        "unitId": "u1",
+        "title": "Las plagas",
+        "subtitle": "El Faraón no quiere escuchar",
+        "verseRef": "Éxodo 7:20",
+        "verseText": "Y Moisés y Aarón hicieron exactamente lo que el Señor les dijo. Mientras el Faraón y todos sus oficiales miraban, Aarón levantó su bastón y golpeó el agua del Nilo. ¡Inmediatamente todo el río se convirtió en sangre!",
+        "contextNote": "Moisés ya tiene ochenta años. Con su hermano Aarón, le pide al Faraón que deje salir a Israel, pero él se niega. Los egipcios dependían del Nilo para beber, pescar y sembrar, y honraban su crecida como a un dios. Allí empieza la primera de diez plagas.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l5-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué hicieron los egipcios para conseguir agua?",
+            "reference": "Éxodo 7:21-25",
+            "options": ["Cavaron junto al río", "Esperaron la lluvia", "La trajeron del mar"],
+            "correctIndex": 0,
+            "explanation": "Los peces murieron y “el río olía tan mal que los egipcios no podían beber su agua”. Pasaron siete días así."
+          },
+          {
+            "id": "u1-l5-e2",
+            "type": "word_order",
+            "prompt": "Completa el mensaje de Dios para el Faraón.",
+            "reference": "Éxodo 8:1",
+            "words": ["adoren", "ir", "mi"],
+            "correctOrder": ["Deja", "ir", "a", "mi", "pueblo,", "para", "que", "me", "adoren"],
+            "prefilledIndexes": [0, 2, 4, 5, 6, 7],
+            "explanation": "Moisés repitió este mensaje varias veces. En algunas plagas el Faraón prometió dejarlos ir, pero cambió de idea en cuanto pasó el peligro."
+          },
+          {
+            "id": "u1-l5-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 8:18-19",
+            "statement": "Los magos del Faraón lograron imitar todas las plagas.",
+            "isTrue": false,
+            "explanation": "Imitaron las dos primeras, pero con los mosquitos “no pudieron”. Entonces le dijeron al Faraón: “Este es un acto de Dios”."
+          },
+          {
+            "id": "u1-l5-e4",
+            "type": "match_pairs",
+            "prompt": "Une cada plaga con lo que cuenta el relato.",
+            "reference": "Éxodo 8:6-24",
+            "pairs": [
+              {
+                "id": "ranas",
+                "left": "Ranas",
+                "right": "Suben de las aguas de Egipto"
+              },
+              {
+                "id": "mosquitos",
+                "left": "Mosquitos",
+                "right": "Salen del polvo de la tierra"
+              },
+              {
+                "id": "moscas",
+                "left": "Moscas",
+                "right": "No llegan a la tierra de Gosén"
+              }
+            ],
+            "explanation": "Gosén era la zona de Egipto donde vivía Israel. Dios anunció que allí no habría “ningún enjambre de moscas”."
           }
         ]
       },
@@ -1023,6 +1153,56 @@
             "options": ["miel", "leche", "aceite"],
             "correctAnswer": "miel",
             "explanation": "Comieron maná durante cuarenta años, hasta llegar a la frontera de Canaán."
+          }
+        ]
+      },
+      {
+        "id": "u2-l4",
+        "unitId": "u2",
+        "title": "Agua de la roca",
+        "subtitle": "Una pregunta en medio de la sed",
+        "verseRef": "Éxodo 17:7",
+        "verseText": "Llamó al lugar Masá y Meribá porque los israelitas discutieron allí, y porque desafiaron al Señor, diciendo: “¿Está el Señor con nosotros o no?”",
+        "contextNote": "Israel sigue su camino por el desierto y acampa en Refidim, donde no hay agua. Dios ya les había dado agua en Mara y maná cada mañana. Los nombres hebreos de este relato cuentan lo que pasó: Masá significa «prueba» y Meribá, «discusión».",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "¿De qué acusó el pueblo a Moisés?",
+            "reference": "Éxodo 17:3",
+            "options": ["De perderse en el camino", "De querer matarlos de sed", "De esconder el agua"],
+            "correctIndex": 1,
+            "explanation": "Le reclamaron: “¿Intentas matarnos a nosotros y a nuestros hijos y ganado de sed?”. La sed era real, y el miedo les hizo dudar de todo."
+          },
+          {
+            "id": "u2-l4-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Éxodo 17:4",
+            "statement": "Moisés temió que el pueblo lo matara a pedradas.",
+            "isTrue": true,
+            "explanation": "Moisés no sabía qué hacer y se lo dijo a Dios con toda franqueza: “¡Un poco más de esto y me apedrearán!”"
+          },
+          {
+            "id": "u2-l4-e3",
+            "type": "fill_blank",
+            "prompt": "Dios le recuerda a Moisés qué golpeó antes con el bastón. ¿Qué fue?",
+            "reference": "Éxodo 17:5",
+            "sentenceParts": ["Lleva contigo el bastón que usaste para golpear el ", ", y sigue adelante."],
+            "options": ["mar", "Nilo", "pozo"],
+            "correctAnswer": "Nilo",
+            "explanation": "Es un recuerdo de la primera plaga. Aquel golpe dejó a Egipto sin agua para beber; este le dará agua a Israel."
+          },
+          {
+            "id": "u2-l4-e4",
+            "type": "word_order",
+            "prompt": "¿Qué pasará cuando Moisés golpee la roca? Completa la frase.",
+            "reference": "Éxodo 17:6",
+            "words": ["gente", "beba", "agua"],
+            "correctOrder": ["el", "agua", "se", "derramará", "para", "que", "la", "gente", "beba"],
+            "prefilledIndexes": [0, 2, 3, 4, 5, 6],
+            "explanation": "El pueblo dudaba de que Dios estuviera con ellos. Él le prometió a Moisés: “me pararé a tu lado junto a la roca en Horeb”."
           }
         ]
       },

@@ -775,6 +775,72 @@
     "colorTheme": "amber",
     "lessons": [
       {
+        "id": "u1-l4",
+        "unitId": "u1",
+        "title": "Moses in the river",
+        "subtitle": "A baby safe among the reeds",
+        "verseRef": "Exodus 2:10",
+        "verseText": "When the child had grown older, she brought him to Pharaoh’s daughter, and he became her son. She named him Moses and explained, “I drew him out of the water.”",
+        "contextNote": "The people of Israel have grown greatly in Egypt, and a new Pharaoh is afraid of them. First he forces them into hard labor. Then he gives a cruel order: every Hebrew boy who is born must be thrown into the Nile. In those days Moses is born.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "What did the mother coat the basket with to protect the baby from the water?",
+            "reference": "Exodus 2:3",
+            "options": ["Mud", "Wax", "Tar and pitch"],
+            "correctIndex": 2,
+            "explanation": "Coated this way, the basket kept the water out. She set it “among the reeds,” by the bank. In Hebrew, the word for “basket” is the same one used for Noah’s ark."
+          },
+          {
+            "id": "u1-l4-e2",
+            "type": "fill_blank",
+            "prompt": "Who kept watch over the basket from a distance?",
+            "reference": "Exodus 2:4",
+            "sentenceParts": ["And his ", " stood at a distance to see what would happen to him."],
+            "options": ["grandmother", "sister", "aunt"],
+            "correctAnswer": "sister",
+            "explanation": "This passage does not give her name. She is usually thought to be Miriam, the sister of Moses and Aaron who appears later on."
+          },
+          {
+            "id": "u1-l4-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 2:6",
+            "statement": "Pharaoh’s daughter thought the baby was Egyptian.",
+            "isTrue": false,
+            "explanation": "She understood at once: “This is one of the Hebrew children.” Even so, she saw him crying, had compassion on him and did not carry out Pharaoh’s order."
+          },
+          {
+            "id": "u1-l4-e4",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Exodus 2:3-10",
+            "events": [
+              {
+                "id": "cuidado",
+                "label": "The mother is paid to nurse her own son"
+              },
+              {
+                "id": "cesta",
+                "label": "The mother sets the basket among the reeds"
+              },
+              {
+                "id": "adopcion",
+                "label": "Pharaoh’s daughter adopts him and names him Moses"
+              },
+              {
+                "id": "hallazgo",
+                "label": "Pharaoh’s daughter finds the baby"
+              }
+            ],
+            "correctOrderIds": ["cesta", "hallazgo", "cuidado", "adopcion"],
+            "explanation": "His sister offered to find a woman to nurse him, and she called their own mother. Pharaoh’s daughter promised her: “I will pay your wages.” The name Moses sounds like the Hebrew verb that means to draw out."
+          }
+        ]
+      },
+      {
         "id": "u1-l1",
         "unitId": "u1",
         "title": "The bush that did not burn up",
@@ -839,6 +905,70 @@
             ],
             "prefilledIndexes": [0, 2, 3, 5, 6, 7, 8, 9, 11],
             "explanation": "God does not tell Moses to be more capable. He promises to go with him: “I will surely be with you.”"
+          }
+        ]
+      },
+      {
+        "id": "u1-l5",
+        "unitId": "u1",
+        "title": "The plagues",
+        "subtitle": "Pharaoh refuses to listen",
+        "verseRef": "Exodus 7:20",
+        "verseText": "Moses and Aaron did just as the LORD had commanded; in the presence of Pharaoh and his officials, Aaron raised the staff and struck the water of the Nile, and all the water was turned to blood.",
+        "contextNote": "Moses is now eighty years old. With his brother Aaron, he asks Pharaoh to let Israel go, but Pharaoh refuses. The Egyptians relied on the Nile for drinking, fishing and farming, and they honored its yearly flood as a god. That is where the first of ten plagues begins.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u1-l5-e1",
+            "type": "multiple_choice",
+            "prompt": "What did the Egyptians do to get water?",
+            "reference": "Exodus 7:21-25",
+            "options": ["They dug near the river", "They waited for rain", "They brought it from the sea"],
+            "correctIndex": 0,
+            "explanation": "The fish died, and “the river smelled so bad that the Egyptians could not drink its water.” Seven days went by like this."
+          },
+          {
+            "id": "u1-l5-e2",
+            "type": "word_order",
+            "prompt": "Complete God’s message to Pharaoh.",
+            "reference": "Exodus 8:1",
+            "words": ["worship", "people", "they"],
+            "correctOrder": ["Let", "My", "people", "go,", "so", "that", "they", "may", "worship", "Me"],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 9],
+            "explanation": "Moses repeated this message several times. During some of the plagues Pharaoh promised to let them go, but he changed his mind as soon as the danger passed."
+          },
+          {
+            "id": "u1-l5-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 8:18-19",
+            "statement": "Pharaoh’s magicians managed to copy all the plagues.",
+            "isTrue": false,
+            "explanation": "They copied the first two, but when it came to the gnats, “they could not.” Then they told Pharaoh: “This is the finger of God.”"
+          },
+          {
+            "id": "u1-l5-e4",
+            "type": "match_pairs",
+            "prompt": "Match each plague with what the story says about it.",
+            "reference": "Exodus 8:6-24",
+            "pairs": [
+              {
+                "id": "ranas",
+                "left": "Frogs",
+                "right": "Come up from the waters of Egypt"
+              },
+              {
+                "id": "mosquitos",
+                "left": "Gnats",
+                "right": "Come from the dust of the earth"
+              },
+              {
+                "id": "moscas",
+                "left": "Flies",
+                "right": "Do not reach the land of Goshen"
+              }
+            ],
+            "explanation": "Goshen was the part of Egypt where Israel lived. God announced that “no swarms of flies will be found there.”"
           }
         ]
       },
@@ -1043,6 +1173,68 @@
             "options": ["honey", "milk", "oil"],
             "correctAnswer": "honey",
             "explanation": "They ate manna for forty years, until they reached the border of Canaan."
+          }
+        ]
+      },
+      {
+        "id": "u2-l4",
+        "unitId": "u2",
+        "title": "Water from the rock",
+        "subtitle": "A question in the middle of thirst",
+        "verseRef": "Exodus 17:7",
+        "verseText": "He named the place Massah and Meribah because the Israelites quarreled, and because they tested the LORD, saying, “Is the LORD among us or not?”",
+        "contextNote": "Israel continues through the desert and camps at Rephidim, where there is no water. God had already given them water at Marah and manna every morning. The Hebrew names in this story tell what happened: Massah means “testing” and Meribah means “quarreling.”",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "u2-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "What did the people accuse Moses of?",
+            "reference": "Exodus 17:3",
+            "options": ["Losing the way", "Making them die of thirst", "Hiding the water"],
+            "correctIndex": 1,
+            "explanation": "They asked him: “Why have you brought us out of Egypt—to make us and our children and livestock die of thirst?” Their thirst was real, and fear made them doubt everything."
+          },
+          {
+            "id": "u2-l4-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Exodus 17:4",
+            "statement": "Moses was afraid the people would stone him to death.",
+            "isTrue": true,
+            "explanation": "Moses did not know what to do, and he told God so quite openly: “A little more and they will stone me!”"
+          },
+          {
+            "id": "u2-l4-e3",
+            "type": "fill_blank",
+            "prompt": "God reminds Moses what was struck with the staff before. What was it?",
+            "reference": "Exodus 17:5",
+            "sentenceParts": ["Take along in your hand the staff with which you struck the ", ", and go."],
+            "options": ["sea", "Nile", "well"],
+            "correctAnswer": "Nile",
+            "explanation": "It is a reminder of the first plague. That blow left Egypt without water to drink; this one will give Israel water."
+          },
+          {
+            "id": "u2-l4-e4",
+            "type": "word_order",
+            "prompt": "What will happen when Moses strikes the rock? Complete the sentence.",
+            "reference": "Exodus 17:6",
+            "words": ["people", "drink", "water"],
+            "correctOrder": [
+              "water",
+              "will",
+              "come",
+              "out",
+              "of",
+              "it",
+              "for",
+              "the",
+              "people",
+              "to",
+              "drink"
+            ],
+            "prefilledIndexes": [1, 2, 3, 4, 5, 6, 7, 9],
+            "explanation": "The people doubted that God was with them. He promised Moses: “I will stand there before you by the rock at Horeb.”"
           }
         ]
       },

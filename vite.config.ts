@@ -87,7 +87,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               // Al cambiar los pasajes ya publicados hay que subir el número, igual que con los audios.
-              cacheName: 'mana-passages-1',
+              cacheName: 'mana-passages-2',
               expiration: { maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
               // Como con los audios, pero el tipo puede llevar detrás el juego de caracteres.
               plugins: [

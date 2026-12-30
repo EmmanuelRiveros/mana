@@ -157,7 +157,7 @@
         "text": "José, Maria e Jesus se refugiam ali de Herodes."
       }
     ],
-    "relatedLessons": ["g2-l3", "g2-l6", "u1-l1", "u1-l2", "u1-l3"]
+    "relatedLessons": ["g2-l3", "g2-l6", "u1-l4", "u1-l1", "u1-l5", "u1-l2", "u1-l3", "u2-l4"]
   },
   {
     "id": "sinai",
@@ -192,7 +192,7 @@
         "text": "Elias caminha até o monte em um momento de desânimo."
       }
     ],
-    "relatedLessons": ["u1-l1", "u2-l2"],
+    "relatedLessons": ["u1-l1", "u2-l4", "u2-l2"],
     "disclaimer": "Não se sabe com certeza qual montanha era. Várias foram propostas, dentro e fora da península."
   },
   {
@@ -299,7 +299,7 @@
         "text": "Jesus lembra o maná e se apresenta como o pão da vida."
       }
     ],
-    "relatedLessons": ["u2-l1", "u3-l2"]
+    "relatedLessons": ["u2-l1", "u2-l4", "u3-l2"]
   },
   {
     "id": "pacto",
@@ -359,7 +359,7 @@
         "text": "A pomba volta com uma folha de oliveira."
       }
     ],
-    "relatedLessons": ["g1-l3"],
+    "relatedLessons": ["g1-l3", "u1-l4"],
     "disclaimer": "Entre os que creem há leituras diferentes do dilúvio: que cobriu toda a terra, que foi regional ou que o relato é principalmente simbólico."
   },
   {
@@ -389,6 +389,34 @@
     ],
     "relatedLessons": ["u3-l2"],
     "disclaimer": "Não se sabe o que aconteceu com ela. Há muitas tradições sobre seu paradeiro, e nenhuma foi confirmada."
+  },
+  {
+    "id": "plagas",
+    "category": "term",
+    "title": "Pragas do Egito",
+    "terms": ["praga", "pragas"],
+    "shortDef": "Os dez desastres que atingiram o Egito, segundo o Êxodo, até o Faraó deixar Israel sair.",
+    "etymology": "Do latim plaga, que significa “golpe” ou “ferida”.",
+    "keyMoments": [
+      {
+        "reference": "Êxodo 7:20",
+        "text": "A água do Nilo se transforma em sangue: é a primeira."
+      },
+      {
+        "reference": "Êxodo 10:13-15",
+        "text": "Os gafanhotos comem tudo o que é verde."
+      },
+      {
+        "reference": "Êxodo 12:29",
+        "text": "Morrem os primogênitos do Egito: é a décima."
+      },
+      {
+        "reference": "Salmo 105:28-36",
+        "text": "Um salmo as relembra, em outra ordem."
+      }
+    ],
+    "relatedLessons": ["u1-l5", "u1-l2", "u2-l4"],
+    "disclaimer": "Alguns pesquisadores propõem causas naturais, como algas que tingiram o rio de vermelho. O relato as apresenta como atos de Deus."
   },
   {
     "id": "pascua",
@@ -528,6 +556,30 @@
     "disclaimer": "A maioria das Bíblias traduz “cruz”. Algumas tradições cristãs preferem “madeiro” ou “estaca”."
   },
   {
+    "id": "nilo",
+    "category": "note",
+    "title": "Rio Nilo",
+    "terms": ["Nilo"],
+    "shortDef": "O grande rio do Egito. Sua cheia regava os campos todos os anos, e quase toda a vida do país dependia dele.",
+    "etymology": "Do grego Neîlos, de origem incerta. Em hebraico costuma se chamar ye’or, “o rio”.",
+    "locationNote": "Atravessa o Egito de sul a norte e se abre em um delta antes de chegar ao mar Mediterrâneo.",
+    "keyMoments": [
+      {
+        "reference": "Gênesis 41:1-3",
+        "text": "O Faraó sonha com sete vacas que saem do rio."
+      },
+      {
+        "reference": "Êxodo 2:3-5",
+        "text": "Uma cesta entre os juncos salva Moisés."
+      },
+      {
+        "reference": "Êxodo 7:20-21",
+        "text": "A água se transforma em sangue e os peixes morrem."
+      }
+    ],
+    "relatedLessons": ["u1-l4", "u1-l5"]
+  },
+  {
     "id": "mar-rojo",
     "category": "note",
     "title": "Mar Vermelho",
@@ -556,6 +608,32 @@
     ],
     "relatedLessons": ["u1-l3", "u3-l1", "u3-l2"],
     "disclaimer": "Não há acordo sobre a tradução do nome nem sobre o lugar exato da travessia."
+  },
+  {
+    "id": "meriba",
+    "category": "note",
+    "title": "Meribá",
+    "nickname": "Massá",
+    "terms": ["Meribá", "Massá"],
+    "shortDef": "O lugar onde Israel, com sede, discutiu com Moisés e Deus fez sair água de uma rocha.",
+    "etymology": "Em hebraico, Meribá vem de “discutir” e Massá, de “pôr à prova”.",
+    "locationNote": "Junto a Refidim, a última parada antes do Sinai. Uma tradição antiga o situa no uádi Feiran, um vale com um oásis no sul da península do Sinai.",
+    "keyMoments": [
+      {
+        "reference": "Êxodo 17:6-7",
+        "text": "Moisés fere a rocha e sai água."
+      },
+      {
+        "reference": "Números 20:10-13",
+        "text": "Em outro relato, Moisés fere uma rocha duas vezes."
+      },
+      {
+        "reference": "Salmo 95:8",
+        "text": "Um salmo pede que não se repita o que aconteceu ali."
+      }
+    ],
+    "relatedLessons": ["u2-l4"],
+    "disclaimer": "Não se sabe ao certo onde ficava Refidim. Alguns veem em Números 20 outro acontecimento, perto de Cades, e outros, uma segunda versão deste."
   },
   {
     "id": "etiopia",
