@@ -1,20 +1,53 @@
-# QA Report — content/lote-1
-- **Fecha:** 2026-12-28
-- **Estado:** APROBADO
-- **Tests unitarios:** PASS (145/145)
-- **Tests E2E:** PASS (678/680 en verde, 1 skipped; 1 fallo preexistente y ajeno a esta rama en `e2e/map.spec.ts:217` en `movil-chico`: `"Jerusalén pisa MarMuerto"`, archivos de mapa no modificados en este lote)
+# QA Report — content/hechos-lote-1
 
-## Revisión de QA
-- **Build y validación de datos (`npm run build`):** PASS (`check:data`, `tsc --noEmit` y `vite build` sin errores).
-- **Claridad y comprensión:** Las 5 lecciones nuevas (`g1-l4`, `g1-l5`, `g2-l4`, `g2-l5`, `g2-l6`) son claras, directas y con lenguaje natural en ES, EN y PT-BR. Conceptos como *ofrenda*, *zigurats*, *primogénito*, *faraón* y *Betel* quedan explicados en contexto, y *Egipto* se enlazó a `g2-l6` en el glosario de los 3 idiomas.
-- **Fidelidad bíblica y traducciones:** Todas las citas en VBL, BSB y Bíblia Livre corresponden a las fuentes reales; los 2 ajustes de `scripts/passages.ts` (`GEN 27:25` y `GEN 27:31`) solo añaden espacios faltantes en la VBL sin alterar palabras. Los destacados de `src/data/passageHighlights.json` coinciden con los versículos clave de cada pasaje largo.
-- **Explicaciones revisadas con especial cuidado:**
-  - *Zigurats* y *poca piedra en Mesopotamia* (`g1-l5`): históricamente y geográficamente precisas, redactadas sin atribuir el término «zigurat» al texto bíblico.
-  - *Parecido de «Babel» con «confundir»* (`g1-l5-e4`): fiel al juego de palabras hebreo de Génesis 11:9 (*Babel* / *balal*).
-  - *Valor de la bendición paterna* (`g2-l4-e4`): fiel a Génesis 27:33-35 y al contexto del relato.
-  - *«Unos veinte años» de José* (`g2-l6-e3`): coherente con la cronología de Génesis (17 años al ser vendido en Gn 37:2, 30 años ante el faraón en Gn 41:46, más 7 años de abundancia en Gn 41:53-54 = 20–21 años).
-- **Ejercicios y `timeline_order`:** Los 20 ejercicios (× 3 idiomas) tienen una sola respuesta inequívoca, distractores razonables, variedad sin repetición consecutiva y secuencias cronológicas defendibles con aviso *near-miss* verificado.
-- **Integridad técnica:** IDs únicos, progreso previo conservado y rutas/contadores coherentes.
+- **Fecha:** 2026-12-30
+- **Estado:** PENDIENTE DE REVISIÓN (el veredicto lo pone el revisor)
+- **Tests unitarios:** PASS (159/159)
+- **Tests E2E:** PASS (859 de 860; 1 omitida). La prueba del mapa con la letra más grande daba por hecho que cada mapa tenía 3 lugares; ahora los cuenta de los datos, y se repitió en los 4 tamaños de pantalla
+- **Build y `check:data`:** PASS
+
+## Qué se agrega
+
+4 lecciones de Hechos (de 6 a 10), en ES, EN y PT-BR, en orden cronológico. No cambia ninguna lección publicada ni ningún `id`.
+
+| `id`    | Lección                 | Va después de | Ejercicios                                                    |
+| ------- | ----------------------- | ------------- | ------------------------------------------------------------- |
+| `h1-l4` | Felipe y el etíope      | `h1-l3`       | opción múltiple, mito o realidad, ordenar sucesos, completar  |
+| `h2-l4` | Pedro sale de la cárcel | `h2-l2`       | mito o realidad, completar, ordenar sucesos, `match_pairs`    |
+| `h2-l5` | Pablo en Atenas         | `h2-l3`       | mito o realidad, opción múltiple, ordenar palabras, completar |
+| `h2-l6` | El naufragio de Pablo   | `h2-l5`       | opción múltiple, completar, ordenar sucesos, mito o realidad  |
+
+- **Explorar:** Gaza y Atenas (con mapa), Eunuco, Etiopía y Herodes. «Herodes» también se subraya ahora en `e1-l1`. Jerusalén y Pascua suman una lección relacionada.
+- **Destacados nuevos:** Hechos 8:26-36, 12:3-16, 12:8-16 y 27:14-39.
+- **Código:** solo se añade el libro de Jueces a `src/lib/reference.ts`, para citar a Sansón en Gaza.
+
+## Para revisar con especial cuidado
+
+Son frases que no salen directamente del pasaje citado:
+
+- **Isaías, unos 700 años antes** (`h1-l4-e1`): dato histórico aproximado.
+- **El bautismo como señal de empezar a seguir a Jesús** (`h1-l4-e3`): explicación propia, redactada sin entrar en diferencias entre iglesias.
+- **Eunuco y Etiopía** (glosario): Hechos usa «eunuco», que a veces solo significaba alto funcionario; la ficha lo aclara. La Etiopía bíblica es el reino de Cus, hoy sobre todo Sudán.
+- **Herodes Agripa I, nieto de Herodes el Grande** (`h2-l4`): Hechos solo dice «el rey Herodes».
+- **El Areópago** (`h2-l5`): el contexto lo presenta como el consejo de la ciudad. Otros piensan que Pablo habló solo en la colina; lo dice la ficha de Atenas.
+- **El viaje en barco** (`h2-l6`): el arresto y la apelación están en Hechos 21–25; Malta y la llegada a Roma, en Hechos 28.
+- **`match_pairs`** (`h2-l4-e4`): se probó cada ficha con todas las de la otra columna en los 3 idiomas. Es la primera lección que usa este tipo.
+
+## Detalles de las traducciones
+
+- **Hechos 8:37** no está en la VBL ni en la BSB, pero sí en la Bíblia Livre. Ninguna cita lo incluye, para que los 3 idiomas muestren los mismos versículos.
+- **Erratas de las fuentes que no se corrigieron:** la VBL escribe «Aerópago» en Hechos 17, y se ve al abrir Hechos 17:22-23 y 17:32-34. En nuestros textos se usa «Areópago». La Bíblia Livre dice «tempos» por «templos» en 17:24 y «foram de levando-o» en 27:40; esos versículos no se citan.
+
+## Pendiente
+
+- **Audios:** faltan 132 (`h1-l4`, `h2-l4`, `h2-l5` y `h2-l6`; 11 por lección e idioma). La voz solo se genera en el PC del autor. Conviene hacerlo después del visto bueno, con `npm run make:audio -- --units h1,h2`. Hasta entonces los lee la voz del dispositivo.
+- **Cuadros candidatos, sin descargar.** Wikimedia Commons los marca en dominio público:
+  - `h1-l4`: [_El bautismo del eunuco_, Rembrandt, 1626](https://commons.wikimedia.org/wiki/File:Rembrandt,_The_Baptism_of_the_Eunuch,_1626,_Museum_Catharijneconvent,_Utrecht.jpg)
+  - `h2-l4`: [_La liberación de san Pedro_, Rafael, 1514](https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg)
+  - `h2-l5`: [_San Pablo predicando en Atenas_, Rafael, 1515](<https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg>)
+  - `h2-l6`: [_San Pablo en Malta_, Adam Elsheimer, c. 1600](https://commons.wikimedia.org/wiki/File:Adam_Elsheimer_-_St._Paulus_auf_Malta.jpg)
+- **Mapa:** Malta y Roma quedan al oeste del mapa actual. Para mostrarlas habría que ampliarlo.
 
 ## Hallazgos (solo si hay CAMBIOS REQUERIDOS)
-Ninguno.
+
+_Los completa el revisor._

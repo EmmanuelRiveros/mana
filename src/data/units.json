@@ -2324,6 +2324,72 @@
             "explanation": "Oró así: “¡Señor, por favor no les tengas en cuenta este pecado!”. Jesús también había orado por quienes lo crucificaron."
           }
         ]
+      },
+      {
+        "id": "h1-l4",
+        "unitId": "h1",
+        "title": "Felipe y el etíope",
+        "subtitle": "Una pregunta en el camino",
+        "verseRef": "Hechos 8:35",
+        "verseText": "Entonces Felipe comenzó a explicarle, partiendo de este texto, y hablándole de Jesús.",
+        "contextNote": "Tras la muerte de Esteban, muchos creyentes huyen de Jerusalén y hablan de Jesús por donde pasan. Uno de ellos es Felipe. En el camino a Gaza se cruza con un eunuco, un hombre de confianza de la reina de Etiopía, un reino africano al sur de Egipto.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "El etíope vuelve a su tierra. ¿Qué va haciendo en su carruaje?",
+            "reference": "Hechos 8:27-28",
+            "options": ["Duerme durante el viaje", "Lee al profeta Isaías", "Cuenta el dinero de la reina"],
+            "correctIndex": 1,
+            "explanation": "Volvía de Jerusalén, adonde había ido “para adorar”. Isaías fue un profeta que vivió unos 700 años antes."
+          },
+          {
+            "id": "h1-l4-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 8:30-31",
+            "statement": "El etíope entendía todo lo que estaba leyendo.",
+            "isTrue": false,
+            "explanation": "Felipe le preguntó si lo entendía, y él respondió: “¿Cómo podría entender, si no hay quien me explique?”. Por eso lo invitó a subir con él."
+          },
+          {
+            "id": "h1-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena la historia, de lo primero a lo último.",
+            "reference": "Hechos 8:26-36",
+            "events": [
+              {
+                "id": "sube",
+                "label": "Felipe sube al carruaje y le habla de Jesús"
+              },
+              {
+                "id": "agua",
+                "label": "Llegan a un lugar donde hay agua"
+              },
+              {
+                "id": "angel",
+                "label": "Un ángel envía a Felipe al camino de Gaza"
+              },
+              {
+                "id": "lectura",
+                "label": "Felipe oye al etíope leer a Isaías"
+              }
+            ],
+            "correctOrderIds": ["angel", "lectura", "sube", "agua"],
+            "explanation": "Al ver el agua, el etíope preguntó: “¿por qué no me bautizas?”. El bautismo era la señal de que alguien empezaba a seguir a Jesús."
+          },
+          {
+            "id": "h1-l4-e4",
+            "type": "fill_blank",
+            "prompt": "Felipe lo bautiza y los dos se separan. ¿Cómo sigue el etíope su viaje?",
+            "reference": "Hechos 8:38-39",
+            "sentenceParts": ["pero siguió su camino con ", "."],
+            "options": ["tristeza", "miedo", "alegría"],
+            "correctAnswer": "alegría",
+            "explanation": "Volvía a su tierra, muy lejos de Jerusalén, con una noticia que contar. El libro de Hechos no dice qué fue de él después."
+          }
+        ]
       }
     ]
   },
@@ -2493,6 +2559,92 @@
         ]
       },
       {
+        "id": "h2-l4",
+        "unitId": "h2",
+        "title": "Pedro sale de la cárcel",
+        "subtitle": "Una puerta que se abre sola",
+        "verseRef": "Hechos 12:5",
+        "verseText": "Y mientras Pedro estaba en la cárcel, la iglesia oraba fervientemente a Dios por él.",
+        "contextNote": "El rey Herodes Agripa persigue a la iglesia. Es nieto del Herodes que reinaba cuando nació Jesús. Ya mandó matar a Santiago, el hermano de Juan. Ahora tiene preso a Pedro, y piensa juzgarlo en público después de la Pascua.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l4-e1",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 12:6",
+            "statement": "La noche antes del juicio, Pedro no pudo dormir.",
+            "isTrue": false,
+            "explanation": "Pedro “estaba durmiendo entre dos soldados”, encadenado y con guardias en la puerta. Parecía imposible salir de allí."
+          },
+          {
+            "id": "h2-l4-e2",
+            "type": "fill_blank",
+            "prompt": "Un ángel despierta a Pedro. ¿Qué se le cae de las manos?",
+            "reference": "Hechos 12:7-9",
+            "sentenceParts": ["Entonces las ", " se cayeron de sus manos"],
+            "options": ["cuerdas", "cadenas", "vendas"],
+            "correctAnswer": "cadenas",
+            "explanation": "El ángel le dijo: “¡Rápido! ¡Levántate!”. Pedro lo siguió, aunque creía que todo era una visión."
+          },
+          {
+            "id": "h2-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena esa noche, de lo primero a lo último.",
+            "reference": "Hechos 12:8-16",
+            "events": [
+              {
+                "id": "casa",
+                "label": "Pedro llama a la puerta de una casa"
+              },
+              {
+                "id": "vestirse",
+                "label": "El ángel le dice a Pedro que se vista"
+              },
+              {
+                "id": "asombro",
+                "label": "Los creyentes le abren y se asombran"
+              },
+              {
+                "id": "hierro",
+                "label": "La puerta de hierro se abre sola"
+              }
+            ],
+            "correctOrderIds": ["vestirse", "hierro", "casa", "asombro"],
+            "explanation": "Era la casa de María, la madre de Juan Marcos, donde muchos oraban. Rode, una sierva, reconoció la voz de Pedro, pero “en su emoción, no abrió la puerta” y corrió a avisar."
+          },
+          {
+            "id": "h2-l4-e4",
+            "type": "match_pairs",
+            "prompt": "Une a cada personaje con lo que hace en esta historia.",
+            "reference": "Hechos 12:3-16",
+            "pairs": [
+              {
+                "id": "herodes",
+                "left": "Herodes",
+                "right": "Manda arrestar a Pedro"
+              },
+              {
+                "id": "angel",
+                "left": "El ángel",
+                "right": "Despierta a Pedro"
+              },
+              {
+                "id": "maria",
+                "left": "María",
+                "right": "Su casa reúne a los que oran"
+              },
+              {
+                "id": "rode",
+                "left": "Rode",
+                "right": "Avisa que Pedro está afuera"
+              }
+            ],
+            "explanation": "Mientras Pedro estaba preso, “la iglesia oraba fervientemente a Dios por él”. Aun así, cuando Rode dio la noticia, les costó creerle."
+          }
+        ]
+      },
+      {
         "id": "h2-l3",
         "unitId": "h2",
         "title": "Pablo y Silas en Filipos",
@@ -2569,6 +2721,137 @@
             "statement": "Pablo y Silas eran ciudadanos romanos.",
             "isTrue": true,
             "explanation": "Era ilegal golpear a un ciudadano romano sin juicio. Por eso los magistrados “fueron a disculparse con ellos”."
+          }
+        ]
+      },
+      {
+        "id": "h2-l5",
+        "unitId": "h2",
+        "title": "Pablo en Atenas",
+        "subtitle": "Un mensaje para los filósofos",
+        "verseRef": "Hechos 17:28",
+        "verseText": "En él vivimos, nos movemos y existimos. Tal como escribieron los mismos poetas de entre ustedes: ‘Somos su familia’.",
+        "contextNote": "Pablo sigue su viaje y llega a Atenas, la ciudad griega de los grandes filósofos. Algunos lo oyen hablar de Jesús y lo llevan al Areópago, el consejo de la ciudad, para que explique su mensaje. Allí cita incluso a los poetas griegos.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l5-e1",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 17:17",
+            "statement": "En Atenas, Pablo hablaba con la gente en el mercado.",
+            "isTrue": true,
+            "explanation": "Hablaba “en las plazas del mercado” con quien se encontraba cada día, y también en la sinagoga, el lugar de reunión de los judíos."
+          },
+          {
+            "id": "h2-l5-e2",
+            "type": "multiple_choice",
+            "prompt": "Pablo recorre la ciudad y encuentra un altar que le llama la atención. ¿A quién está dedicado?",
+            "reference": "Hechos 17:22-23",
+            "options": ["Al emperador romano", "A un antiguo rey de Atenas", "A un Dios no conocido"],
+            "correctIndex": 2,
+            "explanation": "Pablo empezó por algo que ellos ya tenían. Les dijo: “puedo ver que ustedes son muy devotos en todo”, y les habló de ese Dios."
+          },
+          {
+            "id": "h2-l5-e3",
+            "type": "word_order",
+            "prompt": "¿Cómo es el Dios del que habla Pablo? Completa la frase.",
+            "reference": "Hechos 17:25",
+            "words": ["vida", "ser", "fuente"],
+            "correctOrder": [
+              "porque",
+              "él",
+              "es",
+              "la",
+              "fuente",
+              "de",
+              "vida",
+              "de",
+              "todo",
+              "ser",
+              "vivo."
+            ],
+            "prefilledIndexes": [0, 1, 2, 3, 5, 7, 8, 10],
+            "explanation": "En Atenas había muchos templos y estatuas de dioses. Pablo explica que Dios no necesita que le sirvan, como si le faltara algo."
+          },
+          {
+            "id": "h2-l5-e4",
+            "type": "fill_blank",
+            "prompt": "Pablo dice que Jesús resucitó. ¿Cómo reaccionan algunos?",
+            "reference": "Hechos 17:32-34",
+            "sentenceParts": [
+              "Algunos de ellos se ",
+              " cuando escucharon acerca de la resurrección de los muertos"
+            ],
+            "options": ["burlaron", "alegraron", "asustaron"],
+            "correctAnswer": "burlaron",
+            "explanation": "Otros quisieron escucharlo otra vez. Y algunos creyeron, como Dionisio, que era miembro del consejo, y “una mujer llamada Damaris”."
+          }
+        ]
+      },
+      {
+        "id": "h2-l6",
+        "unitId": "h2",
+        "title": "El naufragio de Pablo",
+        "subtitle": "Calma en medio de la tormenta",
+        "verseRef": "Hechos 27:25",
+        "verseText": "¡Así que tengan valor! Yo creo en Dios y estoy convencido de que las cosas pasarán tal como se las he dicho.",
+        "contextNote": "Años después, Pablo es arrestado en Jerusalén y pide que lo juzgue el emperador. Lo llevan en barco hacia Roma, con otros presos, bajo la custodia de un centurión. Se acerca el invierno, la época más peligrosa para navegar por el Mediterráneo.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h2-l6-e1",
+            "type": "multiple_choice",
+            "prompt": "Pablo avisa que es peligroso seguir el viaje. ¿A quién le hace caso el centurión?",
+            "reference": "Hechos 27:9-11",
+            "options": ["Al capitán y al dueño del barco", "A Pablo", "A los otros presos"],
+            "correctIndex": 0,
+            "explanation": "Pablo había dicho que el viaje traería “adversidades y pérdidas”. Aun así, siguieron adelante."
+          },
+          {
+            "id": "h2-l6-e2",
+            "type": "fill_blank",
+            "prompt": "En plena tormenta, Pablo anima a todos. ¿Qué es lo único que se perderá?",
+            "reference": "Hechos 27:22-24",
+            "sentenceParts": ["nadie se perderá, sino solo el ", "."],
+            "options": ["trigo", "dinero", "barco"],
+            "correctAnswer": "barco",
+            "explanation": "Un ángel le había dicho: “No tengas miedo, Pablo”. Todavía tenía que presentarse ante el César, el emperador de Roma."
+          },
+          {
+            "id": "h2-l6-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena el viaje, de lo primero a lo último.",
+            "reference": "Hechos 27:14-39",
+            "events": [
+              {
+                "id": "pan",
+                "label": "Pablo parte el pan y todos comen"
+              },
+              {
+                "id": "viento",
+                "label": "Un viento muy fuerte arrastra el barco"
+              },
+              {
+                "id": "playa",
+                "label": "Amanece y ven una playa"
+              },
+              {
+                "id": "angel",
+                "label": "Pablo cuenta lo que le dijo un ángel"
+              }
+            ],
+            "correctOrderIds": ["viento", "angel", "pan", "playa"],
+            "explanation": "Llevaban “catorce días” de tormenta y casi sin comer. En el barco iban 276 personas."
+          },
+          {
+            "id": "h2-l6-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Hechos 27:41-44",
+            "statement": "El barco se rompió, pero todos llegaron vivos a tierra.",
+            "isTrue": true,
+            "explanation": "Unos nadaron y otros flotaron agarrados “de tablas y restos del barco”. Estaban en la isla de Malta. Meses después, Pablo llegó por fin a Roma."
           }
         ]
       }

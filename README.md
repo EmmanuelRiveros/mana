@@ -2,7 +2,7 @@
 
 App en español, inglés y portugués brasileño para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
-**Estado: MVP completo (Fase 4).** Se pueden jugar 4 rutas, con 10 unidades y 35 lecciones, y el Versículo del Día, con 5 tipos de ejercicio. Hay un sexto, `match_pairs` (emparejar parejas), listo para las próximas lecciones. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
+**Estado: MVP completo (Fase 4).** Se pueden jugar 4 rutas, con 10 unidades y 39 lecciones, y el Versículo del Día, con 6 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
 
 ## Usarlo
 

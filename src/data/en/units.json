@@ -2317,6 +2317,76 @@
             "explanation": "He prayed: “Lord, do not hold this sin against them.” Jesus had also prayed for those who crucified him."
           }
         ]
+      },
+      {
+        "id": "h1-l4",
+        "unitId": "h1",
+        "title": "Philip and the Ethiopian",
+        "subtitle": "A question on the road",
+        "verseRef": "Acts 8:35",
+        "verseText": "Then Philip began with this very Scripture and told him the good news about Jesus.",
+        "contextNote": "After Stephen’s death, many believers flee Jerusalem and tell people about Jesus wherever they go. One of them is Philip. On the road to Gaza he meets a eunuch, a trusted servant of the queen of Ethiopia, an African kingdom south of Egypt.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "The Ethiopian is on his way home. What is he doing in his chariot?",
+            "reference": "Acts 8:27-28",
+            "options": [
+              "He sleeps through the journey",
+              "He reads the prophet Isaiah",
+              "He counts the queen’s money"
+            ],
+            "correctIndex": 1,
+            "explanation": "He was coming back from Jerusalem, where he had gone “to worship.” Isaiah was a prophet who lived about 700 years earlier."
+          },
+          {
+            "id": "h1-l4-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 8:30-31",
+            "statement": "The Ethiopian understood everything he was reading.",
+            "isTrue": false,
+            "explanation": "When Philip asked if he understood, he answered that he could not “unless someone guides me.” So he invited Philip to sit with him."
+          },
+          {
+            "id": "h1-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Put the story in order, from first to last.",
+            "reference": "Acts 8:26-36",
+            "events": [
+              {
+                "id": "sube",
+                "label": "Philip gets into the chariot and tells him about Jesus"
+              },
+              {
+                "id": "agua",
+                "label": "They come to a place with water"
+              },
+              {
+                "id": "angel",
+                "label": "An angel sends Philip to the road to Gaza"
+              },
+              {
+                "id": "lectura",
+                "label": "Philip hears the Ethiopian reading Isaiah"
+              }
+            ],
+            "correctOrderIds": ["angel", "lectura", "sube", "agua"],
+            "explanation": "When he saw the water, the Ethiopian asked: “What is there to prevent me from being baptized?” Baptism was the sign that someone was beginning to follow Jesus."
+          },
+          {
+            "id": "h1-l4-e4",
+            "type": "fill_blank",
+            "prompt": "Philip baptizes him and the two part ways. How does the Ethiopian go on?",
+            "reference": "Acts 8:38-39",
+            "sentenceParts": ["but went on his way ", "."],
+            "options": ["weeping", "trembling", "rejoicing"],
+            "correctAnswer": "rejoicing",
+            "explanation": "He was going home, far from Jerusalem, with news to share. The book of Acts does not say what became of him."
+          }
+        ]
       }
     ]
   },
@@ -2480,6 +2550,92 @@
         ]
       },
       {
+        "id": "h2-l4",
+        "unitId": "h2",
+        "title": "Peter Leaves Prison",
+        "subtitle": "A gate that opens by itself",
+        "verseRef": "Acts 12:5",
+        "verseText": "So Peter was kept in prison, but the church was fervently praying to God for him.",
+        "contextNote": "King Herod Agrippa is persecuting the church. He is a grandson of the Herod who was king when Jesus was born. He has already had James, the brother of John, put to death. Now he is holding Peter, and plans a public trial after the Passover.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l4-e1",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 12:6",
+            "statement": "The night before his trial, Peter could not sleep.",
+            "isTrue": false,
+            "explanation": "Peter “was sleeping between two soldiers,” in chains and with guards at the door. Getting out seemed impossible."
+          },
+          {
+            "id": "h2-l4-e2",
+            "type": "fill_blank",
+            "prompt": "An angel wakes Peter up. What falls off his wrists?",
+            "reference": "Acts 12:7-9",
+            "sentenceParts": ["And the ", " fell off his wrists."],
+            "options": ["ropes", "chains", "bandages"],
+            "correctAnswer": "chains",
+            "explanation": "The angel told him: “Get up quickly.” Peter followed him, though he thought it was all a vision."
+          },
+          {
+            "id": "h2-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Put that night in order, from first to last.",
+            "reference": "Acts 12:8-16",
+            "events": [
+              {
+                "id": "casa",
+                "label": "Peter knocks at the gate of a house"
+              },
+              {
+                "id": "vestirse",
+                "label": "The angel tells Peter to get dressed"
+              },
+              {
+                "id": "asombro",
+                "label": "The believers open and are amazed"
+              },
+              {
+                "id": "hierro",
+                "label": "The iron gate opens by itself"
+              }
+            ],
+            "correctOrderIds": ["vestirse", "hierro", "casa", "asombro"],
+            "explanation": "It was the house of Mary, the mother of John Mark, where many were praying. Rhoda, a servant girl, knew Peter’s voice. She was “so overjoyed that she forgot to open the gate” and ran to tell the others."
+          },
+          {
+            "id": "h2-l4-e4",
+            "type": "match_pairs",
+            "prompt": "Match each person with what they do in this story.",
+            "reference": "Acts 12:3-16",
+            "pairs": [
+              {
+                "id": "herodes",
+                "left": "Herod",
+                "right": "Has Peter arrested"
+              },
+              {
+                "id": "angel",
+                "left": "The angel",
+                "right": "Wakes Peter up"
+              },
+              {
+                "id": "maria",
+                "left": "Mary",
+                "right": "Has people praying in her house"
+              },
+              {
+                "id": "rode",
+                "left": "Rhoda",
+                "right": "Says that Peter is outside"
+              }
+            ],
+            "explanation": "While Peter was in prison, “the church was fervently praying to God for him.” Even so, when Rhoda brought the news, they found it hard to believe her."
+          }
+        ]
+      },
+      {
         "id": "h2-l3",
         "unitId": "h2",
         "title": "Paul and Silas in Philippi",
@@ -2557,6 +2713,133 @@
             "statement": "Paul and Silas were Roman citizens.",
             "isTrue": true,
             "explanation": "It was illegal to beat a Roman citizen without a trial. That is why the magistrates “were alarmed” and came in person to lead them out."
+          }
+        ]
+      },
+      {
+        "id": "h2-l5",
+        "unitId": "h2",
+        "title": "Paul in Athens",
+        "subtitle": "A message for the philosophers",
+        "verseRef": "Acts 17:28",
+        "verseText": "‘For in Him we live and move and have our being.’ As some of your own poets have said, ‘We are His offspring.’",
+        "contextNote": "Paul travels on and reaches Athens, the Greek city of the great philosophers. Some hear him speak about Jesus and take him to the Areopagus, the city council, to explain his message. There he even quotes Greek poets.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l5-e1",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 17:17",
+            "statement": "In Athens, Paul talked with people in the marketplace.",
+            "isTrue": true,
+            "explanation": "He spoke “in the marketplace” with the people he met each day, and also in the synagogue, the meeting place of the Jews."
+          },
+          {
+            "id": "h2-l5-e2",
+            "type": "multiple_choice",
+            "prompt": "Paul walks around the city and an altar catches his eye. Who is it dedicated to?",
+            "reference": "Acts 17:22-23",
+            "options": ["To the Roman emperor", "To an ancient king of Athens", "To an unknown God"],
+            "correctIndex": 2,
+            "explanation": "Paul began with something they already had. He told them, “I see that in every way you are very religious,” and spoke to them about that God."
+          },
+          {
+            "id": "h2-l5-e3",
+            "type": "word_order",
+            "prompt": "What is the God Paul speaks about like? Complete the sentence.",
+            "reference": "Acts 17:25",
+            "words": ["everyone", "breath", "gives"],
+            "correctOrder": [
+              "He",
+              "Himself",
+              "gives",
+              "everyone",
+              "life",
+              "and",
+              "breath",
+              "and",
+              "everything",
+              "else."
+            ],
+            "prefilledIndexes": [0, 1, 4, 5, 7, 8, 9],
+            "explanation": "Athens had many temples and statues of gods. Paul explains that God does not need to be served, as if He lacked anything."
+          },
+          {
+            "id": "h2-l5-e4",
+            "type": "fill_blank",
+            "prompt": "Paul says that Jesus rose from the dead. How do some people react?",
+            "reference": "Acts 17:32-34",
+            "sentenceParts": ["When they heard about the resurrection of the dead, some began to ", " him"],
+            "options": ["mock", "cheer", "fear"],
+            "correctAnswer": "mock",
+            "explanation": "Others wanted to hear him again. And some believed, such as Dionysius, a member of the council, and “a woman named Damaris.”"
+          }
+        ]
+      },
+      {
+        "id": "h2-l6",
+        "unitId": "h2",
+        "title": "Paul’s Shipwreck",
+        "subtitle": "Calm in the middle of the storm",
+        "verseRef": "Acts 27:25",
+        "verseText": "So take courage, men, for I believe God that it will happen just as He told me.",
+        "contextNote": "Years later, Paul is arrested in Jerusalem and asks to be judged by the emperor. He is taken by ship toward Rome, with other prisoners, guarded by a centurion. Winter is coming, the most dangerous time to sail the Mediterranean.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h2-l6-e1",
+            "type": "multiple_choice",
+            "prompt": "Paul warns that it is dangerous to sail on. Whose advice does the centurion follow?",
+            "reference": "Acts 27:9-11",
+            "options": ["The pilot and the owner of the ship", "Paul", "The other prisoners"],
+            "correctIndex": 0,
+            "explanation": "Paul had said that the voyage would bring “disaster and great loss.” Even so, they sailed on."
+          },
+          {
+            "id": "h2-l6-e2",
+            "type": "fill_blank",
+            "prompt": "In the middle of the storm, Paul encourages everyone. What is the only thing they will lose?",
+            "reference": "Acts 27:22-24",
+            "sentenceParts": ["you will not experience any loss of life, but only of the ", "."],
+            "options": ["grain", "money", "ship"],
+            "correctAnswer": "ship",
+            "explanation": "An angel had told him: “Do not be afraid, Paul.” He still had to stand before Caesar, the emperor of Rome."
+          },
+          {
+            "id": "h2-l6-e3",
+            "type": "timeline_order",
+            "prompt": "Put the voyage in order, from first to last.",
+            "reference": "Acts 27:14-39",
+            "events": [
+              {
+                "id": "pan",
+                "label": "Paul breaks bread and everyone eats"
+              },
+              {
+                "id": "viento",
+                "label": "A very strong wind drives the ship along"
+              },
+              {
+                "id": "playa",
+                "label": "Day comes and they see a beach"
+              },
+              {
+                "id": "angel",
+                "label": "Paul tells them what an angel said to him"
+              }
+            ],
+            "correctOrderIds": ["viento", "angel", "pan", "playa"],
+            "explanation": "It was their “fourteenth day” in the storm, with almost nothing to eat. There were 276 people on the ship."
+          },
+          {
+            "id": "h2-l6-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Acts 27:41-44",
+            "statement": "The ship broke up, but everyone reached land alive.",
+            "isTrue": true,
+            "explanation": "Some swam, and others floated “on planks and various parts of the ship.” They were on the island of Malta. Months later, Paul finally reached Rome."
           }
         ]
       }

@@ -62,14 +62,15 @@ test('detecta un lugar o una ruta que no encajan en el mapa', () => {
     change(data.glossary, data.waters);
     return checkMap(data.glossary, map, data.waters).join('\n');
   };
-  // g[0] es Jericó, g[1] Jerusalén, g[3] Egipto y g[6] maná, que no es un lugar.
+  // g[0] es Jericó. El maná no es un lugar.
+  const mana = (g: any) => g.find((entry: any) => entry.id === 'mana');
   const cases: [(glossary: any, waters: any) => void, RegExp][] = [
     [(g) => delete g[0].coords, /jerico: «coords» debe tener/],
     [(g) => (g[0].coords.lat = 131), /jerico: «coords» debe tener/],
     [(g) => (g[0].coords.lon = '35'), /jerico: «coords» debe tener/],
     [(g) => (g[0].coords = { lat: 35.4, lon: 31.9 }), /jerico: sus coordenadas quedan fuera/],
     [(g) => (g[0].mapRegion = 'otro'), /jerico: no existe el mapa «otro»/],
-    [(g) => (g[6].coords = g[0].coords), /mana: solo los lugares/],
+    [(g) => (mana(g).coords = g[0].coords), /mana: solo los lugares/],
     [(g) => (g[0].routeRef.placeId = 'jope'), /jerico: «routeRef» no lleva a otro lugar/],
     [(g) => (g[0].routeRef.placeId = 'jerico'), /jerico: «routeRef» no lleva a otro lugar/],
     [(g) => (g[0].routeRef.placeId = 'mana'), /jerico: «routeRef» no lleva a otro lugar/],

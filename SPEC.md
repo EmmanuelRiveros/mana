@@ -369,7 +369,7 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 
 ### Glosario y «Explorar»
 
-15 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
+20 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
 
 - **En la lección** (`AnnotatedText`): la primera aparición de cada entrada en un texto va con un subrayado punteado (`src/lib/glossary.ts`). Solo en el versículo y el contexto de la intro, y en la explicación tras responder. Nunca en enunciados, fichas, huecos ni opciones, para no dar pistas ni causar toques por error.
 - Se buscan palabras enteras, con sus acentos y mayúsculas. Si dos formas coinciden, gana la más larga: «Arca del Pacto» no es «arca».
@@ -420,7 +420,7 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` está listo, pero aún no lo usa ninguna lección. _(Supuesto)_
+Cada unidad tiene entre 3 y 6 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` solo se usa donde encaja muy bien: por ahora, en «Pedro sale de la cárcel». _(Supuesto)_
 
 - Ruta «Génesis: Los comienzos»
   - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, y Noé y el arca.
@@ -434,8 +434,8 @@ Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 prim
   - `e2`, «Parábolas y milagros»: el sembrador, el buen samaritano y la multiplicación de los panes.
   - `e3`, «La Pasión y la Resurrección»: la Última Cena, la crucifixión y la resurrección.
 - Ruta «Hechos de los Apóstoles»
-  - `h1`, «El inicio de la iglesia»: Pentecostés, Pedro y Juan en el templo, y Esteban.
-  - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, y Pablo y Silas en Filipos.
+  - `h1`, «El inicio de la iglesia»: Pentecostés, Pedro y Juan en el templo, Esteban, y Felipe y el etíope.
+  - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, Pedro sale de la cárcel, Pablo y Silas en Filipos, Pablo en Atenas, y el naufragio de Pablo.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
 - Todo lo anterior también en inglés, con texto de la BSB, y en portugués, con texto de la BLIVRE.
 

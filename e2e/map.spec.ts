@@ -223,7 +223,7 @@ test('el mapa cabe y se lee con la letra más grande', async ({ page }) => {
     for (const region of ['near_east', 'holy_land'] as const) {
       await button(page, t.explore.region[region]).click();
       await expect(map(page, region)).toBeVisible();
-      await expectClearPins(page, 3);
+      await expectClearPins(page, edition.places.filter(({ mapRegion }) => mapRegion === region).length);
     }
     await expectNoOverflow(page);
   }
