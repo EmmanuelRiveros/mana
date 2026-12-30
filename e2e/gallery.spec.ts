@@ -34,14 +34,15 @@ const locked = (page: Page) => page.locator('[data-gallery-locked]');
 const viewer = (page: Page) => page.locator('[data-artwork-viewer]');
 const note = (page: Page) => page.locator('[data-new-artwork]');
 
-/** Abre la app con esas lecciones completadas y, si se pide, `LESSON_ID` a falta de su último ejercicio. */
+/** Abre la app con esas lecciones completadas y, si se pide, `lessonId` a falta de su último ejercicio. */
 async function openWith(
   page: Page,
   { language, lessons, routes }: Edition,
   completedLessonIds: string[],
   almostDone = false,
+  lessonId = LESSON_ID,
 ) {
-  const lesson = lessons.find(({ id }) => id === LESSON_ID)!;
+  const lesson = lessons.find(({ id }) => id === lessonId)!;
   const { id: routeId } = routes.find(({ unitIds }) => unitIds.includes(lesson.unitId))!;
   const exerciseCount = lesson.exercises.length;
   const state = {
@@ -158,6 +159,28 @@ for (const edition of EDITIONS) {
     }
   });
 }
+
+test('completar «José vendido por sus hermanos» descubre «La túnica de José»', async ({ page }) => {
+  const { t, lessons, texts } = edition;
+  const lesson = lessons.find(({ id }) => id === 'g2-l3')!;
+  const others = lessons.map(({ id }) => id).filter((id) => id !== lesson.id);
+  await openWith(page, edition, others, true, lesson.id);
+  await openGallery(page, edition);
+  await expect(locked(page)).toHaveCount(1);
+  await expect(locked(page)).toContainText(lesson.title);
+
+  await button(page, t.nav.learn).click();
+  await continueButton(page).click();
+  await answer(page, lesson.exercises.at(-1)!, true);
+  await button(page, t.lesson.check).click();
+  await button(page, t.lesson.continue).click();
+  await button(page, t.gallery.open).click();
+  await expect(card(page, 'tunica')).toContainText(texts.find(({ id }) => id === 'tunica')!.title);
+  await expect(locked(page)).toHaveCount(0);
+  await expect(
+    page.getByText(t.gallery.discovered(artworks.length, artworks.length), { exact: true }),
+  ).toBeVisible();
+});
 
 test('lo completado antes de la galería ya está descubierto, y un repaso no lo anuncia', async ({ page }) => {
   const { t, lessons } = edition;
