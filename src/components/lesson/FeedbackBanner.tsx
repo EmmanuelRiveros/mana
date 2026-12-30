@@ -61,7 +61,10 @@ function Banner({ verdict, title, className, ref, action, children }: BannerProp
       // La sombra prolonga el fondo hacia abajo: tapa el hueco que deja el rebote del spring.
       className={`shadow-[0_64px_0] px-5 outline-hidden ${panel} ${className}`}
     >
-      <div className="flex items-center gap-2 text-xl leading-tight font-bold">
+      {/* Un título propio es más largo: con letra algo menor y más separación no se pega a la bocina ni a la paloma. Si aun así no caben, se quita la paloma. */}
+      <div
+        className={`@container flex items-center leading-tight font-bold ${title ? 'gap-3 text-lg' : 'gap-2 text-xl'}`}
+      >
         <motion.span
           initial={still ? false : { scale: 0 }}
           animate={{ scale: 1 }}
@@ -69,9 +72,11 @@ function Banner({ verdict, title, className, ref, action, children }: BannerProp
         >
           <Icon aria-hidden className="size-6" />
         </motion.span>
-        <p className="mr-auto">{title ?? t.lesson[verdict]}</p>
+        <p data-banner-title className="mr-auto text-balance">
+          {title ?? t.lesson[verdict]}
+        </p>
         {action}
-        <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden" />
+        <Mascot mood={mood} className="-my-2 size-14 shrink-0 short:hidden @max-[15rem]:hidden" />
       </div>
       {children}
     </motion.div>

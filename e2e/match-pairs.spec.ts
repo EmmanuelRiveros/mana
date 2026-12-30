@@ -240,3 +240,70 @@ test('parejas: si se acaban las vidas a mitad, el aviso espera y nada se mueve',
   await answer(page, MATCH_PAIRS.es, true);
   await expect(notice).toBeVisible();
 });
+
+for (const edition of [spanish, english, portuguese]) {
+  for (const fontSize of [16, 20]) {
+    test(`parejas: al terminar no queda ninguna tapada (${edition.name}, letra de ${fontSize} px)`, async ({
+      page,
+    }) => {
+      const { t } = edition;
+      await openPairs(page, edition);
+      await page.addStyleTag({ content: `html { font-size: ${fontSize}px }` });
+      await answer(page, MATCH_PAIRS[edition.language], false);
+      const title = page.locator('[data-banner-title]');
+      await expect(title).toHaveText(t.lesson.solved);
+      await expect(tiles(page, 'matched')).toHaveCount(8);
+
+      // En un teléfono normal se ven las 4 parejas a la vez, sin desplazar nada.
+      if (test.info().project.name === 'movil') {
+        for (const tile of await tiles(page).all()) await expect(tile).toBeInViewport({ ratio: 0.99 });
+      }
+      // En cualquier pantalla se llega a todas, y el panel no cubre ninguna.
+      for (const tile of await tiles(page).all()) {
+        const isUncovered = () =>
+          tile.evaluate((element) =>
+            // Con pantalla chica y letra grande, una ficha puede ser más alta que el hueco: se mira cada borde aparte.
+            (['start', 'end'] as const).every((block) => {
+              element.scrollIntoView({ block });
+              const { left, right, top, bottom } = element.getBoundingClientRect();
+              const y = block === 'start' ? top + 3 : bottom - 3;
+              return element.contains(document.elementFromPoint((left + right) / 2, y));
+            }),
+          );
+        await expect.poll(isUncovered, { message: 'el panel tapa una pareja' }).toBe(true);
+      }
+      // La palomita no pisa el texto de su ficha.
+      const overlaps = await tiles(page).evaluateAll((elements) =>
+        elements
+          .filter((element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element.querySelector('span')!);
+            const badge = element.querySelector('svg')!.parentElement!.getBoundingClientRect();
+            return [...range.getClientRects()].some(
+              (line) => line.right > badge.left && line.left < badge.right && line.top + 2 < badge.bottom,
+            );
+          })
+          .map((element) => element.textContent),
+      );
+      expect(overlaps).toEqual([]);
+
+      // El título respira: ni se corta ni toca la bocina.
+      const speaker = (await button(page, t.speech.explanation).boundingBox())!;
+      const { right, isCut } = await title.evaluate((element) => ({
+        right: element.getBoundingClientRect().right,
+        isCut: element.scrollWidth > element.clientWidth,
+      }));
+      expect(isCut).toBe(false);
+      expect(speaker.x - right).toBeGreaterThanOrEqual(12);
+      // Solo se mira la lección, no la pantalla de detrás.
+      const isTooWide = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('dialog, dialog div')].some(
+            (element) => element.scrollWidth > element.clientWidth + 1,
+          ),
+        );
+      await expect.poll(isTooWide, { message: 'la lección se sale por los lados' }).toBe(false);
+      await expect(button(page, t.lesson.continue)).toBeInViewport({ ratio: 0.99 });
+    });
+  }
+}

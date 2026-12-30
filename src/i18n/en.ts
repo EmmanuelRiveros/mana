@@ -59,7 +59,7 @@ export const en: Messages = {
     start: 'Start practice',
     check: 'Check',
     continue: 'Continue',
-    backToMap: 'Back to the map',
+    backToMap: 'Back to Learn',
     correct: 'Correct!',
     solved: 'All pairs matched!',
     almost: 'Almost there!',

@@ -40,7 +40,7 @@ for (const route of spanish.routes) {
       await expect(page.getByRole('dialog').getByText(`+${lesson.xpReward}`)).toBeVisible();
       await expect(page.getByRole('dialog').getByText('100 %')).toBeVisible();
       await expect(page.locator('[data-confetti]')).toBeVisible();
-      await button(page, 'Volver al mapa').click();
+      await button(page, spanish.t.lesson.backToMap).click();
     }
     await page.reload();
     const xp = lessons.reduce((sum, lesson) => sum + lesson.xpReward, 0);
@@ -97,7 +97,7 @@ test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => 
   // Completar una lección aquí no toca la otra ruta.
   await lessonNode(page, exodusLessons[0]).click();
   await play(page, exodusLessons[0].exercises, all(true, 4));
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await expect(lessonNode(page, exodusLessons[1])).toBeEnabled();
   await expect(routePicker(page)).toContainText('1 de 9 lecciones');
   await chooseRoute(page, genesis);
@@ -119,12 +119,12 @@ test('sin vidas se termina la lección en curso, pero una nueva espera a la pró
   const problems = await openApp(page);
   await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(false, 4));
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await lessonNode(page, lessons[1]).click();
   // Queda 1 vida: se agota en el primer ejercicio y los demás se pueden contestar igual.
   await play(page, lessons[1].exercises, all(false, 4));
   await expect(page.getByRole('dialog').getByText(`+${lessons[1].xpReward}`)).toBeVisible();
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await stat(page, /^Vidas: 0 de 10/);
 
   await lessonNode(page, lessons[2]).click();
@@ -138,7 +138,7 @@ test('sin vidas se termina la lección en curso, pero una nueva espera a la pró
   await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
   await expect(page.getByRole('dialog').getByText('+0')).toBeVisible();
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
 
   // Al recuperar la vida con el aviso abierto, se empieza desde ahí.
   await verseCard(page).click();
@@ -158,7 +158,7 @@ test('lo fallado se repasa una vez, sin quitar otra vida ni cambiar la precisió
   await expect(dialog.getByText('50 %')).toBeVisible();
   await expect(dialog.getByText('2 de 4 a la primera')).toBeVisible();
   await expect(dialog.getByText(`+${lessons[0].xpReward}`)).toBeVisible();
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await stat(page, /^Vidas: 8 de 10/);
 });
 
@@ -432,7 +432,7 @@ for (const [index, day] of ['2026-12-22', '2026-12-23', '2026-12-24'].entries())
     await play(page, verse.exercises, [true, false]);
     await expect(page.getByRole('dialog').getByText('+5')).toBeVisible();
     await expect(page.getByRole('dialog').getByText('50 %')).toBeVisible();
-    await button(page, 'Volver al mapa').click();
+    await button(page, spanish.t.lesson.backToMap).click();
     await expect(verseCard(page)).toContainText('Completado hoy');
     await expectNoOverflow(page);
     await page.clock.runFor(24 * 60 * 60 * 1000);
@@ -450,7 +450,7 @@ test('a medianoche cambia el versículo, aunque haya una práctica abierta', asy
   await verseCard(page).click();
   await page.clock.setSystemTime('2026-12-23T07:03:00Z');
   await play(page, verse.exercises, all(true, 2));
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await page.clock.runFor(30_000);
   await stat(page, 'Experiencia: 5 XP');
   await expect(verseCard(page)).not.toContainText(verse.text);
@@ -475,7 +475,7 @@ test('los sonidos suenan al acertar, al fallar y al terminar, y se pueden silenc
   // 3 aciertos, 1 fallo y su repaso, a 2 notas cada uno, y 4 notas de la fanfarria.
   await play(page, lessons[0].exercises, [true, false, true, true]);
   expect(await notes()).toBe(14);
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
 
   await button(page, 'Perfil').click();
   await page.getByRole('switch', { name: 'Sonidos' }).click();
@@ -546,12 +546,12 @@ test('los versículos aparecen al completar lecciones y el versículo del día',
   await button(page, 'Ir a Aprender').click();
   await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   const text = await verseCard(page).innerText();
   const verse = dailyVerses.find((candidate) => text.includes(candidate.text))!;
   await verseCard(page).click();
   await play(page, verse.exercises, all(true, 2));
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await button(page, 'Versículos').click();
   await expect(page.getByRole('figure')).toHaveCount(2);
   await expect(page.getByText(lessons[0].verseText)).toBeVisible();
@@ -679,7 +679,7 @@ test('cambiar de idioma conserva el progreso y el versículo del día', async ({
   await expect(verseCard(page)).toContainText(`${english.dailyVerses[index].reference} (BSB)`);
   await verseCard(page).click();
   await play(page, english.dailyVerses[index].exercises, all(true, 2), true, english);
-  await button(page, 'Back to the map').click();
+  await button(page, english.t.lesson.backToMap).click();
   await button(page, 'Profile').click();
   await page.locator('label', { hasText: 'Español' }).click();
   await button(page, 'Aprender').click();
@@ -809,7 +809,7 @@ test('sin racha saluda la paloma, y el saludo se va al practicar', async ({ page
   await expect(page.getByText('¡Te damos la bienvenida!')).toBeVisible();
   await lessonNode(page, lessons[0]).click();
   await play(page, lessons[0].exercises, all(true, 4));
-  await button(page, 'Volver al mapa').click();
+  await button(page, spanish.t.lesson.backToMap).click();
   await expect(page.locator('main [data-mood]')).toHaveCount(0);
   await page.clock.setSystemTime('2026-12-25T18:00:00Z');
   await page.clock.runFor(30_000);

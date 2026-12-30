@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Check, Pointer, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
+import { useRevealWhen } from '../../hooks/useRevealWhen';
 import {
   INITIAL_MATCH,
   isSameTile,
@@ -28,6 +29,8 @@ export function MatchPairs({ exercise, checked, onAttempt }: ExerciseProps<Match
   const [state, setState] = useState(INITIAL_MATCH);
   /** Lo que pasó con el último toque. Su mensaje se queda hasta el siguiente, para leerlo con calma. */
   const [last, setLast] = useState<TapResult>();
+  /** El panel de la explicación ocupa media pantalla: las parejas se juntan para que se sigan viendo todas. */
+  const solvedRef = useRevealWhen<HTMLDivElement>(checked);
   const pairIds = pairs.map(({ id }) => id);
   const [mixedIds] = useState(() => mixPairIds(pairIds));
   const { matchedIds, selected, mismatch } = state;
@@ -69,7 +72,11 @@ export function MatchPairs({ exercise, checked, onAttempt }: ExerciseProps<Match
   return (
     <>
       {/* Con sitio para dos líneas: si las fichas se movieran al cambiar el mensaje, el toque siguiente caería en otra. */}
-      <p aria-live="polite" data-match-status className="mb-3 min-h-12 leading-snug text-stone-600">
+      <p
+        aria-live="polite"
+        data-match-status
+        className={checked ? 'sr-only' : 'mb-3 min-h-12 leading-snug text-stone-600'}
+      >
         {last === undefined && t.help}
         {last === 'selected' && (
           <>
@@ -83,7 +90,7 @@ export function MatchPairs({ exercise, checked, onAttempt }: ExerciseProps<Match
         )}
       </p>
       {/* Las dos columnas comparten filas: cada una mide lo que su texto más largo, y así caben más en pantalla. */}
-      <div className="grid grid-cols-2 gap-3">
+      <div ref={solvedRef} className="grid scroll-my-4 grid-cols-2 gap-3">
         {columns.map(({ side, ids }) => (
           <div
             key={side}
@@ -97,6 +104,7 @@ export function MatchPairs({ exercise, checked, onAttempt }: ExerciseProps<Match
                   text={textOf({ side, id })}
                   pairText={textOf({ side: side === 'left' ? 'right' : 'left', id })}
                   status={getStatus({ side, id })}
+                  compact={checked}
                   onTap={() => tap({ side, id })}
                 />
               </motion.div>
@@ -130,10 +138,12 @@ interface PairTileProps {
   text: string;
   pairText: string;
   status: TileStatus;
+  /** Ya no se toca: solo se lee. */
+  compact: boolean;
   onTap: () => void;
 }
 
-function PairTile({ text, pairText, status, onTap }: PairTileProps) {
+function PairTile({ text, pairText, status, compact, onTap }: PairTileProps) {
   const { label } = useMessages().exercise.match;
   const { tile, badge, Icon } = TILE_STYLES[status];
   return (
@@ -154,15 +164,15 @@ function PairTile({ text, pairText, status, onTap }: PairTileProps) {
       }
       data-tile={status}
       onClick={onTap}
-      className={`relative flex size-full min-h-14 touch-manipulation items-center justify-center border-2 border-b-4 px-2.5 py-3.5 text-center text-lg leading-snug select-none ${tile}`}
+      className={`relative flex size-full touch-manipulation items-center justify-center border-2 border-b-4 text-center select-none ${compact ? 'min-h-10 gap-1 px-1.5 py-1.5 text-base leading-tight' : 'min-h-14 px-2.5 py-3.5 text-lg leading-snug'} ${tile}`}
     >
-      <span className="min-w-0 wrap-break-word hyphens-auto">{text}</span>
+      <span className={`min-w-0 wrap-break-word hyphens-auto ${compact ? 'flex-1' : ''}`}>{text}</span>
       {Icon && (
         <span
           aria-hidden
-          className={`absolute -top-2.5 right-1 grid size-6 place-items-center rounded-full text-white ${badge}`}
+          className={`grid place-items-center rounded-full text-white ${compact ? 'size-5 shrink-0' : 'absolute -top-2.5 right-1 size-6'} ${badge}`}
         >
-          <Icon className="size-4" strokeWidth={3} />
+          <Icon className={compact ? 'size-3.5' : 'size-4'} strokeWidth={3} />
         </span>
       )}
     </motion.button>

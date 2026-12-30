@@ -64,7 +64,7 @@ export const es = {
     start: 'Comenzar práctica',
     check: 'Comprobar',
     continue: 'Continuar',
-    backToMap: 'Volver al mapa',
+    backToMap: 'Volver a Aprender',
     correct: '¡Correcto!',
     solved: '¡Parejas completas!',
     almost: '¡Casi lo tienes!',
