@@ -241,6 +241,64 @@ test('parejas: si se acaban las vidas a mitad, el aviso espera y nada se mueve',
   await expect(notice).toBeVisible();
 });
 
+test('parejas: con la explicación a la vista, el fondo se desplaza con el dedo desde cualquier sitio', async ({
+  page,
+  hasTouch,
+  viewport,
+}) => {
+  const { t } = spanish;
+  await openPairs(page, spanish);
+  // Con letra grande sobra contenido en todas las pantallas.
+  const fontSize = viewport!.height > 600 ? 28 : 20;
+  await page.addStyleTag({ content: `html { font-size: ${fontSize}px }` });
+  await answer(page, MATCH_PAIRS.es, false);
+  const next = button(page, t.lesson.continue);
+  await expect(next).toBeInViewport({ ratio: 0.99 });
+
+  const scroller = page.locator('[data-scroller]');
+  const scrollTo = (top: number) => scroller.evaluate((element, y) => void (element.scrollTop = y), top);
+  const position = () => scroller.evaluate((element) => Math.round(element.scrollTop));
+  // Las fichas tardan un momento en juntarse.
+  await expect(async () => {
+    await scrollTo(0);
+    expect(await position()).toBe(0);
+    expect(await scroller.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(60);
+  }).toPass();
+
+  const title = page.locator('[data-banner-title]');
+  if (!hasTouch) {
+    await title.hover();
+    await page.mouse.wheel(0, 50);
+    await expect.poll(position).toBeGreaterThan(30);
+    return;
+  }
+  const client = await page.context().newCDPSession(page);
+  /** Un dedo que se desliza de verdad: lo mueve el navegador, no el código de la página. */
+  async function swipe(target: Locator, distance: number) {
+    const box = (await target.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let moved = 1; moved <= 10; moved++) {
+      const touchPoints = [{ x, y: y + (distance * moved) / 10 }];
+      await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints });
+    }
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+  for (const target of [scroller, title, next]) {
+    await scrollTo(0);
+    await swipe(target, -50);
+    await expect.poll(position).toBeGreaterThan(20);
+    const lowest = await position();
+    await swipe(target, 40);
+    await expect.poll(position).toBeLessThan(lowest - 10);
+  }
+  // Deslizar sobre «Continuar» no lo pulsa, y tocarlo sí.
+  await expect(title).toHaveText(t.lesson.solved);
+  await next.tap();
+  await expect(title).toHaveCount(0);
+});
+
 for (const edition of [spanish, english, portuguese]) {
   for (const fontSize of [16, 20]) {
     test(`parejas: al terminar no queda ninguna tapada (${edition.name}, letra de ${fontSize} px)`, async ({

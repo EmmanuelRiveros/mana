@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { CircleCheck, CircleX, Lightbulb, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
+import { useScrollBehind } from '../../hooks/useScrollBehind';
 import { PANEL_SPRING, POP_SPRING } from '../../lib/motion';
 import { narrateExplanation } from '../../lib/narration';
 import type { NearMiss, Verdict } from '../../lib/nearMiss';
@@ -106,6 +107,7 @@ export function FeedbackBanner({
   const verdict = isCorrect ? 'correct' : 'wrong';
   // El botón «Comprobar» desaparece: el foco pasa al panel, que se lee entero y deja su botón a un paso.
   useEffect(() => ref.current?.focus(), []);
+  useScrollBehind(ref);
   return (
     <Banner
       ref={ref}

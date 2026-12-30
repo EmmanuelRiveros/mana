@@ -340,7 +340,7 @@ Un recorrido de 2 pasos por Aprender (`src/components/guide/QuickGuide.tsx`): el
 Algunas lecciones acompañan la escena con una pintura en dominio público, con un marco cálido y su pie (_Título · Autor · Año_).
 
 - **En la intro** va a lo ancho, bajo el versículo. **En un ejercicio** sale en el banner, después de responder y nunca antes.
-- Si el banner no cabe entero, se desplaza su texto: «Continuar» queda siempre a la vista. En pantallas bajas el cuadro se hace más pequeño.
+- Si el banner no cabe entero, se desplaza su texto: «Continuar» queda siempre a la vista. Deslizar el dedo o la rueda sobre el banner desplaza el ejercicio de detrás (`useScrollBehind`), para poder repasarlo en pantallas pequeñas. En pantallas bajas el cuadro se hace más pequeño.
 - Al tocarlo se ve entero a pantalla completa. Se cierra con el botón o con `Escape`, sin salir de la lección, y aparece con un fundido, sin desplazarse.
 - Si la imagen no carga, no se muestra nada en su lugar y la lección sigue.
 
