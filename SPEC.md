@@ -381,7 +381,7 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 
 ### Glosario y «Explorar»
 
-15 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
+20 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
 
 - **En la lección** (`AnnotatedText`): la primera aparición de cada entrada en un texto va con un subrayado punteado (`src/lib/glossary.ts`). Solo en el versículo y el contexto de la intro, y en la explicación tras responder. Nunca en enunciados, fichas, huecos ni opciones, para no dar pistas ni causar toques por error.
 - Se buscan palabras enteras, con sus acentos y mayúsculas. Si dos formas coinciden, gana la más larga: «Arca del Pacto» no es «arca».
@@ -432,7 +432,7 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` está listo, pero aún no lo usa ninguna lección. _(Supuesto)_
+Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` solo se usa donde encaja muy bien: por ahora, en «Pedro sale de la cárcel». _(Supuesto)_
 
 - Génesis
   - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, Caín y Abel, Noé y el arca, y la torre de Babel.
@@ -449,8 +449,8 @@ Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio
 - Lucas
   - `lk1`, «De Belén a la cruz»: el nacimiento en Belén, el buen samaritano, la Última Cena y la crucifixión.
 - Hechos
-  - `h1`, «El inicio de la iglesia»: Pentecostés, Pedro y Juan en el templo, y Esteban.
-  - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, y Pablo y Silas en Filipos.
+  - `h1`, «El inicio de la iglesia»: Pentecostés, Pedro y Juan en el templo, Esteban, y Felipe y el etíope.
+  - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, Pedro sale de la cárcel, Pablo y Silas en Filipos, Pablo en Atenas, y el naufragio de Pablo.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.
 - Todo lo anterior también en inglés, con texto de la BSB, y en portugués, con texto de la BLIVRE.
 

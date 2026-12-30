@@ -7,6 +7,7 @@ export const BOOK_NAMES: Record<string, Record<Language, string>> = {
   NUM: { es: 'Números', en: 'Numbers', pt: 'Números' },
   DEU: { es: 'Deuteronomio', en: 'Deuteronomy', pt: 'Deuteronômio' },
   JOS: { es: 'Josué', en: 'Joshua', pt: 'Josué' },
+  JDG: { es: 'Jueces', en: 'Judges', pt: 'Juízes' },
   '1SA': { es: '1 Samuel', en: '1 Samuel', pt: '1 Samuel' },
   '2SA': { es: '2 Samuel', en: '2 Samuel', pt: '2 Samuel' },
   '1KI': { es: '1 Reyes', en: '1 Kings', pt: '1 Reis' },

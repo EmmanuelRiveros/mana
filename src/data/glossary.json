@@ -83,7 +83,7 @@
         "text": "En Pentecostés hay allí visitantes de muchas naciones."
       }
     ],
-    "relatedLessons": ["e3-l1", "h1-l1", "h1-l2"]
+    "relatedLessons": ["e3-l1", "h1-l1", "h1-l2", "h1-l4"]
   },
   {
     "id": "emaus",
@@ -217,6 +217,61 @@
     ],
     "relatedLessons": ["g1-l3"],
     "disclaimer": "El texto hebreo habla de «los montes de Ararat», sin señalar una cumbre. La relación con el monte actual se extendió en la Edad Media; otra tradición antigua señala el monte Judi, más al sur."
+  },
+  {
+    "id": "gaza",
+    "category": "place",
+    "title": "Gaza",
+    "terms": ["Gaza"],
+    "shortDef": "Ciudad muy antigua cerca del mar, en la ruta entre Egipto y Siria. Felipe conoció al etíope en el camino que baja hacia ella.",
+    "etymology": "Su nombre hebreo, ʿAzzah, suele relacionarse con una palabra que significa «fuerte».",
+    "locationNote": "Está cerca de la costa del Mediterráneo, a unos 80 kilómetros al suroeste de Jerusalén en línea recta.",
+    "coords": {
+      "lat": 31.504,
+      "lon": 34.464
+    },
+    "mapRegion": "holy_land",
+    "keyMoments": [
+      {
+        "reference": "Jueces 16:21-30",
+        "text": "Sansón, preso en Gaza, derriba el templo de los filisteos."
+      },
+      {
+        "reference": "Hechos 8:26",
+        "text": "Un ángel envía a Felipe al camino de Jerusalén a Gaza."
+      }
+    ],
+    "relatedLessons": ["h1-l4"]
+  },
+  {
+    "id": "atenas",
+    "category": "place",
+    "title": "Atenas",
+    "terms": ["Atenas"],
+    "shortDef": "Ciudad griega famosa por sus filósofos, sus templos y su arte. Pablo habló allí del Dios que creó el mundo.",
+    "etymology": "Comparte su nombre con Atenea, la diosa a la que estaba dedicada. No es seguro cuál de los dos nombres vino primero.",
+    "locationNote": "Está en el sur de Grecia, cerca del mar. El Areópago es una colina rocosa junto a la Acrópolis.",
+    "coords": {
+      "lat": 37.9715,
+      "lon": 23.7257
+    },
+    "mapRegion": "near_east",
+    "keyMoments": [
+      {
+        "reference": "Hechos 17:16",
+        "text": "Pablo espera allí a sus compañeros y ve la ciudad llena de ídolos."
+      },
+      {
+        "reference": "Hechos 17:22-23",
+        "text": "Pablo habla en el Areópago del altar al Dios no conocido."
+      },
+      {
+        "reference": "Hechos 17:34",
+        "text": "Dionisio, Damaris y otros creen."
+      }
+    ],
+    "relatedLessons": ["h2-l5"],
+    "disclaimer": "El Areópago era una colina y también el consejo que llevaba su nombre. Muchos piensan que Pablo habló ante el consejo; otros, que solo fue en la colina."
   },
   {
     "id": "mana",
@@ -360,7 +415,7 @@
         "text": "Jesús desea compartirla con sus discípulos."
       }
     ],
-    "relatedLessons": ["u1-l2", "e3-l1", "h1-l1"],
+    "relatedLessons": ["u1-l2", "e3-l1", "h1-l1", "h2-l4"],
     "disclaimer": "Hoy «Pascua» nombra dos fiestas: Pésaj, la judía, y la cristiana, que celebra la resurrección de Jesús."
   },
   {
@@ -424,6 +479,26 @@
     "disclaimer": "Hay distintas explicaciones de su origen. Ellos se consideran descendientes del antiguo Israel; 2 Reyes habla de pueblos traídos por Asiria, y muchos historiadores piensan que hubo una mezcla de ambos."
   },
   {
+    "id": "eunuco",
+    "category": "term",
+    "title": "Eunuco",
+    "terms": ["eunuco", "eunucos"],
+    "shortDef": "Hombre castrado que servía en la corte de un rey o de una reina. Algunos llegaban a tener cargos muy importantes.",
+    "etymology": "Del griego eunoûchos, «el que guarda la cama»: el que cuidaba las habitaciones del palacio.",
+    "keyMoments": [
+      {
+        "reference": "Isaías 56:4-5",
+        "text": "Dios promete un lugar en su casa a los eunucos que le son fieles."
+      },
+      {
+        "reference": "Hechos 8:27",
+        "text": "Un eunuco etíope vuelve de adorar en Jerusalén."
+      }
+    ],
+    "relatedLessons": ["h1-l4"],
+    "disclaimer": "A veces la palabra se usaba para cualquier alto funcionario. Por eso no todos coinciden en qué significa exactamente en Hechos 8."
+  },
+  {
     "id": "cruz",
     "category": "note",
     "title": "Cruz",
@@ -480,5 +555,46 @@
     ],
     "relatedLessons": ["u1-l3", "u3-l1", "u3-l2"],
     "disclaimer": "No hay acuerdo sobre la traducción del nombre ni sobre el lugar exacto del cruce."
+  },
+  {
+    "id": "etiopia",
+    "category": "note",
+    "title": "Etiopía",
+    "terms": ["Etiopía", "etíope", "etíopes"],
+    "shortDef": "En la Biblia no es el país de hoy, sino el antiguo reino de Cus, al sur de Egipto, en lo que ahora es sobre todo Sudán.",
+    "etymology": "El nombre es griego y suele explicarse como «rostros quemados por el sol».",
+    "keyMoments": [
+      {
+        "reference": "Jeremías 38:7-13",
+        "text": "Un hombre de esa tierra saca al profeta Jeremías de una cisterna."
+      },
+      {
+        "reference": "Hechos 8:27",
+        "text": "El tesorero de la reina vuelve de Jerusalén. Candace no era un nombre propio, sino el título de las reinas."
+      }
+    ],
+    "relatedLessons": ["h1-l4"]
+  },
+  {
+    "id": "herodes",
+    "category": "note",
+    "title": "Herodes",
+    "terms": ["Herodes"],
+    "shortDef": "Nombre de varios gobernantes de una misma familia. Herodes el Grande reinaba cuando nació Jesús, y su nieto Agripa I persiguió a la iglesia.",
+    "keyMoments": [
+      {
+        "reference": "Mateo 2:1-3",
+        "text": "Herodes el Grande se inquieta al saber que ha nacido un rey."
+      },
+      {
+        "reference": "Lucas 23:7-11",
+        "text": "Herodes Antipas, uno de sus hijos, interroga a Jesús antes de la crucifixión."
+      },
+      {
+        "reference": "Hechos 12:1-4",
+        "text": "Herodes Agripa I manda matar a Santiago y encarcela a Pedro."
+      }
+    ],
+    "relatedLessons": ["e1-l1", "h2-l4"]
   }
 ]

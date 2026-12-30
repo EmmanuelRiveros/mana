@@ -2276,6 +2276,72 @@
             "explanation": "Ele orou: “Senhor, não os culpes por este pecado”. Jesus também havia orado pelos que o crucificaram."
           }
         ]
+      },
+      {
+        "id": "h1-l4",
+        "unitId": "h1",
+        "title": "Filipe e o etíope",
+        "subtitle": "Uma pergunta no caminho",
+        "verseRef": "Atos 8:35",
+        "verseText": "Então Filipe, abrindo sua boca, e começando nessa escritura, anunciou-lhe o Evangelho de Jesus.",
+        "contextNote": "Depois da morte de Estêvão, muitos fiéis fogem de Jerusalém e falam de Jesus por onde passam. Um deles é Filipe. No caminho de Gaza, ele encontra um eunuco, um homem de confiança da rainha da Etiópia, um reino africano ao sul do Egito.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h1-l4-e1",
+            "type": "multiple_choice",
+            "prompt": "O etíope está voltando para sua terra. O que ele faz na carruagem?",
+            "reference": "Atos 8:27-28",
+            "options": ["Dorme durante a viagem", "Lê o profeta Isaías", "Conta o dinheiro da rainha"],
+            "correctIndex": 1,
+            "explanation": "Ele voltava de Jerusalém, aonde tinha ido “para adorar”. Isaías foi um profeta que viveu uns 700 anos antes."
+          },
+          {
+            "id": "h1-l4-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 8:30-31",
+            "statement": "O etíope entendia tudo o que estava lendo.",
+            "isTrue": false,
+            "explanation": "Filipe perguntou se ele entendia, e ele respondeu: “Como eu poderia, se alguém não me ensinar?”. Por isso o convidou a subir com ele."
+          },
+          {
+            "id": "h1-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene a história, do primeiro ao último.",
+            "reference": "Atos 8:26-36",
+            "events": [
+              {
+                "id": "sube",
+                "label": "Filipe sobe na carruagem e lhe fala de Jesus"
+              },
+              {
+                "id": "agua",
+                "label": "Chegam a um lugar onde há água"
+              },
+              {
+                "id": "angel",
+                "label": "Um anjo envia Filipe ao caminho de Gaza"
+              },
+              {
+                "id": "lectura",
+                "label": "Filipe ouve o etíope ler Isaías"
+              }
+            ],
+            "correctOrderIds": ["angel", "lectura", "sube", "agua"],
+            "explanation": "Ao ver a água, o etíope perguntou: “o que me impede de ser batizado?”. O batismo era o sinal de que alguém começava a seguir Jesus."
+          },
+          {
+            "id": "h1-l4-e4",
+            "type": "fill_blank",
+            "prompt": "Filipe o batiza e os dois se separam. Como o etíope segue viagem?",
+            "reference": "Atos 8:38-39",
+            "sentenceParts": ["pois continuou o seu caminho ", "."],
+            "options": ["chorando", "tremendo", "jubilante"],
+            "correctAnswer": "jubilante",
+            "explanation": "Jubilante quer dizer muito alegre. Ele voltava para sua terra, longe de Jerusalém. O livro de Atos não diz o que aconteceu com ele depois."
+          }
+        ]
       }
     ]
   },
@@ -2436,6 +2502,92 @@
         ]
       },
       {
+        "id": "h2-l4",
+        "unitId": "h2",
+        "title": "Pedro sai da prisão",
+        "subtitle": "Um portão que se abre sozinho",
+        "verseRef": "Atos 12:5",
+        "verseText": "Pedro, então, era mantido na prisão; porém a igreja fazia fervorosa oração a Deus por ele.",
+        "contextNote": "O rei Herodes Agripa persegue a igreja. Ele é neto do Herodes que reinava quando Jesus nasceu. Já mandou matar Tiago, o irmão de João. Agora mantém Pedro preso e pretende julgá-lo em público depois da Páscoa.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l4-e1",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 12:6",
+            "statement": "Na noite antes do julgamento, Pedro não conseguiu dormir.",
+            "isTrue": false,
+            "explanation": "Pedro “estava dormindo entre dois soldados”, acorrentado e com guardas na porta. Parecia impossível sair dali."
+          },
+          {
+            "id": "h2-l4-e2",
+            "type": "fill_blank",
+            "prompt": "Um anjo acorda Pedro. O que cai das mãos dele?",
+            "reference": "Atos 12:7-9",
+            "sentenceParts": ["E as ", " caíram de suas mãos."],
+            "options": ["cordas", "correntes", "faixas"],
+            "correctAnswer": "correntes",
+            "explanation": "O anjo lhe disse: “Levanta-te depressa!”. Pedro o seguiu, embora achasse que tudo era uma visão."
+          },
+          {
+            "id": "h2-l4-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene aquela noite, do primeiro ao último.",
+            "reference": "Atos 12:8-16",
+            "events": [
+              {
+                "id": "casa",
+                "label": "Pedro bate à porta de uma casa"
+              },
+              {
+                "id": "vestirse",
+                "label": "O anjo diz a Pedro que se vista"
+              },
+              {
+                "id": "asombro",
+                "label": "Os fiéis abrem e ficam espantados"
+              },
+              {
+                "id": "hierro",
+                "label": "O portão de ferro se abre sozinho"
+              }
+            ],
+            "correctOrderIds": ["vestirse", "hierro", "casa", "asombro"],
+            "explanation": "Era a casa de Maria, mãe de João Marcos, onde muitos oravam. Rode, uma serva, reconheceu a voz de Pedro, mas “de alegria não abriu a porta” e correu para avisar."
+          },
+          {
+            "id": "h2-l4-e4",
+            "type": "match_pairs",
+            "prompt": "Ligue cada personagem ao que faz nesta história.",
+            "reference": "Atos 12:3-16",
+            "pairs": [
+              {
+                "id": "herodes",
+                "left": "Herodes",
+                "right": "Manda prender Pedro"
+              },
+              {
+                "id": "angel",
+                "left": "O anjo",
+                "right": "Acorda Pedro"
+              },
+              {
+                "id": "maria",
+                "left": "Maria",
+                "right": "Sua casa reúne os que oram"
+              },
+              {
+                "id": "rode",
+                "left": "Rode",
+                "right": "Avisa que Pedro está fora"
+              }
+            ],
+            "explanation": "Enquanto Pedro estava preso, “a igreja fazia fervorosa oração a Deus por ele”. Mesmo assim, quando Rode deu a notícia, foi difícil acreditar nela."
+          }
+        ]
+      },
+      {
         "id": "h2-l3",
         "unitId": "h2",
         "title": "Paulo e Silas em Filipos",
@@ -2512,6 +2664,138 @@
             "statement": "Paulo e Silas eram cidadãos romanos.",
             "isTrue": true,
             "explanation": "Era ilegal açoitar um cidadão romano sem julgamento. Por isso os magistrados “temeram ao ouvirem que eram romanos”."
+          }
+        ]
+      },
+      {
+        "id": "h2-l5",
+        "unitId": "h2",
+        "title": "Paulo em Atenas",
+        "subtitle": "Uma mensagem para os filósofos",
+        "verseRef": "Atos 17:28",
+        "verseText": "Porque nele vivemos, e nos movemos, e somos; assim como também alguns de vossos poetas disseram; porque também nós somos descendência dele.",
+        "contextNote": "Paulo segue viagem e chega a Atenas, a cidade grega dos grandes filósofos. Alguns o ouvem falar de Jesus e o levam ao Areópago, o conselho da cidade, para que explique sua mensagem. Ali ele cita até os poetas gregos.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "h2-l5-e1",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 17:17",
+            "statement": "Em Atenas, Paulo falava com as pessoas no mercado.",
+            "isTrue": true,
+            "explanation": "Ele falava “no mercado” com quem encontrava a cada dia, e também na sinagoga, o lugar de reunião dos judeus."
+          },
+          {
+            "id": "h2-l5-e2",
+            "type": "multiple_choice",
+            "prompt": "Paulo percorre a cidade e um altar chama sua atenção. A quem ele é dedicado?",
+            "reference": "Atos 17:22-23",
+            "options": ["Ao imperador romano", "A um antigo rei de Atenas", "Ao Deus desconhecido"],
+            "correctIndex": 2,
+            "explanation": "Paulo começou por algo que eles já tinham. Disse: “eu vejo em tudo como vós sois muito religiosos”, e lhes falou desse Deus."
+          },
+          {
+            "id": "h2-l5-e3",
+            "type": "word_order",
+            "prompt": "Como é o Deus de quem Paulo fala? Complete a frase.",
+            "reference": "Atos 17:25",
+            "words": ["todos", "coisas", "dá"],
+            "correctOrder": [
+              "ele",
+              "é",
+              "que",
+              "dá",
+              "a",
+              "todos",
+              "vida,",
+              "respiração,",
+              "e",
+              "todas",
+              "as",
+              "coisas"
+            ],
+            "prefilledIndexes": [0, 1, 2, 4, 6, 7, 8, 9, 10],
+            "explanation": "Em Atenas havia muitos templos e estátuas de deuses. Paulo explica que Deus não precisa ser servido, como se lhe faltasse algo."
+          },
+          {
+            "id": "h2-l5-e4",
+            "type": "fill_blank",
+            "prompt": "Paulo diz que Jesus ressuscitou. Como alguns reagem?",
+            "reference": "Atos 17:32-34",
+            "sentenceParts": [
+              "E ao ouvirem da ressurreição dos mortos, alguns ",
+              "; e outros diziam: Nós ouviremos sobre isto de ti na próxima vez."
+            ],
+            "options": ["zombavam", "festejavam", "tremiam"],
+            "correctAnswer": "zombavam",
+            "explanation": "Outros quiseram ouvi-lo de novo. E alguns creram, como Dionísio, que era membro do conselho, e “uma mulher de nome Dâmaris”."
+          }
+        ]
+      },
+      {
+        "id": "h2-l6",
+        "unitId": "h2",
+        "title": "O naufrágio de Paulo",
+        "subtitle": "Calma no meio da tempestade",
+        "verseRef": "Atos 27:25",
+        "verseText": "Portanto, homens, tende bom ânimo; porque eu creio em Deus que assim será, conforme o que me foi dito.",
+        "contextNote": "Anos depois, Paulo é preso em Jerusalém e pede para ser julgado pelo imperador. Ele é levado de navio para Roma, com outros presos, sob a guarda de um centurião. O inverno se aproxima, a época mais perigosa para navegar no Mediterrâneo.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "h2-l6-e1",
+            "type": "multiple_choice",
+            "prompt": "Paulo avisa que é perigoso continuar a viagem. A quem o centurião dá ouvidos?",
+            "reference": "Atos 27:9-11",
+            "options": ["Ao capitão e ao dono do navio", "A Paulo", "Aos outros presos"],
+            "correctIndex": 0,
+            "explanation": "Paulo tinha dito que a viagem seria “com violência e muito dano”. Mesmo assim, eles seguiram em frente."
+          },
+          {
+            "id": "h2-l6-e2",
+            "type": "fill_blank",
+            "prompt": "Em plena tempestade, Paulo anima a todos. Qual é a única coisa que vão perder?",
+            "reference": "Atos 27:22-24",
+            "sentenceParts": ["haverá nenhuma perda de vida de vós, além somente da perda do ", "."],
+            "options": ["trigo", "dinheiro", "navio"],
+            "correctAnswer": "navio",
+            "explanation": "Um anjo lhe tinha dito: “Não temas, Paulo”. Ele ainda precisava se apresentar a César, o imperador de Roma."
+          },
+          {
+            "id": "h2-l6-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene a viagem, do primeiro ao último.",
+            "reference": "Atos 27:14-39",
+            "events": [
+              {
+                "id": "pan",
+                "label": "Paulo parte o pão e todos comem"
+              },
+              {
+                "id": "viento",
+                "label": "Um vento muito forte arrasta o navio"
+              },
+              {
+                "id": "playa",
+                "label": "Amanhece e eles veem uma praia"
+              },
+              {
+                "id": "angel",
+                "label": "Paulo conta o que um anjo lhe disse"
+              }
+            ],
+            "correctOrderIds": ["viento", "angel", "pan", "playa"],
+            "explanation": "Era o “décimo quarto dia” de tempestade, e quase não tinham comido. No navio iam 276 pessoas."
+          },
+          {
+            "id": "h2-l6-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Atos 27:41-44",
+            "statement": "O navio se partiu, mas todos chegaram vivos à terra.",
+            "isTrue": true,
+            "explanation": "Uns nadaram e outros boiaram “em tábuas” ou “em pedaços do navio”. Estavam na ilha de Malta. Meses depois, Paulo finalmente chegou a Roma."
           }
         ]
       }
