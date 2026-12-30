@@ -1,22 +1,51 @@
 [
   {
     "id": "genesis",
-    "title": "Génesis: Los comienzos",
+    "title": "Génesis",
+    "book": "GEN",
+    "testament": "old",
     "unitIds": ["g1", "g2"]
   },
   {
     "id": "exodus",
-    "title": "Éxodo y Tierra Prometida",
-    "unitIds": ["u1", "u2", "u3"]
+    "title": "Éxodo",
+    "book": "EXO",
+    "testament": "old",
+    "unitIds": ["u1", "u2"]
   },
   {
-    "id": "gospels",
-    "title": "Los Evangelios",
-    "unitIds": ["e1", "e2", "e3"]
+    "id": "joshua",
+    "title": "Josué",
+    "book": "JOS",
+    "testament": "old",
+    "unitIds": ["u3"]
+  },
+  {
+    "id": "matthew",
+    "title": "Mateo",
+    "book": "MAT",
+    "testament": "new",
+    "unitIds": ["mt1"]
+  },
+  {
+    "id": "mark",
+    "title": "Marcos",
+    "book": "MRK",
+    "testament": "new",
+    "unitIds": ["mk1"]
+  },
+  {
+    "id": "luke",
+    "title": "Lucas",
+    "book": "LUK",
+    "testament": "new",
+    "unitIds": ["lk1"]
   },
   {
     "id": "acts",
-    "title": "Hechos de los Apóstoles",
+    "title": "Hechos",
+    "book": "ACT",
+    "testament": "new",
     "unitIds": ["h1", "h2"]
   }
 ]

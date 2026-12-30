@@ -32,7 +32,7 @@ export const spanish = readEdition('es', '', 'VBL');
 export const english = readEdition('en', 'en/', 'BSB');
 export const portuguese = readEdition('pt', 'pt/', 'BLIVRE');
 export const { dailyVerses, lessons } = spanish;
-/** Las lecciones de «Éxodo y Tierra Prometida», las únicas que había antes de las rutas. */
+/** Las lecciones de Éxodo, que ya estaban antes de las rutas. */
 export const exodusLessons = spanish.lessonsOf(spanish.routes[1]);
 
 /** Como si la guía rápida ya se hubiera cerrado. Va después de lo que cada prueba guarde en los ajustes. */
@@ -113,7 +113,7 @@ export const lessonNode = (page: Page, lesson: Lesson) =>
   page.locator('main section').getByRole('button', { name: lesson.title });
 /** El botón fijo de abajo: «Empezar», «Continuar» o «Siguiente lección». */
 export const continueButton = (page: Page) => page.locator('[data-continue]');
-/** El título del mapa, que dice qué ruta está abierta y deja cambiarla. */
+/** El botón que dice qué libro está abierto y deja cambiarlo. */
 export const routePicker = (page: Page, { t } = spanish) =>
   page.getByRole('button', { name: `${t.map.changeRoute}:` });
 export async function chooseRoute(page: Page, route: Route, language = spanish) {
@@ -122,6 +122,13 @@ export async function chooseRoute(page: Page, route: Route, language = spanish) 
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(routePicker(page, language)).toContainText(route.title);
 }
+/** Abre el libro donde está esa lección. */
+export const chooseRouteOf = (page: Page, lesson: Lesson, language = spanish) =>
+  chooseRoute(
+    page,
+    language.routes.find(({ unitIds }) => unitIds.includes(lesson.unitId))!,
+    language,
+  );
 export const verseCard = (page: Page) => page.locator('[data-daily-verse]');
 export const stat = (page: Page, text: string | RegExp) =>
   expect(page.locator('header').first().getByText(text)).toBeAttached();

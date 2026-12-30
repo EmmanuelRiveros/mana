@@ -48,8 +48,9 @@ export const en: Messages = {
   },
   map: {
     status: { locked: 'Locked', available: 'Start', completed: 'Completed' },
-    routes: 'Choose a route',
-    changeRoute: 'Change route',
+    routes: 'Choose a book',
+    testaments: { old: 'Old Testament', new: 'New Testament' },
+    changeRoute: 'Change book',
     routeProgress: (count, total) => `${count} of ${total} lessons`,
     unitProgress: (count, total) => `${count} of ${total} lessons completed`,
   },

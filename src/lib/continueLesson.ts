@@ -1,6 +1,6 @@
 import type { Lesson, Route, Unit } from '../types/lesson';
 import { getLessonStatus, type Progress } from './progress';
-import { getCurrentRoute, getRouteUnits } from './routes';
+import { getRouteUnits } from './routes';
 
 /** Regla del botón «Continuar» de Aprender: qué se guarda de la última lección y a cuál lleva. */
 
@@ -112,17 +112,17 @@ export function readLastLesson(data: Record<string, unknown>): LastLesson {
 }
 
 /**
- * A dónde lleva «Continuar»: a la lección a medias; si no la hay, a la siguiente de la última ruta; y si esa ruta
- * está completa, a la primera pendiente de las demás. Quien no ha empezado ninguna va a la primera de la ruta que
- * tiene abierta (`openRouteId`). Es null si ya están todas.
+ * A dónde lleva «Continuar»: a la lección activa de la ruta abierta (`current`), que es la que está a medias o, si no
+ * la hay, la siguiente. Con esa ruta completa, a la que esté a medias en otra o a la primera pendiente de las que van
+ * después y, al final, de las anteriores. Es null si ya están todas.
  */
 export function getContinueTarget(
   routes: Route[],
   units: Unit[],
   progress: LastLesson & Pick<Progress, 'completedLessonIds'>,
-  openRouteId: string | null = null,
+  current: Route,
 ): ContinueTarget | null {
-  const { completedLessonIds, lastRouteId, lastLessonId, inProgressLesson } = progress;
+  const { completedLessonIds, lastLessonId, inProgressLesson } = progress;
   const isFirst = !lastLessonId && !inProgressLesson && completedLessonIds.length === 0;
 
   const findAvailable = (route: Route, lessonId?: string) => {
@@ -135,22 +135,27 @@ export function getContinueTarget(
     );
   };
 
-  if (inProgressLesson) {
-    for (const route of routes) {
-      const lesson = findAvailable(route, inProgressLesson.lessonId);
-      if (!lesson) continue;
-      const { exerciseCount, exerciseIndex, failedIndexes } = inProgressLesson;
-      const isCurrent =
-        lesson.exercises.length === exerciseCount && isPointIn(inProgressLesson, exerciseCount);
-      return { route, lesson, point: isCurrent ? { exerciseIndex, failedIndexes } : null, isFirst };
-    }
+  function resume(route: Route): ContinueTarget | null {
+    const lesson = inProgressLesson && findAvailable(route, inProgressLesson.lessonId);
+    if (!lesson) return null;
+    const { exerciseCount, exerciseIndex, failedIndexes } = inProgressLesson;
+    const isCurrent = lesson.exercises.length === exerciseCount && isPointIn(inProgressLesson, exerciseCount);
+    return { route, lesson, point: isCurrent ? { exerciseIndex, failedIndexes } : null, isFirst };
   }
 
-  // Un progreso anterior no tiene `lastRouteId`: vale la ruta de la última lección completada.
-  const lastRoute = getCurrentRoute(routes, units, isFirst ? openRouteId : lastRouteId, completedLessonIds);
-  for (const route of [lastRoute, ...routes.filter((other) => other !== lastRoute)]) {
+  function openNext(route: Route): ContinueTarget | null {
     const lesson = findAvailable(route);
-    if (lesson) return { route, lesson, point: null, isFirst };
+    return lesson ? { route, lesson, point: null, isFirst } : null;
   }
-  return null;
+
+  const index = routes.indexOf(current);
+  const others = [...routes.slice(index + 1), ...routes.slice(0, index)];
+  const findIn = (list: Route[], find: (route: Route) => ContinueTarget | null) => {
+    for (const route of list) {
+      const target = find(route);
+      if (target) return target;
+    }
+    return null;
+  };
+  return resume(current) ?? openNext(current) ?? findIn(others, resume) ?? findIn(others, openNext);
 }

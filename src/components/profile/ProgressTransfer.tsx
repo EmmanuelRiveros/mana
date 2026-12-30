@@ -10,6 +10,7 @@ import {
   type ImportResult,
 } from '../../lib/progressFile';
 import { useProgressStore } from '../../store/useProgressStore';
+import { useSettingsStore } from '../../store/useSettingsStore';
 import { ImportDialog } from './ImportDialog';
 import { SettingsButton } from './SettingsButton';
 
@@ -27,6 +28,7 @@ async function readProgressFile(file: File): Promise<ImportResult> {
 export function ProgressTransfer() {
   const t = useMessages();
   const importProgress = useProgressStore((state) => state.importProgress);
+  const setRoute = useSettingsStore((state) => state.setRoute);
   const input = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
   const [done, setDone] = useState<'exported' | 'imported' | null>(null);
@@ -72,6 +74,8 @@ export function ProgressTransfer() {
           result={result}
           onImport={(progress) => {
             importProgress(progress);
+            // Aprender se abre en el libro de la última lección de la copia, no en el que se miraba aquí.
+            setRoute(null);
             setResult(null);
             setDone('imported');
           }}

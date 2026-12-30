@@ -178,3 +178,19 @@ test('la última lección es opcional: si falta o no sirve, el resto de la copia
       JSON.stringify(inProgressLesson),
     );
 });
+
+test('una copia de cuando una ruta tenía varios libros se importa con la ruta del suyo', () => {
+  const inProgressLesson = { ...LAST_LESSON.inProgressLesson!, routeId: 'exodus', lessonId: 'u3-l2' };
+  const old = {
+    ...STATE,
+    completedLessonIds: ['e1-l1', 'u3-l1'],
+    lastRouteId: 'gospels',
+    lastLessonId: 'e1-l1',
+    inProgressLesson,
+  };
+  assert.deepEqual(read(file(old)).progress, {
+    ...old,
+    lastRouteId: 'luke',
+    inProgressLesson: { ...inProgressLesson, routeId: 'joshua' },
+  });
+});

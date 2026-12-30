@@ -1418,130 +1418,14 @@
     ]
   },
   {
-    "id": "e1",
-    "title": "Vida e ensinamentos de Jesus",
-    "description": "Um menino nasce em Belém, cresce e começa a ensinar na Galileia. Os Evangelhos contam quem ele é e o que ensina.",
+    "id": "mt1",
+    "title": "Do monte ao túmulo vazio",
+    "description": "Jesus ensina em um monte, conta parábolas junto ao mar e alimenta uma multidão. No fim, o túmulo está vazio.",
     "colorTheme": "amber",
     "lessons": [
       {
-        "id": "e1-l1",
-        "unitId": "e1",
-        "title": "O nascimento em Belém",
-        "subtitle": "Uma boa notícia à noite",
-        "verseRef": "Lucas 2:10-12",
-        "verseText": "E o anjo lhes disse: “Não temais; pois eis que vos dou notícias de grande alegria, que será para todo o povo: que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor. E isto vos será por sinal: achareis o menino envolto em panos, deitado numa manjedoura”.",
-        "contextNote": "Roma governa a terra de Israel, e Herodes é rei sob sua autoridade. Belém é um povoado pequeno, a uns 8 quilômetros de Jerusalém, e ali havia nascido o rei Davi. O nome Jesus vem do hebraico e significa “o Senhor salva”.",
-        "xpReward": 10,
-        "exercises": [
-          {
-            "id": "e1-l1-e1",
-            "type": "multiple_choice",
-            "prompt": "Por que José e Maria viajaram para Belém?",
-            "reference": "Lucas 2:1-5",
-            "options": ["Para visitar parentes", "Para se registrar em um censo", "Para celebrar a Páscoa"],
-            "correctIndex": 1,
-            "explanation": "O imperador Augusto ordenou o censo. José foi a Belém porque era “da casa e família de Davi”, que nasceu ali."
-          },
-          {
-            "id": "e1-l1-e2",
-            "type": "fill_blank",
-            "prompt": "Onde Maria deitou o menino?",
-            "reference": "Lucas 2:7",
-            "sentenceParts": ["e o deitou numa ", "; porque não havia lugar para eles na hospedaria."],
-            "options": ["manjedoura", "cama", "barca"],
-            "correctAnswer": "manjedoura",
-            "explanation": "Uma manjedoura é o cocho onde os animais comem. Lucas não menciona um boi nem um burro: eles vêm da tradição."
-          },
-          {
-            "id": "e1-l1-e3",
-            "type": "true_false",
-            "prompt": "Mito ou verdade?",
-            "reference": "Mateus 2:1-11",
-            "statement": "A Bíblia diz que os magos do oriente eram três.",
-            "isTrue": false,
-            "explanation": "Mateus fala de “uns magos do oriente”, sem dizer quantos. A ideia de que eram três vem dos presentes: ouro, incenso e mirra."
-          },
-          {
-            "id": "e1-l1-e4",
-            "type": "timeline_order",
-            "prompt": "Ordene a noite dos pastores, do primeiro ao último.",
-            "reference": "Lucas 2:8-20",
-            "events": [
-              {
-                "id": "noticia",
-                "label": "Contam a todos o que ouviram sobre o menino"
-              },
-              {
-                "id": "angel",
-                "label": "Um anjo aparece aos pastores"
-              },
-              {
-                "id": "regreso",
-                "label": "Os pastores voltam louvando a Deus"
-              },
-              {
-                "id": "visita",
-                "label": "Encontram Maria, José e o menino"
-              }
-            ],
-            "correctOrderIds": ["angel", "visita", "noticia", "regreso"],
-            "explanation": "Os primeiros a receber a notícia foram pastores que trabalhavam à noite. Enquanto isso, “Maria guardava todas essas palavras”."
-          }
-        ]
-      },
-      {
-        "id": "e1-l2",
-        "unitId": "e1",
-        "title": "O batismo de Jesus",
-        "subtitle": "Uma voz dos céus",
-        "verseRef": "Marcos 1:11",
-        "verseText": "E ouviu-se uma voz dos céus: “Tu és meu Filho amado, em quem me agrado”.",
-        "contextNote": "João Batista prega no deserto da Judeia e pede ao povo que mude de vida. Batizar significa mergulhar em água: era um sinal dessa mudança. Os quatro Evangelhos falam de João antes de contar o que Jesus fez em público.",
-        "xpReward": 10,
-        "exercises": [
-          {
-            "id": "e1-l2-e1",
-            "type": "fill_blank",
-            "prompt": "Em que rio Jesus foi batizado?",
-            "reference": "Marcos 1:9",
-            "sentenceParts": ["foi batizado por João no ", "."],
-            "options": ["Nilo", "Eufrates", "Jordão"],
-            "correctAnswer": "Jordão",
-            "explanation": "É o mesmo rio que Israel atravessou com Josué para entrar em Canaã, séculos antes."
-          },
-          {
-            "id": "e1-l2-e2",
-            "type": "multiple_choice",
-            "prompt": "Como João reagiu quando Jesus foi até ele para ser batizado?",
-            "reference": "Mateus 3:13-15",
-            "options": ["Tentou fazê-lo mudar de ideia", "Batizou-o sem dizer nada", "Pediu-lhe um sinal"],
-            "correctIndex": 0,
-            "explanation": "João lhe disse: “Eu preciso ser batizado por ti”. Jesus insistiu, e João aceitou."
-          },
-          {
-            "id": "e1-l2-e3",
-            "type": "word_order",
-            "prompt": "Complete o que Jesus viu ao sair da água.",
-            "reference": "Mateus 3:16",
-            "words": ["descendo", "pomba", "Espírito"],
-            "correctOrder": ["ele", "viu", "o", "Espírito", "de", "Deus", "descendo", "como", "uma", "pomba"],
-            "prefilledIndexes": [0, 1, 2, 4, 5, 7, 8],
-            "explanation": "Os quatro Evangelhos comparam o Espírito a uma pomba. Por isso a pomba é um dos símbolos cristãos mais conhecidos."
-          },
-          {
-            "id": "e1-l2-e4",
-            "type": "true_false",
-            "prompt": "Mito ou verdade?",
-            "reference": "Lucas 3:21-23",
-            "statement": "Jesus era criança quando João o batizou.",
-            "isTrue": false,
-            "explanation": "Lucas diz que ele tinha “cerca de trinta anos” quando começou sua obra pública, que vem depois do batismo."
-          }
-        ]
-      },
-      {
         "id": "e1-l3",
-        "unitId": "e1",
+        "unitId": "mt1",
         "title": "O Sermão do Monte",
         "subtitle": "Um jeito diferente de viver",
         "verseRef": "Mateus 5:14",
@@ -1599,18 +1483,10 @@
             "explanation": "O sermão termina com esta comparação. A outra casa, construída sobre a areia, cai quando chega a tempestade."
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "e2",
-    "title": "Parábolas e milagres",
-    "description": "Jesus ensina com histórias de sementes e caminhos. Também reparte pão com uma multidão.",
-    "colorTheme": "sky",
-    "lessons": [
+      },
       {
         "id": "e2-l1",
-        "unitId": "e2",
+        "unitId": "mt1",
         "title": "O semeador",
         "subtitle": "Uma semente e quatro solos",
         "verseRef": "Mateus 13:8",
@@ -1675,8 +1551,278 @@
         ]
       },
       {
+        "id": "e2-l3",
+        "unitId": "mt1",
+        "title": "A multiplicação dos pães",
+        "subtitle": "Pouco pão para muita gente",
+        "verseRef": "Mateus 14:20",
+        "verseText": "E todos comeram e se saciaram. E levantaram do que sobrou dos pedaços doze cestos cheios.",
+        "contextNote": "Jesus foi para um lugar afastado junto ao mar da Galileia, mas o povo o segue a pé. Está ficando tarde e ali não há onde comprar comida. Além da ressurreição, é o único milagre contado nos quatro Evangelhos.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "O que os discípulos propuseram quando ficou tarde?",
+            "reference": "Marcos 6:35-37",
+            "options": ["Sair para pescar", "Que o povo fosse comprar comida", "Pedir comida ao rei Herodes"],
+            "correctIndex": 1,
+            "explanation": "Jesus respondeu: “Dai-lhes vós mesmos de comer”. Eles calcularam que custaria duzentos denários, o salário de muitos meses."
+          },
+          {
+            "id": "e2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "Quem tinha os cinco pães e os dois peixes?",
+            "reference": "João 6:9",
+            "sentenceParts": ["Um ", " está aqui que tem cinco pães de cevada e dois peixinhos"],
+            "options": ["pastor", "soldado", "menino"],
+            "correctAnswer": "menino",
+            "explanation": "Quem diz isso é André, um dos discípulos. O pão de cevada era o mais barato, o da gente simples."
+          },
+          {
+            "id": "e2-l3-e3",
+            "type": "timeline_order",
+            "prompt": "Ordene o que aconteceu, do primeiro ao último.",
+            "reference": "Mateus 14:19-20",
+            "events": [
+              {
+                "id": "reparto",
+                "label": "Os discípulos distribuem o pão"
+              },
+              {
+                "id": "sobras",
+                "label": "Recolhem doze cestos de sobras"
+              },
+              {
+                "id": "hierba",
+                "label": "O povo se senta na grama"
+              },
+              {
+                "id": "bendicion",
+                "label": "Jesus abençoa a comida e parte os pães"
+              }
+            ],
+            "correctOrderIds": ["hierba", "bendicion", "reparto", "sobras"],
+            "explanation": "Começaram com cinco pães e dois peixes. No fim, sobrou mais do que havia no começo."
+          },
+          {
+            "id": "e2-l3-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Mateus 14:21",
+            "statement": "Ao todo comeram cinco mil pessoas, contando as mulheres e as crianças.",
+            "isTrue": false,
+            "explanation": "Mateus conta quase cinco mil homens, “além das mulheres e crianças”. Ao todo, eram mais."
+          }
+        ]
+      },
+      {
+        "id": "e3-l3",
+        "unitId": "mt1",
+        "title": "A ressurreição",
+        "subtitle": "O túmulo vazio",
+        "verseRef": "Mateus 28:6",
+        "verseText": "Ele não está aqui, pois já ressuscitou, como disse. Vinde ver o lugar onde o Senhor jazia.",
+        "contextNote": "Jesus foi sepultado pouco antes do sábado, o dia de descanso. Por isso as mulheres que o seguiam esperaram até o domingo para voltar com perfumes. Muitos túmulos eram escavados na rocha e fechados com uma pedra pesada.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "e3-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "O que as mulheres se perguntavam a caminho do sepulcro?",
+            "reference": "Marcos 16:3-4",
+            "options": [
+              "Onde estavam os discípulos",
+              "Se os soldados as deixariam passar",
+              "Quem moveria a pedra para elas"
+            ],
+            "correctIndex": 2,
+            "explanation": "Era uma pedra muito grande, mas ao chegar viram que “já estava revolvida”."
+          },
+          {
+            "id": "e3-l3-e2",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Lucas 24:11-12",
+            "statement": "Os apóstolos creram nas mulheres assim que ouviram a notícia.",
+            "isTrue": false,
+            "explanation": "Para eles, aquilo parecia “um absurdo”. Pedro correu ao sepulcro para ver com os próprios olhos."
+          },
+          {
+            "id": "e3-l3-e3",
+            "type": "word_order",
+            "artworkId": "emaus",
+            "artworkPlacement": "after_answer",
+            "prompt": "Dois discípulos caminharam com Jesus até Emaús sem saber que era ele. Complete como perceberam.",
+            "reference": "Lucas 24:35",
+            "words": ["partir", "pão", "reconhecido"],
+            "correctOrder": ["Jesus", "foi", "reconhecido", "por", "eles", "no", "partir", "do", "pão"],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7],
+            "explanation": "Jesus também havia partido o pão na Última Ceia. Emaús era uma aldeia a uns 11 quilômetros de Jerusalém, e os dois voltaram logo para contar."
+          },
+          {
+            "id": "e3-l3-e4",
+            "type": "timeline_order",
+            "prompt": "Ordene o que João conta, do primeiro ao último.",
+            "reference": "João 20:1-28",
+            "events": [
+              {
+                "id": "maria",
+                "label": "Jesus chama Maria pelo nome"
+              },
+              {
+                "id": "tomas",
+                "label": "Tomé vê Jesus e crê"
+              },
+              {
+                "id": "piedra",
+                "label": "Maria Madalena vê que tiraram a pedra"
+              },
+              {
+                "id": "carrera",
+                "label": "Pedro e outro discípulo correm ao sepulcro"
+              }
+            ],
+            "correctOrderIds": ["piedra", "carrera", "maria", "tomas"],
+            "explanation": "Tomé não estava quando Jesus visitou os outros, e duvidou. Uma semana depois o viu e lhe disse: “Senhor meu, e Deus meu!”."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mk1",
+    "title": "Junto ao rio Jordão",
+    "description": "Jesus é batizado e se ouve uma voz do céu. Assim começa a sua história no Evangelho de Marcos.",
+    "colorTheme": "sky",
+    "lessons": [
+      {
+        "id": "e1-l2",
+        "unitId": "mk1",
+        "title": "O batismo de Jesus",
+        "subtitle": "Uma voz dos céus",
+        "verseRef": "Marcos 1:11",
+        "verseText": "E ouviu-se uma voz dos céus: “Tu és meu Filho amado, em quem me agrado”.",
+        "contextNote": "João Batista prega no deserto da Judeia e pede ao povo que mude de vida. Batizar significa mergulhar em água: era um sinal dessa mudança. Os quatro Evangelhos falam de João antes de contar o que Jesus fez em público.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e1-l2-e1",
+            "type": "fill_blank",
+            "prompt": "Em que rio Jesus foi batizado?",
+            "reference": "Marcos 1:9",
+            "sentenceParts": ["foi batizado por João no ", "."],
+            "options": ["Nilo", "Eufrates", "Jordão"],
+            "correctAnswer": "Jordão",
+            "explanation": "É o mesmo rio que Israel atravessou com Josué para entrar em Canaã, séculos antes."
+          },
+          {
+            "id": "e1-l2-e2",
+            "type": "multiple_choice",
+            "prompt": "Como João reagiu quando Jesus foi até ele para ser batizado?",
+            "reference": "Mateus 3:13-15",
+            "options": ["Tentou fazê-lo mudar de ideia", "Batizou-o sem dizer nada", "Pediu-lhe um sinal"],
+            "correctIndex": 0,
+            "explanation": "João lhe disse: “Eu preciso ser batizado por ti”. Jesus insistiu, e João aceitou."
+          },
+          {
+            "id": "e1-l2-e3",
+            "type": "word_order",
+            "prompt": "Complete o que Jesus viu ao sair da água.",
+            "reference": "Mateus 3:16",
+            "words": ["descendo", "pomba", "Espírito"],
+            "correctOrder": ["ele", "viu", "o", "Espírito", "de", "Deus", "descendo", "como", "uma", "pomba"],
+            "prefilledIndexes": [0, 1, 2, 4, 5, 7, 8],
+            "explanation": "Os quatro Evangelhos comparam o Espírito a uma pomba. Por isso a pomba é um dos símbolos cristãos mais conhecidos."
+          },
+          {
+            "id": "e1-l2-e4",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Lucas 3:21-23",
+            "statement": "Jesus era criança quando João o batizou.",
+            "isTrue": false,
+            "explanation": "Lucas diz que ele tinha “cerca de trinta anos” quando começou sua obra pública, que vem depois do batismo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lk1",
+    "title": "De Belém à cruz",
+    "description": "Um menino nasce em Belém e alguns pastores recebem a notícia. Anos depois, ele ensina a amar o próximo, reparte uma última ceia e perdoa na cruz.",
+    "colorTheme": "violet",
+    "lessons": [
+      {
+        "id": "e1-l1",
+        "unitId": "lk1",
+        "title": "O nascimento em Belém",
+        "subtitle": "Uma boa notícia à noite",
+        "verseRef": "Lucas 2:10-12",
+        "verseText": "E o anjo lhes disse: “Não temais; pois eis que vos dou notícias de grande alegria, que será para todo o povo: que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor. E isto vos será por sinal: achareis o menino envolto em panos, deitado numa manjedoura”.",
+        "contextNote": "Roma governa a terra de Israel, e Herodes é rei sob sua autoridade. Belém é um povoado pequeno, a uns 8 quilômetros de Jerusalém, e ali havia nascido o rei Davi. O nome Jesus vem do hebraico e significa “o Senhor salva”.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "e1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "Por que José e Maria viajaram para Belém?",
+            "reference": "Lucas 2:1-5",
+            "options": ["Para visitar parentes", "Para se registrar em um censo", "Para celebrar a Páscoa"],
+            "correctIndex": 1,
+            "explanation": "O imperador Augusto ordenou o censo. José foi a Belém porque era “da casa e família de Davi”, que nasceu ali."
+          },
+          {
+            "id": "e1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Onde Maria deitou o menino?",
+            "reference": "Lucas 2:7",
+            "sentenceParts": ["e o deitou numa ", "; porque não havia lugar para eles na hospedaria."],
+            "options": ["manjedoura", "cama", "barca"],
+            "correctAnswer": "manjedoura",
+            "explanation": "Uma manjedoura é o cocho onde os animais comem. Lucas não menciona um boi nem um burro: eles vêm da tradição."
+          },
+          {
+            "id": "e1-l1-e3",
+            "type": "true_false",
+            "prompt": "Mito ou verdade?",
+            "reference": "Mateus 2:1-11",
+            "statement": "A Bíblia diz que os magos do oriente eram três.",
+            "isTrue": false,
+            "explanation": "Mateus fala de “uns magos do oriente”, sem dizer quantos. A ideia de que eram três vem dos presentes: ouro, incenso e mirra."
+          },
+          {
+            "id": "e1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Ordene a noite dos pastores, do primeiro ao último.",
+            "reference": "Lucas 2:8-20",
+            "events": [
+              {
+                "id": "noticia",
+                "label": "Contam a todos o que ouviram sobre o menino"
+              },
+              {
+                "id": "angel",
+                "label": "Um anjo aparece aos pastores"
+              },
+              {
+                "id": "regreso",
+                "label": "Os pastores voltam louvando a Deus"
+              },
+              {
+                "id": "visita",
+                "label": "Encontram Maria, José e o menino"
+              }
+            ],
+            "correctOrderIds": ["angel", "visita", "noticia", "regreso"],
+            "explanation": "Os primeiros a receber a notícia foram pastores que trabalhavam à noite. Enquanto isso, “Maria guardava todas essas palavras”."
+          }
+        ]
+      },
+      {
         "id": "e2-l2",
-        "unitId": "e2",
+        "unitId": "lk1",
         "title": "O bom samaritano",
         "subtitle": "Quem é o meu próximo?",
         "verseRef": "Lucas 10:27",
@@ -1758,82 +1904,8 @@
         ]
       },
       {
-        "id": "e2-l3",
-        "unitId": "e2",
-        "title": "A multiplicação dos pães",
-        "subtitle": "Pouco pão para muita gente",
-        "verseRef": "Mateus 14:20",
-        "verseText": "E todos comeram e se saciaram. E levantaram do que sobrou dos pedaços doze cestos cheios.",
-        "contextNote": "Jesus foi para um lugar afastado junto ao mar da Galileia, mas o povo o segue a pé. Está ficando tarde e ali não há onde comprar comida. Além da ressurreição, é o único milagre contado nos quatro Evangelhos.",
-        "xpReward": 15,
-        "exercises": [
-          {
-            "id": "e2-l3-e1",
-            "type": "multiple_choice",
-            "prompt": "O que os discípulos propuseram quando ficou tarde?",
-            "reference": "Marcos 6:35-37",
-            "options": ["Sair para pescar", "Que o povo fosse comprar comida", "Pedir comida ao rei Herodes"],
-            "correctIndex": 1,
-            "explanation": "Jesus respondeu: “Dai-lhes vós mesmos de comer”. Eles calcularam que custaria duzentos denários, o salário de muitos meses."
-          },
-          {
-            "id": "e2-l3-e2",
-            "type": "fill_blank",
-            "prompt": "Quem tinha os cinco pães e os dois peixes?",
-            "reference": "João 6:9",
-            "sentenceParts": ["Um ", " está aqui que tem cinco pães de cevada e dois peixinhos"],
-            "options": ["pastor", "soldado", "menino"],
-            "correctAnswer": "menino",
-            "explanation": "Quem diz isso é André, um dos discípulos. O pão de cevada era o mais barato, o da gente simples."
-          },
-          {
-            "id": "e2-l3-e3",
-            "type": "timeline_order",
-            "prompt": "Ordene o que aconteceu, do primeiro ao último.",
-            "reference": "Mateus 14:19-20",
-            "events": [
-              {
-                "id": "reparto",
-                "label": "Os discípulos distribuem o pão"
-              },
-              {
-                "id": "sobras",
-                "label": "Recolhem doze cestos de sobras"
-              },
-              {
-                "id": "hierba",
-                "label": "O povo se senta na grama"
-              },
-              {
-                "id": "bendicion",
-                "label": "Jesus abençoa a comida e parte os pães"
-              }
-            ],
-            "correctOrderIds": ["hierba", "bendicion", "reparto", "sobras"],
-            "explanation": "Começaram com cinco pães e dois peixes. No fim, sobrou mais do que havia no começo."
-          },
-          {
-            "id": "e2-l3-e4",
-            "type": "true_false",
-            "prompt": "Mito ou verdade?",
-            "reference": "Mateus 14:21",
-            "statement": "Ao todo comeram cinco mil pessoas, contando as mulheres e as crianças.",
-            "isTrue": false,
-            "explanation": "Mateus conta quase cinco mil homens, “além das mulheres e crianças”. Ao todo, eram mais."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "e3",
-    "title": "A Paixão e a Ressurreição",
-    "description": "Uma ceia de despedida, uma cruz e um túmulo vazio. É o centro dos quatro Evangelhos.",
-    "colorTheme": "violet",
-    "lessons": [
-      {
         "id": "e3-l1",
-        "unitId": "e3",
+        "unitId": "lk1",
         "title": "A Última Ceia",
         "subtitle": "Uma noite para lembrar",
         "verseRef": "Lucas 22:19",
@@ -1895,7 +1967,7 @@
       },
       {
         "id": "e3-l2",
-        "unitId": "e3",
+        "unitId": "lk1",
         "title": "A crucificação",
         "subtitle": "Perdão na cruz",
         "verseRef": "Lucas 23:34",
@@ -1956,78 +2028,6 @@
             ],
             "correctOrderIds": ["cruz", "oscuridad", "muerte", "tumba"],
             "explanation": "José era membro do conselho, o tribunal judaico, mas “não tinha concordado com a decisão” dos outros."
-          }
-        ]
-      },
-      {
-        "id": "e3-l3",
-        "unitId": "e3",
-        "title": "A ressurreição",
-        "subtitle": "O túmulo vazio",
-        "verseRef": "Mateus 28:6",
-        "verseText": "Ele não está aqui, pois já ressuscitou, como disse. Vinde ver o lugar onde o Senhor jazia.",
-        "contextNote": "Jesus foi sepultado pouco antes do sábado, o dia de descanso. Por isso as mulheres que o seguiam esperaram até o domingo para voltar com perfumes. Muitos túmulos eram escavados na rocha e fechados com uma pedra pesada.",
-        "xpReward": 15,
-        "exercises": [
-          {
-            "id": "e3-l3-e1",
-            "type": "multiple_choice",
-            "prompt": "O que as mulheres se perguntavam a caminho do sepulcro?",
-            "reference": "Marcos 16:3-4",
-            "options": [
-              "Onde estavam os discípulos",
-              "Se os soldados as deixariam passar",
-              "Quem moveria a pedra para elas"
-            ],
-            "correctIndex": 2,
-            "explanation": "Era uma pedra muito grande, mas ao chegar viram que “já estava revolvida”."
-          },
-          {
-            "id": "e3-l3-e2",
-            "type": "true_false",
-            "prompt": "Mito ou verdade?",
-            "reference": "Lucas 24:11-12",
-            "statement": "Os apóstolos creram nas mulheres assim que ouviram a notícia.",
-            "isTrue": false,
-            "explanation": "Para eles, aquilo parecia “um absurdo”. Pedro correu ao sepulcro para ver com os próprios olhos."
-          },
-          {
-            "id": "e3-l3-e3",
-            "type": "word_order",
-            "artworkId": "emaus",
-            "artworkPlacement": "after_answer",
-            "prompt": "Dois discípulos caminharam com Jesus até Emaús sem saber que era ele. Complete como perceberam.",
-            "reference": "Lucas 24:35",
-            "words": ["partir", "pão", "reconhecido"],
-            "correctOrder": ["Jesus", "foi", "reconhecido", "por", "eles", "no", "partir", "do", "pão"],
-            "prefilledIndexes": [0, 1, 3, 4, 5, 7],
-            "explanation": "Jesus também havia partido o pão na Última Ceia. Emaús era uma aldeia a uns 11 quilômetros de Jerusalém, e os dois voltaram logo para contar."
-          },
-          {
-            "id": "e3-l3-e4",
-            "type": "timeline_order",
-            "prompt": "Ordene o que João conta, do primeiro ao último.",
-            "reference": "João 20:1-28",
-            "events": [
-              {
-                "id": "maria",
-                "label": "Jesus chama Maria pelo nome"
-              },
-              {
-                "id": "tomas",
-                "label": "Tomé vê Jesus e crê"
-              },
-              {
-                "id": "piedra",
-                "label": "Maria Madalena vê que tiraram a pedra"
-              },
-              {
-                "id": "carrera",
-                "label": "Pedro e outro discípulo correm ao sepulcro"
-              }
-            ],
-            "correctOrderIds": ["piedra", "carrera", "maria", "tomas"],
-            "explanation": "Tomé não estava quando Jesus visitou os outros, e duvidou. Uma semana depois o viu e lhe disse: “Senhor meu, e Deus meu!”."
           }
         ]
       }

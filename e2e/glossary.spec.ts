@@ -4,7 +4,7 @@ import type { GlossaryEntry } from '../src/types/glossary';
 import {
   answer,
   button,
-  chooseRoute,
+  chooseRouteOf,
   continueButton,
   english,
   expectGoodLayout,
@@ -34,8 +34,9 @@ const sheet = (page: Page, { title }: GlossaryEntry) =>
 
 /** La intro del buen samaritano, que nombra Jerusalén y Jericó. */
 async function openSamaritan(page: Page, language: Edition) {
-  await chooseRoute(page, language.routes[2], language);
-  await lessonNode(page, lessonOf(language, 'e2-l2')).click();
+  const lesson = lessonOf(language, 'e2-l2');
+  await chooseRouteOf(page, lesson, language);
+  await lessonNode(page, lesson).click();
   await expect(button(page, language.t.lesson.start)).toBeVisible();
 }
 

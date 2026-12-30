@@ -22,7 +22,7 @@ import {
 } from './helpers';
 
 const { t } = spanish;
-const [genesis, exodus] = spanish.routes;
+const [genesis, exodus, joshua] = spanish.routes;
 const idsOf = (list: typeof lessons) => list.map((lesson) => lesson.id);
 
 /** Abre la app con un progreso ya guardado, sin los campos de la última lección salvo que se den. */
@@ -135,18 +135,19 @@ test('cerrar la app tras fallar no deja contestar otra vez ese ejercicio', async
   ).toBeVisible();
 });
 
-test('con la ruta completa, «Continuar» lleva a otra ruta y el mapa la sigue', async ({ page }) => {
+test('con el libro completo, «Continuar» lleva al siguiente y el mapa lo sigue', async ({ page }) => {
   // Un progreso guardado antes de que existiera «Continuar».
   const problems = await openWith(page, { completedLessonIds: idsOf(exodusLessons) });
+  const [first, second] = spanish.lessonsOf(joshua);
   await expect(routePicker(page)).toContainText(exodus.title);
   await expect(continueButton(page)).toHaveAccessibleName(
-    t.continueBar.label(t.continueBar.next, lessons[0].title, genesis.title, null),
+    t.continueBar.label(t.continueBar.next, first.title, joshua.title, null),
   );
   await continueButton(page).click();
-  await play(page, lessons[0].exercises, [true, true, true, true]);
+  await play(page, first.exercises, [true, true, true, true]);
   await button(page, t.lesson.backToMap).click();
-  await expect(routePicker(page)).toContainText(genesis.title);
-  await expect(continueButton(page)).toContainText(lessons[1].title);
+  await expect(routePicker(page)).toContainText(joshua.title);
+  await expect(continueButton(page)).toContainText(second.title);
   expect(problems).toEqual([]);
 });
 

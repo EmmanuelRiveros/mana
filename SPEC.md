@@ -5,7 +5,7 @@
 Aplicación web mobile-first (PWA instalable) estilo Duolingo enfocada en aprender la Biblia en sesiones de 2 a 5 minutos. Combina dos pilares:
 
 1. **Versículo del día:** Memorización activa y contexto histórico breve.
-2. **Rutas de Historia Bíblica:** Mapa progresivo de unidades con datos históricos, cronología y comprensión del texto.
+2. **Rutas de Historia Bíblica:** Una por libro de la Biblia, con un mapa progresivo de unidades con datos históricos, cronología y comprensión del texto.
 
 **Texto bíblico base:** Versión Biblia Libre (VBL), escrita en español actual para que la entienda también quien lee la Biblia por primera vez. En inglés se usa la Berean Standard Bible (BSB) y en portugués, la Bíblia Livre (BLIVRE). Las licencias y los créditos están en la sección 9.
 
@@ -132,10 +132,16 @@ export interface Unit {
   lessons: Lesson[];
 }
 
-/** Un tramo de la historia bíblica. Su primera lección siempre está abierta, sin depender de las otras rutas. */
+/** En qué parte de la Biblia está un libro. Agrupa las rutas en el panel que las elige. */
+export type Testament = 'old' | 'new';
+
+/** Un libro de la Biblia. Su primera lección siempre está abierta, sin depender de las otras rutas. */
 export interface Route {
   id: string;
   title: string;
+  /** Código del libro en `src/lib/reference.ts`. Ej. "GEN". El `verseRef` de todas sus lecciones es de ese libro. */
+  book: string;
+  testament: Testament;
   /** Las unidades de la ruta, en orden. Cada unidad está en una sola ruta. */
   unitIds: string[];
 }
@@ -158,13 +164,18 @@ export interface DailyVerse {
   - Cada ficha tiene **una sola pareja posible**. Se prueba cada texto de una columna con todos los de la otra: si alguna otra combinación también se puede defender, hay que cambiarla. Ej. «Moisés ↔ Cruzó el mar» y «Aarón ↔ Hizo el becerro» no valen juntas, porque Aarón también cruzó.
   - Las 3 o 4 parejas son del mismo tipo. No se mezclan personajes con lugares, que darían la respuesta por descarte.
   - Cada pareja se comprueba leyendo el texto de la VBL, la BSB y la Bíblia Livre, y `reference` las respalda todas. Los nombres se escriben como en la Biblia de cada idioma. Lo que vaya entre “ ” en una ficha es cita literal, y `check:data` lo comprueba.
-  - Es opcional: una unidad puede no tener ninguno. Los otros 5 tipos sí tienen que salir en cada unidad.
+  - Es opcional: una unidad puede no tener ninguno. Los otros 5 tipos sí tienen que salir en cada unidad de 2 lecciones o más: en una sola no caben.
 - **`word_order` siempre deja parte de la frase colocada.** `prefilledIndexes` indica qué posiciones de `correctOrder` ya salen puestas, y `words` contiene solo las fichas que faltan. Reconstruir una frase entera resultó demasiado difícil.
 - **`reference` es obligatorio en todos los ejercicios.** Indica el pasaje que respalda la respuesta.
 - **Las citas son literales.** `verseText`, `text`, las frases de `fill_blank` y `word_order`, y todo lo que vaya entre “ ” en una `explanation` deben coincidir letra por letra con la Biblia de su idioma: VBL en español, BSB en inglés y BLIVRE en portugués. En inglés, el punto o la coma final de nuestra frase puede ir dentro de las comillas.
 - **Los idiomas van a la par.** Cada archivo de `src/data/en/` y `src/data/pt/` tiene los mismos `id`, en el mismo orden, que su versión en español, y los mismos pasajes, tipos de ejercicio, posición de la respuesta correcta, XP y reglas de logros. Así el progreso y el versículo del día son los mismos al cambiar de idioma. No se traduce palabra por palabra: los ejercicios se escriben a partir del texto de la Biblia de cada idioma.
 - **Textos de la interfaz.** Están en `src/i18n/`, nunca dentro de los componentes. Si a un idioma le falta un texto, TypeScript no compila.
-- **Rutas.** `src/data/routes.json` reparte las unidades: cada una va en una sola ruta, y el orden es el mismo que en `units.json`. Los `id` de unidades y lecciones no cambian nunca, porque el progreso guardado los usa.
+- **1 ruta = 1 libro.** Cada ruta de `src/data/routes.json` es un libro de la Biblia, con su código (`book`) y su Testamento (`testament`), en el orden de la Biblia. La meta editorial es de **al menos 9 lecciones por libro**.
+  - Una lección va en el libro de su versículo principal (`verseRef`), aunque algún ejercicio cite otro. Ej. «La Última Cena» está en Lucas por Lucas 22:19, y uno de sus ejercicios cita a Juan. `check:data` lo comprueba en los 3 idiomas.
+  - Las rutas reparten las unidades: cada una va en una sola ruta, y en el mismo orden que en `units.json`. Así ninguna lección queda sin libro ni sale en dos.
+  - Un libro sin lecciones no lleva ruta: aparece con la primera. Hoy falta Juan.
+  - Los `id` de las lecciones no cambian nunca, porque el progreso guardado, las copias, el glosario, los cuadros y los audios los usan. Por eso el prefijo no siempre coincide con el libro: `e1-l1` está en Lucas y `e1-l3`, en Mateo. Los de las unidades no se guardan en ningún sitio, pero `achievements.json` usa algunos.
+  - Si una ruta se divide, su `id` se añade a `SPLIT_ROUTES` (`src/lib/routes.ts`) y se sube la versión de `useSettingsStore`: quien la tenía elegida pasa al libro de la última lección que usó. Las rutas guardadas en el progreso y en las copias se corrigen solas, por la lección.
 - **Rotación diaria.** Si un versículo tiene la fecha de hoy en `dateKey`, se muestra ese. Si no, los que tienen `"default"` se turnan, uno por día. La fecha es la local del dispositivo y el mismo día da siempre el mismo versículo.
 - **Colores.** `colorTheme` debe existir en `src/lib/unitThemes.ts`, donde cada tema tiene sus clases de Tailwind escritas enteras. Nunca se construyen con interpolación, porque no llegarían al build.
 - **Cuadros.** Son opcionales y solo se ponen donde la pintura muestra de verdad la escena del pasaje. `src/data/artworks.json` guarda lo que no cambia con el idioma (imagen, medidas, autor, año, fuente, licencia y por qué encaja), y el `artworkTexts.json` de cada idioma, el título, el texto alternativo, qué pasaje muestra (`scene`) y una nota opcional. `scene` es la versión para el público de `matchNote`, que es solo para quien edita. Una lección lo usa con `artworkId` y `artworkPlacement: "intro"`; un ejercicio, con `artworkId` y `"after_answer"`, para que nunca dé pistas. Solo se admiten imágenes cuya página oficial confirme el dominio público o CC0.
@@ -210,8 +221,8 @@ mana-app/
     │   ├── report/            # ReportDialog (enviar una sugerencia o avisar de un error)
     │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
     ├── data/
-    │   ├── routes.json        # Las rutas y qué unidades tiene cada una
-    │   ├── units.json         # 10 unidades, con entre 3 y 6 lecciones cada una
+    │   ├── routes.json        # Las rutas, una por libro, y qué unidades tiene cada una
+    │   ├── units.json         # 10 unidades, con entre 1 y 6 lecciones cada una
     │   ├── dailyVerses.json   # 30 versículos diarios
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
@@ -296,12 +307,13 @@ Cada reacción se repite 3 veces y para antes de 5 segundos. Con «reducir movim
 - El botón principal (`ContinueBar`) queda fijo sobre las pestañas, solo en Aprender. Es el único verde sólido de la pantalla fuera del mapa. Dice «Continuar», con la lección y su avance, si hay una a medias, y «Siguiente lección» si no.
   - Quien aún no ha empezado ninguna lección ve «Empezar», que abre la primera de la ruta que tenga abierta.
   - Va con las pestañas en un bloque `sticky` que ocupa su propio sitio al final de la página. Así nunca tapa la última lección, mida lo que mida con la letra más grande.
-- A dónde lleva (`src/lib/continueLesson.ts`), en este orden: la lección a medias, en el ejercicio donde se quedó; la siguiente de la última ruta usada; o la primera pendiente de las demás rutas. No aparece si ya están todas.
+- A dónde lleva (`src/lib/continueLesson.ts`): siempre a la lección activa del libro abierto, que es la que está a medias, en el ejercicio donde se quedó, o la siguiente. Con ese libro completo, a la que esté a medias en otro o a la primera pendiente de los libros que van después y, al final, de los de antes. No aparece si ya están todas.
+  - Cambiar de libro no pierde la lección a medias: al volver al suyo, el botón la sigue ofreciendo.
   - El avance se guarda al comprobar cada respuesta, así que cerrar la app no permite contestar otra vez. Salir de la lección también lo conserva. Lo fallado sigue pendiente de repaso.
   - Solo hay una lección a medias: empezar otra sin completar la reemplaza. Los repasos de lecciones completadas no se guardan a medias. Desde el mapa, una lección empieza siempre por su intro. _(Supuesto)_
   - Si una actualización cambia cuántos ejercicios tiene la lección, el avance se descarta y se abre desde el inicio.
-- La ruta abierta es el título del mapa, en una sola fila con sus lecciones completadas. Al tocarla sube un panel con todas las rutas y el progreso de cada una; elegir una la abre y cierra el panel. Así la fila mide lo mismo con 2 rutas que con 20 y no compite con el versículo del día.
-- La primera lección de cada ruta está siempre abierta. La app recuerda la ruta elegida; si no se ha elegido ninguna, abre la de la última lección completada o, sin progreso, la primera.
+- El libro abierto se ve en un solo botón con su avance, ej. «Génesis · 2/11». Al tocarlo sube un panel con los libros agrupados en Antiguo y Nuevo Testamento, cada uno con una barra y «X de Y lecciones»; elegir uno lo abre y cierra el panel. Así el botón mide lo mismo con 2 libros que con 20, y en 390 px caben hoy todos sin desplazar el panel.
+- La primera lección de cada libro está siempre abierta. La app recuerda el libro elegido; si no se ha elegido ninguno, abre el de la última lección usada o, sin progreso, el primero. Tras importar una copia se abre el de la última lección de esa copia.
 - Camino vertical de nodos por unidad, solo con las de la ruta elegida. Los nodos muestran su estado: bloqueado, disponible (resaltado) o completado (dorado con check).
 
 ### Guía rápida
@@ -365,7 +377,7 @@ Si el entorno no puede descargar o comprobar el archivo, se propone el cuadro co
 
 ### Versículos
 
-Lista de los versículos ya desbloqueados: los de las lecciones completadas, agrupados por unidad, y los versículos del día completados. Si no hay ninguno, lo explica y lleva a Aprender.
+Lista de los versículos ya desbloqueados: los de las lecciones completadas, agrupados por unidad, y los versículos del día completados. _(Nota futura, opcional: filtrarlos por libro cuando haya suficientes.)_ Si no hay ninguno, lo explica y lleva a Aprender.
 
 ### Glosario y «Explorar»
 
@@ -420,20 +432,23 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-Cada unidad tiene 3 lecciones, de 3 a 4 ejercicios variados cada una. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` está listo, pero aún no lo usa ninguna lección. _(Supuesto)_
+Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` está listo, pero aún no lo usa ninguna lección. _(Supuesto)_
 
-- Ruta «Génesis: Los comienzos»
-  - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, y Noé y el arca.
-  - `g2`, «Abraham y las promesas»: el llamado de Abraham, la promesa de un hijo, y José vendido por sus hermanos.
-- Ruta «Éxodo y Tierra Prometida»
+- Génesis
+  - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, Caín y Abel, Noé y el arca, y la torre de Babel.
+  - `g2`, «Abraham y las promesas»: el llamado de Abraham, la promesa de un hijo, Jacob y Esaú, el sueño de Jacob, José vendido por sus hermanos, y José los perdona.
+- Éxodo
   - `u1`, «El Éxodo y la Libertad»: la zarza, la Pascua y el cruce del mar.
   - `u2`, «El desierto y el Sinaí»: el maná, el pacto en el Sinaí y el becerro de oro.
+- Josué
   - `u3`, «Josué y la tierra prometida»: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
-- Ruta «Los Evangelios»
-  - `e1`, «Vida y enseñanzas de Jesús»: el nacimiento en Belén, el bautismo y el Sermón del Monte.
-  - `e2`, «Parábolas y milagros»: el sembrador, el buen samaritano y la multiplicación de los panes.
-  - `e3`, «La Pasión y la Resurrección»: la Última Cena, la crucifixión y la resurrección.
-- Ruta «Hechos de los Apóstoles»
+- Mateo
+  - `mt1`, «Del monte a la tumba vacía»: el Sermón del Monte, el sembrador, la multiplicación de los panes y la resurrección.
+- Marcos
+  - `mk1`, «Junto al río Jordán»: el bautismo de Jesús.
+- Lucas
+  - `lk1`, «De Belén a la cruz»: el nacimiento en Belén, el buen samaritano, la Última Cena y la crucifixión.
+- Hechos
   - `h1`, «El inicio de la iglesia»: Pentecostés, Pedro y Juan en el templo, y Esteban.
   - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, y Pablo y Silas en Filipos.
 - 30 Versículos Diarios de Salmos, Proverbios, Profetas, Evangelios y Cartas, con contexto y 2 ejercicios cada uno.

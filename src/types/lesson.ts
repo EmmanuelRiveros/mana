@@ -98,10 +98,16 @@ export interface Unit {
   lessons: Lesson[];
 }
 
-/** Un tramo de la historia bíblica. Su primera lección siempre está abierta, sin depender de las otras rutas. */
+/** En qué parte de la Biblia está un libro. Agrupa las rutas en el panel que las elige. */
+export type Testament = 'old' | 'new';
+
+/** Un libro de la Biblia. Su primera lección siempre está abierta, sin depender de las otras rutas. */
 export interface Route {
   id: string;
   title: string;
+  /** Código del libro en `src/lib/reference.ts`. Ej. "GEN". El `verseRef` de todas sus lecciones es de ese libro. */
+  book: string;
+  testament: Testament;
   /** Las unidades de la ruta, en orden. Cada unidad está en una sola ruta. */
   unitIds: string[];
 }

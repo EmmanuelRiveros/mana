@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { GlossaryEntry } from '../src/types/glossary';
 import {
   button,
-  chooseRoute,
+  chooseRouteOf,
   english,
   expectNoOverflow,
   lessonNode,
@@ -167,11 +167,9 @@ test('desde una ficha de la lista, el mini-mapa y su botón llevan al mapa enfoc
 test('dentro de una lección, la ficha enseña el mapa pero no saca de ella', async ({ page }) => {
   const problems = await openExplore(page, edition);
   await button(page, t.nav.learn).click();
-  await chooseRoute(page, edition.routes[2]);
-  await lessonNode(
-    page,
-    edition.lessons.find(({ id }) => id === 'e2-l2')!,
-  ).click();
+  const lesson = edition.lessons.find(({ id }) => id === 'e2-l2')!;
+  await chooseRouteOf(page, lesson);
+  await lessonNode(page, lesson).click();
   await page.locator('[data-glossary-term="jerico"]').click();
   await button(page, t.glossary.readMore).click();
   await expect(page.locator('[data-mini-map="jerico"] [data-route]')).toHaveCount(1);
@@ -186,11 +184,9 @@ test('dentro de una lección, la ficha enseña el mapa pero no saca de ella', as
 test('el globo no tapa «Comenzar práctica» si cabe en otro sitio', async ({ page }) => {
   await openExplore(page, edition);
   await button(page, t.nav.learn).click();
-  await chooseRoute(page, edition.routes[2]);
-  await lessonNode(
-    page,
-    edition.lessons.find(({ id }) => id === 'e2-l2')!,
-  ).click();
+  const lesson = edition.lessons.find(({ id }) => id === 'e2-l2')!;
+  await chooseRouteOf(page, lesson);
+  await lessonNode(page, lesson).click();
   const term = page.locator('[data-glossary-term="jerico"]');
   await term.click();
   const peek = page.locator('[data-glossary-peek] > div');

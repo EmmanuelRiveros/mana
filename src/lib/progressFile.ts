@@ -2,6 +2,8 @@ import { readLastLesson, type LastLesson } from './continueLesson';
 import { toDateKey } from './date';
 import { migrateProgress, PROGRESS_VERSION } from './migrateProgress';
 import { MAX_HEARTS, type Progress } from './progress';
+import { updateLessonRoutes } from './routes';
+import { CONTENT } from '../data';
 import { AVATAR_IDS, MAX_NAME_LENGTH, type AvatarId, type Profile } from '../types/profile';
 
 /** Copia del progreso en un archivo JSON, para guardarla o llevarla a otro dispositivo. */
@@ -126,7 +128,7 @@ export function parseProgressFile(text: string, now: Date): ImportResult {
       // Los repetidos contarían de más en las estadísticas y los logros.
       completedLessonIds: [...new Set(migrated.completedLessonIds)],
       completedVerseIds: [...new Set(migrated.completedVerseIds)],
-      ...readLastLesson(data),
+      ...updateLessonRoutes(CONTENT.es.routes, CONTENT.es.units, readLastLesson(data)),
       ...profile,
     },
   };

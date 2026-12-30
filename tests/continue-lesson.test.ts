@@ -11,10 +11,11 @@ import {
   type InProgressLesson,
   type LastLesson,
 } from '../src/lib/continueLesson';
-import { getRouteUnits } from '../src/lib/routes';
+import { getCurrentRoute, getRouteUnits } from '../src/lib/routes';
 
 const { routes, units } = CONTENT.es;
-const [genesis, exodus, gospels, acts] = routes;
+const [genesis, exodus, joshua, matthew] = routes;
+const acts = routes.at(-1)!;
 const idsOf = (route: typeof genesis) =>
   getRouteUnits(route, units).flatMap((unit) => unit.lessons.map((lesson) => lesson.id));
 const allIds = routes.flatMap(idsOf);
@@ -27,28 +28,38 @@ const halfway: InProgressLesson = {
   exerciseCount: 4,
   failedIndexes: [0],
 };
-const target = (completedLessonIds: string[], last: Partial<LastLesson> = {}, content = units) => {
-  const found = getContinueTarget(routes, content, { ...INITIAL_LAST_LESSON, ...last, completedLessonIds });
+const target = (
+  completedLessonIds: string[],
+  last: Partial<LastLesson> = {},
+  { content = units, openRouteId = null as string | null } = {},
+) => {
+  const progress = { ...INITIAL_LAST_LESSON, ...last, completedLessonIds };
+  const found = getContinueTarget(
+    routes,
+    content,
+    progress,
+    getCurrentRoute(routes, content, openRouteId, progress),
+  );
   return found && { routeId: found.route.id, lessonId: found.lesson.id, point: found.point };
 };
 const fromStart = (route: typeof genesis, lessonId: string) => ({ routeId: route.id, lessonId, point: null });
 
-test('una persona nueva empieza por la primera lección de la ruta que tiene abierta', () => {
+test('el botón sigue siempre al libro abierto', () => {
   const fresh = { ...INITIAL_LAST_LESSON, completedLessonIds: [] };
-  for (const [openRouteId, routeId, lessonId] of [
-    [null, genesis.id, 'g1-l1'],
-    [exodus.id, exodus.id, 'u1-l1'],
+  for (const [openRoute, routeId, lessonId] of [
+    [genesis, genesis.id, 'g1-l1'],
+    [exodus, exodus.id, 'u1-l1'],
   ] as const) {
-    const found = getContinueTarget(routes, units, fresh, openRouteId)!;
+    const found = getContinueTarget(routes, units, fresh, openRoute)!;
     assert.deepEqual([found.route.id, found.lesson.id, found.point], [routeId, lessonId, null]);
     assert.equal(getContinueKind(found), 'start');
   }
-  // Después, la ruta que se mira no cambia a dónde lleva.
-  const next = getContinueTarget(routes, units, { ...fresh, completedLessonIds: ['g1-l1'] }, exodus.id)!;
-  assert.equal(next.lesson.id, 'g1-l2');
+  // Con progreso, también.
+  const next = getContinueTarget(routes, units, { ...fresh, completedLessonIds: ['g1-l1'] }, exodus)!;
+  assert.equal(next.lesson.id, 'u1-l1');
   assert.equal(getContinueKind(next), 'next');
   const started = { ...fresh, completedLessonIds: ['u1-l1'], inProgressLesson: halfway };
-  assert.equal(getContinueKind(getContinueTarget(routes, units, started)!), 'resume');
+  assert.equal(getContinueKind(getContinueTarget(routes, units, started, exodus)!), 'resume');
 });
 
 test('la guía rápida solo sale sola a quien no ha hecho nada', () => {
@@ -64,13 +75,17 @@ test('quien ya completó todo no ve el botón', () => {
   assert.equal(target(allIds, { lastRouteId: acts.id, lastLessonId: 'h2-l3' }), null);
 });
 
-test('una lección a medias sigue donde se quedó, aunque la última abierta sea de otra ruta', () => {
+test('una lección a medias sigue donde se quedó, aunque la última abierta sea de otro libro', () => {
   const point = { exerciseIndex: 2, failedIndexes: [0] };
   const expected = { routeId: exodus.id, lessonId: 'u1-l2', point };
   assert.deepEqual(target(['u1-l1'], { inProgressLesson: halfway }), expected);
   const last = { lastRouteId: genesis.id, lastLessonId: 'g1-l1', inProgressLesson: halfway };
   assert.deepEqual(target(['g1-l1', 'u1-l1'], last), expected);
   assert.equal(getDoneCount(point), 1);
+  // Mirando otro libro, el botón es de ese libro. Al volver, sigue la que estaba a medias.
+  const at = (openRouteId: string) => target(['g1-l1', 'u1-l1'], last, { openRouteId });
+  assert.deepEqual(at(genesis.id), fromStart(genesis, 'g1-l2'));
+  assert.deepEqual(at(exodus.id), expected);
 });
 
 test('la primera lección a medias basta para verlo, sin ninguna completada', () => {
@@ -91,11 +106,19 @@ test('repasar otra lección no borra la que está a medias', () => {
   assert.deepEqual(last.inProgressLesson, halfway);
 });
 
-test('con la ruta completa, toca la primera pendiente de las demás', () => {
-  const last = { lastRouteId: exodus.id, lastLessonId: 'u3-l3' };
-  assert.deepEqual(target(idsOf(exodus), last), fromStart(genesis, 'g1-l1'));
-  assert.deepEqual(target([...idsOf(genesis), ...idsOf(exodus)], last), fromStart(gospels, 'e1-l1'));
-  assert.deepEqual(target(['g1-l1', ...idsOf(exodus)], last), fromStart(genesis, 'g1-l2'));
+test('con el libro completo, toca el siguiente con lecciones pendientes y, al final, los de antes', () => {
+  const last = { lastRouteId: exodus.id, lastLessonId: 'u2-l3' };
+  assert.deepEqual(target(idsOf(exodus), last), fromStart(joshua, 'u3-l1'));
+  assert.deepEqual(target([...idsOf(exodus), ...idsOf(joshua)], last), fromStart(matthew, 'e1-l3'));
+  const pending = ['g1-l2', 'g1-l4', 'g1-l3'];
+  const almostAll = allIds.filter((id) => !pending.includes(id));
+  assert.deepEqual(target(almostAll, last), fromStart(genesis, 'g1-l2'));
+  // Lo que quedó a medias en otro libro va antes que uno sin empezar.
+  const inProgressLesson = { ...halfway, routeId: genesis.id, lessonId: 'g1-l2' };
+  assert.equal(
+    target(['g1-l1', ...idsOf(exodus)], { ...last, inProgressLesson }, { openRouteId: exodus.id })?.lessonId,
+    'g1-l2',
+  );
 });
 
 test('un progreso anterior, sin última lección, sigue en la ruta de la última completada', () => {
@@ -111,12 +134,16 @@ test('si la lección cambió en una actualización, se abre desde el inicio', ()
     .find((lesson) => lesson.id === 'u1-l2')!
     .exercises.pop();
   const last = { lastRouteId: exodus.id, lastLessonId: 'u1-l2', inProgressLesson: halfway };
-  assert.deepEqual(target(['u1-l1'], last, changed), fromStart(exodus, 'u1-l2'));
+  assert.deepEqual(target(['u1-l1'], last, { content: changed }), fromStart(exodus, 'u1-l2'));
 });
 
 test('un punto imposible o una lección que ya no toca se descartan', () => {
   const withPoint = (change: Partial<InProgressLesson>, done = ['u1-l1']) =>
-    target(done, { lastRouteId: exodus.id, inProgressLesson: { ...halfway, ...change } });
+    target(
+      done,
+      { lastRouteId: exodus.id, inProgressLesson: { ...halfway, ...change } },
+      { openRouteId: exodus.id },
+    );
   assert.deepEqual(withPoint({ exerciseIndex: 5 }), fromStart(exodus, 'u1-l2'));
   assert.deepEqual(withPoint({ failedIndexes: [3] }), fromStart(exodus, 'u1-l2'));
   assert.deepEqual(withPoint({ lessonId: 'ya-no-existe' }), fromStart(exodus, 'u1-l2'));

@@ -53,8 +53,9 @@ export const es = {
   },
   map: {
     status: { locked: 'Bloqueada', available: 'Empezar', completed: 'Completada' },
-    routes: 'Elige una ruta',
-    changeRoute: 'Cambiar de ruta',
+    routes: 'Elige un libro',
+    testaments: { old: 'Antiguo Testamento', new: 'Nuevo Testamento' },
+    changeRoute: 'Cambiar de libro',
     routeProgress: (count: number, total: number) => `${count} de ${total} lecciones`,
     unitProgress: (count: number, total: number) => `${count} de ${total} lecciones completadas`,
   },

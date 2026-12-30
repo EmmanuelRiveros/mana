@@ -54,7 +54,7 @@ export interface Content {
  */
 export const CONTENT: Record<Language, Content> = {
   es: {
-    routes: routesEs,
+    routes: routesEs as Route[],
     units: unitsEs as unknown as Unit[],
     dailyVerses: dailyVersesEs as unknown as DailyVerse[],
     achievements: achievementsEs as Achievement[],
@@ -63,7 +63,7 @@ export const CONTENT: Record<Language, Content> = {
     glossary: glossaryEs as GlossaryEntry[],
   },
   en: {
-    routes: routesEn,
+    routes: routesEn as Route[],
     units: unitsEn as unknown as Unit[],
     dailyVerses: dailyVersesEn as unknown as DailyVerse[],
     achievements: achievementsEn as Achievement[],
@@ -72,7 +72,7 @@ export const CONTENT: Record<Language, Content> = {
     glossary: glossaryEn as GlossaryEntry[],
   },
   pt: {
-    routes: routesPt,
+    routes: routesPt as Route[],
     units: unitsPt as unknown as Unit[],
     dailyVerses: dailyVersesPt as unknown as DailyVerse[],
     achievements: achievementsPt as Achievement[],

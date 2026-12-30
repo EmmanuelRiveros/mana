@@ -33,7 +33,7 @@ for (const route of spanish.routes) {
     const problems = await openApp(page);
     await chooseRoute(page, route);
     await expectNoOverflow(page);
-    await expect(lessonNode(page, lessons[1])).toBeDisabled();
+    if (lessons.length > 1) await expect(lessonNode(page, lessons[1])).toBeDisabled();
     for (const lesson of lessons) {
       await lessonNode(page, lesson).click();
       await play(page, lesson.exercises, all(true, lesson.exercises.length));
@@ -99,7 +99,7 @@ test('cada ruta empieza abierta, y se recuerda la elegida', async ({ page }) => 
   await play(page, exodusLessons[0].exercises, all(true, 4));
   await button(page, spanish.t.lesson.backToMap).click();
   await expect(lessonNode(page, exodusLessons[1])).toBeEnabled();
-  await expect(routePicker(page)).toContainText('1 de 9 lecciones');
+  await expect(routePicker(page)).toContainText(`1 de ${exodusLessons.length} lecciones`);
   await chooseRoute(page, genesis);
   await expect(routePicker(page)).toContainText(`0 de ${spanish.lessonsOf(genesis).length} lecciones`);
   await expect(lessonNode(page, lessons[1])).toBeDisabled();

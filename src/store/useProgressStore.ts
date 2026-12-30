@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { CONTENT } from '../data';
 import {
   finishLesson,
   INITIAL_LAST_LESSON,
@@ -8,6 +9,7 @@ import {
 } from '../lib/continueLesson';
 import { migrateProgress, PROGRESS_VERSION } from '../lib/migrateProgress';
 import * as rules from '../lib/progress';
+import { updateLessonRoutes } from '../lib/routes';
 import type { SavedProgress } from '../lib/progressFile';
 import { INITIAL_PROFILE, type Profile } from '../types/profile';
 
@@ -55,6 +57,10 @@ export const useProgressStore = create<rules.Progress & LastLesson & Profile & P
       name: 'mana-progress',
       version: PROGRESS_VERSION,
       migrate: (saved, version) => migrateProgress(saved, version),
+      merge: (saved, state) => ({
+        ...state,
+        ...updateLessonRoutes(CONTENT.es.routes, CONTENT.es.units, (saved ?? {}) as Partial<typeof state>),
+      }),
     },
   ),
 );

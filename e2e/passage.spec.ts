@@ -4,7 +4,7 @@ import type { Passage } from '../src/types/passage';
 import {
   answer,
   button,
-  chooseRoute,
+  chooseRouteOf,
   continueButton,
   english,
   expectGoodLayout,
@@ -44,7 +44,7 @@ const passageOf = ({ passages }: Edition, reference: string) =>
 /** Abre la intro de la crucifixión, que cita un solo versículo. */
 async function openIntro(page: Page, language: Edition) {
   const lesson = language.lessons.find(({ id }) => id === 'e3-l2')!;
-  await chooseRoute(page, language.routes[2], language);
+  await chooseRouteOf(page, lesson, language);
   await lessonNode(page, lesson).click();
   await expect(button(page, language.t.lesson.start)).toBeVisible();
   return { lesson, passage: passageOf(language, lesson.verseRef) };

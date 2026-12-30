@@ -67,11 +67,11 @@ export default function App() {
   const today = toDateKey(now);
   const verse = getDailyVerse(dailyVerses, today);
   const verseDone = isDailyVerseDone(progress, now);
-  const route = getCurrentRoute(routes, units, routeId, progress.completedLessonIds);
+  const route = getCurrentRoute(routes, units, routeId, progress);
   const routeUnits = getRouteUnits(route, units);
   const routeLessons = routeUnits.flatMap((unit) => unit.lessons);
 
-  const continueTarget = getContinueTarget(routes, units, progress, routeId);
+  const continueTarget = getContinueTarget(routes, units, progress, route);
 
   // Los lectores de pantalla y el navegador necesitan saber en qué idioma está la página.
   useEffect(() => {

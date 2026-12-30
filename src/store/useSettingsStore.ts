@@ -1,6 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { CONTENT } from '../data';
 import type { Language } from '../i18n';
+import { migrateChosenRoute } from '../lib/routes';
+import { useProgressStore } from './useProgressStore';
 
 /** Velocidades de la lectura en voz alta: 1 es la normal. */
 export const SPEECH_RATES = [0.85, 1, 1.25] as const;
@@ -27,7 +30,8 @@ interface Settings {
   toggleAutoRead: () => void;
   setSpeechRate: (speechRate: SpeechRate) => void;
   setReadingSize: (readingSize: ReadingSize) => void;
-  setRoute: (routeId: string) => void;
+  /** Con null se vuelve a abrir la de la última lección. */
+  setRoute: (routeId: string | null) => void;
   markGuideSeen: () => void;
 }
 
@@ -52,12 +56,18 @@ export const useSettingsStore = create<Settings>()(
     }),
     {
       name: 'mana-settings',
-      version: 2,
+      version: 3,
       // Lo guardado manda sobre los valores de arriba, que solo valen para lo que falte. Ej. `autoRead: false` se respeta.
-      // La versión 1 guardaba español aunque nadie lo hubiera elegido: en ese caso se sigue el dispositivo.
-      migrate: (saved) => {
+      migrate: (saved, version) => {
         const old = saved as Partial<Settings>;
-        return { ...old, language: old.language === 'en' ? 'en' : null } as Settings;
+        const { routes, units } = CONTENT.es;
+        return {
+          ...old,
+          // La versión 1 guardaba español aunque nadie lo hubiera elegido: en ese caso se sigue el dispositivo.
+          ...(version < 2 && { language: old.language === 'en' ? 'en' : null }),
+          // Hasta la versión 2 había rutas con varios libros.
+          routeId: migrateChosenRoute(routes, units, old.routeId ?? null, useProgressStore.getState()),
+        } as Settings;
       },
     },
   ),

@@ -1,12 +1,12 @@
 import { LANGUAGES, type Language } from '../src/i18n';
 import { getDistanceKm } from '../src/lib/bibleMap';
 import { annotateText } from '../src/lib/glossary';
-import { parseReference } from '../src/lib/reference';
+import { BOOK_NAMES, parseReference } from '../src/lib/reference';
 import { UNIT_THEMES } from '../src/lib/unitThemes';
 import type { Achievement } from '../src/types/achievement';
 import type { ArtworkLicense, ArtworkRecord, ArtworkText } from '../src/types/artwork';
 import type { GlossaryCategory, GlossaryEntry } from '../src/types/glossary';
-import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Unit } from '../src/types/lesson';
+import type { DailyVerse, Exercise, ExerciseType, Lesson, Route, Testament, Unit } from '../src/types/lesson';
 import type { Coords, MapBounds, MapData, MapWater } from '../src/types/map';
 import { readVerses, type Bible } from './passages';
 
@@ -204,8 +204,9 @@ export function checkContent(
     unit.lessons.forEach((lesson) => checkLesson(lesson, unit));
     const used = new Set(unit.lessons.flatMap((lesson) => lesson.exercises.map((exercise) => exercise.type)));
     for (const type of Object.keys(EXERCISE_FIELDS) as ExerciseType[]) {
+      // Con una sola lección no caben todos: tiene 4 ejercicios como mucho.
       expect(
-        used.has(type) || OPTIONAL_TYPES.includes(type),
+        unit.lessons.length < 2 || used.has(type) || OPTIONAL_TYPES.includes(type),
         unit.id,
         `la unidad no usa ningún ejercicio «${type}»`,
       );
@@ -239,11 +240,31 @@ export function checkContent(
   return errors;
 }
 
-/** Revisa que las rutas repartan todas las unidades, una vez cada una y en el mismo orden que `units.json`. */
-export function checkRoutes(routes: Route[], units: Unit[]): string[] {
-  const errors = routes.filter(({ title }) => !title?.trim()).map(({ id }) => `${id}: falta el título`);
-  for (const { id, unitIds } of routes) if (unitIds.length === 0) errors.push(`${id}: no tiene unidades`);
+const TESTAMENTS: Record<Testament, true> = { old: true, new: true };
+
+/**
+ * Revisa la regla «1 ruta = 1 libro»: cada ruta es de un libro distinto y todas sus lecciones tienen el versículo
+ * principal en ese libro. Además, las rutas reparten todas las unidades, una vez cada una y en el mismo orden que
+ * `units.json`: así ninguna lección queda sin ruta ni sale en dos.
+ */
+export function checkRoutes(routes: Route[], units: Unit[], language: Language): string[] {
+  const errors: string[] = [];
+  for (const { id, title, book, testament, unitIds } of routes) {
+    if (!title?.trim()) errors.push(`${id}: falta el título`);
+    if (!Object.hasOwn(BOOK_NAMES, book)) errors.push(`${id}: no existe el libro «${book}»`);
+    if (!Object.hasOwn(TESTAMENTS, testament)) errors.push(`${id}: no existe el testamento «${testament}»`);
+    const lessons = units.filter((unit) => unitIds.includes(unit.id)).flatMap((unit) => unit.lessons);
+    if (lessons.length === 0) errors.push(`${id}: no tiene lecciones`);
+    for (const { id: lessonId, verseRef } of lessons) {
+      if (parseReference(verseRef, language)?.book !== book)
+        errors.push(`${lessonId}: está en la ruta «${id}», pero su versículo es ${verseRef}`);
+    }
+  }
   if (hasDuplicates(routes.map((route) => route.id))) errors.push('routes: hay ids repetidos');
+  if (hasDuplicates(routes.map((route) => route.book))) errors.push('routes: hay dos rutas del mismo libro');
+  const testaments = routes.map((route) => route.testament);
+  if (testaments.lastIndexOf('old') > testaments.indexOf('new') && testaments.includes('new'))
+    errors.push('routes: el Antiguo Testamento va antes que el Nuevo');
   const inRoutes = routes.flatMap((route) => route.unitIds);
   const all = units.map((unit) => unit.id);
   if (!sameItems(inRoutes, all)) errors.push('routes: cada unidad debe estar en una ruta, y solo en una');
@@ -546,7 +567,7 @@ function getSharedData(content: Translatable): [string, unknown][] {
       [exercise.type, passage(exercise.reference), answer(exercise), artwork(exercise)],
     ]);
   return [
-    ...routes.map(({ id, unitIds }): [string, unknown] => [id, unitIds]),
+    ...routes.map(({ id, book, testament, unitIds }): [string, unknown] => [id, [book, testament, unitIds]]),
     ...units.flatMap((unit): [string, unknown][] => [
       [unit.id, [unit.colorTheme, unit.lessons.length]],
       ...unit.lessons.flatMap((lesson): [string, unknown][] => [

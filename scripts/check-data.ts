@@ -56,7 +56,7 @@ for (const language of LANGUAGES) {
   errors.push(
     ...[
       ...checkContent(units, dailyVerses, bible, language),
-      ...checkRoutes(routes, units),
+      ...checkRoutes(routes, units, language),
       ...checkAchievements(achievements, units, dailyVerses),
       ...checkArtworks(artworks, artworkTexts, units, dailyVerses, artworkFiles),
       ...checkGlossary(glossary, units, bible, language),
