@@ -2334,6 +2334,8 @@
           {
             "id": "h1-l4-e4",
             "type": "fill_blank",
+            "artworkId": "eunuco",
+            "artworkPlacement": "after_answer",
             "prompt": "Filipe o batiza e os dois se separam. Como o etíope segue viagem?",
             "reference": "Atos 8:38-39",
             "sentenceParts": ["pois continuou o seu caminho ", "."],
@@ -2523,6 +2525,8 @@
           {
             "id": "h2-l4-e2",
             "type": "fill_blank",
+            "artworkId": "liberacion",
+            "artworkPlacement": "after_answer",
             "prompt": "Um anjo acorda Pedro. O que cai das mãos dele?",
             "reference": "Atos 12:7-9",
             "sentenceParts": ["E as ", " caíram de suas mãos."],
@@ -2721,6 +2725,8 @@
           {
             "id": "h2-l5-e4",
             "type": "fill_blank",
+            "artworkId": "atenas",
+            "artworkPlacement": "after_answer",
             "prompt": "Paulo diz que Jesus ressuscitou. Como alguns reagem?",
             "reference": "Atos 17:32-34",
             "sentenceParts": [
@@ -2791,6 +2797,8 @@
           {
             "id": "h2-l6-e4",
             "type": "true_false",
+            "artworkId": "malta",
+            "artworkPlacement": "after_answer",
             "prompt": "Mito ou verdade?",
             "reference": "Atos 27:41-44",
             "statement": "O navio se partiu, mas todos chegaram vivos à terra.",

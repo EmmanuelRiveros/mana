@@ -6,9 +6,12 @@ export interface ArtworkRecord {
   id: string;
   /** La imagen, dentro de `public/`. Siempre es `/art/{id}.webp`. */
   src: string;
+  /** Un detalle cuadrado para la galería, si el recorte automático no se entiende. Siempre es `/art/{id}-mini.webp`. */
+  thumbnailSrc?: string;
   /** Medidas de la imagen, para reservar su sitio mientras carga. */
   width: number;
   height: number;
+  /** Si su nombre cambia con el idioma, los textos de ese idioma llevan el suyo. */
   artist: string;
   /** Un año o un intervalo. Ej. "1637–1639". */
   year: string;
@@ -24,6 +27,8 @@ export interface ArtworkRecord {
 export interface ArtworkText {
   id: string;
   title: string;
+  /** Solo si en este idioma se le llama de otra forma. Ej. «Rafael» por «Raphael». */
+  artist?: string;
   /** Qué se ve en el cuadro, para quien no puede verlo. */
   alt: string;
   /** Qué pasaje muestra, en una frase. Sale al ampliarlo. Es la versión para el público de `matchNote`. */
@@ -32,4 +37,4 @@ export interface ArtworkText {
   note?: string;
 }
 
-export type Artwork = Omit<ArtworkRecord, 'matchNote'> & ArtworkText;
+export type Artwork = Omit<ArtworkRecord, 'matchNote'> & Omit<ArtworkText, 'artist'>;

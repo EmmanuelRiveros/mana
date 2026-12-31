@@ -320,18 +320,23 @@ export function checkArtworks(
   const ids = artworks.map(({ id }) => id);
   expect(!hasDuplicates(ids), 'artworks', 'hay ids repetidos');
   for (const artwork of artworks) {
-    const { id, src, width, height, sourceUrl, license } = artwork;
+    const { id, src, thumbnailSrc, width, height, sourceUrl, license } = artwork;
     for (const field of ['artist', 'year', 'sourceName', 'matchNote'] as const) {
       expect(isText(artwork[field]), id, `falta el texto de «${field}»`);
     }
     expect(src === `/art/${id}.webp`, id, `src debe ser «/art/${id}.webp»`);
     expect(files.includes(`${id}.webp`), id, `no existe public/art/${id}.webp`);
+    if (thumbnailSrc !== undefined) {
+      expect(thumbnailSrc === `/art/${id}-mini.webp`, id, `thumbnailSrc debe ser «/art/${id}-mini.webp»`);
+      expect(files.includes(`${id}-mini.webp`), id, `no existe public/art/${id}-mini.webp`);
+    }
     expect(isSize(width) && isSize(height), id, 'width y height deben ser enteros positivos');
     expect(/^https:\/\/\S+$/.test(sourceUrl), id, 'sourceUrl debe ser una dirección https');
     expect(Object.hasOwn(ARTWORK_LICENSES, license), id, `no se admite la licencia «${license}»`);
   }
+  const used = artworks.flatMap(({ src, thumbnailSrc = src }) => [src, thumbnailSrc]);
   for (const file of files) {
-    expect(ids.includes(file.replace(/\.webp$/, '')), `public/art/${file}`, 'no está en artworks.json');
+    expect(used.includes(`/art/${file}`), `public/art/${file}`, 'no está en artworks.json');
   }
 
   expect(
@@ -342,11 +347,12 @@ export function checkArtworks(
     'artworkTexts',
     'los ids no son los de artworks.json, o no van en el mismo orden',
   );
-  for (const { id, title, alt, scene, note } of texts) {
+  for (const { id, title, artist, alt, scene, note } of texts) {
     expect(isText(title), id, 'falta el texto de «title»');
     expect(isText(alt), id, 'falta el texto de «alt»');
     expect(isText(scene), id, 'falta el texto de «scene»');
     expect(note === undefined || isText(note), id, 'la nota está vacía');
+    expect(artist === undefined || isText(artist), id, 'el autor está vacío');
   }
 
   function checkUse(item: Lesson | Exercise, placement: string) {

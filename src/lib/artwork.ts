@@ -9,5 +9,10 @@ export function joinArtworks(records: ArtworkRecord[], texts: ArtworkText[]): Ar
 }
 
 /** Relativa a donde esté publicada la app, que puede ser una subcarpeta. */
-export const getArtworkUrl = ({ src }: Pick<Artwork, 'src'>) =>
-  `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`;
+const toUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
+export const getArtworkUrl = ({ src }: Pick<Artwork, 'src'>) => toUrl(src);
+
+/** La de la galería: su detalle, si lo tiene, o el cuadro entero. */
+export const getThumbnailUrl = ({ src, thumbnailSrc }: Pick<Artwork, 'src' | 'thumbnailSrc'>) =>
+  toUrl(thumbnailSrc ?? src);

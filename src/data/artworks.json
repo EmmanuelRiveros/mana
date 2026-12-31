@@ -132,6 +132,18 @@
     "matchNote": "Hechos 7:58-60: Esteban de rodillas, fuera de la ciudad, mientras lo apedrean. Es el último suceso del ejercicio, por eso solo sale después de responder."
   },
   {
+    "id": "eunuco",
+    "src": "/art/eunuco.webp",
+    "width": 800,
+    "height": 1058,
+    "artist": "Rembrandt",
+    "year": "1626",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandt,_The_Baptism_of_the_Eunuch,_1626,_Museum_Catharijneconvent,_Utrecht.jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 8:38: Felipe bautiza al etíope junto al camino, con el carruaje detrás. Un acompañante sostiene el libro que iba leyendo. El séquito y el perro son añadidos del pintor. Va en el último ejercicio, que ya cuenta el bautismo."
+  },
+  {
     "id": "saulo",
     "src": "/art/saulo.webp",
     "width": 800,
@@ -142,5 +154,43 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg",
     "license": "public_domain",
     "matchNote": "Hechos 9:3-5: Saulo en el suelo, bañado por la luz, la respuesta del ejercicio. El caballo es un añadido del pintor: Hechos no lo menciona."
+  },
+  {
+    "id": "liberacion",
+    "src": "/art/liberacion.webp",
+    "thumbnailSrc": "/art/liberacion-mini.webp",
+    "width": 1000,
+    "height": 647,
+    "artist": "Raphael",
+    "year": "1514",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 12:7-10: en el centro, el ángel despierta a Pedro, encadenado entre dos soldados; a la derecha, lo saca de la cárcel. La foto de Commons incluye el techo y el zócalo de la sala: se recortaron arriba y abajo para dejar el arco del fresco. La puerta del centro es la de la sala. La miniatura muestra solo la reja con el ángel."
+  },
+  {
+    "id": "atenas",
+    "src": "/art/atenas.webp",
+    "width": 1000,
+    "height": 770,
+    "artist": "Raphael",
+    "year": "1515",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 17:22-34: Pablo habla ante los atenienses, con un templo y una estatua detrás. Es el cartón, el modelo para un tapiz, y no «La escuela de Atenas»."
+  },
+  {
+    "id": "malta",
+    "src": "/art/malta.webp",
+    "thumbnailSrc": "/art/malta-mini.webp",
+    "width": 1000,
+    "height": 804,
+    "artist": "Adam Elsheimer",
+    "year": "c. 1600",
+    "sourceName": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adam_Elsheimer_-_St._Paulus_auf_Malta.jpg",
+    "license": "public_domain",
+    "matchNote": "Hechos 28:1-5: los náufragos se calientan en Malta y Pablo, a la izquierda, sacude la víbora sobre el fuego. Es lo que pasa justo después del último ejercicio, que ya nombra Malta. El cuadro es muy oscuro, así que la miniatura muestra solo la hoguera con Pablo."
   }
 ]

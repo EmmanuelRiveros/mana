@@ -71,10 +71,39 @@
     "scene": "Hechos 7:58-60: Esteban de rodillas, fuera de la ciudad, mientras lo apedrean."
   },
   {
+    "id": "eunuco",
+    "title": "El bautismo del eunuco",
+    "alt": "Un hombre africano, con un abrigo de piel blanca, se arrodilla con las manos sobre el pecho. Felipe, de barba larga, extiende la mano sobre su cabeza. Detrás esperan un carruaje, caballos y varios acompañantes, uno con un gran libro abierto.",
+    "scene": "Hechos 8:38: Felipe bautiza al etíope junto al camino.",
+    "note": "El perro y los acompañantes los imaginó el pintor."
+  },
+  {
     "id": "saulo",
     "title": "La conversión de san Pablo en el camino a Damasco",
     "alt": "Saulo está caído de espaldas en el suelo, con los ojos cerrados y los brazos en alto, bañado por la luz. Sobre él se ve un gran caballo, que un hombre mayor sujeta.",
     "scene": "Hechos 9:3-5: Saulo en el suelo, bañado por la luz.",
     "note": "El caballo lo imaginó el pintor: la Biblia no lo menciona."
+  },
+  {
+    "id": "liberacion",
+    "title": "La liberación de san Pedro",
+    "artist": "Rafael",
+    "alt": "Dentro de un gran arco, tras una reja, un ángel rodeado de luz se inclina hacia Pedro, encadenado entre dos soldados. A la derecha, el mismo ángel lo lleva de la mano entre guardias dormidos. A la izquierda, otros soldados se despiertan alarmados.",
+    "scene": "Hechos 12:7-10: el ángel despierta a Pedro y lo saca de la cárcel.",
+    "note": "Es una pintura hecha en la pared, sobre una puerta de verdad. Muestra dos momentos a la vez."
+  },
+  {
+    "id": "atenas",
+    "title": "San Pablo predicando en Atenas",
+    "artist": "Rafael",
+    "alt": "Pablo, de pie en unos escalones y con un manto rojo, levanta los dos brazos mientras habla. A su alrededor, varias personas lo escuchan: unas pensativas y otras asombradas. Al fondo hay un templo redondo y la estatua de un guerrero.",
+    "scene": "Hechos 17:22-34: Pablo habla de Dios a la gente de Atenas.",
+    "note": "Rafael lo pintó como modelo para tejer un tapiz."
+  },
+  {
+    "id": "malta",
+    "title": "San Pablo en Malta",
+    "alt": "Es de noche y hay tormenta. Junto al mar, la gente que se salvó del barco se calienta y seca su ropa alrededor de varias hogueras. A la izquierda, Pablo sostiene una serpiente sobre el fuego.",
+    "scene": "Hechos 28:1-5: ya a salvo en Malta, una víbora muerde a Pablo y él la sacude en el fuego sin sufrir daño."
   }
 ]
