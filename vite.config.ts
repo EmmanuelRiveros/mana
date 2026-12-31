@@ -38,6 +38,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'vendor', test: /node_modules/ },
+            // Las lecciones son lo que más crece: separadas del resto, ningún archivo pasa de 500 kB.
+            { name: 'lessons', test: /src[\\/]data[\\/](.+[\\/])?units\.json/ },
             { name: 'content', test: /src[\\/]data[\\/].+\.json/ },
           ],
         },

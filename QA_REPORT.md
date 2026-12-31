@@ -1,22 +1,44 @@
-# QA Report — content/hechos-lote-1
+# QA Report — content/exodo-lote-2
 - **Fecha:** 2026-12-30
-- **Estado:** APROBADO
-- **Tests unitarios:** PASS (159/159)
-- **Tests E2E:** PASS (ruta completa de `acts` en ES/EN/PT-BR + selector de rutas en los 4 tamaños: 16/16; `map`, `glossary` y `passage` en los 4 tamaños: 100% PASS; `match-pairs`: 70/72 PASS, con 2 fallos ajenos a esta rama en el fixture preexistente de Génesis a 20 px en `movil-chico` por métricas de fuente en Windows)
+- **Estado:** PENDIENTE DE AUDITORÍA
+- **Tests unitarios:** PASS (165/165)
+- **Tests E2E:** PASS (931 pasan, 1 omitida, 0 fallan). Se corrieron por partes durante el trabajo. Después del último cambio (separar el archivo de lecciones en el build) se repitieron 236: sin conexión, libros, continuar, glosario y parejas.
+- **Build:** PASS, sin errores ni avisos
 
-## Revisión de QA
-- **Build y validación de datos (`npm run build`):** PASS (`check:data`, `tsc --noEmit` y `vite build` sin errores).
-- **Claridad y comprensión:** Las 4 lecciones nuevas (`h1-l4`, `h2-l4`, `h2-l5`, `h2-l6`) y las 5 fichas nuevas del glosario (`gaza`, `atenas`, `eunuco`, `etiopia`, `herodes`) están redactadas con lenguaje natural, claro y directo en ES, EN y PT-BR. Destaca la explicación inline de *jubilante* en PT (`h1-l4-e4`) y de *sinagoga* (`h2-l5-e1`).
-- **Fidelidad bíblica y traducciones:** Todas las citas en VBL, BSB y Bíblia Livre corresponden a las fuentes reales; la omisión de Hechos 8:37 mantiene la paridad exacta entre los 3 idiomas. Los destacados de `src/data/passageHighlights.json` (`ACT 8:26-36`, `ACT 12:8-16`, `ACT 12:3-16`, `ACT 27:14-39`) coinciden con los versículos clave de cada ejercicio.
-- **Explicaciones revisadas con especial cuidado:**
-  - *Isaías, unos 700 años antes* (`h1-l4-e1`): históricamente preciso.
-  - *Bautismo como señal de empezar a seguir a Jesús* (`h1-l4-e3`): claro, fiel y neutral entre tradiciones.
-  - *Eunuco* y *Etiopía* (glosario): precisos y bien matizados (incluye el uso como alto funcionario en `disclaimer` y la referencia al reino de Cus / actual Sudán y Candace como título).
-  - *Herodes Agripa I, nieto de Herodes el Grande* (`h2-l4` y glosario): históricamente exacto y útil para distinguir a los distintos Herodes.
-  - *Areópago* (`h2-l5` y ficha de `atenas`): bien equilibrado al explicar consejo y colina en el `disclaimer`.
-  - *Contexto del viaje en barco* (`h2-l6`): resume fielmente Hechos 21–25 y Hechos 28 (Malta y llegada a Roma).
-- **Ejercicios (`timeline_order` y primer `match_pairs`):** Los 16 ejercicios (× 3 idiomas) tienen respuesta inequívoca, distractores razonables y buena variedad sin repeticiones consecutivas. En `h2-l4-e4` (`match_pairs`), los 4 personajes (`Herodes`, `El ángel`, `María`, `Rode`) ya aparecen antes en la lección y cada pareja es única y sin ambigüedad en los 3 idiomas.
-- **Integridad técnica:** IDs únicos, progreso previo intacto, `JDG` añadido correctamente en `src/lib/reference.ts` para Jueces 16:21-30 en `gaza`, y el ajuste en `e2e/map.spec.ts:226` para contar lugares dinámicamente pasa en los 4 tamaños.
+## Qué cambia
+- **3 lecciones de Éxodo, en su orden cronológico y en ES, EN y PT-BR.** Ningún `id` publicado cambia. Éxodo pasa de 6 a 9 lecciones:
+  - `u1`: **`u1-l4` Moisés en el río** (Éxodo 2:10), `u1-l1` La zarza, **`u1-l5` Las plagas** (Éxodo 7:20), `u1-l2` La Pascua, `u1-l3` El mar.
+  - `u2`: `u2-l1` El maná, **`u2-l4` Agua de la roca** (Éxodo 17:7), `u2-l2` El Sinaí, `u2-l3` El becerro.
+- **Glosario:** 3 entradas nuevas: `plagas` (término), `nilo` y `meriba` (notas históricas). Egipto, Sinaí, maná y arca de Noé enlazan las lecciones nuevas.
+- **Pasajes:** destacados propuestos en `EXO 2:3-10` (3, 5, 9, 10), `EXO 7:21-25` (21, 24) y `EXO 8:6-24` (6, 17, 22, 24). En la VBL se separan 3 palabras pegadas en la fuente (Éxodo 2:7, 2:9 y 8:16), sin cambiar ninguna.
+- **Caché de pasajes:** pasa a `mana-passages-2`. Con la anterior, un teléfono que ya hubiera abierto una lección no encontraría las citas nuevas hasta 90 días después.
+- **Audios:** 99 `.mp3` nuevos, 33 por idioma. Ninguno anterior cambia.
+- **Build:** las lecciones van en su propio archivo (`lessons`). Con las 3 nuevas, el de contenido llegaba a 508 kB y Vite avisaba al pasar de 500.
+
+## Qué revisar con más cuidado
+- **Afirmaciones que no salen de la cita:**
+  - `u1-l4-e1`: en hebreo, «cesta» es la misma palabra que el arca de Noé (*tevá*).
+  - `u1-l4-e2`: suele pensarse que la hermana era Miriam.
+  - `u1-l4-e4`: el nombre Moisés se parece al verbo hebreo que significa «sacar».
+  - `u1-l5` (contexto): Moisés tiene ochenta años (Éxodo 7:7) y los egipcios honraban la crecida del Nilo como a un dios (Hapi).
+  - `u2-l4` (contexto): Masá, «prueba», y Meribá, «discusión».
+- **`match_pairs` en `u1-l5-e4`:** 3 plagas de Éxodo 8 con lo que cuenta el relato. Comprobar que cada pareja sea única. En PT la tercera plaga es «piolhos», como en la Bíblia Livre; en ES, «mosquitos», y en EN, «gnats».
+- **`plagas`:** el `disclaimer` dice que algunos proponen causas naturales y que el relato las presenta como actos de Dios.
+- **`meriba`:** no lleva punto en el mapa porque la ubicación de Refidim se discute. `nilo` tampoco, porque el mapa ya muestra el nombre del río.
+- **7 audios para escuchar a mano.** Un transcriptor dudó de estas palabras; no son errores confirmados. En español no hubo dudas.
+  - PT: `u1-l4-e1-prompt` («vedou»), `u1-l4-e2-explanation` («Miriã»), `u1-l5-verse` («feriu»), `u1-l5-e4-explanation` («Gósen»), `u2-l4-context` («Massá») y `u2-l4-verse` («Massá e Meribá»).
+  - EN: `u2-l4-e4-explanation` («Horeb»).
+- **Frase con una errata en la fuente:** la VBL dice «¿Por qué se quejas conmigo?» en Éxodo 17:2. Ninguna lección la cita ni la muestra.
+
+## Progreso guardado
+- Lo completado, el XP y la racha no cambian.
+- Quien va a mitad de Éxodo tiene que hacer la lección nueva que quede justo antes de la suya para abrirla. Las otras nuevas quedan abiertas y no bloquean.
+- Si dejó a medias la zarza, la Pascua o el Sinaí, tendrá que empezar esa lección otra vez.
+- `tests/routes.test.ts` exigía que nada abierto se bloqueara al dividir rutas. Ahora admite solo estas 3 lecciones insertadas y comprueba que siempre haya una abierta.
+
+## Cuadros propuestos (sin agregar)
+- **Moisés en el río:** *The Finding of Moses*, Paolo Veronese, c. 1581/1582. [National Gallery of Art](https://www.nga.gov/artworks/45-finding-moses) indica dominio público.
+- **Agua de la roca:** *Moses Striking the Rock*, Abraham Bloemaert, 1596. [The Met](https://www.metmuseum.org/art/collection/search/435680) indica dominio público.
 
 ## Hallazgos (solo si hay CAMBIOS REQUERIDOS)
-Ninguno.
+_Por completar en la auditoría._
