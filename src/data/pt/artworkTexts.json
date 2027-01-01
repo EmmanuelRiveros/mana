@@ -71,10 +71,39 @@
     "scene": "Atos 7:58-60: Estêvão de joelhos, fora da cidade, enquanto o apedrejam."
   },
   {
+    "id": "eunuco",
+    "title": "O batismo do eunuco",
+    "alt": "Um homem africano, com um manto de pele branca, se ajoelha com as mãos sobre o peito. Filipe, de barba longa, estende a mão sobre a cabeça dele. Atrás esperam uma carruagem, cavalos e vários acompanhantes, um deles com um grande livro aberto.",
+    "scene": "Atos 8:38: Filipe batiza o etíope à beira do caminho.",
+    "note": "O cachorro e os acompanhantes foram imaginados pelo pintor."
+  },
+  {
     "id": "saulo",
     "title": "A conversão de São Paulo no caminho de Damasco",
     "alt": "Saulo está caído de costas no chão, de olhos fechados e braços erguidos, banhado pela luz. Acima dele há um grande cavalo, que um homem mais velho segura.",
     "scene": "Atos 9:3-5: Saulo no chão, banhado pela luz.",
     "note": "O cavalo foi imaginado pelo pintor: a Bíblia não o menciona."
+  },
+  {
+    "id": "liberacion",
+    "title": "A libertação de São Pedro",
+    "artist": "Rafael",
+    "alt": "Dentro de um grande arco, atrás de uma grade, um anjo cercado de luz se inclina para Pedro, acorrentado entre dois soldados. À direita, o mesmo anjo o leva pela mão entre guardas adormecidos. À esquerda, outros soldados acordam assustados.",
+    "scene": "Atos 12:7-10: o anjo acorda Pedro e o tira da prisão.",
+    "note": "É uma pintura feita na parede, sobre uma porta de verdade. Mostra dois momentos ao mesmo tempo."
+  },
+  {
+    "id": "atenas",
+    "title": "São Paulo pregando em Atenas",
+    "artist": "Rafael",
+    "alt": "Paulo, de pé em alguns degraus e com um manto vermelho, levanta os dois braços enquanto fala. Ao seu redor, várias pessoas o escutam: umas pensativas e outras admiradas. Ao fundo há um templo redondo e a estátua de um guerreiro.",
+    "scene": "Atos 17:22-34: Paulo fala de Deus ao povo de Atenas.",
+    "note": "Rafael o pintou como modelo para tecer uma tapeçaria."
+  },
+  {
+    "id": "malta",
+    "title": "São Paulo em Malta",
+    "alt": "É noite e há tempestade. Junto ao mar, as pessoas que se salvaram do navio se aquecem e secam suas roupas ao redor de várias fogueiras. À esquerda, Paulo segura uma serpente sobre o fogo.",
+    "scene": "Atos 28:1-5: já a salvo em Malta, uma víbora morde Paulo e ele a sacode no fogo sem sofrer dano."
   }
 ]

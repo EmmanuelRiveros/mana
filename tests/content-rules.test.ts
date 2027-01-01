@@ -112,6 +112,12 @@ test('detecta un cuadro que falta, sin textos, sin licencia o mal colocado', () 
     [(d) => (d.daily[0].exercises[0].artworkId = 'otro'), /no existe el cuadro «otro»/],
     [(d) => d.files.splice(d.files.indexOf('paloma.webp'), 1), /paloma: no existe public\/art\/paloma.webp/],
     [(d) => d.files.push('suelta.webp'), /suelta.webp: no está en artworks.json/],
+    [(d) => (d.artworks[0].thumbnailSrc = '/art/otra.webp'), /paloma: thumbnailSrc debe ser/],
+    [
+      (d) => (d.artworks[0].thumbnailSrc = '/art/paloma-mini.webp'),
+      /no existe public\/art\/paloma-mini.webp/,
+    ],
+    [(d) => (d.texts[0].artist = ' '), /paloma: el autor está vacío/],
     [(d) => (d.artworks[0].src = '/art/otra.webp'), /paloma: src debe ser/],
     [(d) => (d.artworks[0].license = 'cc-by-nc'), /paloma: no se admite la licencia/],
     [(d) => (d.artworks[0].sourceUrl = ''), /paloma: sourceUrl/],

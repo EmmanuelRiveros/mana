@@ -2562,6 +2562,8 @@
           {
             "id": "h1-l4-e4",
             "type": "fill_blank",
+            "artworkId": "eunuco",
+            "artworkPlacement": "after_answer",
             "prompt": "Felipe lo bautiza y los dos se separan. ¿Cómo sigue el etíope su viaje?",
             "reference": "Hechos 8:38-39",
             "sentenceParts": ["pero siguió su camino con ", "."],
@@ -2760,6 +2762,8 @@
           {
             "id": "h2-l4-e2",
             "type": "fill_blank",
+            "artworkId": "liberacion",
+            "artworkPlacement": "after_answer",
             "prompt": "Un ángel despierta a Pedro. ¿Qué se le cae de las manos?",
             "reference": "Hechos 12:7-9",
             "sentenceParts": ["Entonces las ", " se cayeron de sus manos"],
@@ -2957,6 +2961,8 @@
           {
             "id": "h2-l5-e4",
             "type": "fill_blank",
+            "artworkId": "atenas",
+            "artworkPlacement": "after_answer",
             "prompt": "Pablo dice que Jesús resucitó. ¿Cómo reaccionan algunos?",
             "reference": "Hechos 17:32-34",
             "sentenceParts": [
@@ -3027,6 +3033,8 @@
           {
             "id": "h2-l6-e4",
             "type": "true_false",
+            "artworkId": "malta",
+            "artworkPlacement": "after_answer",
             "prompt": "¿Mito o realidad?",
             "reference": "Hechos 27:41-44",
             "statement": "El barco se rompió, pero todos llegaron vivos a tierra.",

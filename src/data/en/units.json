@@ -2571,6 +2571,8 @@
           {
             "id": "h1-l4-e4",
             "type": "fill_blank",
+            "artworkId": "eunuco",
+            "artworkPlacement": "after_answer",
             "prompt": "Philip baptizes him and the two part ways. How does the Ethiopian go on?",
             "reference": "Acts 8:38-39",
             "sentenceParts": ["but went on his way ", "."],
@@ -2763,6 +2765,8 @@
           {
             "id": "h2-l4-e2",
             "type": "fill_blank",
+            "artworkId": "liberacion",
+            "artworkPlacement": "after_answer",
             "prompt": "An angel wakes Peter up. What falls off his wrists?",
             "reference": "Acts 12:7-9",
             "sentenceParts": ["And the ", " fell off his wrists."],
@@ -2960,6 +2964,8 @@
           {
             "id": "h2-l5-e4",
             "type": "fill_blank",
+            "artworkId": "atenas",
+            "artworkPlacement": "after_answer",
             "prompt": "Paul says that Jesus rose from the dead. How do some people react?",
             "reference": "Acts 17:32-34",
             "sentenceParts": ["When they heard about the resurrection of the dead, some began to ", " him"],
@@ -3027,6 +3033,8 @@
           {
             "id": "h2-l6-e4",
             "type": "true_false",
+            "artworkId": "malta",
+            "artworkPlacement": "after_answer",
             "prompt": "Myth or fact?",
             "reference": "Acts 27:41-44",
             "statement": "The ship broke up, but everyone reached land alive.",

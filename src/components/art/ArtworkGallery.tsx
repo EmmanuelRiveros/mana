@@ -1,7 +1,7 @@
 import { Image, Maximize2 } from 'lucide-react';
 import { useState, type Ref } from 'react';
 import { useMessages } from '../../hooks/useLanguage';
-import { getArtworkUrl } from '../../lib/artwork';
+import { getThumbnailUrl } from '../../lib/artwork';
 import type { GalleryItem } from '../../lib/artworkGallery';
 import { ArtworkViewer } from './ArtworkViewer';
 
@@ -66,7 +66,7 @@ function ArtworkCard({ item, onOpen }: { item: GalleryItem; onOpen: () => void }
         <span className="relative shrink-0">
           {/* Sin texto alternativo: el título va al lado, y la descripción, al ampliarlo. En los verticales, las caras quedan arriba. */}
           <img
-            src={getArtworkUrl(artwork)}
+            src={getThumbnailUrl(artwork)}
             alt=""
             width={artwork.width}
             height={artwork.height}

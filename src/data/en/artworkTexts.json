@@ -71,10 +71,37 @@
     "scene": "Acts 7:58-60: Stephen on his knees, outside the city, as he is stoned."
   },
   {
+    "id": "eunuco",
+    "title": "The Baptism of the Eunuch",
+    "alt": "An African man in a white fur cloak kneels with his hands on his chest. Philip, with a long beard, holds his hand out over the man’s head. Behind them wait a carriage, horses and several companions, one with a large open book.",
+    "scene": "Acts 8:38: Philip baptizes the Ethiopian beside the road.",
+    "note": "The painter imagined the dog and the companions."
+  },
+  {
     "id": "saulo",
     "title": "The Conversion of Saint Paul on the Way to Damascus",
     "alt": "Saul lies on his back on the ground, eyes closed and arms raised, bathed in light. Above him stands a large horse, held by an older man.",
     "scene": "Acts 9:3-5: Saul on the ground, bathed in light.",
     "note": "The painter imagined the horse: the Bible does not mention it."
+  },
+  {
+    "id": "liberacion",
+    "title": "The Liberation of Saint Peter",
+    "alt": "Inside a great arch, behind a grate, an angel surrounded by light leans toward Peter, chained between two soldiers. On the right, the same angel leads him by the hand past sleeping guards. On the left, other soldiers wake up in alarm.",
+    "scene": "Acts 12:7-10: the angel wakes Peter and leads him out of prison.",
+    "note": "It is painted on a wall, above a real door. It shows two moments at once."
+  },
+  {
+    "id": "atenas",
+    "title": "Saint Paul Preaching in Athens",
+    "alt": "Paul, standing on some steps in a red cloak, raises both arms as he speaks. Around him, several people listen, some thoughtful and others amazed. Behind them are a round temple and the statue of a warrior.",
+    "scene": "Acts 17:22-34: Paul speaks about God to the people of Athens.",
+    "note": "Raphael painted it as a model for weaving a tapestry."
+  },
+  {
+    "id": "malta",
+    "title": "Saint Paul on Malta",
+    "alt": "It is a stormy night. By the sea, the people saved from the ship warm themselves and dry their clothes around several fires. On the left, Paul holds a snake over the flames.",
+    "scene": "Acts 28:1-5: safe on Malta, Paul is bitten by a viper and shakes it into the fire, unharmed."
   }
 ]

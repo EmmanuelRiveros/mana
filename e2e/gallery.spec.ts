@@ -182,6 +182,24 @@ test('completar «José vendido por sus hermanos» descubre «La túnica de Jos�
   ).toBeVisible();
 });
 
+test('las miniaturas cargan, y la que tiene su propio detalle abre el cuadro entero', async ({ page }) => {
+  await openWith(
+    page,
+    edition,
+    edition.lessons.map(({ id }) => id),
+  );
+  await openGallery(page, edition);
+  for (const { id, src, thumbnailSrc = src } of artworks) {
+    const image = card(page, id).locator('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('src', new RegExp(`${thumbnailSrc}$`));
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  const { id, src } = artworks.find(({ thumbnailSrc }) => thumbnailSrc)!;
+  await card(page, id).click();
+  await expect(viewer(page).locator('img')).toHaveAttribute('src', new RegExp(`${src}$`));
+});
+
 test('lo completado antes de la galería ya está descubierto, y un repaso no lo anuncia', async ({ page }) => {
   const { t, lessons } = edition;
   const lesson = lessons.find(({ id }) => id === LESSON_ID)!;

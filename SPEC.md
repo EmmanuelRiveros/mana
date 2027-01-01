@@ -359,6 +359,7 @@ Algunas lecciones acompañan la escena con una pintura en dominio público, con 
 **Galería** (`ArtworkGallery`), en Explorar → Cuadros: todos los cuadros de las lecciones, en el orden de las rutas, y cuántos se han descubierto.
 
 - **No se guarda nada nuevo** (`src/lib/artworkGallery.ts`): un cuadro está descubierto si se completó alguna lección que lo tenga, en la intro o en un ejercicio. Vale también para lo completado antes de que hubiera galería y para las copias importadas.
+- **Miniatura:** un cuadrado recortado del cuadro. Si así no se entiende, por ser muy oscuro o por lo que queda en el centro, lleva su propio detalle en `public/art/{id}-mini.webp` (288 × 288 px), con `thumbnailSrc`. Al tocarla se abre siempre el cuadro entero.
 - **Descubierto:** miniatura, título, autor, año, y su lección y ruta. Al tocarlo se amplía. La imagen se pide al acercarse a ella y queda en el mismo caché que en las lecciones. Si no carga, la tarjeta lo dice.
 - **Por descubrir:** un marco vacío y en qué lección está. Ni su título ni su imagen, que tampoco se descarga.
 - Al completar por primera vez una lección con cuadro, el resumen lo avisa y ofrece abrir la galería. En los repasos no sale.
@@ -550,7 +551,7 @@ Un botón de bocina lee el versículo y el contexto de la intro, el enunciado de
 
 ### Cuadros
 
-Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Commons indica que la imagen está en el dominio público: con la plantilla PD-Art, o PD-old en el caso de Van Gogh. La de _San Pedro y san Juan curan al hombre cojo_ la donó el Museo Metropolitano de Nueva York como CC0. Las imágenes solo se redujeron y se pasaron a WebP. Los créditos no son obligatorios, pero la pantalla «Acerca de» los muestra.
+Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Commons indica que la imagen está en el dominio público: con la plantilla PD-Art, o PD-old en el caso de Van Gogh. La de _San Pedro y san Juan curan al hombre cojo_ la donó el Museo Metropolitano de Nueva York como CC0. Las imágenes solo se redujeron y se pasaron a WebP. En la de _La liberación de san Pedro_ se recortaron también el techo y el zócalo de la sala, que salían en la foto, y dos cuadros tienen un detalle para su miniatura. Los créditos no son obligatorios, pero la pantalla «Acerca de» los muestra.
 
 - _El regreso de la paloma al arca_, John Everett Millais, 1851: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Millais_-_Die_R%C3%BCckkehr_der_Taube_zur_Arche_Noah.jpg)
 - _La túnica de José_, Diego Velázquez, 1630: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_065.jpg)
@@ -563,4 +564,8 @@ Todos los autores murieron hace más de 100 años. Cada página de Wikimedia Com
 - _Pentecostés_, El Greco, c. 1600: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_%28El_Greco,_c._1600%29_Prado.jpg)
 - _San Pedro y san Juan curan al hombre cojo_, Nicolas Poussin, 1655: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saints_Peter_and_John_Healing_the_Lame_Man_MET_DP340180.jpg)
 - _La lapidación de san Esteban_, Rembrandt, 1625: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rembrandt-Lapidation-Saint-%C3%89tienne-MBA-Lyon.jpg)
+- _El bautismo del eunuco_, Rembrandt, 1626: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rembrandt,_The_Baptism_of_the_Eunuch,_1626,_Museum_Catharijneconvent,_Utrecht.jpg)
 - _La conversión de san Pablo en el camino a Damasco_, Caravaggio, c. 1600–1601: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Conversion_on_the_Way_to_Damascus-Caravaggio_%28c.1600-1%29.jpg)
+- _La liberación de san Pedro_, Rafael, 1514: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg)
+- _San Pablo predicando en Atenas_, Rafael, 1515: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_%281515%29.jpg). Es el cartón para un tapiz, no _La escuela de Atenas_.
+- _San Pablo en Malta_, Adam Elsheimer, c. 1600: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Adam_Elsheimer_-_St._Paulus_auf_Malta.jpg)

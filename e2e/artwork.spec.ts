@@ -67,8 +67,9 @@ async function openWith(
 
 /** El cuadro cargó, con las medidas de su ficha, y lleva su texto alternativo y su pie. */
 async function expectPlate(page: Page, id: string, { texts }: Edition) {
-  const { artist, year, width, height } = artworks.find((artwork) => artwork.id === id)!;
-  const { title, alt } = texts.find((text) => text.id === id)!;
+  const record = artworks.find((artwork) => artwork.id === id)!;
+  const { year, width, height } = record;
+  const { title, alt, artist = record.artist } = texts.find((text) => text.id === id)!;
   await expect(plate(page)).toHaveAttribute('data-artwork', id);
   await expect(plate(page).locator('figcaption')).toHaveText(`${title} · ${artist} · ${year}`);
   const image = plate(page).getByAltText(alt);
@@ -148,8 +149,8 @@ for (const edition of EDITIONS) {
     await openWith(page, edition, lessons[0].id);
     await button(page, t.settings.about).click();
     const dialog = page.getByRole('dialog');
-    for (const { id, artist, sourceUrl, license } of artworks) {
-      const { title } = edition.texts.find((text) => text.id === id)!;
+    for (const { id, sourceUrl, license, ...record } of artworks) {
+      const { title, artist = record.artist } = edition.texts.find((text) => text.id === id)!;
       const item = dialog.getByRole('listitem').filter({ hasText: title });
       await expect(item).toContainText(artist);
       await expect(item.getByRole('link', { name: t.artwork.licenses[license] })).toHaveAttribute(

@@ -103,7 +103,7 @@ Para destacar versículos en un pasaje largo, añádelos a `src/data/passageHigh
 ## Añadir un cuadro
 
 1. Busca una pintura que muestre la escena del pasaje y comprueba en su página oficial que está en el dominio público o es CC0.
-2. Guárdala en `public/art/{id}.webp`, a unos 800 o 1000 px de ancho y con calidad 75 a 80.
+2. Guárdala en `public/art/{id}.webp`, a unos 800 o 1000 px de ancho y con calidad 75 a 80. Si en la galería la miniatura no se entiende, añade un detalle en `{id}-mini.webp`, de 288 × 288 px, y ponlo en `thumbnailSrc`.
 3. Añade su ficha a `src/data/artworks.json` y sus textos al `artworkTexts.json` de cada idioma. `scene` dice qué pasaje muestra y se ve al ampliarlo; `matchNote` es solo para quien edita.
 4. Pon `artworkId` y `artworkPlacement` en los 3 `units.json`: `"intro"` en una lección o `"after_answer"` en un ejercicio. Con eso ya sale en Explorar → Cuadros.
 
