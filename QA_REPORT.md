@@ -1,8 +1,8 @@
 # QA Report — content/exodo-lote-2
-- **Fecha:** 2026-12-30
+- **Fecha:** 2027-01-01
 - **Estado:** PENDIENTE DE AUDITORÍA
 - **Tests unitarios:** PASS (165/165)
-- **Tests E2E:** PASS (931 pasan, 1 omitida, 0 fallan). Se corrieron por partes durante el trabajo. Después del último cambio (separar el archivo de lecciones en el build) se repitieron 236: sin conexión, libros, continuar, glosario y parejas.
+- **Tests E2E:** PASS (983 pasan, 1 omitida, 0 fallan), en una sola corrida con `main` (`aab7994`, los 4 cuadros de Hechos) ya unido a la rama.
 - **Build:** PASS, sin errores ni avisos
 
 ## Qué cambia
