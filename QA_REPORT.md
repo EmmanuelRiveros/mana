@@ -4,7 +4,7 @@
 - **Estado:** PENDIENTE DE AUDITORÍA
 - **Base:** sale de `content/exodo-lote-2` (`b856a8a`), que también espera auditoría. Hay que publicar antes Éxodo, o las dos juntas.
 - **Tests unitarios:** PASS (165/165)
-- **Tests E2E:** PASS (983 pasan, 1 omitida, 0 fallan), en una sola corrida sin los audios nuevos.
+- **Tests E2E:** PASS (983 pasan, 1 omitida, 0 fallan), en una sola corrida sin los audios nuevos. Con los audios se repitieron `speech` y `pwa`: 84 pasan, 0 fallan.
 - **Build:** PASS, sin errores ni avisos
 
 ## Qué cambia
@@ -17,7 +17,7 @@
 - **Dos secciones por libro.** Nueve lecciones seguidas eran demasiadas para una. Cambian los títulos y las descripciones de las secciones, no los `id` de las lecciones.
 - **Glosario:** 4 entradas nuevas: `nazaret` (lugar, con mapa), `belen` (nota), `talento` y `publicano` (términos). Jericó, Jerusalén, Egipto, Pascua y Herodes enlazan las lecciones nuevas.
 - **Pasajes:** destacados propuestos en `MAT 2:1-12`, `MAT 4:3-11`, `MAT 14:23-33`, `MAT 18:27-35`, `LUK 2:43-51` y `LUK 15:13-32`. La caché pasa a `mana-passages-3`.
-- **Audios:** pendientes: faltan 330 `.mp3`, 110 por idioma. Mientras tanto se usa la voz del dispositivo.
+- **Audios:** 330 `.mp3` nuevos, 110 por idioma. No falta ninguno en la app y no cambia ninguno anterior.
 
 ## Qué revisar con más cuidado
 
@@ -34,6 +34,12 @@
 - **`belen` no lleva punto en el mapa.** Está tan cerca de Jerusalén y Emaús que los nombres se pisaban en todas las pantallas probadas.
 - **Versículos elegidos por su texto limpio.** En El hijo pródigo, Lucas 15:20 tiene en la VBL unas comillas que abren y no cierran; por eso la intro usa 15:21, y 15:20 va en un ejercicio.
 - **Formato de la Bíblia Livre:** en los pasajes nuevos hay espacios que sobran en la fuente (Mateus 14:31, 18:26 y 18:35, y Lucas 1:29) y unas comillas sin cerrar (Lucas 1:28, que no se muestra). Se dejan como en los pasajes ya publicados.
+- **Audios por escuchar a mano.** El transcriptor coincide con el texto en 0,993 (ES y EN) y 0,922 (PT, antes de cambiar tomas). De 30 dudosos se grabaron 3 tomas más y se cambiaron 22. En estos 11 entendió algo distinto en las 4 tomas; puede ser fallo suyo o de la voz:
+  - `pt/mt1-l1-e3-statement`: «o menino para adorá-lo» (el más dudoso).
+  - `pt/lk2-l3-e1-prompt` y `pt/lk2-l3-e4-prompt`: «Zaqueu».
+  - `pt/mt2-l2-verse`: «comovido». `pt/mt2-l3-verse`: «servo bom» y «te porei». `pt/mt2-l1-verse`: «Tende». `pt/mt1-l2-verse`: «viverá».
+  - `pt/lk2-l2-context`: «ovelha». `pt/lk1-l1-e1-explanation`: «templo». `pt/mt1-l1-e1-prompt`: «cidade os magos».
+  - `es/mt1-l2-e2-statement`: «para tentar».
 
 ## Progreso guardado
 
