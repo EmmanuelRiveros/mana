@@ -1,44 +1,57 @@
-# QA Report — content/exodo-lote-2
-- **Fecha:** 2027-01-01
+# QA Report — content/mateo-lucas-lote-3
+
+- **Fecha:** 2027-01-02
 - **Estado:** PENDIENTE DE AUDITORÍA
+- **Base:** sale de `content/exodo-lote-2` (`b856a8a`), que también espera auditoría. Hay que publicar antes Éxodo, o las dos juntas.
 - **Tests unitarios:** PASS (165/165)
-- **Tests E2E:** PASS (983 pasan, 1 omitida, 0 fallan), en una sola corrida con `main` (`aab7994`, los 4 cuadros de Hechos) ya unido a la rama.
+- **Tests E2E:** PASS (983 pasan, 1 omitida, 0 fallan), en una sola corrida sin los audios nuevos.
 - **Build:** PASS, sin errores ni avisos
 
 ## Qué cambia
-- **3 lecciones de Éxodo, en su orden cronológico y en ES, EN y PT-BR.** Ningún `id` publicado cambia. Éxodo pasa de 6 a 9 lecciones:
-  - `u1`: **`u1-l4` Moisés en el río** (Éxodo 2:10), `u1-l1` La zarza, **`u1-l5` Las plagas** (Éxodo 7:20), `u1-l2` La Pascua, `u1-l3` El mar.
-  - `u2`: `u2-l1` El maná, **`u2-l4` Agua de la roca** (Éxodo 17:7), `u2-l2` El Sinaí, `u2-l3` El becerro.
-- **Glosario:** 3 entradas nuevas: `plagas` (término), `nilo` y `meriba` (notas históricas). Egipto, Sinaí, maná y arca de Noé enlazan las lecciones nuevas.
-- **Pasajes:** destacados propuestos en `EXO 2:3-10` (3, 5, 9, 10), `EXO 7:21-25` (21, 24) y `EXO 8:6-24` (6, 17, 22, 24). En la VBL se separan 3 palabras pegadas en la fuente (Éxodo 2:7, 2:9 y 8:16), sin cambiar ninguna.
-- **Caché de pasajes:** pasa a `mana-passages-2`. Con la anterior, un teléfono que ya hubiera abierto una lección no encontraría las citas nuevas hasta 90 días después.
-- **Audios:** 99 `.mp3` nuevos, 33 por idioma. Ninguno anterior cambia.
-- **Build:** las lecciones van en su propio archivo (`lessons`). Con las 3 nuevas, el de contenido llegaba a 508 kB y Vite avisaba al pasar de 500.
+
+- **10 lecciones, en su orden cronológico y en ES, EN y PT-BR.** Ningún `id` publicado cambia, y las 42 lecciones anteriores conservan su texto. Mateo y Lucas pasan de 4 a 9 cada uno. En negrita, las nuevas:
+  - `mt1`, «Jesús empieza a enseñar»: **`mt1-l1` Los sabios de oriente** (Mateo 2:10), **`mt1-l2` La tentación en el desierto** (4:4), `e1-l3` El Sermón del Monte, `e2-l1` El sembrador.
+  - `mt2`, «Del lago a la tumba vacía»: `e2-l3` Los panes, **`mt2-l1` Jesús camina sobre el agua** (14:27), **`mt2-l2` El siervo que no perdonó** (18:27), **`mt2-l3` Los talentos** (25:21), `e3-l3` La resurrección.
+  - `lk1`, «Los primeros años de Jesús»: **`lk1-l1` El anuncio a María** (Lucas 1:38), `e1-l1` El nacimiento en Belén, **`lk1-l2` Jesús a los doce años** (2:52).
+  - `lk2`, «De camino a la cruz»: `e2-l2` El buen samaritano, **`lk2-l1` Marta y María** (10:41-42), **`lk2-l2` El hijo pródigo** (15:21), **`lk2-l3` Zaqueo** (19:9-10), `e3-l1` La Última Cena, `e3-l2` La crucifixión.
+- **Dos secciones por libro.** Nueve lecciones seguidas eran demasiadas para una. Cambian los títulos y las descripciones de las secciones, no los `id` de las lecciones.
+- **Glosario:** 4 entradas nuevas: `nazaret` (lugar, con mapa), `belen` (nota), `talento` y `publicano` (términos). Jericó, Jerusalén, Egipto, Pascua y Herodes enlazan las lecciones nuevas.
+- **Pasajes:** destacados propuestos en `MAT 2:1-12`, `MAT 4:3-11`, `MAT 14:23-33`, `MAT 18:27-35`, `LUK 2:43-51` y `LUK 15:13-32`. La caché pasa a `mana-passages-3`.
+- **Audios:** pendientes: faltan 330 `.mp3`, 110 por idioma. Mientras tanto se usa la voz del dispositivo.
 
 ## Qué revisar con más cuidado
+
 - **Afirmaciones que no salen de la cita:**
-  - `u1-l4-e1`: en hebreo, «cesta» es la misma palabra que el arca de Noé (*tevá*).
-  - `u1-l4-e2`: suele pensarse que la hermana era Miriam.
-  - `u1-l4-e4`: el nombre Moisés se parece al verbo hebreo que significa «sacar».
-  - `u1-l5` (contexto): Moisés tiene ochenta años (Éxodo 7:7) y los egipcios honraban la crecida del Nilo como a un dios (Hapi).
-  - `u2-l4` (contexto): Masá, «prueba», y Meribá, «discusión».
-- **`match_pairs` en `u1-l5-e4`:** 3 plagas de Éxodo 8 con lo que cuenta el relato. Comprobar que cada pareja sea única. En PT la tercera plaga es «piolhos», como en la Bíblia Livre; en ES, «mosquitos», y en EN, «gnats».
-- **`plagas`:** el `disclaimer` dice que algunos proponen causas naturales y que el relato las presenta como actos de Dios.
-- **`meriba`:** no lleva punto en el mapa porque la ubicación de Refidim se discute. `nilo` tampoco, porque el mapa ya muestra el nombre del río.
-- **7 audios para escuchar a mano.** Un transcriptor dudó de estas palabras; no son errores confirmados. En español no hubo dudas.
-  - PT: `u1-l4-e1-prompt` («vedou»), `u1-l4-e2-explanation` («Miriã»), `u1-l5-verse` («feriu»), `u1-l5-e4-explanation` («Gósen»), `u2-l4-context` («Massá») y `u2-l4-verse` («Massá e Meribá»).
-  - EN: `u2-l4-e4-explanation` («Horeb»).
-- **Frase con una errata en la fuente:** la VBL dice «¿Por qué se quejas conmigo?» en Éxodo 17:2. Ninguna lección la cita ni la muestra.
+  - `mt1-l1` (contexto): los magos observaban las estrellas; su origen es incierto (Persia, Babilonia o Arabia).
+  - `mt1-l2-e3`: Lucas cambia el orden de las dos últimas tentaciones. `mt1-l2-e4`: las tres respuestas vienen del Deuteronomio (8:3, 6:16 y 6:13).
+  - `mt2-l1-e2`: solo Mateo cuenta que Pedro caminó sobre el agua.
+  - `mt2-l2` y `mt2-l3` (contexto): un talento son unos 6000 denarios, casi 20 años de trabajo. Es el cálculo habitual, no una cifra exacta.
+  - `mt2-l3-e2`: enterrar el dinero era una forma común de protegerlo.
+  - `lk2-l2` (contexto y e2): qué significa «pródigo», y que un hombre mayor no solía correr en público.
+  - `lk2-l3-e2`: el sicomoro es una higuera grande que todavía crece en Jericó. `lk2-l3-e4`: la ley solía pedir menos que cuatro veces (Números 5:7; para una oveja robada, Éxodo 22:1 sí pide cuatro).
+- **Setenta veces siete (`mt2-l2-e1`):** la VBL y la Bíblia Livre dicen «setenta veces siete»; la BSB, «seventy-seven times». La explicación de cada idioma menciona la otra lectura.
+- **`match_pairs`:** solo en `lk2-l2-e4`, cuatro personajes de El hijo pródigo. El plan también lo proponía en Los talentos, pero ahí la respuesta se adivinaba por el número (cinco talentos, otros cinco).
+- **`belen` no lleva punto en el mapa.** Está tan cerca de Jerusalén y Emaús que los nombres se pisaban en todas las pantallas probadas.
+- **Versículos elegidos por su texto limpio.** En El hijo pródigo, Lucas 15:20 tiene en la VBL unas comillas que abren y no cierran; por eso la intro usa 15:21, y 15:20 va en un ejercicio.
+- **Formato de la Bíblia Livre:** en los pasajes nuevos hay espacios que sobran en la fuente (Mateus 14:31, 18:26 y 18:35, y Lucas 1:29) y unas comillas sin cerrar (Lucas 1:28, que no se muestra). Se dejan como en los pasajes ya publicados.
 
 ## Progreso guardado
+
 - Lo completado, el XP y la racha no cambian.
-- Quien va a mitad de Éxodo tiene que hacer la lección nueva que quede justo antes de la suya para abrirla. Las otras nuevas quedan abiertas y no bloquean.
-- Si dejó a medias la zarza, la Pascua o el Sinaí, tendrá que empezar esa lección otra vez.
-- `tests/routes.test.ts` exigía que nada abierto se bloqueara al dividir rutas. Ahora admite solo estas 3 lecciones insertadas y comprueba que siempre haya una abierta.
+- Quien va a mitad de Mateo o Lucas tiene que hacer las lecciones nuevas que quedaron antes de la suya para abrirla. Siempre hay una abierta.
+- Si dejó a medias una lección que ahora tiene delante una nueva sin completar, tendrá que empezarla otra vez.
+- `tests/routes.test.ts` suma las 10 a la lista de insertadas y admite varias seguidas.
+- En `e2e/books.spec.ts`, la prueba de importar una copia antigua usa ahora El bautismo de Jesús a medias, porque El buen samaritano ya tiene una lección nueva delante.
 
 ## Cuadros propuestos (sin agregar)
-- **Moisés en el río:** *The Finding of Moses*, Paolo Veronese, c. 1581/1582. [National Gallery of Art](https://www.nga.gov/artworks/45-finding-moses) indica dominio público.
-- **Agua de la roca:** *Moses Striking the Rock*, Abraham Bloemaert, 1596. [The Met](https://www.metmuseum.org/art/collection/search/435680) indica dominio público.
+
+Commons marca los cuatro como dominio público:
+
+- **Los sabios de oriente:** [_La adoración de los magos_, Rubens](<https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Adoration_of_the_Magi_(Lyon).jpg>), c. 1617–1618.
+- **La tentación en el desierto:** [_Cristo en el desierto_, Iván Kramskói](https://commons.wikimedia.org/wiki/File:Christ_in_the_Wilderness_-_Ivan_Kramskoy_-_Google_Cultural_Institute.jpg), 1872.
+- **El anuncio a María:** [_La Anunciación_, Fra Angelico](https://commons.wikimedia.org/wiki/File:La_Anunciaci%C3%B3n,_by_Fra_Angelico,_from_Prado_in_Google_Earth_-_main_panel.jpg), c. 1430. A la izquierda salen Adán y Eva, cubiertos.
+- **El hijo pródigo:** [_El regreso del hijo pródigo_, Rembrandt](https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg), c. 1668.
 
 ## Hallazgos (solo si hay CAMBIOS REQUERIDOS)
+
 _Por completar en la auditoría._
