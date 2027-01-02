@@ -25,7 +25,7 @@
     "title": "Mateus",
     "book": "MAT",
     "testament": "new",
-    "unitIds": ["mt1"]
+    "unitIds": ["mt1", "mt2"]
   },
   {
     "id": "mark",
@@ -39,7 +39,7 @@
     "title": "Lucas",
     "book": "LUK",
     "testament": "new",
-    "unitIds": ["lk1"]
+    "unitIds": ["lk1", "lk2"]
   },
   {
     "id": "acts",

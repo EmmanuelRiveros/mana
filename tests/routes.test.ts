@@ -46,19 +46,27 @@ test('cada libro tiene su ruta, y las lecciones que ya existían conservan su id
 });
 
 /** Las que se insertaron después de dividir las rutas. Hay que completarlas para abrir la que va justo después. */
-const INSERTED = ['u1-l4', 'u1-l5', 'u2-l4'];
+const INSERTED = [
+  ...['u1-l4', 'u1-l5', 'u2-l4'],
+  ...['mt1-l1', 'mt1-l2', 'mt2-l1', 'mt2-l2', 'mt2-l3'],
+  ...['lk1-l1', 'lk1-l2', 'lk2-l1', 'lk2-l2', 'lk2-l3'],
+];
 
-test('en cualquier punto de una ruta que se dividió, solo una lección insertada puede cerrar el paso', () => {
+test('en cualquier punto de una ruta que se dividió, solo las lecciones insertadas pueden cerrar el paso', () => {
   for (const ids of Object.values(BEFORE_BOOKS)) {
     for (let count = 0; count < ids.length; count++) {
       const done = ids.slice(0, count);
       const route = findLessonRoute(routes, units, ids[count])!;
       const inRoute = idsOf(route);
-      const previous = inRoute[inRoute.indexOf(ids[count]) - 1];
-      // La insertada siempre está abierta para quien llegó hasta ahí, así que nadie se queda sin salida.
-      const next = INSERTED.includes(previous) ? previous : ids[count];
-      assert.equal(getLessonStatus(next, inRoute, done), 'available', ids[count]);
-      assert.notEqual(getLessonStatus(ids[count], inRoute, [...done, next]), 'locked', ids[count]);
+      // Las insertadas que van justo antes están abiertas una tras otra, así que nadie se queda sin salida.
+      const before = inRoute.slice(0, inRoute.indexOf(ids[count]));
+      const pending = before.slice(before.findLastIndex((id) => !INSERTED.includes(id)) + 1);
+      for (const [index, next] of [...pending, ids[count]].entries())
+        assert.equal(
+          getLessonStatus(next, inRoute, [...done, ...pending.slice(0, index)]),
+          'available',
+          next,
+        );
       for (const id of done)
         assert.equal(getLessonStatus(id, idsOf(findLessonRoute(routes, units, id)!), done), 'completed', id);
     }

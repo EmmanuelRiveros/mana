@@ -1604,10 +1604,154 @@
   },
   {
     "id": "mt1",
-    "title": "Del monte a la tumba vacía",
-    "description": "Jesús enseña en un monte, cuenta parábolas junto al lago y da de comer a una multitud. Al final, la tumba está vacía.",
+    "title": "Jesús empieza a enseñar",
+    "description": "Unos sabios siguen una estrella. Años después, Jesús vence la tentación en el desierto, enseña en un monte y cuenta parábolas junto al lago.",
     "colorTheme": "amber",
     "lessons": [
+      {
+        "id": "mt1-l1",
+        "unitId": "mt1",
+        "title": "Los sabios de oriente",
+        "subtitle": "Un largo viaje tras una estrella",
+        "verseRef": "Mateo 2:10",
+        "verseText": "Cuando los sabios vieron la estrella, no pudieron contener la felicidad.",
+        "contextNote": "Herodes el Grande es rey de Judea bajo la autoridad de Roma. Los sabios de esta historia, que en griego se llaman magos, observaban las estrellas. Mateo solo dice que venían del oriente: pudo ser Persia, Babilonia o Arabia.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿En qué ciudad preguntaron los sabios por el rey que había nacido?",
+            "reference": "Mateo 2:1-3",
+            "options": ["Nazaret", "Jerusalén", "Jericó"],
+            "correctIndex": 1,
+            "explanation": "Buscaban a un rey, así que fueron a la capital. Herodes, que ya ocupaba el trono, “se preocupó mucho” al oírlos."
+          },
+          {
+            "id": "mt1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Los sabios llevaban tres regalos. ¿Cuál falta?",
+            "reference": "Mateo 2:11",
+            "sentenceParts": ["regalos de oro, ", " y mirra."],
+            "options": ["plata", "aceite", "incienso"],
+            "correctAnswer": "incienso",
+            "explanation": "El incienso y la mirra son resinas de ciertos árboles. Tenían un olor muy agradable, venían de lejos y eran caras."
+          },
+          {
+            "id": "mt1-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 2:13",
+            "statement": "Herodes buscaba al niño para adorarlo.",
+            "isTrue": false,
+            "explanation": "Eso les dijo a los sabios, pero no era verdad: quería encontrarlo “para matarlo”. José, avisado en un sueño, huyó a Egipto con María y el niño."
+          },
+          {
+            "id": "mt1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena el viaje de los sabios, de lo primero a lo último.",
+            "reference": "Mateo 2:1-12",
+            "events": [
+              {
+                "id": "regalos",
+                "label": "Entregan sus regalos al niño"
+              },
+              {
+                "id": "envio",
+                "label": "Herodes los envía a Belén"
+              },
+              {
+                "id": "regreso",
+                "label": "Vuelven a su país por otro camino"
+              },
+              {
+                "id": "llegada",
+                "label": "Llegan a Jerusalén y hacen preguntas"
+              }
+            ],
+            "correctOrderIds": ["llegada", "envio", "regalos", "regreso"],
+            "explanation": "Herodes esperaba que volvieran a contarle dónde estaba el niño. Pero un sueño les avisó que no lo hicieran, y se fueron “tomando otro camino”."
+          }
+        ]
+      },
+      {
+        "id": "mt1-l2",
+        "unitId": "mt1",
+        "title": "La tentación en el desierto",
+        "subtitle": "Tres pruebas y tres respuestas",
+        "verseRef": "Mateo 4:4",
+        "verseText": "Jesús respondió: “Como dicen las Escrituras, ‘los seres humanos no viven solo de comer pan, sino de cada palabra que sale de la boca de Dios’”.",
+        "contextNote": "Juan acaba de bautizar a Jesús. Antes de empezar a enseñar, Jesús pasa cuarenta días en el desierto. Ese número recuerda los cuarenta años que Israel caminó por el desierto después de salir de Egipto.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt1-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué fue lo primero que el diablo le propuso a Jesús?",
+            "reference": "Mateo 4:2-3",
+            "options": ["Convertir piedras en pan", "Volver a su casa", "Pedir comida a los ángeles"],
+            "correctIndex": 0,
+            "explanation": "Después de tantos días sin comer, Jesús “tenía hambre”. La primera tentación apuntaba justo a esa necesidad."
+          },
+          {
+            "id": "mt1-l2-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 4:6-7",
+            "statement": "El diablo también usó las Escrituras para tentar a Jesús.",
+            "isTrue": true,
+            "explanation": "Citó el Salmo 91 para que se tirara desde lo alto del templo. Jesús le contestó con otro pasaje: “No tentarás al Señor tu Dios”."
+          },
+          {
+            "id": "mt1-l2-e3",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que cuenta Mateo, de lo primero a lo último.",
+            "reference": "Mateo 4:3-11",
+            "events": [
+              {
+                "id": "reinos",
+                "label": "El diablo le ofrece los reinos del mundo"
+              },
+              {
+                "id": "piedras",
+                "label": "El diablo le habla de las piedras y el pan"
+              },
+              {
+                "id": "angeles",
+                "label": "Unos ángeles cuidan de Jesús"
+              },
+              {
+                "id": "templo",
+                "label": "El diablo lo lleva a lo alto del templo"
+              }
+            ],
+            "correctOrderIds": ["piedras", "templo", "reinos", "angeles"],
+            "explanation": "Lucas cuenta las mismas tres tentaciones, pero cambia el orden de las dos últimas."
+          },
+          {
+            "id": "mt1-l2-e4",
+            "type": "word_order",
+            "prompt": "Completa la última respuesta de Jesús al diablo.",
+            "reference": "Mateo 4:10",
+            "words": ["servirás", "Señor", "Él"],
+            "correctOrder": [
+              "Adorarás",
+              "al",
+              "Señor",
+              "tu",
+              "Dios",
+              "y",
+              "le",
+              "servirás",
+              "solo",
+              "a",
+              "Él"
+            ],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 6, 8, 9],
+            "explanation": "Las tres respuestas de Jesús vienen del Deuteronomio, un libro que recuerda los años de Israel en el desierto."
+          }
+        ]
+      },
       {
         "id": "e1-l3",
         "unitId": "mt1",
@@ -1739,10 +1883,18 @@
             "explanation": "No todas dan la misma cantidad: unas cien, otras sesenta y otras treinta veces lo sembrado. En todas hay fruto."
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "id": "mt2",
+    "title": "Del lago a la tumba vacía",
+    "description": "Jesús da de comer a una multitud, camina sobre el agua y habla del perdón y de la fidelidad. Al final, la tumba está vacía.",
+    "colorTheme": "teal",
+    "lessons": [
       {
         "id": "e2-l3",
-        "unitId": "mt1",
+        "unitId": "mt2",
         "title": "La multiplicación de los panes",
         "subtitle": "Poco pan para mucha gente",
         "verseRef": "Mateo 14:20",
@@ -1811,8 +1963,198 @@
         ]
       },
       {
+        "id": "mt2-l1",
+        "unitId": "mt2",
+        "title": "Jesús camina sobre el agua",
+        "subtitle": "Una noche de viento en el lago",
+        "verseRef": "Mateo 14:27",
+        "verseText": "Pero inmediatamente Jesús les dijo: “¡No se preocupen, soy yo! ¡No tengan miedo!”",
+        "contextNote": "La multitud ya ha comido. Jesús manda a los discípulos cruzar el lago de Galilea en barca, y él se queda. Alrededor hay montes, y el viento que baja de ellos puede levantar olas fuertes en poco tiempo.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué creyeron ver los discípulos sobre el agua?",
+            "reference": "Mateo 14:24-26",
+            "options": ["Otra barca", "Un fantasma", "Un ángel"],
+            "correctIndex": 1,
+            "explanation": "Era de madrugada y las olas golpeaban la barca. Al ver a alguien “caminando sobre el mar”, gritaron de miedo."
+          },
+          {
+            "id": "mt2-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Pedro también camina sobre el agua. ¿Qué lo asusta?",
+            "reference": "Mateo 14:30",
+            "sentenceParts": ["cuando vio cuán fuerte soplaba el ", ", se asustó y comenzó a hundirse."],
+            "options": ["viento", "trueno", "fuego"],
+            "correctAnswer": "viento",
+            "explanation": "Entonces gritó: “¡Señor! ¡Sálvame!”. Marcos y Juan también cuentan esa noche, pero solo Mateo dice que Pedro caminó sobre el agua."
+          },
+          {
+            "id": "mt2-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 14:31",
+            "statement": "Jesús dejó que Pedro volviera a la barca sin ayuda.",
+            "isTrue": false,
+            "explanation": "Lo agarró enseguida. Después le preguntó: “¿Por qué dudaste?”."
+          },
+          {
+            "id": "mt2-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena esa noche, de lo primero a lo último.",
+            "reference": "Mateo 14:23-33",
+            "events": [
+              {
+                "id": "pedro",
+                "label": "Pedro comienza a hundirse"
+              },
+              {
+                "id": "oracion",
+                "label": "Jesús sube a la montaña a orar"
+              },
+              {
+                "id": "calma",
+                "label": "El viento deja de soplar"
+              },
+              {
+                "id": "camina",
+                "label": "Jesús se acerca caminando sobre el mar"
+              }
+            ],
+            "correctOrderIds": ["oracion", "camina", "pedro", "calma"],
+            "explanation": "El miedo terminó en asombro. Los que estaban en la barca dijeron: “¡Realmente eres el Hijo de Dios!”."
+          }
+        ]
+      },
+      {
+        "id": "mt2-l2",
+        "unitId": "mt2",
+        "title": "El siervo que no perdonó",
+        "subtitle": "Una deuda imposible de pagar",
+        "verseRef": "Mateo 18:27",
+        "verseText": "El amo tuvo misericordia del siervo, lo liberó y canceló la deuda.",
+        "contextNote": "Jesús habla con sus discípulos sobre el perdón y les cuenta una parábola con dinero. Un denario era más o menos lo que se ganaba por un día de trabajo. Un talento valía unos seis mil denarios.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Pedro pregunta si basta con perdonar siete veces. ¿Qué responde Jesús?",
+            "reference": "Mateo 18:21-22",
+            "options": [
+              "Que con tres veces basta",
+              "Que siete es lo justo",
+              "Que hay que perdonar muchas más"
+            ],
+            "correctIndex": 2,
+            "explanation": "Jesús dice “hasta setenta veces siete”; otras traducciones ponen setenta y siete. No es para llevar la cuenta: el perdón no tiene límite."
+          },
+          {
+            "id": "mt2-l2-e2",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 18:24-28",
+            "statement": "El siervo le debía al rey mucho más de lo que su compañero le debía a él.",
+            "isTrue": true,
+            "explanation": "Debía “diez mil talentos”: nadie podría ganar tanto en toda una vida. Su compañero le debía “cien denarios”, unos cien días de trabajo."
+          },
+          {
+            "id": "mt2-l2-e3",
+            "type": "word_order",
+            "prompt": "Completa lo que le ruega su compañero.",
+            "reference": "Mateo 18:29",
+            "words": ["pagaré!", "sé", "paciente"],
+            "correctOrder": ["¡Por", "favor,", "sé", "paciente", "conmigo!", "¡Yo", "te", "pagaré!"],
+            "prefilledIndexes": [0, 1, 4, 5, 6],
+            "explanation": "Son casi las mismas palabras que él acababa de decirle al rey. Al rey le bastaron; a él, no."
+          },
+          {
+            "id": "mt2-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Ordena la parábola, de lo primero a lo último.",
+            "reference": "Mateo 18:27-35",
+            "events": [
+              {
+                "id": "carcel",
+                "label": "El siervo manda a su compañero a prisión"
+              },
+              {
+                "id": "castigo",
+                "label": "El rey castiga al siervo"
+              },
+              {
+                "id": "perdon",
+                "label": "El rey perdona la deuda del siervo"
+              },
+              {
+                "id": "aviso",
+                "label": "Los otros siervos se lo cuentan al rey"
+              }
+            ],
+            "correctOrderIds": ["perdon", "carcel", "aviso", "castigo"],
+            "explanation": "Con la parábola, Jesús contesta a Pedro: quien ha recibido tanto perdón también puede perdonar a los demás."
+          }
+        ]
+      },
+      {
+        "id": "mt2-l3",
+        "unitId": "mt2",
+        "title": "Los talentos",
+        "subtitle": "Qué hacer con lo que se recibe",
+        "verseRef": "Mateo 25:21",
+        "verseText": "Su amo le dijo: ‘Has hecho bien, eres un siervo bueno y fiel. Has demostrado que eres fiel en cosas pequeñas, así que ahora te colocaré a cargo de muchas cosas. ¡Alégrate porque estoy muy complacido de ti!’",
+        "contextNote": "Jesús está en el monte de los Olivos, frente a Jerusalén, pocos días antes de morir. Un talento era una cantidad enorme de dinero: lo que se ganaba en casi veinte años de trabajo. De esta parábola viene el sentido que hoy damos a la palabra.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Un hombre se va de viaje y deja su dinero a tres siervos. ¿Cómo lo reparte?",
+            "reference": "Mateo 25:15",
+            "options": [
+              "Lo mismo para cada uno",
+              "Según la capacidad de cada uno",
+              "Según la edad de cada uno"
+            ],
+            "correctIndex": 1,
+            "explanation": "Dio cinco talentos a uno, dos a otro y uno al tercero, “conforme a sus capacidades”. Hasta el que recibió menos tenía una fortuna."
+          },
+          {
+            "id": "mt2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "¿Dónde guardó el dinero el siervo que recibió un solo talento?",
+            "reference": "Mateo 25:18",
+            "sentenceParts": ["cavó un ", " y escondió allí el dinero de su amo."],
+            "options": ["túnel", "jardín", "hoyo"],
+            "correctAnswer": "hoyo",
+            "explanation": "Enterrar el dinero era entonces una forma común de protegerlo. Estaba seguro, pero no servía para nada."
+          },
+          {
+            "id": "mt2-l3-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Mateo 25:24-25",
+            "statement": "El tercer siervo escondió el dinero porque tuvo miedo.",
+            "isTrue": true,
+            "explanation": "Él mismo lo dijo: “tuve miedo de ti”. Pensaba que su amo era un hombre duro."
+          },
+          {
+            "id": "mt2-l3-e4",
+            "type": "word_order",
+            "prompt": "Completa parte de lo que el amo dice a los dos siervos que trabajaron.",
+            "reference": "Mateo 25:21",
+            "words": ["cosas", "pequeñas", "fiel"],
+            "correctOrder": ["Has", "demostrado", "que", "eres", "fiel", "en", "cosas", "pequeñas"],
+            "prefilledIndexes": [0, 1, 2, 3, 5],
+            "explanation": "Uno ganó cinco talentos y el otro dos, pero el amo les dice lo mismo. Lo que valora es que los dos fueron fieles."
+          }
+        ]
+      },
+      {
         "id": "e3-l3",
-        "unitId": "mt1",
+        "unitId": "mt2",
         "title": "La resurrección",
         "subtitle": "La tumba vacía",
         "verseRef": "Mateo 28:6",
@@ -1960,10 +2302,60 @@
   },
   {
     "id": "lk1",
-    "title": "De Belén a la cruz",
-    "description": "Un niño nace en Belén y unos pastores reciben la noticia. Años después enseña a amar al prójimo, comparte una última cena y perdona desde la cruz.",
+    "title": "Los primeros años de Jesús",
+    "description": "Un ángel visita a María en Nazaret, un niño nace en Belén y, doce años después, sorprende a los maestros del templo.",
     "colorTheme": "violet",
     "lessons": [
+      {
+        "id": "lk1-l1",
+        "unitId": "lk1",
+        "title": "El anuncio a María",
+        "subtitle": "Un ángel en Nazaret",
+        "verseRef": "Lucas 1:38",
+        "verseText": "“Aquí estoy, lista para ser la sierva del Señor”, dijo María. “Que suceda conmigo tal como dijiste”. Entonces el ángel se fue.",
+        "contextNote": "Nazaret es una aldea pequeña de Galilea, en el norte. Allí vive María, que está comprometida con José. En aquella época, el compromiso ya era un acuerdo formal, aunque los novios todavía no vivieran juntos.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk1-l1-e1",
+            "type": "fill_blank",
+            "prompt": "¿Cómo se llamaba el ángel que visitó a María?",
+            "reference": "Lucas 1:26",
+            "sentenceParts": ["Dios envió al ángel ", " a una joven llamada María"],
+            "options": ["Miguel", "Gabriel", "Rafael"],
+            "correctAnswer": "Gabriel",
+            "explanation": "Meses antes, el mismo ángel había visitado a Zacarías en el templo para anunciarle el nacimiento de Juan el Bautista."
+          },
+          {
+            "id": "lk1-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "¿Cómo se sintió María al oír el saludo del ángel?",
+            "reference": "Lucas 1:29-30",
+            "options": ["Muy confundida", "Muy enojada", "Muy orgullosa"],
+            "correctIndex": 0,
+            "explanation": "No entendía qué significaba aquel saludo. El ángel la tranquilizó: “No te preocupes, María”."
+          },
+          {
+            "id": "lk1-l1-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Lucas 1:36",
+            "statement": "Isabel, la pariente de María, era muy joven cuando quedó embarazada.",
+            "isTrue": false,
+            "explanation": "Esperaba un hijo “a su avanzada edad”, cuando todos creían que ya no podía tenerlo. Ese niño fue Juan el Bautista."
+          },
+          {
+            "id": "lk1-l1-e4",
+            "type": "word_order",
+            "prompt": "María pregunta cómo puede ser posible. Completa la respuesta del ángel.",
+            "reference": "Lucas 1:37",
+            "words": ["Dios", "es", "imposible"],
+            "correctOrder": ["Nada", "es", "imposible", "para", "Dios"],
+            "prefilledIndexes": [0, 3],
+            "explanation": "Son las últimas palabras del ángel. María las acepta y se ofrece como sierva del Señor."
+          }
+        ]
+      },
       {
         "id": "e1-l1",
         "unitId": "lk1",
@@ -2038,8 +2430,89 @@
         ]
       },
       {
-        "id": "e2-l2",
+        "id": "lk1-l2",
         "unitId": "lk1",
+        "title": "Jesús a los doce años",
+        "subtitle": "Tres días de búsqueda",
+        "verseRef": "Lucas 2:52",
+        "verseText": "Y Jesús crecía continuamente y se hacía más sabio y más fuerte, y hallaba el favor de Dios y de la gente.",
+        "contextNote": "Lucas es el único de los cuatro Evangelios que cuenta algo de Jesús de muchacho. Su familia vive en Nazaret, a varios días de camino de Jerusalén. Para ir más seguros, se viajaba en grupos grandes, con parientes y vecinos.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk1-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Para qué viajó la familia a Jerusalén?",
+            "reference": "Lucas 2:41-42",
+            "options": [
+              "Para registrarse en un censo",
+              "Para visitar a Isabel",
+              "Para la fiesta de la Pascua"
+            ],
+            "correctIndex": 2,
+            "explanation": "Iban todos los años. La Pascua recordaba la salida de Egipto, y Jesús “tuvo doce años de edad” en ese viaje."
+          },
+          {
+            "id": "lk1-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Ordena lo que pasó, de lo primero a lo último.",
+            "reference": "Lucas 2:43-51",
+            "events": [
+              {
+                "id": "templo",
+                "label": "Sus padres lo encuentran en el templo"
+              },
+              {
+                "id": "queda",
+                "label": "Jesús se queda en Jerusalén"
+              },
+              {
+                "id": "nazaret",
+                "label": "Jesús vuelve con ellos a Nazaret"
+              },
+              {
+                "id": "parientes",
+                "label": "Lo buscan entre parientes y amigos"
+              }
+            ],
+            "correctOrderIds": ["queda", "parientes", "templo", "nazaret"],
+            "explanation": "En un grupo tan grande era fácil pensar que iba con otros parientes. Por eso tardaron un día en echarlo de menos."
+          },
+          {
+            "id": "lk1-l2-e3",
+            "type": "fill_blank",
+            "prompt": "¿Con quiénes estaba hablando Jesús en el templo?",
+            "reference": "Lucas 2:46-47",
+            "sentenceParts": [
+              "Estaba sentado entre los ",
+              " religiosos, escuchándolos y haciéndoles preguntas."
+            ],
+            "options": ["cantores", "maestros", "guardias"],
+            "correctAnswer": "maestros",
+            "explanation": "Escuchaba y preguntaba, como un buen alumno. Los que lo oían se sorprendían “por su entendimiento”."
+          },
+          {
+            "id": "lk1-l2-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Lucas 2:49-50",
+            "statement": "María y José entendieron enseguida la respuesta de Jesús.",
+            "isTrue": false,
+            "explanation": "Jesús les habló de “la casa de mi padre”, pero ellos no entendieron lo que quería decir."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lk2",
+    "title": "De camino a la cruz",
+    "description": "Jesús enseña a amar al prójimo, visita a unas hermanas y busca a los que están perdidos. Después comparte una última cena y perdona desde la cruz.",
+    "colorTheme": "emerald",
+    "lessons": [
+      {
+        "id": "e2-l2",
+        "unitId": "lk2",
         "title": "El buen samaritano",
         "subtitle": "¿Quién es mi prójimo?",
         "verseRef": "Lucas 10:27",
@@ -2124,8 +2597,180 @@
         ]
       },
       {
+        "id": "lk2-l1",
+        "unitId": "lk2",
+        "title": "Marta y María",
+        "subtitle": "Dos hermanas y una visita",
+        "verseRef": "Lucas 10:41-42",
+        "verseText": "“Marta, Marta”, respondió el Señor, “estás preocupada y alterada por esto. Pero solo una cosa es realmente necesaria. María ha elegido lo correcto, y no se le quitará”.",
+        "contextNote": "Jesús va de camino a Jerusalén con sus discípulos y se detiene en una aldea. Recibir bien a un invitado era un deber muy importante, y preparar la comida llevaba mucho trabajo. Juan cuenta que estas hermanas vivían en Betania, cerca de Jerusalén.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Qué hacía María mientras Marta preparaba la comida?",
+            "reference": "Lucas 10:39-40",
+            "options": ["Ponía la mesa", "Escuchaba a Jesús", "Iba a buscar agua"],
+            "correctIndex": 1,
+            "explanation": "María estaba sentada “a los pies del Señor”. Así se sentaban los discípulos para aprender de su maestro."
+          },
+          {
+            "id": "lk2-l1-e2",
+            "type": "fill_blank",
+            "prompt": "¿Qué le pide Marta a Jesús?",
+            "reference": "Lucas 10:40",
+            "sentenceParts": ["¡Dile que venga y me ", "!"],
+            "options": ["ayude", "perdone", "espere"],
+            "correctAnswer": "ayude",
+            "explanation": "Marta no se lo dice a su hermana: le da la queja al invitado. Sentía que la habían dejado sola con todo el trabajo."
+          },
+          {
+            "id": "lk2-l1-e3",
+            "type": "word_order",
+            "prompt": "Completa lo que Jesús le responde a Marta.",
+            "reference": "Lucas 10:42",
+            "words": ["quitará", "elegido", "no"],
+            "correctOrder": ["María", "ha", "elegido", "lo", "correcto,", "y", "no", "se", "le", "quitará"],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7, 8],
+            "explanation": "Jesús le habla con cariño y repite su nombre dos veces. No critica su trabajo, sino que esté tan preocupada."
+          },
+          {
+            "id": "lk2-l1-e4",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Juan 11:1-5",
+            "statement": "Marta y María tenían un hermano llamado Lázaro.",
+            "isTrue": true,
+            "explanation": "Lo cuenta Juan, que también dice que Jesús “amaba a Marta, María y Lázaro”. Más adelante, Jesús lo resucita."
+          }
+        ]
+      },
+      {
+        "id": "lk2-l2",
+        "unitId": "lk2",
+        "title": "El hijo pródigo",
+        "subtitle": "Un padre que espera",
+        "verseRef": "Lucas 15:21",
+        "verseText": "El hijo le dijo: ‘Padre, he pecado contra el cielo y contra ti. Ya no merezco ser llamado tu hijo’.",
+        "contextNote": "Algunos líderes religiosos critican a Jesús porque come con gente de mala fama. Él responde con tres parábolas sobre algo que se pierde y se encuentra: una oveja, una moneda y un hijo. «Pródigo» significa que malgasta lo que tiene.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "lk2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "El hijo menor gastó su herencia y pasó hambre. ¿Qué trabajo encontró?",
+            "reference": "Lucas 15:13-16",
+            "options": ["Cuidar cerdos", "Pescar en el lago", "Construir casas"],
+            "correctIndex": 0,
+            "explanation": "Para los judíos, el cerdo era un animal impuro. El hijo tenía tanta hambre que deseaba “la comida de los cerdos”."
+          },
+          {
+            "id": "lk2-l2-e2",
+            "type": "word_order",
+            "prompt": "El hijo vuelve a casa. Completa lo que hace su padre al verlo.",
+            "reference": "Lucas 15:20",
+            "words": ["besándolo", "corrió", "hacia"],
+            "correctOrder": ["El", "padre", "corrió", "hacia", "él,", "abrazándolo", "y", "besándolo"],
+            "prefilledIndexes": [0, 1, 4, 5, 6],
+            "explanation": "Lo vio cuando “aún estaba lejos”. En aquella época, un hombre mayor y respetado no solía correr en público."
+          },
+          {
+            "id": "lk2-l2-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Lucas 15:19-22",
+            "statement": "El padre aceptó a su hijo solo como un empleado más.",
+            "isTrue": false,
+            "explanation": "Eso era lo que el hijo pensaba pedir. Pero el padre mandó traer “la mejor túnica”, un anillo y sandalias: lo recibió como hijo."
+          },
+          {
+            "id": "lk2-l2-e4",
+            "type": "match_pairs",
+            "prompt": "Une a cada personaje con lo que hace en la parábola.",
+            "reference": "Lucas 15:13-32",
+            "pairs": [
+              {
+                "id": "menor",
+                "left": "El hijo menor",
+                "right": "Gasta su dinero en un país lejano"
+              },
+              {
+                "id": "padre",
+                "left": "El padre",
+                "right": "Organiza una fiesta"
+              },
+              {
+                "id": "mayor",
+                "left": "El hijo mayor",
+                "right": "Se enoja y no quiere entrar"
+              },
+              {
+                "id": "siervo",
+                "left": "Un siervo",
+                "right": "Avisa que el hermano regresó"
+              }
+            ],
+            "explanation": "El padre también salió a buscar al mayor y le explicó su alegría: “estaba perdido pero lo hemos encontrado”. La historia no dice si el hijo mayor entró."
+          }
+        ]
+      },
+      {
+        "id": "lk2-l3",
+        "unitId": "lk2",
+        "title": "Zaqueo",
+        "subtitle": "Un encuentro en Jericó",
+        "verseRef": "Lucas 19:9-10",
+        "verseText": "Jesús le respondió diciendo: “Hoy ha venido la salvación a esta casa, porque este hombre ha demostrado que es hijo de Abraham también. Porque el Hijo del hombre vino a buscar y a salvar a los que están perdidos”.",
+        "contextNote": "Jesús pasa por Jericó, ya cerca de Jerusalén. Los recaudadores de impuestos trabajaban para Roma, y muchos cobraban de más para quedarse con la diferencia. Por eso la gente los despreciaba.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "¿Por qué Zaqueo no alcanzaba a ver a Jesús?",
+            "reference": "Lucas 19:2-3",
+            "options": [
+              "Porque ya era de noche",
+              "Porque no lo dejaban salir",
+              "Porque era bajo y había mucha gente"
+            ],
+            "correctIndex": 2,
+            "explanation": "Era jefe de los recaudadores de impuestos y “muy rico”, pero nada de eso le servía entre la multitud."
+          },
+          {
+            "id": "lk2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "¿A qué árbol se subió para verlo?",
+            "reference": "Lucas 19:4",
+            "sentenceParts": ["se montó sobre un árbol de ", " para ver pasar a Jesús."],
+            "options": ["olivo", "sicomoro", "cedro"],
+            "correctAnswer": "sicomoro",
+            "explanation": "Es una higuera grande, de tronco corto y ramas bajas, fácil de trepar. Todavía crece en Jericó."
+          },
+          {
+            "id": "lk2-l3-e3",
+            "type": "true_false",
+            "prompt": "¿Mito o realidad?",
+            "reference": "Lucas 19:5-7",
+            "statement": "A la gente le gustó que Jesús fuera a casa de Zaqueo.",
+            "isTrue": false,
+            "explanation": "Protestaron porque iba a casa de “ese pecador”. Había sido Jesús quien se invitó, delante de todos."
+          },
+          {
+            "id": "lk2-l3-e4",
+            "type": "multiple_choice",
+            "prompt": "¿Qué decidió hacer Zaqueo con lo que tenía?",
+            "reference": "Lucas 19:8",
+            "options": ["Dar la mitad a los pobres", "Construir un templo", "Guardarlo para sus hijos"],
+            "correctIndex": 0,
+            "explanation": "También prometió pagar “cuatro veces” lo que hubiera cobrado de más. Era mucho más de lo que solía pedir la ley de Moisés."
+          }
+        ]
+      },
+      {
         "id": "e3-l1",
-        "unitId": "lk1",
+        "unitId": "lk2",
         "title": "La Última Cena",
         "subtitle": "Una noche para recordar",
         "verseRef": "Lucas 22:19",
@@ -2191,7 +2836,7 @@
       },
       {
         "id": "e3-l2",
-        "unitId": "lk1",
+        "unitId": "lk2",
         "title": "La crucifixión",
         "subtitle": "Perdón desde la cruz",
         "verseRef": "Lucas 23:34",

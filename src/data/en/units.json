@@ -1628,10 +1628,142 @@
   },
   {
     "id": "mt1",
-    "title": "From the Mountain to the Empty Tomb",
-    "description": "Jesus teaches on a mountain, tells parables by the sea and feeds a crowd. In the end, the tomb is empty.",
+    "title": "Jesus Begins to Teach",
+    "description": "Wise men follow a star. Years later, Jesus overcomes temptation in the desert, teaches on a mountain and tells parables by the lake.",
     "colorTheme": "amber",
     "lessons": [
+      {
+        "id": "mt1-l1",
+        "unitId": "mt1",
+        "title": "The Wise Men from the East",
+        "subtitle": "A long journey after a star",
+        "verseRef": "Matthew 2:10",
+        "verseText": "When they saw the star, they rejoiced with great delight.",
+        "contextNote": "Herod the Great is king of Judea under the authority of Rome. The wise men in this story, called Magi, studied the stars. Matthew only says that they came from the east: it may have been Persia, Babylon or Arabia.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt1-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "In which city did the Magi ask about the king who had been born?",
+            "reference": "Matthew 2:1-3",
+            "options": ["Nazareth", "Jerusalem", "Jericho"],
+            "correctIndex": 1,
+            "explanation": "They were looking for a king, so they went to the capital. Herod, who was already on the throne, “was disturbed” when he heard them."
+          },
+          {
+            "id": "mt1-l1-e2",
+            "type": "fill_blank",
+            "prompt": "The Magi brought three gifts. Which one is missing?",
+            "reference": "Matthew 2:11",
+            "sentenceParts": ["gifts of gold and ", " and myrrh."],
+            "options": ["silver", "oil", "frankincense"],
+            "correctAnswer": "frankincense",
+            "explanation": "Frankincense and myrrh are resins from certain trees. They had a very pleasant smell, came from far away and were expensive."
+          },
+          {
+            "id": "mt1-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 2:13",
+            "statement": "Herod was looking for the child in order to worship him.",
+            "isTrue": false,
+            "explanation": "That is what he told the Magi, but it was not true: he wanted to find him “to kill Him.” Joseph, warned in a dream, fled to Egypt with Mary and the child."
+          },
+          {
+            "id": "mt1-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Put the journey of the Magi in order, from first to last.",
+            "reference": "Matthew 2:1-12",
+            "events": [
+              {
+                "id": "regalos",
+                "label": "They give the child their gifts"
+              },
+              {
+                "id": "envio",
+                "label": "Herod sends them to Bethlehem"
+              },
+              {
+                "id": "regreso",
+                "label": "They go home by another route"
+              },
+              {
+                "id": "llegada",
+                "label": "They reach Jerusalem and ask questions"
+              }
+            ],
+            "correctOrderIds": ["llegada", "envio", "regalos", "regreso"],
+            "explanation": "Herod expected them to come back and tell him where the child was. But they were “warned in a dream” and did not return to him."
+          }
+        ]
+      },
+      {
+        "id": "mt1-l2",
+        "unitId": "mt1",
+        "title": "The Temptation in the Desert",
+        "subtitle": "Three tests and three answers",
+        "verseRef": "Matthew 4:4",
+        "verseText": "But Jesus answered, “It is written: ‘Man shall not live on bread alone, but on every word that comes from the mouth of God.’”",
+        "contextNote": "John has just baptized Jesus. Before he begins to teach, Jesus spends forty days in the desert. That number recalls the forty years Israel walked through the desert after leaving Egypt.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt1-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "What was the first thing the devil suggested to Jesus?",
+            "reference": "Matthew 4:2-3",
+            "options": ["Turning stones into bread", "Going back home", "Asking the angels for food"],
+            "correctIndex": 0,
+            "explanation": "After so many days without food, Jesus “was hungry.” The first temptation aimed right at that need."
+          },
+          {
+            "id": "mt1-l2-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 4:6-7",
+            "statement": "The devil also used the Scriptures to tempt Jesus.",
+            "isTrue": true,
+            "explanation": "He quoted Psalm 91 to get him to jump from the top of the temple. Jesus answered with another passage: “Do not put the Lord your God to the test.”"
+          },
+          {
+            "id": "mt1-l2-e3",
+            "type": "timeline_order",
+            "prompt": "Put what Matthew tells in order, from first to last.",
+            "reference": "Matthew 4:3-11",
+            "events": [
+              {
+                "id": "reinos",
+                "label": "The devil offers him the world’s kingdoms"
+              },
+              {
+                "id": "piedras",
+                "label": "The devil talks about stones and bread"
+              },
+              {
+                "id": "angeles",
+                "label": "Angels take care of Jesus"
+              },
+              {
+                "id": "templo",
+                "label": "The devil takes him to the top of the temple"
+              }
+            ],
+            "correctOrderIds": ["piedras", "templo", "reinos", "angeles"],
+            "explanation": "Luke tells of the same three temptations, but he switches the order of the last two."
+          },
+          {
+            "id": "mt1-l2-e4",
+            "type": "word_order",
+            "prompt": "Complete Jesus’ last answer to the devil.",
+            "reference": "Matthew 4:10",
+            "words": ["serve", "only", "Lord"],
+            "correctOrder": ["Worship", "the", "Lord", "your", "God", "and", "serve", "Him", "only"],
+            "prefilledIndexes": [0, 1, 3, 4, 5, 7],
+            "explanation": "All three of Jesus’ answers come from Deuteronomy, a book that looks back on Israel’s years in the desert."
+          }
+        ]
+      },
       {
         "id": "e1-l3",
         "unitId": "mt1",
@@ -1760,10 +1892,18 @@
             "explanation": "They don’t all yield the same amount: some a hundred, some sixty and some thirty times what was sown. All of them bear fruit."
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "id": "mt2",
+    "title": "From the Lake to the Empty Tomb",
+    "description": "Jesus feeds a crowd, walks on the water and speaks about forgiveness and faithfulness. In the end, the tomb is empty.",
+    "colorTheme": "teal",
+    "lessons": [
       {
         "id": "e2-l3",
-        "unitId": "mt1",
+        "unitId": "mt2",
         "title": "The Feeding of the Five Thousand",
         "subtitle": "A little bread for a big crowd",
         "verseRef": "Matthew 14:20",
@@ -1828,8 +1968,198 @@
         ]
       },
       {
+        "id": "mt2-l1",
+        "unitId": "mt2",
+        "title": "Jesus Walks on the Water",
+        "subtitle": "A windy night on the lake",
+        "verseRef": "Matthew 14:27",
+        "verseText": "But Jesus spoke up at once: “Take courage! It is I. Do not be afraid.”",
+        "contextNote": "The crowd has already eaten. Jesus sends the disciples across the Sea of Galilee by boat, and he stays behind. There are hills all around, and the wind that comes down from them can stir up strong waves in a short time.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "What did the disciples think they saw on the water?",
+            "reference": "Matthew 14:24-26",
+            "options": ["Another boat", "A ghost", "An angel"],
+            "correctIndex": 1,
+            "explanation": "It was before dawn and the waves were beating against the boat. When they saw someone “walking on the sea,” they cried out in fear."
+          },
+          {
+            "id": "mt2-l1-e2",
+            "type": "fill_blank",
+            "prompt": "Peter walks on the water too. What frightens him?",
+            "reference": "Matthew 14:30",
+            "sentenceParts": ["when he saw the strength of the ", ", he was afraid"],
+            "options": ["wind", "thunder", "fire"],
+            "correctAnswer": "wind",
+            "explanation": "Then he cried out, “Lord, save me!” Mark and John also tell of that night, but only Matthew says that Peter walked on the water."
+          },
+          {
+            "id": "mt2-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 14:31",
+            "statement": "Jesus let Peter get back to the boat without help.",
+            "isTrue": false,
+            "explanation": "He took hold of him right away. Then he asked him, “why did you doubt?”"
+          },
+          {
+            "id": "mt2-l1-e4",
+            "type": "timeline_order",
+            "prompt": "Put that night in order, from first to last.",
+            "reference": "Matthew 14:23-33",
+            "events": [
+              {
+                "id": "pedro",
+                "label": "Peter begins to sink"
+              },
+              {
+                "id": "oracion",
+                "label": "Jesus goes up the mountain to pray"
+              },
+              {
+                "id": "calma",
+                "label": "The wind dies down"
+              },
+              {
+                "id": "camina",
+                "label": "Jesus comes near, walking on the sea"
+              }
+            ],
+            "correctOrderIds": ["oracion", "camina", "pedro", "calma"],
+            "explanation": "Their fear ended in wonder. Those who were in the boat said, “Truly You are the Son of God!”"
+          }
+        ]
+      },
+      {
+        "id": "mt2-l2",
+        "unitId": "mt2",
+        "title": "The Servant Who Did Not Forgive",
+        "subtitle": "A debt impossible to pay",
+        "verseRef": "Matthew 18:27",
+        "verseText": "His master had compassion on him, forgave his debt, and released him.",
+        "contextNote": "Jesus is talking with his disciples about forgiveness, and he tells them a parable about money. A denarius was roughly what people earned for a day’s work. A talent was worth about six thousand denarii.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Peter asks if forgiving seven times is enough. What does Jesus answer?",
+            "reference": "Matthew 18:21-22",
+            "options": [
+              "That three times is enough",
+              "That seven is the right number",
+              "That we must forgive many more"
+            ],
+            "correctIndex": 2,
+            "explanation": "Jesus says “seventy-seven times”; other translations have seventy times seven. It is not for keeping count: forgiveness has no limit."
+          },
+          {
+            "id": "mt2-l2-e2",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 18:24-28",
+            "statement": "The servant owed the king far more than his fellow servant owed him.",
+            "isTrue": true,
+            "explanation": "He owed “ten thousand talents”: no one could earn that much in a lifetime. His fellow servant owed him “a hundred denarii,” about a hundred days of work."
+          },
+          {
+            "id": "mt2-l2-e3",
+            "type": "word_order",
+            "prompt": "Complete what his fellow servant begs him.",
+            "reference": "Matthew 18:29",
+            "words": ["pay", "back", "patience"],
+            "correctOrder": ["Have", "patience", "with", "me,", "and", "I", "will", "pay", "you", "back"],
+            "prefilledIndexes": [0, 2, 3, 4, 5, 6, 8],
+            "explanation": "They are almost the same words he had just said to the king. They were enough for the king, but not for him."
+          },
+          {
+            "id": "mt2-l2-e4",
+            "type": "timeline_order",
+            "prompt": "Put the parable in order, from first to last.",
+            "reference": "Matthew 18:27-35",
+            "events": [
+              {
+                "id": "carcel",
+                "label": "The servant has his fellow servant jailed"
+              },
+              {
+                "id": "castigo",
+                "label": "The king punishes the servant"
+              },
+              {
+                "id": "perdon",
+                "label": "The king forgives the servant’s debt"
+              },
+              {
+                "id": "aviso",
+                "label": "The other servants tell the king"
+              }
+            ],
+            "correctOrderIds": ["perdon", "carcel", "aviso", "castigo"],
+            "explanation": "With the parable, Jesus answers Peter: someone who has been forgiven so much can forgive others too."
+          }
+        ]
+      },
+      {
+        "id": "mt2-l3",
+        "unitId": "mt2",
+        "title": "The Talents",
+        "subtitle": "What to do with what you are given",
+        "verseRef": "Matthew 25:21",
+        "verseText": "His master replied, ‘Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Enter into the joy of your master!’",
+        "contextNote": "Jesus is on the Mount of Olives, facing Jerusalem, a few days before his death. A talent was a huge amount of money: what people earned in nearly twenty years of work. The meaning we give the word today comes from this parable.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "mt2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "A man goes on a journey and leaves his money with three servants. How does he divide it?",
+            "reference": "Matthew 25:15",
+            "options": [
+              "The same for each one",
+              "According to each one’s ability",
+              "According to each one’s age"
+            ],
+            "correctIndex": 1,
+            "explanation": "He gave five talents to one, two to another and one to the third, “each according to his own ability.” Even the one who received the least had a fortune."
+          },
+          {
+            "id": "mt2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "Where did the servant who received just one talent keep the money?",
+            "reference": "Matthew 25:18",
+            "sentenceParts": ["dug a ", " in the ground, and hid his master’s money."],
+            "options": ["tunnel", "garden", "hole"],
+            "correctAnswer": "hole",
+            "explanation": "Burying money was a common way to protect it back then. It was safe, but it did no good."
+          },
+          {
+            "id": "mt2-l3-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Matthew 25:24-25",
+            "statement": "The third servant hid the money because he was afraid.",
+            "isTrue": true,
+            "explanation": "He said so himself: “I was afraid.” He thought his master was a hard man."
+          },
+          {
+            "id": "mt2-l3-e4",
+            "type": "word_order",
+            "prompt": "Complete part of what the master says to the two servants who worked.",
+            "reference": "Matthew 25:21",
+            "words": ["things", "faithful", "few"],
+            "correctOrder": ["You", "have", "been", "faithful", "with", "a", "few", "things"],
+            "prefilledIndexes": [0, 1, 2, 4, 5],
+            "explanation": "One gained five talents and the other two, but the master tells them both the same thing. What he values is that both were faithful."
+          }
+        ]
+      },
+      {
         "id": "e3-l3",
-        "unitId": "mt1",
+        "unitId": "mt2",
         "title": "The Resurrection",
         "subtitle": "The empty tomb",
         "verseRef": "Matthew 28:6",
@@ -1976,10 +2306,60 @@
   },
   {
     "id": "lk1",
-    "title": "From Bethlehem to the Cross",
-    "description": "A child is born in Bethlehem and shepherds hear the news. Years later he teaches people to love their neighbor, shares a last supper and forgives from the cross.",
+    "title": "The Early Years of Jesus",
+    "description": "An angel visits Mary in Nazareth, a child is born in Bethlehem and, twelve years later, he amazes the teachers in the temple.",
     "colorTheme": "violet",
     "lessons": [
+      {
+        "id": "lk1-l1",
+        "unitId": "lk1",
+        "title": "The Announcement to Mary",
+        "subtitle": "An angel in Nazareth",
+        "verseRef": "Luke 1:38",
+        "verseText": "“I am the Lord’s servant,” Mary answered. “May it happen to me according to your word.” Then the angel left her.",
+        "contextNote": "Nazareth is a small village in Galilee, in the north. Mary lives there, and she is engaged to Joseph. At that time an engagement was already a formal agreement, even though the couple did not live together yet.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk1-l1-e1",
+            "type": "fill_blank",
+            "prompt": "What was the name of the angel who visited Mary?",
+            "reference": "Luke 1:26",
+            "sentenceParts": ["God sent the angel ", " to a town in Galilee called Nazareth"],
+            "options": ["Michael", "Gabriel", "Raphael"],
+            "correctAnswer": "Gabriel",
+            "explanation": "Months earlier, the same angel had visited Zechariah in the temple to announce the birth of John the Baptist."
+          },
+          {
+            "id": "lk1-l1-e2",
+            "type": "multiple_choice",
+            "prompt": "How did Mary feel when she heard the angel’s greeting?",
+            "reference": "Luke 1:29-30",
+            "options": ["Very troubled", "Very angry", "Very proud"],
+            "correctIndex": 0,
+            "explanation": "She did not understand what the greeting meant. The angel reassured her: “Do not be afraid, Mary.”"
+          },
+          {
+            "id": "lk1-l1-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Luke 1:36",
+            "statement": "Elizabeth, Mary’s relative, was very young when she became pregnant.",
+            "isTrue": false,
+            "explanation": "She was expecting a son “in her old age,” when everyone thought she could no longer have one. That child was John the Baptist."
+          },
+          {
+            "id": "lk1-l1-e4",
+            "type": "word_order",
+            "prompt": "Mary asks how this can be. Complete the angel’s answer.",
+            "reference": "Luke 1:37",
+            "words": ["fail", "word", "ever"],
+            "correctOrder": ["no", "word", "from", "God", "will", "ever", "fail"],
+            "prefilledIndexes": [0, 2, 3, 4],
+            "explanation": "These are the angel’s last words. Mary accepts them and offers herself as the Lord’s servant."
+          }
+        ]
+      },
       {
         "id": "e1-l1",
         "unitId": "lk1",
@@ -2050,8 +2430,82 @@
         ]
       },
       {
-        "id": "e2-l2",
+        "id": "lk1-l2",
         "unitId": "lk1",
+        "title": "Jesus at Twelve Years Old",
+        "subtitle": "Three days of searching",
+        "verseRef": "Luke 2:52",
+        "verseText": "And Jesus grew in wisdom and stature, and in favor with God and man.",
+        "contextNote": "Luke is the only one of the four Gospels that tells us anything about Jesus as a boy. His family lives in Nazareth, several days’ walk from Jerusalem. To be safer, people traveled in large groups, with relatives and neighbors.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk1-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "Why did the family travel to Jerusalem?",
+            "reference": "Luke 2:41-42",
+            "options": ["To register for a census", "To visit Elizabeth", "For the feast of the Passover"],
+            "correctIndex": 2,
+            "explanation": "They went every year. The Passover recalled the departure from Egypt, and on this trip Jesus “was twelve years old.”"
+          },
+          {
+            "id": "lk1-l2-e2",
+            "type": "timeline_order",
+            "prompt": "Put what happened in order, from first to last.",
+            "reference": "Luke 2:43-51",
+            "events": [
+              {
+                "id": "templo",
+                "label": "His parents find him in the temple"
+              },
+              {
+                "id": "queda",
+                "label": "Jesus stays behind in Jerusalem"
+              },
+              {
+                "id": "nazaret",
+                "label": "Jesus goes back to Nazareth with them"
+              },
+              {
+                "id": "parientes",
+                "label": "They look among relatives and friends"
+              }
+            ],
+            "correctOrderIds": ["queda", "parientes", "templo", "nazaret"],
+            "explanation": "In such a large group it was easy to think he was with other relatives. That is why it took them a day to miss him."
+          },
+          {
+            "id": "lk1-l2-e3",
+            "type": "fill_blank",
+            "prompt": "Who was Jesus talking with in the temple?",
+            "reference": "Luke 2:46-47",
+            "sentenceParts": ["sitting among the ", ", listening to them and asking them questions."],
+            "options": ["singers", "teachers", "guards"],
+            "correctAnswer": "teachers",
+            "explanation": "He listened and asked questions, like a good student. Those who heard him were amazed “at His understanding.”"
+          },
+          {
+            "id": "lk1-l2-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Luke 2:49-50",
+            "statement": "Mary and Joseph understood Jesus’ answer right away.",
+            "isTrue": false,
+            "explanation": "Jesus spoke to them about “My Father’s house,” but they did not understand what he meant."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lk2",
+    "title": "On the Way to the Cross",
+    "description": "Jesus teaches people to love their neighbor, visits two sisters and seeks those who are lost. Then he shares a last supper and forgives from the cross.",
+    "colorTheme": "emerald",
+    "lessons": [
+      {
+        "id": "e2-l2",
+        "unitId": "lk2",
         "title": "The Good Samaritan",
         "subtitle": "Who is my neighbor?",
         "verseRef": "Luke 10:27",
@@ -2132,8 +2586,196 @@
         ]
       },
       {
+        "id": "lk2-l1",
+        "unitId": "lk2",
+        "title": "Martha and Mary",
+        "subtitle": "Two sisters and a visitor",
+        "verseRef": "Luke 10:41-42",
+        "verseText": "“Martha, Martha,” the Lord replied, “you are worried and upset about many things. But only one thing is necessary. Mary has chosen the good portion, and it will not be taken away from her.”",
+        "contextNote": "Jesus is on his way to Jerusalem with his disciples, and he stops in a village. Welcoming a guest well was a very important duty, and preparing the meal took a lot of work. John says that these sisters lived in Bethany, near Jerusalem.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk2-l1-e1",
+            "type": "multiple_choice",
+            "prompt": "What was Mary doing while Martha prepared the meal?",
+            "reference": "Luke 10:39-40",
+            "options": ["Setting the table", "Listening to Jesus", "Going to fetch water"],
+            "correctIndex": 1,
+            "explanation": "Mary was sitting “at the Lord’s feet.” That is how disciples sat to learn from their teacher."
+          },
+          {
+            "id": "lk2-l1-e2",
+            "type": "fill_blank",
+            "prompt": "What does Martha ask Jesus to do?",
+            "reference": "Luke 10:40",
+            "sentenceParts": ["Tell her to ", " me!"],
+            "options": ["help", "forgive", "wait for"],
+            "correctAnswer": "help",
+            "explanation": "Martha does not say it to her sister: she complains to the guest. She felt she had been left alone with all the work."
+          },
+          {
+            "id": "lk2-l1-e3",
+            "type": "word_order",
+            "prompt": "Complete what Jesus answers Martha.",
+            "reference": "Luke 10:42",
+            "words": ["taken", "good", "chosen"],
+            "correctOrder": [
+              "Mary",
+              "has",
+              "chosen",
+              "the",
+              "good",
+              "portion,",
+              "and",
+              "it",
+              "will",
+              "not",
+              "be",
+              "taken",
+              "away",
+              "from",
+              "her"
+            ],
+            "prefilledIndexes": [0, 1, 3, 5, 6, 7, 8, 9, 10, 12, 13, 14],
+            "explanation": "Jesus speaks to her warmly and says her name twice. He does not criticize her work, but the fact that she is so worried."
+          },
+          {
+            "id": "lk2-l1-e4",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "John 11:1-5",
+            "statement": "Martha and Mary had a brother named Lazarus.",
+            "isTrue": true,
+            "explanation": "John tells us so, and he also says that Jesus “loved Martha and her sister and Lazarus.” Later on, Jesus raises him from the dead."
+          }
+        ]
+      },
+      {
+        "id": "lk2-l2",
+        "unitId": "lk2",
+        "title": "The Prodigal Son",
+        "subtitle": "A father who waits",
+        "verseRef": "Luke 15:21",
+        "verseText": "The son declared, ‘Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.’",
+        "contextNote": "Some religious leaders criticize Jesus because he eats with people of bad reputation. He answers with three parables about something lost and found: a sheep, a coin and a son. “Prodigal” means someone who wastes what they have.",
+        "xpReward": 15,
+        "exercises": [
+          {
+            "id": "lk2-l2-e1",
+            "type": "multiple_choice",
+            "prompt": "The younger son spent his inheritance and went hungry. What work did he find?",
+            "reference": "Luke 15:13-16",
+            "options": ["Feeding pigs", "Fishing on the lake", "Building houses"],
+            "correctIndex": 0,
+            "explanation": "For Jews, pigs were unclean animals. The son was so hungry that he longed for “the pods the pigs were eating.”"
+          },
+          {
+            "id": "lk2-l2-e2",
+            "type": "word_order",
+            "prompt": "The son goes home. Complete what his father does when he sees him.",
+            "reference": "Luke 15:20",
+            "words": ["kissed", "his", "ran"],
+            "correctOrder": ["He", "ran", "to", "his", "son,", "embraced", "him,", "and", "kissed", "him"],
+            "prefilledIndexes": [0, 2, 4, 5, 6, 7, 9],
+            "explanation": "He saw him while he “was still in the distance.” At that time, a respected older man did not usually run in public."
+          },
+          {
+            "id": "lk2-l2-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Luke 15:19-22",
+            "statement": "The father took his son back only as a hired servant.",
+            "isTrue": false,
+            "explanation": "That was what the son planned to ask for. But the father sent for “the best robe,” a ring and sandals: he welcomed him as a son."
+          },
+          {
+            "id": "lk2-l2-e4",
+            "type": "match_pairs",
+            "prompt": "Match each person with what they do in the parable.",
+            "reference": "Luke 15:13-32",
+            "pairs": [
+              {
+                "id": "menor",
+                "left": "The younger son",
+                "right": "Spends his money in a distant country"
+              },
+              {
+                "id": "padre",
+                "left": "The father",
+                "right": "Throws a feast"
+              },
+              {
+                "id": "mayor",
+                "left": "The older son",
+                "right": "Gets angry and will not go in"
+              },
+              {
+                "id": "siervo",
+                "left": "A servant",
+                "right": "Says that the brother is back"
+              }
+            ],
+            "explanation": "The father also went out to the older son and explained his joy: “he was lost and is found.” The story does not say whether the older son went in."
+          }
+        ]
+      },
+      {
+        "id": "lk2-l3",
+        "unitId": "lk2",
+        "title": "Zacchaeus",
+        "subtitle": "A meeting in Jericho",
+        "verseRef": "Luke 19:9-10",
+        "verseText": "Jesus said to him, “Today salvation has come to this house, because this man too is a son of Abraham. For the Son of Man came to seek and to save the lost.”",
+        "contextNote": "Jesus passes through Jericho, already close to Jerusalem. Tax collectors worked for Rome, and many of them charged too much and kept the difference. That is why people despised them.",
+        "xpReward": 10,
+        "exercises": [
+          {
+            "id": "lk2-l3-e1",
+            "type": "multiple_choice",
+            "prompt": "Why couldn’t Zacchaeus see Jesus?",
+            "reference": "Luke 19:2-3",
+            "options": [
+              "Because it was already night",
+              "Because he was not allowed out",
+              "Because he was short and it was crowded"
+            ],
+            "correctIndex": 2,
+            "explanation": "He was a chief tax collector and “very wealthy,” but none of that helped him in the crowd."
+          },
+          {
+            "id": "lk2-l3-e2",
+            "type": "fill_blank",
+            "prompt": "What tree did he climb to see him?",
+            "reference": "Luke 19:4",
+            "sentenceParts": ["climbed a ", " tree to see Him"],
+            "options": ["olive", "sycamore", "cedar"],
+            "correctAnswer": "sycamore",
+            "explanation": "It is a large kind of fig tree, with a short trunk and low branches, easy to climb. It still grows in Jericho."
+          },
+          {
+            "id": "lk2-l3-e3",
+            "type": "true_false",
+            "prompt": "Myth or fact?",
+            "reference": "Luke 19:5-7",
+            "statement": "People were pleased that Jesus went to Zacchaeus’ house.",
+            "isTrue": false,
+            "explanation": "They grumbled because he was the guest of “a sinful man.” It was Jesus who had invited himself, in front of everyone."
+          },
+          {
+            "id": "lk2-l3-e4",
+            "type": "multiple_choice",
+            "prompt": "What did Zacchaeus decide to do with what he had?",
+            "reference": "Luke 19:8",
+            "options": ["Give half to the poor", "Build a temple", "Save it for his children"],
+            "correctIndex": 0,
+            "explanation": "He also promised to repay “fourfold” anything he had taken by cheating. That was much more than the law of Moses usually asked for."
+          }
+        ]
+      },
+      {
         "id": "e3-l1",
-        "unitId": "lk1",
+        "unitId": "lk2",
         "title": "The Last Supper",
         "subtitle": "A night to remember",
         "verseRef": "Luke 22:19",
@@ -2199,7 +2841,7 @@
       },
       {
         "id": "e3-l2",
-        "unitId": "lk1",
+        "unitId": "lk2",
         "title": "The Crucifixion",
         "subtitle": "Forgiveness from the cross",
         "verseRef": "Luke 23:34",

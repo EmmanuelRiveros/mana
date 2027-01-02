@@ -111,7 +111,7 @@ test('repasar otra lección no borra la que está a medias', () => {
 test('con el libro completo, toca el siguiente con lecciones pendientes y, al final, los de antes', () => {
   const last = { lastRouteId: exodus.id, lastLessonId: 'u2-l3' };
   assert.deepEqual(target(idsOf(exodus), last), fromStart(joshua, 'u3-l1'));
-  assert.deepEqual(target([...idsOf(exodus), ...idsOf(joshua)], last), fromStart(matthew, 'e1-l3'));
+  assert.deepEqual(target([...idsOf(exodus), ...idsOf(joshua)], last), fromStart(matthew, 'mt1-l1'));
   const pending = ['g1-l2', 'g1-l4', 'g1-l3'];
   const almostAll = allIds.filter((id) => !pending.includes(id));
   assert.deepEqual(target(almostAll, last), fromStart(genesis, 'g1-l2'));

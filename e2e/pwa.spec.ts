@@ -120,7 +120,7 @@ test('los pasajes no se descargan al instalar, y quedan guardados al abrir una l
   expect(await readFile(new URL('sw.js', DIST), 'utf8')).not.toMatch(/url:"passages\//);
   const [lesson] = spanish.lessons;
   const saved = () =>
-    page.evaluate(async () => (await (await caches.open('mana-passages-2')).keys()).map(({ url }) => url));
+    page.evaluate(async () => (await (await caches.open('mana-passages-3')).keys()).map(({ url }) => url));
   await turnOffAutoRead(page);
   await skipGuide(page);
   await page.goto('/');

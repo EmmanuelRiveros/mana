@@ -48,7 +48,7 @@
         "text": "Zacchaeus climbs a tree to see Jesus, and Jesus stays at his house."
       }
     ],
-    "relatedLessons": ["u3-l1", "u3-l3", "e2-l2"],
+    "relatedLessons": ["u3-l1", "u3-l3", "e2-l2", "lk2-l3"],
     "disclaimer": "Archaeologists do not agree on the date of the fallen walls found there, or on whether they are the ones in Joshua’s account."
   },
   {
@@ -83,7 +83,7 @@
         "text": "At Pentecost there are visitors there from many nations."
       }
     ],
-    "relatedLessons": ["e3-l1", "h1-l1", "h1-l2", "h1-l4"]
+    "relatedLessons": ["mt1-l1", "lk1-l2", "lk2-l1", "e3-l1", "h1-l1", "h1-l2", "h1-l4"]
   },
   {
     "id": "emaus",
@@ -126,6 +126,44 @@
     "disclaimer": "No one knows for certain where it was. Some ancient manuscripts say 160 stadia, about 19 miles, and several places have been proposed."
   },
   {
+    "id": "nazaret",
+    "category": "place",
+    "title": "Nazareth",
+    "terms": ["Nazareth"],
+    "shortDef": "The village in Galilee where Mary lived and where Jesus grew up.",
+    "etymology": "It is not certain. It is often linked to the Hebrew netser, “shoot” or “branch.”",
+    "locationNote": "It is in the hills of Galilee, in the north, about 15 miles from the lake. In Jesus’ time it was very small.",
+    "coords": {
+      "lat": 32.7019,
+      "lon": 35.2971
+    },
+    "mapRegion": "holy_land",
+    "routeRef": {
+      "placeId": "jerusalen",
+      "distanceKm": 120,
+      "note": "Several days on foot. This is an approximate distance, along the road through Samaria."
+    },
+    "keyMoments": [
+      {
+        "reference": "Luke 1:26-27",
+        "text": "The angel Gabriel visits Mary."
+      },
+      {
+        "reference": "Matthew 2:23",
+        "text": "The family settles there after returning from Egypt."
+      },
+      {
+        "reference": "Luke 4:16",
+        "text": "Jesus reads in the synagogue of the place where he grew up."
+      },
+      {
+        "reference": "John 1:46",
+        "text": "Nathanael doubts that anything good can come from there."
+      }
+    ],
+    "relatedLessons": ["lk1-l1", "lk1-l2"]
+  },
+  {
     "id": "egipto",
     "category": "place",
     "title": "Egypt",
@@ -157,7 +195,19 @@
         "text": "Joseph, Mary, and Jesus take refuge there from Herod."
       }
     ],
-    "relatedLessons": ["g2-l3", "g2-l6", "u1-l4", "u1-l1", "u1-l5", "u1-l2", "u1-l3", "u2-l4"]
+    "relatedLessons": [
+      "g2-l3",
+      "g2-l6",
+      "u1-l4",
+      "u1-l1",
+      "u1-l5",
+      "u1-l2",
+      "u1-l3",
+      "u2-l4",
+      "mt1-l1",
+      "mt1-l2",
+      "lk1-l2"
+    ]
   },
   {
     "id": "sinai",
@@ -443,7 +493,7 @@
         "text": "Jesus longs to share it with His disciples."
       }
     ],
-    "relatedLessons": ["u1-l2", "e3-l1", "h1-l1", "h2-l4"],
+    "relatedLessons": ["u1-l2", "lk1-l2", "e3-l1", "h1-l1", "h2-l4"],
     "disclaimer": "Passover is the Jewish feast, still kept today. Easter, the Christian feast of the resurrection, has the same name as Passover in many languages."
   },
   {
@@ -505,6 +555,54 @@
     ],
     "relatedLessons": ["e2-l2"],
     "disclaimer": "Their origin is explained in different ways. They see themselves as descendants of ancient Israel; 2 Kings speaks of peoples brought in by Assyria, and many historians think there was a mixture of both."
+  },
+  {
+    "id": "talento",
+    "category": "term",
+    "title": "Talent",
+    "terms": ["talent", "talents"],
+    "shortDef": "A unit of weight that was also used to count money. A talent of silver was worth about six thousand days of work.",
+    "etymology": "From the Greek talanton, “scale” or “weight.” The meaning “natural ability” comes from the parable in Matthew 25.",
+    "keyMoments": [
+      {
+        "reference": "Matthew 18:24",
+        "text": "A servant owes ten thousand: an impossible debt."
+      },
+      {
+        "reference": "Matthew 25:15",
+        "text": "A master divides eight among three servants."
+      }
+    ],
+    "relatedLessons": ["mt2-l2", "mt2-l3"],
+    "disclaimer": "Its weight changed with the time and place. The figures in days of work are approximate."
+  },
+  {
+    "id": "publicano",
+    "category": "term",
+    "title": "Tax collector",
+    "nickname": "Publican",
+    "terms": ["tax collector", "tax collectors", "Tax collectors"],
+    "shortDef": "Someone who collected taxes for Rome or for local rulers. Many asked for too much, and people despised them.",
+    "etymology": "They are also called publicans, from the Latin publicanus, someone in charge of public revenue.",
+    "keyMoments": [
+      {
+        "reference": "Matthew 9:9",
+        "text": "Jesus calls Matthew, who worked collecting taxes."
+      },
+      {
+        "reference": "Luke 3:12-13",
+        "text": "John the Baptist tells them not to collect too much."
+      },
+      {
+        "reference": "Luke 18:13",
+        "text": "In a parable, one of them prays humbly."
+      },
+      {
+        "reference": "Luke 19:8",
+        "text": "Zacchaeus promises to give back what he took unfairly."
+      }
+    ],
+    "relatedLessons": ["lk2-l3"]
   },
   {
     "id": "eunuco",
@@ -610,6 +708,35 @@
     "disclaimer": "There is no agreement on how to translate the name or on exactly where the crossing took place."
   },
   {
+    "id": "belen",
+    "category": "note",
+    "title": "Bethlehem",
+    "nickname": "City of David",
+    "terms": ["Bethlehem"],
+    "shortDef": "The town in Judea where King David and, centuries later, Jesus were born.",
+    "etymology": "In Hebrew, Beit Lehem is usually translated as “house of bread.”",
+    "locationNote": "It is in the hills of Judea, about 5 miles south of Jerusalem.",
+    "keyMoments": [
+      {
+        "reference": "1 Samuel 16:1",
+        "text": "God sends Samuel to Bethlehem, to David’s family."
+      },
+      {
+        "reference": "Micah 5:2",
+        "text": "The prophet announces that a ruler will come from there."
+      },
+      {
+        "reference": "Luke 2:4-7",
+        "text": "Jesus is born."
+      },
+      {
+        "reference": "Matthew 2:1",
+        "text": "Wise men from the east come looking for the child."
+      }
+    ],
+    "relatedLessons": ["mt1-l1", "e1-l1"]
+  },
+  {
     "id": "meriba",
     "category": "note",
     "title": "Meribah",
@@ -674,6 +801,6 @@
         "text": "Herod Agrippa I has James put to death and imprisons Peter."
       }
     ],
-    "relatedLessons": ["e1-l1", "h2-l4"]
+    "relatedLessons": ["mt1-l1", "e1-l1", "h2-l4"]
   }
 ]

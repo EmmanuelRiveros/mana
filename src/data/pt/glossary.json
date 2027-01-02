@@ -48,7 +48,7 @@
         "text": "Zaqueu sobe em uma árvore para ver Jesus, e Jesus fica na casa dele."
       }
     ],
-    "relatedLessons": ["u3-l1", "u3-l3", "e2-l2"],
+    "relatedLessons": ["u3-l1", "u3-l3", "e2-l2", "lk2-l3"],
     "disclaimer": "Os arqueólogos não concordam sobre a data das muralhas caídas encontradas ali, nem se são as do relato de Josué."
   },
   {
@@ -83,7 +83,7 @@
         "text": "No Pentecostes há ali visitantes de muitas nações."
       }
     ],
-    "relatedLessons": ["e3-l1", "h1-l1", "h1-l2", "h1-l4"]
+    "relatedLessons": ["mt1-l1", "lk1-l2", "lk2-l1", "e3-l1", "h1-l1", "h1-l2", "h1-l4"]
   },
   {
     "id": "emaus",
@@ -126,6 +126,44 @@
     "disclaimer": "Não se sabe com certeza onde ficava. Alguns manuscritos antigos dizem 160 estádios, uns 30 quilômetros, e há vários lugares propostos."
   },
   {
+    "id": "nazaret",
+    "category": "place",
+    "title": "Nazaré",
+    "terms": ["Nazaré"],
+    "shortDef": "A aldeia da Galileia onde Maria morava e onde Jesus cresceu.",
+    "etymology": "Não é certo. Costuma ser ligado ao hebraico nétser, “broto”.",
+    "locationNote": "Fica nas colinas da Galileia, no norte, a uns 25 quilômetros do lago. No tempo de Jesus era muito pequena.",
+    "coords": {
+      "lat": 32.7019,
+      "lon": 35.2971
+    },
+    "mapRegion": "holy_land",
+    "routeRef": {
+      "placeId": "jerusalen",
+      "distanceKm": 120,
+      "note": "Vários dias a pé. É uma distância aproximada, pelo caminho que atravessa Samaria."
+    },
+    "keyMoments": [
+      {
+        "reference": "Lucas 1:26-27",
+        "text": "O anjo Gabriel visita Maria."
+      },
+      {
+        "reference": "Mateus 2:23",
+        "text": "A família passa a morar ali ao voltar do Egito."
+      },
+      {
+        "reference": "Lucas 4:16",
+        "text": "Jesus lê na sinagoga do lugar onde cresceu."
+      },
+      {
+        "reference": "João 1:46",
+        "text": "Natanael duvida que dali saia algo bom."
+      }
+    ],
+    "relatedLessons": ["lk1-l1", "lk1-l2"]
+  },
+  {
     "id": "egipto",
     "category": "place",
     "title": "Egito",
@@ -157,7 +195,19 @@
         "text": "José, Maria e Jesus se refugiam ali de Herodes."
       }
     ],
-    "relatedLessons": ["g2-l3", "g2-l6", "u1-l4", "u1-l1", "u1-l5", "u1-l2", "u1-l3", "u2-l4"]
+    "relatedLessons": [
+      "g2-l3",
+      "g2-l6",
+      "u1-l4",
+      "u1-l1",
+      "u1-l5",
+      "u1-l2",
+      "u1-l3",
+      "u2-l4",
+      "mt1-l1",
+      "mt1-l2",
+      "lk1-l2"
+    ]
   },
   {
     "id": "sinai",
@@ -444,7 +494,7 @@
         "text": "Jesus deseja compartilhá-la com seus discípulos."
       }
     ],
-    "relatedLessons": ["u1-l2", "e3-l1", "h1-l1", "h2-l4"],
+    "relatedLessons": ["u1-l2", "lk1-l2", "e3-l1", "h1-l1", "h2-l4"],
     "disclaimer": "Hoje “Páscoa” é o nome de duas festas: Pessach, a judaica, e a cristã, que celebra a ressurreição de Jesus."
   },
   {
@@ -506,6 +556,54 @@
     ],
     "relatedLessons": ["e2-l2"],
     "disclaimer": "Há explicações diferentes sobre sua origem. Eles se consideram descendentes do antigo Israel; 2 Reis fala de povos trazidos pela Assíria, e muitos historiadores pensam que houve uma mistura dos dois."
+  },
+  {
+    "id": "talento",
+    "category": "term",
+    "title": "Talento",
+    "terms": ["talento", "talentos"],
+    "shortDef": "Uma medida de peso que também servia para contar dinheiro. Um talento de prata valia uns seis mil dias de trabalho.",
+    "etymology": "Do grego tálanton, “balança” ou “peso”. O sentido de “capacidade” vem da parábola de Mateus 25.",
+    "keyMoments": [
+      {
+        "reference": "Mateus 18:24",
+        "text": "Um servo deve dez mil: uma dívida impossível."
+      },
+      {
+        "reference": "Mateus 25:15",
+        "text": "Um senhor reparte oito entre três servos."
+      }
+    ],
+    "relatedLessons": ["mt2-l2", "mt2-l3"],
+    "disclaimer": "Seu peso mudou conforme a época e o lugar. Os cálculos em dias de trabalho são aproximados."
+  },
+  {
+    "id": "publicano",
+    "category": "term",
+    "title": "Publicano",
+    "nickname": "Cobrador de impostos",
+    "terms": ["publicano", "publicanos"],
+    "shortDef": "Quem cobrava impostos para Roma ou para os governantes locais. Muitos pediam a mais, e o povo os desprezava.",
+    "etymology": "Do latim publicanus, aquele que se encarregava das receitas públicas.",
+    "keyMoments": [
+      {
+        "reference": "Mateus 9:9",
+        "text": "Jesus chama Mateus, que trabalhava cobrando impostos."
+      },
+      {
+        "reference": "Lucas 3:12-13",
+        "text": "João Batista lhes pede que não cobrem a mais."
+      },
+      {
+        "reference": "Lucas 18:13",
+        "text": "Em uma parábola, um deles ora com humildade."
+      },
+      {
+        "reference": "Lucas 19:8",
+        "text": "Zaqueu promete devolver o que cobrou a mais."
+      }
+    ],
+    "relatedLessons": ["lk2-l3"]
   },
   {
     "id": "eunuco",
@@ -610,6 +708,35 @@
     "disclaimer": "Não há acordo sobre a tradução do nome nem sobre o lugar exato da travessia."
   },
   {
+    "id": "belen",
+    "category": "note",
+    "title": "Belém",
+    "nickname": "Cidade de Davi",
+    "terms": ["Belém"],
+    "shortDef": "A cidadezinha da Judeia onde nasceram o rei Davi e, séculos depois, Jesus.",
+    "etymology": "Em hebraico, Bet Lehem costuma ser traduzido como “casa do pão”.",
+    "locationNote": "Fica nas montanhas da Judeia, a uns 8 quilômetros ao sul de Jerusalém.",
+    "keyMoments": [
+      {
+        "reference": "1 Samuel 16:1",
+        "text": "Deus envia Samuel a Belém, à família de Davi."
+      },
+      {
+        "reference": "Miqueias 5:2",
+        "text": "O profeta anuncia que dali sairá um governante."
+      },
+      {
+        "reference": "Lucas 2:4-7",
+        "text": "Nasce Jesus."
+      },
+      {
+        "reference": "Mateus 2:1",
+        "text": "Magos do oriente chegam procurando o menino."
+      }
+    ],
+    "relatedLessons": ["mt1-l1", "e1-l1"]
+  },
+  {
     "id": "meriba",
     "category": "note",
     "title": "Meribá",
@@ -674,6 +801,6 @@
         "text": "Herodes Agripa I manda matar Tiago e prende Pedro."
       }
     ],
-    "relatedLessons": ["e1-l1", "h2-l4"]
+    "relatedLessons": ["mt1-l1", "e1-l1", "h2-l4"]
   }
 ]

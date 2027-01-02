@@ -100,7 +100,11 @@ test('al cambiar de libro, el botón fijo lleva a la lección activa de ese libr
   };
   const problems = await openSaved(
     page,
-    { completedLessonIds: ['g1-l1', 'e1-l1', 'u1-l4', 'u1-l1', 'u1-l5'], lastRouteId: 'exodus', inProgressLesson },
+    {
+      completedLessonIds: ['g1-l1', 'lk1-l1', 'e1-l1', 'lk1-l2', 'u1-l4', 'u1-l1', 'u1-l5'],
+      lastRouteId: 'exodus',
+      inProgressLesson,
+    },
     { language: 'es' },
   );
   const { label, next, resume, progress } = t.continueBar;
@@ -155,13 +159,13 @@ test('una copia de cuando los Evangelios eran una sola ruta se importa y abre su
   await button(page, 'Perfil').click();
   const progress = {
     ...INITIAL_PROGRESS,
-    xp: 60,
-    completedLessonIds: ['e1-l1', 'e1-l2', 'e1-l3', 'e2-l1'],
+    xp: 10,
+    completedLessonIds: ['e1-l1'],
     lastRouteId: 'gospels',
-    lastLessonId: 'e2-l2',
+    lastLessonId: 'e1-l2',
     inProgressLesson: {
       routeId: 'gospels',
-      lessonId: 'e2-l2',
+      lessonId: 'e1-l2',
       exerciseIndex: 1,
       exerciseCount: 4,
       failedIndexes: [],
@@ -175,9 +179,11 @@ test('una copia de cuando los Evangelios eran una sola ruta se importa y abre su
   await button(page, t.transfer.confirm).click();
   await expect(page.getByText(t.transfer.imported)).toBeVisible();
   await button(page, t.nav.learn).click();
-  await expect(routePicker(page)).toContainText('Lucas · 1/');
-  await expect(continueButton(page)).toContainText(`${lessonById(spanish, 'e2-l2').title} · 1/4`);
-  await chooseRoute(page, routeById(spanish, 'matthew'));
-  await expect(page.getByText(t.map.status.completed, { exact: true })).toHaveCount(2);
+  await expect(routePicker(page)).toContainText('Marcos · 0/');
+  await expect(continueButton(page)).toContainText(`${lessonById(spanish, 'e1-l2').title} · 1/4`);
+  // Lo completado sigue en su libro, y el botón ofrece primero la lección que se añadió antes.
+  await chooseRoute(page, routeById(spanish, 'luke'));
+  await expect(page.getByText(t.map.status.completed, { exact: true })).toHaveCount(1);
+  await expect(continueButton(page)).toContainText(lessonById(spanish, 'lk1-l1').title);
   expect(problems).toEqual([]);
 });

@@ -122,6 +122,6 @@ test('busca sin importar acentos ni mayúsculas, en el título, el apodo y la de
   assert.deepEqual(ids('staurós'), ['cruz']);
   assert.deepEqual(ids('pan cielo'), ['mana']);
   assert.deepEqual(ids('jerico', 'note'), []);
-  assert.deepEqual(ids('', 'note'), ['cruz', 'nilo', 'mar-rojo', 'meriba', 'etiopia', 'herodes']);
+  assert.deepEqual(ids('', 'note'), ['cruz', 'nilo', 'mar-rojo', 'belen', 'meriba', 'etiopia', 'herodes']);
   assert.deepEqual(ids('zzz'), []);
 });

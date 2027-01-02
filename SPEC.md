@@ -222,7 +222,7 @@ mana-app/
     │   └── about/             # AboutDialog (créditos y licencia), SoundSwitch
     ├── data/
     │   ├── routes.json        # Las rutas, una por libro, y qué unidades tiene cada una
-    │   ├── units.json         # 10 unidades, con entre 1 y 6 lecciones cada una
+    │   ├── units.json         # 12 unidades, con entre 1 y 6 lecciones cada una
     │   ├── dailyVerses.json   # 30 versículos diarios
     │   ├── achievements.json  # Logros y la regla de cada uno
     │   ├── about.json         # Textos de la pantalla «Acerca de»
@@ -382,7 +382,7 @@ Lista de los versículos ya desbloqueados: los de las lecciones completadas, agr
 
 ### Glosario y «Explorar»
 
-23 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
+27 entradas: lugares, palabras clave y notas históricas. No lleva a ningún sitio ni toca el progreso.
 
 - **En la lección** (`AnnotatedText`): la primera aparición de cada entrada en un texto va con un subrayado punteado (`src/lib/glossary.ts`). Solo en el versículo y el contexto de la intro, y en la explicación tras responder. Nunca en enunciados, fichas, huecos ni opciones, para no dar pistas ni causar toques por error.
 - Se buscan palabras enteras, con sus acentos y mayúsculas. Si dos formas coinciden, gana la más larga: «Arca del Pacto» no es «arca».
@@ -433,7 +433,7 @@ Se abre como panel desde un botón discreto del HUD y desde los ajustes del Perf
 
 ### Contenido Semilla (Real, no Lorem Ipsum)
 
-Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` solo se usa donde encaja muy bien: por ahora, en «Las plagas» y «Pedro sale de la cárcel». _(Supuesto)_
+Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio aparecen repartidos en la unidad, no todos en cada lección. `match_pairs` solo se usa donde encaja muy bien: por ahora, en «Las plagas», «El hijo pródigo» y «Pedro sale de la cárcel». _(Supuesto)_
 
 - Génesis
   - `g1`, «La Creación y los primeros relatos»: la creación, el jardín del Edén, Caín y Abel, Noé y el arca, y la torre de Babel.
@@ -444,11 +444,13 @@ Cada lección tiene 3 o 4 ejercicios variados. Los 5 primeros tipos de ejercicio
 - Josué
   - `u3`, «Josué y la tierra prometida»: Rahab y los espías, el cruce del Jordán y las murallas de Jericó.
 - Mateo
-  - `mt1`, «Del monte a la tumba vacía»: el Sermón del Monte, el sembrador, la multiplicación de los panes y la resurrección.
+  - `mt1`, «Jesús empieza a enseñar»: los sabios de oriente, la tentación en el desierto, el Sermón del Monte y el sembrador.
+  - `mt2`, «Del lago a la tumba vacía»: la multiplicación de los panes, Jesús camina sobre el agua, el siervo que no perdonó, los talentos y la resurrección.
 - Marcos
   - `mk1`, «Junto al río Jordán»: el bautismo de Jesús.
 - Lucas
-  - `lk1`, «De Belén a la cruz»: el nacimiento en Belén, el buen samaritano, la Última Cena y la crucifixión.
+  - `lk1`, «Los primeros años de Jesús»: el anuncio a María, el nacimiento en Belén y Jesús a los doce años.
+  - `lk2`, «De camino a la cruz»: el buen samaritano, Marta y María, el hijo pródigo, Zaqueo, la Última Cena y la crucifixión.
 - Hechos
   - `h1`, «El inicio de la iglesia»: Pentecostés, Pedro y Juan en el templo, Esteban, y Felipe y el etíope.
   - `h2`, «El evangelio llega a todas partes»: la conversión de Saulo, Pedro y Cornelio, Pedro sale de la cárcel, Pablo y Silas en Filipos, Pablo en Atenas, y el naufragio de Pablo.

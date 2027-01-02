@@ -2,7 +2,7 @@
 
 App en español, inglés y portugués brasileño para aprender la Biblia en sesiones de 2 a 5 minutos. El plan completo está en [SPEC.md](SPEC.md).
 
-**Estado: MVP completo (Fase 4).** Se pueden jugar 7 rutas, una por libro de la Biblia, con 10 unidades y 42 lecciones, y el Versículo del Día, con 6 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
+**Estado: MVP completo (Fase 4).** Se pueden jugar 7 rutas, una por libro de la Biblia, con 12 unidades y 52 lecciones, y el Versículo del Día, con 6 tipos de ejercicio. También guarda los versículos desbloqueados y tiene un perfil con logros. La app se puede instalar, funciona sin conexión después de la primera visita y se actualiza sola. Si te quedas sin vidas, una práctica corta devuelve una. La app sigue el idioma del dispositivo y se puede cambiar en Perfil. En Perfil también se elige la velocidad de lectura y se exporta o importa el progreso en un archivo. Para empezar de cero, usa «Reiniciar progreso».
 
 ## Usarlo
 
@@ -22,7 +22,7 @@ npm run test:e2e # juega la app completa en Chrome, en 4 tamaños de pantalla
 | ---------------------------- | -------------------------------------------------------------------------------- |
 | `src/types/lesson.ts`        | La forma de unidades, lecciones, versículos y ejercicios                         |
 | `src/data/routes.json`       | Las 7 rutas, una por libro, y las unidades de cada una                           |
-| `src/data/units.json`        | 10 unidades, con entre 1 y 6 lecciones cada una                                  |
+| `src/data/units.json`        | 12 unidades, con entre 1 y 6 lecciones cada una                                  |
 | `src/data/dailyVerses.json`  | 30 versículos diarios                                                            |
 | `src/data/achievements.json` | Los 6 logros y la regla de cada uno                                              |
 | `src/data/about.json`        | Textos y créditos de la pantalla «Acerca de»                                     |
@@ -98,7 +98,7 @@ Están en `public/passages/`, y salen de `sources/`. No los edites a mano. Si ca
 npm run extract:passages
 ```
 
-Para destacar versículos en un pasaje largo, añádelos a `src/data/passageHighlights.json` y ejecuta lo mismo. Vale para los 3 idiomas. Si los pasajes ya estaban publicados, sube el número de su caché (`mana-passages-2`) en `vite.config.ts`.
+Para destacar versículos en un pasaje largo, añádelos a `src/data/passageHighlights.json` y ejecuta lo mismo. Vale para los 3 idiomas. Si los pasajes ya estaban publicados, sube el número de su caché (`mana-passages-3`) en `vite.config.ts`.
 
 ## Añadir un cuadro
 
