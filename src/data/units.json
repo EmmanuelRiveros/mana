@@ -2145,9 +2145,9 @@
             "type": "word_order",
             "prompt": "Completa parte de lo que el amo dice a los dos siervos que trabajaron.",
             "reference": "Mateo 25:21",
-            "words": ["cosas", "pequeñas", "fiel"],
+            "words": ["cosas", "demostrado", "fiel"],
             "correctOrder": ["Has", "demostrado", "que", "eres", "fiel", "en", "cosas", "pequeñas"],
-            "prefilledIndexes": [0, 1, 2, 3, 5],
+            "prefilledIndexes": [0, 2, 3, 5, 7],
             "explanation": "Uno ganó cinco talentos y el otro dos, pero el amo les dice lo mismo. Lo que valora es que los dos fueron fieles."
           }
         ]
